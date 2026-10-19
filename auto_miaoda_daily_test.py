@@ -378,6 +378,29 @@ def main():
     # --no-publish：仅构建 dist-miaoda-test（供发布前校验使用），不调用 lark-cli
     NO_PUBLISH = '--no-publish' in sys.argv
 
+    # 0.7 2026-10-19 P0-C：构建前自动 sync gated_baseline.json ↔ ROOT 源。
+    # 历史教训：2026-10-08 创建了带门禁的 automotive_report_202608.html，
+    # 2026-10-15 baseline 被不明原因改回 70 页（generated 退回 09-30），
+    # 之后 3 个工作日（10-15/16/19）发布连续 fail-closed 但无人发现。
+    # 这里强制让 baseline 跟随 ROOT：每轮构建前 refresh-baseline --yes，
+    # 扫描源（--refresh-src=BASE）= ROOT，dist 内的同名 html 也会被扫到（basename 去重）。
+    # 保证任何新增/减少带门禁页都自动登记，零人工干预。
+    # 幂等：重复执行 / 无变化 = no-op；只在新增/减少页时写入新 baseline。
+    # 失败不阻断（异常仅告警）：万一 refresh 本身挂了，仍走 build 链路。
+    try:
+        log("🔄 自动同步 baseline（build 前，P0-C：扫 ROOT 源）...")
+        _rc_rf = subprocess.run(
+            [sys.executable, os.path.join(BASE, "check_publish_gating.py"),
+             "--refresh-baseline", "--yes", "--refresh-src", BASE],
+            capture_output=True, text=True, timeout=120)
+        for _line in (_rc_rf.stdout or "").strip().splitlines():
+            log(_line)
+        if _rc_rf.returncode != 0:
+            log("⚠️ baseline 自动 refresh 失败（不阻断，build 仍继续）：rc="
+                + str(_rc_rf.returncode) + " err=" + (_rc_rf.stderr or "")[:200])
+    except Exception as _e:
+        log("⚠️ baseline 自动 refresh 异常（不阻断）：" + str(_e)[:200])
+
     # 1. 清空目标目录
     if os.path.exists(DST): safe_rmtree(DST)
     os.makedirs(DST, exist_ok=True)
@@ -822,4 +845,38 @@ def main():
     log("=" * 60)
 
 if __name__ == "__main__":
-    main()
+    # 2026-10-19 P0-A：发布失败主动通知（飞书双通道 + .LAST_PUBLISH_FAILED 兜底）。
+    # 历史 10-15/16/19 三次发布静默失败无人发现，本 trap 让失败"出声"。
+    # 2026-10-19 P0-C：构建前自动 refresh-baseline（让 baseline 跟随 dist-miaoda-test）。
+    _rc = 0
+    try:
+        _rc = main()
+    except SystemExit as _se:
+        _rc = int(_se.code) if _se.code is not None else 1
+    except Exception as _e:
+        _rc = 99
+        try:
+            import subprocess as _sp
+            _np = os.path.join(BASE, "tools", "_notify_publish_failure.py")
+            if os.path.exists(_np):
+                _sp.run(
+                    [sys.executable, _np,
+                     "--reason", f"auto_miaoda_daily_test.py 异常: {str(_e)[:120]}",
+                     "--stage", "未捕获异常", "--exit", "99"],
+                    timeout=30, check=False)
+        except Exception:
+            pass
+    # main() 返回非 0 时主动通知（P0-A）
+    if _rc != 0:
+        try:
+            import subprocess as _sp
+            _np = os.path.join(BASE, "tools", "_notify_publish_failure.py")
+            if os.path.exists(_np):
+                _sp.run(
+                    [sys.executable, _np,
+                     "--reason", f"auto_miaoda_daily_test.py 返回非 0（exit={_rc}）",
+                     "--stage", "main 返回非 0", "--exit", str(_rc)],
+                    timeout=30, check=False)
+        except Exception:
+            pass
+        sys.exit(_rc)

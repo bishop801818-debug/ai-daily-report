@@ -123,13 +123,50 @@ GATED_PAGES = [
 
 # 反向扫描白名单：已知带门禁写法但非真实业务门禁页（调试/示例页），
 # 不应被 A2 反向扫描当作"未登记门禁页"提示。新增此类页请加于此。
-GATING_SCAN_EXCLUDES = ['debug_permission.html']
+# 2026-10-19 P0-C：archive.html 是旧版归档页（被 archive_v3.html 替代），
+#   已在 auto_miaoda_daily_test.py:_EXCLUDE_HTML 排除，不入构建包 → 不进 baseline。
+GATING_SCAN_EXCLUDES = ['debug_permission.html', 'archive.html']
+
+# 2026-10-19 P0-C 落地：refresh / 反向扫描时跳过这些目录（避免 _archive/ 旧快照
+# 里的 ROOT__*.html / dist-miaoda-test__*.html 等被误识别为带门禁页，污染 baseline）。
+# 历史教训：ROOT 递归扫描会把 _archive/carbonate_20260928_pre_base_merge2/ROOT__carbonate_charts.html
+# 等带门禁语法的旧快照吸进来，baseline 一夜膨胀到 150 页。
+SCAN_EXCLUDE_DIRS = {
+    '_archive',          # 历史归档（包含 ROOT__*/dist-miaoda-test__* 旧快照）
+    'archive',           # 旧版归档目录（archive/20260625_2100/ 等）
+    'dist-miaoda',       # 线上发布包（dist-miaoda-test 单独保留）
+    'dist-miaoda*',      # 含 dist-miaoda-test.bak_*/dist-miaoda-test.<ts>.good/等
+    'dist-pub',          # 历史 dist-pub 包
+    'dist-pubfix*',      # 历史 dist-pubfix-* 修复包
+    'dist-app*',         # 历史多应用部署包（dist-app-dhx/、dist-app-felt-*/等）
+    'dist-multi*',       # 历史多基线部署包
+    'embedded*',         # embedded/ + embedded_backup_*/等
+    'miaoda_replica*',   # 妙搭复制包（miaoda_replica_package/ 等）
+    'publish_logs',      # 发布日志目录（含 QA 测试 artifact _radar_detail_gating.html 等）
+    'node_modules',
+    '__pycache__',
+    '.git',
+    '.workbuddy',
+    '_bak_*',            # 历史备份（_bak_20260810_* 等）
+    '_backup_*',
+    '_all_*',            # 全量刷新日志目录
+    'backup',            # 临时备份目录
+}
 
 # A1：外置基准 JSON（默认路径）
 BASELINE_JSON = os.path.join(BASE, "gated_baseline.json")
 # A3：refresh 默认扫描源。须与发布校验的实际包一致（dist-miaoda-test），
 # 否则会扫到陈旧的 dist-miaoda 快照、把基线错误缩水（历史上 56→39 假象即由此而来，2026-09-07 修正）。
 DEFAULT_REFRESH_SRC = os.path.join(BASE, "dist-miaoda-test")
+
+
+def _is_excluded_dir(name):
+    """检查目录名是否在排除列表（支持简单 glob：_bak_* 等）。"""
+    import fnmatch
+    for pat in SCAN_EXCLUDE_DIRS:
+        if fnmatch.fnmatch(name, pat):
+            return True
+    return False
 
 
 def page_has_gating(p):
@@ -155,11 +192,24 @@ def find_in_pkg(pkg, name):
 
 
 def gather_baseline_from_dir(baseline_dir):
-    """扫描目录下「自身实现门禁」的 html 页（仅 .html，排除 bu_gate.js 等库文件）。"""
+    """扫描目录下「自身实现门禁」的 html 页（仅 .html，排除 bu_gate.js 等库文件）。
+
+    2026-10-19 P0-C：跳过 SCAN_EXCLUDE_DIRS 中的目录（如 _archive/、dist-miaoda*/、
+    embedded/、_bak_*/等），避免历史归档里的旧快照被吸进来污染 baseline。
+    不应用 GATING_SCAN_EXCLUDES（那是反向扫描的告警白名单，debug_permission.html
+    虽然被白名单但确实是带门禁的页面，应在 baseline 中）。但 archive.html 例外
+    —— 它被 auto_miaoda_daily_test.py:_EXCLUDE_HTML 显式排除出构建包，登记进
+    baseline 会导致门禁校验 71/72 漏打包失败。
+    """
+    _BUILD_EXCLUDES = {'archive.html'}  # 与 auto_miaoda_daily_test.py:_EXCLUDE_HTML 对齐
     out = []
-    for root, _, files in os.walk(baseline_dir):
+    for root, dirs, files in os.walk(baseline_dir):
+        # 原地修改 dirs 以阻止 os.walk 进入被排除的子目录
+        dirs[:] = [d for d in dirs if not _is_excluded_dir(d)]
         for f in files:
             if not f.endswith('.html'):
+                continue
+            if f in _BUILD_EXCLUDES:
                 continue
             fp = os.path.join(root, f)
             if page_has_gating(fp):
@@ -323,7 +373,9 @@ def main():
 
     # —— A2：反向扫描，抓漏登记的门禁页 ——
     unregistered = []
-    for root, _, files in os.walk(pkg):
+    for root, dirs, files in os.walk(pkg):
+        # 2026-10-19 P0-C：跳过被排除目录（如 _archive/、embedded/），避免旧快照污染
+        dirs[:] = [d for d in dirs if not _is_excluded_dir(d)]
         for f in files:
             if not f.endswith('.html'):
                 continue

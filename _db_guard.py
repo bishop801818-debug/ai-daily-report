@@ -19,6 +19,15 @@ pre-commit 原有的「数据库回退检测」用 git 比对 staged vs HEAD，�
   · 表数量减少                      -> 阻止
   · 某表「最新日期」倒退超过阈值      -> 阻止
 
+2026-10-19 P0-B 落地：新增 gated_baseline.json 守护。
+背景：2026-10-15 11:29 不明原因把 baseline 从 71 页（含 608）改回 70 页
+（generated 字段也被退回 09-30）且未 git commit，导致 10-15/16/19 三个工作日
+发布连续静默失败。本守护规则：
+  · generated 字段倒退 > 1 天    -> 阻止（无主回退典型特征）
+  · generated 字段在未来         -> 阻止（防止日期伪造）
+  · count 缩减 > 5 页            -> 阻止（大幅删页）
+  · 文件不可解析 / 缺 pages 字段 -> 阻止
+
 基线文件：`<repo>/_db_guard_baseline.json`（自动创建 / 检查通过后自动刷新）
 
 用法
@@ -34,12 +43,15 @@ pre-commit 原有的「数据库回退检测」用 git 比对 staged vs HEAD，�
   DB_GUARD_MAX_LAG      表最新日期允许倒退的月数，默认 2
   DB_GUARD_TARGETS      追加目标（逗号分隔，相对仓库根）
   DB_GUARD_VERBOSE=1    打印每个文件的概况
+  DB_GUARD_BASELINE_MAX_DROP  baseline 页数缩减上限，默认 5（页）
+  DB_GUARD_BASELINE_MAX_AGE   baseline generated 最大允许倒退天数，默认 1
 """
 import json
 import os
 import re
 import sys
 import time
+import datetime
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -61,6 +73,11 @@ GENERATED = [
     "ternary_embedded_data.js",
     "automotive_embedded_data.js",
 ]
+
+# 2026-10-19 P0-B：gated_baseline.json 守护目标（独立于 GENERATED）。
+# 历史教训：2026-10-15 11:29 不明原因把 baseline 从 71 页（含 608）改回 70 页，
+# generated 字段也被退回 09-30，且未 git commit。3 个工作日发布连续静默失败。
+GATED_BASELINE = "gated_baseline.json"
 
 DATE_KEYS = ("日期", "当前日期", "时间", "月份", "date")
 _DEC = json.JSONDecoder()
@@ -180,6 +197,89 @@ def load_baseline():
         return {}
 
 
+# 2026-10-19 P0-B：gated_baseline.json 守护。
+# 规则（任一 BLOCK）：
+#   1) generated 字段倒退 > DB_GUARD_BASELINE_MAX_AGE 天（默认 1 天）→ 无主回退特征
+#   2) generated 字段在未来 > 0 天 → 日期伪造
+#   3) pages 数量从基线缩减 > DB_GUARD_BASELINE_MAX_DROP 页（默认 5 页）→ 大幅删页
+#   4) JSON 不可解析 / 缺 pages 字段 → 文件被破坏
+def check_gated_baseline(verbose=False):
+    """gated_baseline.json 独立守护：返回 (blocks, warns, newbase_or_none)。"""
+    blocks, warns = [], []
+    max_drop = env_int("DB_GUARD_BASELINE_MAX_DROP", 5)
+    max_age = env_int("DB_GUARD_BASELINE_MAX_AGE", 1)
+
+    path = os.path.join(ROOT, GATED_BASELINE)
+    base_rec = load_baseline().get(GATED_BASELINE) or {}
+
+    if not os.path.exists(path):
+        blocks.append(("文件缺失", GATED_BASELINE))
+        return blocks, warns, None
+
+    # 读取新文件
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            new = json.load(f)
+    except Exception as e:
+        blocks.append((f"JSON 不可解析: {str(e)[:100]}", GATED_BASELINE))
+        return blocks, warns, None
+
+    pages = new.get("pages")
+    if not isinstance(pages, list):
+        blocks.append(("缺 pages 列表 / 字段非列表", GATED_BASELINE))
+        return blocks, warns, None
+    new_count = len(pages)
+
+    new_gen_str = str(new.get("generated", "") or "").strip()
+    new_size = os.path.getsize(path)
+
+    # 首次纳入基线
+    if not base_rec:
+        warns.append(("首次纳入基线 size=%d count=%d generated=%s"
+                      % (new_size, new_count, new_gen_str), GATED_BASELINE))
+        newbase = {"size": new_size, "mtime": int(os.path.getmtime(path)),
+                   "count": new_count, "generated": new_gen_str}
+        return blocks, warns, newbase
+
+    old_count = int(base_rec.get("count", 0) or 0)
+    old_gen_str = str(base_rec.get("generated", "") or "").strip()
+
+    # 规则 1：generated 倒退
+    try:
+        old_gen = datetime.date.fromisoformat(old_gen_str) if old_gen_str else None
+    except Exception:
+        old_gen = None
+    try:
+        new_gen = datetime.date.fromisoformat(new_gen_str) if new_gen_str else None
+    except Exception:
+        new_gen = None
+    if new_gen and old_gen:
+        age_lag = (old_gen - new_gen).days
+        if age_lag > max_age:
+            blocks.append(("generated 倒退 %d 天（%s -> %s，超阈值 %d）"
+                           % (age_lag, old_gen_str, new_gen_str, max_age),
+                           GATED_BASELINE))
+        if new_gen > datetime.date.today():
+            blocks.append(("generated 是未来日期 %s（今天 %s）"
+                           % (new_gen_str, datetime.date.today().isoformat()),
+                           GATED_BASELINE))
+
+    # 规则 2：count 大幅缩减
+    if old_count > 0:
+        drop = old_count - new_count
+        if drop > max_drop:
+            blocks.append(("pages 数量减少 %d -> %d（缩减 %d 页，超阈值 %d）"
+                           % (old_count, new_count, drop, max_drop),
+                           GATED_BASELINE))
+
+    newbase = {"size": new_size, "mtime": int(os.path.getmtime(path)),
+               "count": new_count, "generated": new_gen_str}
+    if verbose:
+        warns.append(("size=%d count=%d generated=%s"
+                      % (new_size, new_count, new_gen_str), GATED_BASELINE))
+    return blocks, warns, newbase
+
+
 def save_baseline(files):
     data = {
         "version": BASELINE_VERSION,
@@ -258,6 +358,15 @@ def check(verbose=False):
         if verbose:
             findings.append(("INFO", "size=%d tables=%s" % (size, pr["tables"]), rel))
 
+    # 2026-10-19 P0-B：gated_baseline.json 守护
+    g_blocks, g_warns, g_newbase = check_gated_baseline(verbose=verbose)
+    for msg, rel in g_blocks:
+        findings.append(("BLOCK", msg, rel))
+    for msg, rel in g_warns:
+        findings.append(("WARN", msg, rel))
+    if g_newbase is not None:
+        newbase[GATED_BASELINE] = g_newbase
+
     blocks = [f for f in findings if f[0] == "BLOCK"]
     warns = [f for f in findings if f[0] == "WARN"]
 
@@ -315,6 +424,26 @@ def show():
                 flag = " <== 体积缩减 %.1f%%" % shrink
         print("  %-34s %9d B  tables=%-4s latest_tables=%-4d baseline=%s%s"
               % (rel, rec["size"], tabs, ntabs, "yes" if b else "no", flag))
+    # 2026-10-19 P0-B：单独显示 gated_baseline.json 状态
+    _path = os.path.join(ROOT, GATED_BASELINE)
+    _b = files.get(GATED_BASELINE) if files else {}
+    if os.path.exists(_path):
+        try:
+            with open(_path, "r", encoding="utf-8") as _f:
+                _d = json.load(_f)
+            _count = len(_d.get("pages", []))
+            _gen = _d.get("generated", "?")
+        except Exception as _e:
+            _count = -1
+            _gen = "?"
+        _flag = ""
+        if _b:
+            _old_count = _b.get("count", 0)
+            _drop = _old_count - _count if _count >= 0 else 0
+            if _drop > env_int("DB_GUARD_BASELINE_MAX_DROP", 5):
+                _flag = " <== 缩减 %d 页" % _drop
+        print("  %-34s count=%-4d generated=%s baseline=%s%s"
+              % (GATED_BASELINE, _count, _gen, "yes" if _b else "no", _flag))
     return 0
 
 
@@ -369,6 +498,10 @@ def main():
             rec = profile(path)
             if rec is not None:
                 files[rel] = rec
+        # 2026-10-19 P0-B：--update 也刷新 gated_baseline.json
+        _, _, g_newbase = check_gated_baseline(verbose=False)
+        if g_newbase is not None:
+            files[GATED_BASELINE] = g_newbase
         save_baseline(files)
         print("[db-guard] 基线已刷新：%d 个文件" % len(files))
         return 0

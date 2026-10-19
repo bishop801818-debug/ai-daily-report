@@ -55,12 +55,17 @@ fi
 #        cd /d "D:\trae\AI Daily report"
 #        "C:\Users\1\.workbuddy\binaries\node\cli-connector-packages\lark-cli.cmd" ^
 #            apps +html-publish --app-id app_179kjgvrq6g --path dist-miaoda-test
+#
+# 2026-10-19 P0-A 落地：失败时主动通知（飞书双通道 + .LAST_PUBLISH_FAILED 兜底标志）。
+# 历史 10-15/16/19 三次发布静默失败无人发现，本 trap 强制让失败"出声"。
 # =============================================================================
 set -u
 
 BASE="D:/trae/AI Daily report"
 APP="app_179kjgvrq6g"          # 妙搭内容应用（直传版）
 QA_PKG="dist-miaoda-test"      # 与线上同包（校验对象 = 发布对象）
+NOTIFY_PY="$BASE/tools/_notify_publish_failure.py"  # P0-A 失败通知
+NOTIFY_STAGE="init"            # 由各步骤更新，trap 退出时汇报当前阶段
 
 # 2026-10-14 根治（取代旧 hardcoded 3.13.12）：自动探测 Python 解释器
 # ----------------------------------------------------------------------------
@@ -142,6 +147,20 @@ echo "[$(ts)] 🐍 PY_PW (playwright) : $PY_PW"
 
 ts() { date "+%Y-%m-%d %H:%M:%S"; }
 
+# 2026-10-19 P0-A：失败主动通知。trap EXIT 在脚本任何路径退出（exit 1 / 异常 / 中断）
+# 都会被触发；NOTIFY_STAGE 在各阶段被设置，确保 trap 能拿到当前失败阶段。
+_notify_on_exit() {
+  local rc=$1
+  # 退出码 0 = 发布成功 → 不通知（避免误报）
+  if [ "$rc" -eq 0 ]; then return 0; fi
+  # Python 探测阶段本身失败时 PY 还没赋值，跳过通知（避免递归失败）
+  [ -n "${PY:-}" ] || return 0
+  [ -f "$NOTIFY_PY" ] || return 0
+  echo "[$(ts)] 📣 触发发布失败通知（P0-A trap EXIT rc=$rc stage=$NOTIFY_STAGE）..."
+  "$PY" "$NOTIFY_PY" --reason "validate_and_publish.sh 第 ${NOTIFY_STAGE} 步失败" --stage "$NOTIFY_STAGE" --exit "$rc" 2>&1 || true
+}
+trap '_notify_on_exit $?' EXIT
+
 echo "[$(ts)] echo "[TEST] PY=$PY"
 echo "[TEST] PY_PW=$PY_PW"
 exit 0
@@ -194,6 +213,7 @@ CRC=$?
 if [ "$CRC" -ne 0 ]; then
   echo "[$(ts)] ⛔ 工作区完整性校验未通过（退出码 $CRC）。按硬约束【不发布】，保留线上上一版本。"
   echo "[$(ts)]    工作区空洞 → git restore <路径>；核心资产缺失 → 从 _archive/portal_good_* 恢复。"
+  NOTIFY_STAGE="0·工作区完整性"
   exit 1
 fi
 echo "[$(ts)] 🧱 工作区完整性校验通过：核心资产齐全 / 页面资源无断链 / 无工作区空洞。"
@@ -212,9 +232,23 @@ PRC=$?
 if [ "$PRC" -ne 0 ]; then
   echo "[$(ts)] ⛔ 数据格式门禁未通过（退出码 $PRC）：百分比字段存在 P0 格式问题。按硬约束【不发布】。"
   echo "[$(ts)]    写入侧请统一走 tools/pct_canon.to_ratio()；页面请用自适应 fmtPct() 而非 v*100。"
+  NOTIFY_STAGE="0.5·数据格式门禁"
   exit 1
 fi
 echo "[$(ts)] 🧮 数据格式门禁通过：百分比字段无新增违规。"
+
+# ---------------------------------------------------------------------------
+# 第 0.7 步（P0-C，2026-10-19）：构建前自动 sync gated_baseline.json ↔ ROOT 源。
+# 历史教训：2026-10-08 创建的 automotive_report_202608.html（带门禁）在 09-30
+# baseline 固化后才出现，10-09 修过一次、10-15 又被不明原因回退，导致 3 个
+# 工作日 fail-closed 但无人发现。本步骤强制让 baseline 跟随 ROOT 源目录：
+# 每轮构建前 refresh-baseline --yes（扫描 ROOT）→ 自动登记新门禁页 / 移除废弃页。
+# 幂等：重复执行 / 无变化 = no-op；只在新增/减少页时写入新 baseline。
+# 失败不阻断（仅打印告警）：万一 refresh 本身挂了，仍走 build 链路。
+# ---------------------------------------------------------------------------
+"$PY" "$BASE/check_publish_gating.py" --refresh-baseline --yes --refresh-src "$BASE" || \
+  echo "[$(ts)] ⚠️ baseline 自动 refresh 失败（不阻断，build 仍继续）"
+echo "[$(ts)] 🔄 baseline 自动 sync 完成（P0-C）。"
 
 # ---------------------------------------------------------------------------
 # 第 1 步：发布前本地渲染校验
@@ -229,6 +263,7 @@ RC=$?
 if [ "$RC" -ne 0 ]; then
   echo "[$(ts)] ⛔ 校验未通过（退出码 $RC）。按硬约束【不发布】，保留线上上一版本。"
   echo "[$(ts)]    详见 $BASE/publish_logs/ 下最新 validate_*.log / *.json 报告。"
+  NOTIFY_STAGE="1·本地真渲染"
   exit 1
 fi
 
@@ -252,6 +287,7 @@ GRC=$?
 if [ "$GRC" -ne 0 ]; then
   echo "[$(ts)] ⛔ 门禁完整性校验未通过（退出码 $GRC）。按硬约束【不发布】，保留线上上一版本。"
   echo "[$(ts)]    详见 check_publish_gating.py 输出：哪些门禁页丢失/被冲掉。"
+  NOTIFY_STAGE="2·门禁完整性"
   exit 1
 fi
 echo "[$(ts)] 🔒 门禁完整性校验通过：所有权限页均已带权限拦截。"
@@ -270,6 +306,7 @@ BRC=$?
 if [ "$BRC" -ne 0 ]; then
   echo "[$(ts)] ⛔ BU 口径残留检查未通过（退出码 $BRC）。按硬约束【不发布】，保留线上上一版本。"
   echo "[$(ts)]    详见 check_bu_scope.py 输出：哪个 BU 页的哪处口径串了。"
+  NOTIFY_STAGE="2·BU 口径残留"
   exit 1
 fi
 echo "[$(ts)] 🔒 BU 口径残留检查通过：三个 BU 页无跨 BU 硬编码。"
@@ -288,6 +325,7 @@ LARK_CLI="C:/Users/1/.workbuddy/binaries/node/cli-connector-packages/lark-cli.cm
 PUB=$?
 if [ "$PUB" -ne 0 ]; then
   echo "[$(ts)] ❌ 发布失败（lark-cli 退出码 $PUB）。线上版本未变，请检查网络/登录态。"
+  NOTIFY_STAGE="3·发布"
   exit 1
 fi
 
