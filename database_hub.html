@@ -144,7 +144,9 @@
             border-bottom: 1px solid #f0f0f0;
         }
         .db-card .stat-item { text-align: center; flex: 1; }
-        .db-card .stat-val { font-size: 18px; font-weight: 700; color: #064e3b; }
+        .db-card .stat-item:last-child { flex: 1.45; }
+        .db-card .stat-val { font-size: 18px; font-weight: 700; color: #064e3b; white-space: nowrap; }
+        .db-card .stat-val.is-date { font-size: 16px; }
         .db-card .stat-label { font-size: 11px; color: #aaa; margin-top: 2px; }
 
         .db-card .card-actions {
@@ -443,7 +445,8 @@ const DB_LIST = [
         charts: 'electrolyte_charts.html?v=20260629',
         data: 'electrolyte_data_v2.html',
         reportMonths: [
-            { label: '2026年8月', href: 'felt_report_202608.html', current: true },
+            { label: '2026年9月', href: 'felt_report_202609.html', current: true },
+            { label: '2026年8月', href: 'felt_report_202608.html', current: false },
             { label: '2026年7月', href: 'felt_report_202607.html', current: false },
             { label: '2026年6月', href: 'felt_report_202606.html', current: false },
             { label: '2026年5月', href: 'felt_report_202605.html', current: false },
@@ -462,13 +465,14 @@ const DB_LIST = [
         tables: ['碳酸锂行业产量', '碳酸锂分企业产量', '碳酸锂出口量', '碳酸锂出口贸易伙伴', '碳酸锂现货价',
                  '氢氧化锂行业产量', '氢氧化锂分企业产量', '氢氧化锂出口量', '氢氧化锂出口贸易伙伴', '氢氧化锂现货价',
                  '锂云母价格', '锂辉石精矿价格'],
-        charts: 'carbonate_charts.html?v=20260629',
+        charts: 'carbonate_charts.html?v=20261024',
         data: 'carbonate_data_v2.html',
         reportMonths: [
-            { label: '2026年8月', href: 'carbonate_report_2026_08.html', current: true },
+            { label: '2026年9月', href: 'carbonate_report_2026_09.html', current: true },
+            { label: '2026年8月', href: 'carbonate_report_2026_08.html', current: false },
             { label: '2026年7月', href: 'carbonate_report_2026_07.html', current: false },
             { label: '2026年6月', href: 'carbonate_report_2026_06.html', current: false },
-            { label: '2026年5月', href: 'carbonate_report_2026_05.html', current: false }
+            { label: '2026年5月', href: 'carbonate_report_202605.html', current: false }
         ]
     },
     {
@@ -482,9 +486,10 @@ const DB_LIST = [
         allowedBu: ['sdmd'], // 仅山东美多可见
         tables: ['黑粉处理量-总计', '黑粉处理量-三元+钴酸锂', '黑粉处理量-铁锂', '黑粉整体处理量-分企业', '锂电池价格', '极片价格', '辅料价格', '黑粉价格'],
         data: 'recycling_data_v2.html',
-        charts: 'recycling_charts.html?v=20260629',
+        charts: 'recycling_charts.html?v=20261020',
         reportMonths: [
-            { label: '2026年8月', href: 'recycling_report_2026_08.html', current: true },
+            { label: '2026年9月', href: 'recycling_report_2026_09.html', current: true },
+            { label: '2026年8月', href: 'recycling_report_2026_08.html', current: false },
             { label: '2026年7月', href: 'recycling_report_2026_07.html', current: false },
             { label: '2026年6月', href: 'recycling_report_2026_06.html', current: false },
             { label: '2026年5月', href: 'recycling_report_2026_05.html', current: false }
@@ -496,14 +501,15 @@ const DB_LIST = [
         icon: '🔋',
         desc: '锂电池产量、产能、分企业数据、电池排产预测等全维度数据',
         hasData: true,
-        tableCount: 11,
-        updateDate: '2026-07-31',
+        tableCount: 12,
+        updateDate: '2026-10-19',
         allowedBu: ['czly','lpsd','sdmd','felt','sjl','dhx','lhy','kls','bych'], // 除hq外全员可见
-        tables: ['行业产量（分规格）', '行业产量产能', '分企业产量（分规格）', '分企业产量产能', '行业销量', '锂电池出口', '装机量', '装机量-分企业', '装机量-分企业-LFP', '装机量-分企业-三元', '电池排产预测'],
+        tables: ['行业产量（分规格）', '行业产量产能', '分企业产量（分规格）', '分企业产量产能', '电池排产预测', '产业链排产（全链路）', '行业销量', '锂电池出口', '装机量', '装机量-分企业', '装机量-分企业-LFP', '装机量-分企业-三元'],
         charts: 'lib_battery_charts.html?v=20260831',
-        analysis: 'lib_battery_report_2026_08.html',
+        analysis: 'lib_battery_report_2026_09.html',
         reportMonths: [
-            { label: '2026年8月', href: 'lib_battery_report_2026_08.html', current: true },
+            { label: '2026年9月', href: 'lib_battery_report_2026_09.html', current: true },
+            { label: '2026年8月', href: 'lib_battery_report_2026_08.html', current: false },
             { label: '2026年7月', href: 'lib_battery_report_2026_07.html', current: false },
             { label: '2026年6月', href: 'lib_battery_report_2026_06.html', current: false }
         ]
@@ -525,7 +531,8 @@ const DB_LIST = [
         charts: 'automotive_charts.html?v=20260629',
         data: 'automotive_data_v2.html',
         reportMonths: [
-            { label: '2026年7月', href: 'automotive_report_202607.html', current: true },
+            { label: '2026年8月', href: 'automotive_report_202608.html', current: true },
+            { label: '2026年7月', href: 'automotive_report_202607.html', current: false },
             { label: '2026年6月', href: 'automotive_report_202606.html', current: false },
             { label: '2026年5月', href: 'automotive_report_202605.html', current: false }
         ]
@@ -580,7 +587,7 @@ function buildCardHTML(db, viewType) {
                 <div class="stat-label">核心指标</div>
             </div>
             <div class="stat-item">
-                <div class="stat-val">${db.updateDate === null ? '加载中...' : db.updateDate}</div>
+                <div class="stat-val ${typeof db.updateDate === 'string' ? 'is-date' : ''}">${db.updateDate === null ? '加载中...' : db.updateDate}</div>
                 <div class="stat-label">更新日期</div>
             </div>
         </div>
@@ -639,7 +646,7 @@ function renderAllPanels() {
                     const card = document.querySelector(`.db-card[data-db="${db.id}"]`);
                     if (card) {
                         const val = card.querySelector('.stat-item:last-child .stat-val');
-                        if (val) val.textContent = date;
+                        if (val) { val.textContent = date; val.classList.add('is-date'); }
                     }
                 }
             });
