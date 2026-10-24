@@ -44,6 +44,12 @@
         .chart-meta { font-size: 12px; color: #999; }
         .chart-container { width: 100%; height: 300px; }
         .chart-card.full .chart-container { height: 280px; }
+        /* 🔴 2026-10-24 分企业产量区（lc2/lc3、lh2/lh3 两行）：当月企业多达 30+ 家，
+           原 300px 容器装不下「饼图 + 图例 + 标签」⇒ ECharts 把图例折成多列向左生长，盖住饼图。
+           现整行加高到 460px（条形图 pie-peer 同步，保持同排等高对齐），
+           饼图配置见 pieOption()：图例改 scroll 单列分页 + 右侧固定 148px 独立图例带。 */
+        .chart-card.pie-card .chart-container,
+        .chart-card.pie-peer .chart-container { height: 460px; }
 
         .tab-content { display: none; }
         .tab-content.active { display: block; }
@@ -166,17 +172,17 @@
                     </div>
                     <div class="chart-container" id="lc1"></div>
                 </div>
-                <div class="chart-card">
+                <div class="chart-card pie-peer">
                     <div class="chart-header">
                         <div class="chart-title">碳酸锂分企业产量 TOP10</div>
-                        <div class="chart-subtitle">2026年4月</div>
+                        <div class="chart-subtitle" id="sub-lc2">—</div>
                     </div>
                     <div class="chart-container" id="lc2"></div>
                 </div>
-                <div class="chart-card">
+                <div class="chart-card pie-card">
                     <div class="chart-header">
                         <div class="chart-title">碳酸锂企业产量占比</div>
-                        <div class="chart-subtitle">2026年4月</div>
+                        <div class="chart-subtitle" id="sub-lc3">—</div>
                     </div>
                     <div class="chart-container" id="lc3"></div>
                 </div>
@@ -190,7 +196,7 @@
                 <div class="chart-card">
                     <div class="chart-header">
                         <div class="chart-title">碳酸锂出口贸易伙伴</div>
-                        <div class="chart-subtitle">累计出口量TOP10</div>
+                        <div class="chart-subtitle" id="sub-lc5">—</div>
                     </div>
                     <div class="chart-container" id="lc5"></div>
                 </div>
@@ -214,17 +220,17 @@
                     </div>
                     <div class="chart-container" id="lh1"></div>
                 </div>
-                <div class="chart-card">
+                <div class="chart-card pie-peer">
                     <div class="chart-header">
                         <div class="chart-title">氢氧化锂分企业产量 TOP10</div>
-                        <div class="chart-subtitle">2026年4月</div>
+                        <div class="chart-subtitle" id="sub-lh2">—</div>
                     </div>
                     <div class="chart-container" id="lh2"></div>
                 </div>
-                <div class="chart-card">
+                <div class="chart-card pie-card">
                     <div class="chart-header">
                         <div class="chart-title">氢氧化锂企业产量占比</div>
-                        <div class="chart-subtitle">2026年4月</div>
+                        <div class="chart-subtitle" id="sub-lh3">—</div>
                     </div>
                     <div class="chart-container" id="lh3"></div>
                 </div>
@@ -349,6 +355,7 @@ function num(v) { var n = parseFloat(String(v).replace(/,/g,'')); return isNaN(n
 
     // 氢氧化锂行业总产量（最新12月，升序）
     var lhRows = getTable('氢氧化锂-行业总产量').slice(0,12).reverse();
+    window.lhMonths = lhRows.map(function(r){ return toYY(r['月份']); });
     window.lhOutput = lhRows.map(function(r){ return num(r['产量（吨）']); });
 
     // 碳酸锂月度出口（最新12月，升序）
@@ -357,7 +364,7 @@ function num(v) { var n = parseFloat(String(v).replace(/,/g,'')); return isNaN(n
     window.lcExpPrice = lcExpRows.map(function(r){ return num(r['出口均价（万元/吨）']); });
 
     // 碳酸锂日度价格（电池级99.5%矿石，最新30天，降序取）
-    var lcDailyRows = getTable('碳酸锂-价格').filter(function(r){ return r['规格'] && r['规格'].indexOf('电池级99.5%')>-1; }).slice(0,30).reverse();
+    var lcDailyRows = getTable('碳酸锂—价格').filter(function(r){ return r['规格'] && r['规格'].indexOf('电池级99.5%')>-1; }).slice(0,30).reverse();
     window.lcDailyDates = lcDailyRows.map(function(r){ return toYYMMDD(r['日期']); });
     window.lcDailyAvg   = lcDailyRows.map(function(r){ return num(r['均价（万元/吨）']); });
 
@@ -367,7 +374,7 @@ function num(v) { var n = parseFloat(String(v).replace(/,/g,'')); return isNaN(n
     window.lspAvg   = lspRows.map(function(r){ return num(r['均价（美元/吨）']); });
 
     // 锂云母价格（1.8%品位）
-    var lymRows = getTable('锂云母-价格').filter(function(r){ return r['规格'] && r['规格'].indexOf('1.8')>-1; }).slice(0,30).reverse();
+    var lymRows = getTable('锂云母—价格').filter(function(r){ return r['规格'] && r['规格'].indexOf('1.8')>-1; }).slice(0,30).reverse();
     window.lymDates = lymRows.map(function(r){ return toYYMMDD(r['日期']); });
     window.lymAvg   = lymRows.map(function(r){ return num(r['均价（万元/吨）']); });
 
@@ -378,32 +385,73 @@ function num(v) { var n = parseFloat(String(v).replace(/,/g,'')); return isNaN(n
 
     // 氢氧化锂月度出口（最新12月，升序）
     var lhExpRows = getTable('氢氧化锂-出口量').slice(0,12).reverse();
+    window.lhExpMonths = lhExpRows.map(function(r){ return toYY(r['月份']); });
     window.lhExpVol   = lhExpRows.map(function(r){ return num(r['出口量（吨）']); });
     window.lhExpPrice = lhExpRows.map(function(r){ return num(r['出口均价（万元/吨）']); });
 
     // 碳酸锂分企业产量TOP（最新月份）
-    var lcComp = getTable('碳酸锂-分企业产量').slice(0, 12);
+    // 🔴 2026-10-24 修复：原为 getTable(...).slice(0,12)，因本地表按日期降序排列，
+    //    前 12 行未必同属最新月份（2026-09 有 32 行）⇒ 图表混入跨月数据、排名失真。
+    //    现改为先筛最新月份再按产量降序。
+    var lcCompAll = getTable('碳酸锂-分企业产量');
+    var lcCompMonth = (lcCompAll[0] || {})['月份'] || '';
+    window.lcCompMonth = lcCompMonth;
+    var lcComp = lcCompAll.filter(function(r){ return String(r['月份']||'') === String(lcCompMonth); });
+    lcComp.sort(function(a,b){ return num(b['产量（吨）']) - num(a['产量（吨）']); });
     window.lcCompNames  = lcComp.map(function(r){ return r['企业名称'] || ''; });
     window.lcCompOutput = lcComp.map(function(r){ return num(r['产量（吨）']); });
+    // 饼图用全量（否则占比之和只有 77%，图题「占比」失真）；条形图另取 TOP10
+    window.lcCompPieNames  = lcCompNames.slice();
+    window.lcCompPieOutput = lcCompOutput.slice();
 
     // 氢氧化锂分企业产量TOP（最新月份）
-    var lhComp = getTable('氢氧化锂-分企业产量').slice(0, 12);
+    var lhCompAll = getTable('氢氧化锂—分企业产量');
+    var lhCompMonth = (lhCompAll[0] || {})['月份'] || '';
+    window.lhCompMonth = lhCompMonth;
+    var lhComp = lhCompAll.filter(function(r){ return String(r['月份']||'') === String(lhCompMonth); });
+    lhComp.sort(function(a,b){ return num(b['产量（吨）']) - num(a['产量（吨）']); });
     window.lhCompNames  = lhComp.map(function(r){ return r['企业名称'] || ''; });
     window.lhCompOutput = lhComp.map(function(r){ return num(r['产量（吨）']); });
+    window.lhCompPieNames  = lhCompNames.slice();
+    window.lhCompPieOutput = lhCompOutput.slice();
 
     // 碳酸锂出口贸易伙伴（按国家聚合，取最新月份TOP10）
+    // 🔴 2026-10-24 修复：原为全表（21 个月）聚合，注释却写「最新月份TOP10」
+    //    ⇒ 图上日本显示 2870 吨（累计）而非当月 102 吨，量级误导。改为只聚合最新月份。
     var raw = getTable('碳酸锂-出口贸易伙伴');
+    var rawMonth = (raw[0] || {})['月份'] || '';
+    var rawLatest = raw.filter(function(r){ return String(r['月份']||'') === String(rawMonth); });
     var byPartner = {};
-    raw.forEach(function(r){ var k = r['贸易伙伴名称']||''; if(k) byPartner[k] = (byPartner[k]||0) + num(r['出口量（吨）']); });
+    rawLatest.forEach(function(r){ var k = r['贸易伙伴名称']||''; if(k) byPartner[k] = (byPartner[k]||0) + num(r['出口量（吨）']); });
     var sorted = Object.entries(byPartner).sort(function(a,b){ return b[1]-a[1]; }).slice(0,10);
     window.lcExportPartners = sorted.map(function(p){ return p[0]; });
     window.lcExportVols     = sorted.map(function(p){ return p[1]; });
+    window.lcExportMonth    = rawMonth;
 
     // 动态更新 stat card
     var lc0 = (getTable('碳酸锂-行业总产量'))[0] || {};
     var lh0 = (getTable('氢氧化锂-行业总产量'))[0] || {};
     var lcExp0 = (getTable('碳酸锂-出口量'))[0] || {};
     var lcD0 = lcDailyRows[0] || {};
+
+    // 🔴 2026-10-24：图表副标题改为动态（原先写死「2026年4月」，随数据更新即失效）
+    var monthCn = function(m) {
+        var s = String(m || '');
+        var mm = s.match(/^(\d{4})-(\d{2})$/);
+        return mm ? (mm[1] + '年' + parseInt(mm[2], 10) + '月') : s;
+    };
+    var setSub = function(id, txt) {
+        var el = document.getElementById(id);
+        if (el) el.textContent = txt;
+    };
+    // 2026-10-24：饼图占比的分母是「分企业表合计」，与行业总产量不等
+    //   （碳酸锂分企业表当月合计 102,426 吨 vs 行业 117,113 吨），副标题显式标注分母，避免被读成行业占比
+    var sumOf = function(a) { var s = 0; for (var i = 0; i < a.length; i++) { s += a[i] || 0; } return Math.round(s); };
+    setSub('sub-lc2', monthCn(lcCompMonth));
+    setSub('sub-lc3', monthCn(lcCompMonth) + ' · 合计 ' + sumOf(window.lcCompPieOutput || []).toLocaleString() + ' 吨（占比基数）');
+    setSub('sub-lh2', monthCn(lhCompMonth));
+    setSub('sub-lh3', monthCn(lhCompMonth) + ' · 合计 ' + sumOf(window.lhCompPieOutput || []).toLocaleString() + ' 吨（占比基数）');
+    setSub('sub-lc5', monthCn(rawMonth) + ' 出口量TOP10');
 
     var setStat = function(id, label, val, unit, extra) {
         var el = document.getElementById(id);
@@ -463,6 +511,45 @@ function gridOpt() { return { left: '3%', right: '4%', bottom: '3%', containLabe
 function xAxis() { return { type: 'category', axisLabel: { color: C.textLight }, axisLine: { lineStyle: { color: C.border } } }; }
 function yAxis(name, formatter) { return { type: 'value', name: name, axisLabel: { color: C.textLight, formatter: formatter || '{value}' }, splitLine: { lineStyle: { color: C.border } } }; }
 function colorFn(idx) { return function(p){ return COLORS[(p.dataIndex + idx) % COLORS.length]; }; }
+
+// 🔴 2026-10-24 饼图（lc3/lh3）统一配置
+// 背景：分企业产量当月多达 30+ 家，原配置 legend {orient:'vertical', right:10, top:'center'}
+//   在 300px 高容器内装不下 ⇒ ECharts 自动折成多列并向左生长，直接盖住饼图本体（用户截图问题）。
+// 现方案：①卡片加高 460px（CSS .chart-card.pie-card .chart-container）
+//        ②饼图左移缩小，右侧让出独立图例带
+//        ③图例 type:'scroll' + 固定宽 150 + top/bottom 夹紧 ⇒ 永远单列分页，绝不横向折列
+//        ④标签只显示 ≥3% 扇区，labelLayout.hideOverlap 兜底
+function pieOption(names, values) {
+    return {
+        tooltip: { trigger: 'item', formatter: '{b}: {c}吨 ({d}%)' },
+        legend: {
+            type: 'scroll',
+            orient: 'vertical',
+            right: 4, top: 10, bottom: 10, width: 148,
+            itemWidth: 9, itemHeight: 9, itemGap: 5,
+            textStyle: { fontSize: 10, color: C.textLight },
+            formatter: function(name){ return name.length > 9 ? name.slice(0, 9) + '…' : name; },
+            pageIconColor: C.primary, pageIconInactiveColor: '#ccc',
+            pageIconSize: 9, pageTextStyle: { fontSize: 9, color: C.textLight }
+        },
+        series: [{
+            type: 'pie',
+            radius: ['26%', '64%'],
+            center: ['35%', '50%'],
+            avoidLabelOverlap: true,
+            minAngle: 1,
+            data: names.map(function(n, i){ return { name: n, value: values[i] }; }),
+            label: {
+                show: true,
+                formatter: function(p){ return p.percent >= 3 ? (Math.round(p.percent * 10) / 10) + '%' : ''; },
+                fontSize: 9, color: '#333'
+            },
+            labelLine: { show: true, length: 5, length2: 5 },
+            labelLayout: { hideOverlap: true },
+            itemStyle: { color: colorFn(0), borderColor: '#fff', borderWidth: 1 }
+        }]
+    };
+}
 
 // ============ 概览Tab ============
 // C1: 碳酸锂 vs 氢氧化锂产量
@@ -531,29 +618,27 @@ initChart('lc1', {
 });
 
 // LC2: 碳酸锂企业TOP10
+// 🔴 2026-10-24 修复：
+//   1) 原 slice(1) 是按「其它在首位」写死的 → 排序调整后会误删真实 TOP1；改为显式剔除「其它」
+//   2) 原用 slice().reverse() 但标签单位是「万」→ 企业产量为千吨级，显示全是 0.1~0.7万；改为吨
+var lcCompBarNames  = lcCompNames.filter(function(n){ return n !== '其它'; }).slice(0, 10);
+var lcCompBarValues = lcCompBarNames.map(function(n){ return lcCompOutput[lcCompNames.indexOf(n)]; });
 initChart('lc2', {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}: {c}吨' },
     grid: { left: '3%', right: '15%', bottom: '3%', containLabel: true },
-    xAxis: { type: 'value', axisLabel: { formatter: function(v){return (v/10000).toFixed(0)+'万';} }, splitLine: { lineStyle: { color: C.border } } },
-    yAxis: { type: 'category', data: lcCompNames.slice(1).reverse(), axisLabel: { color: C.text, fontSize: 11 } },
+    xAxis: { type: 'value', axisLabel: { formatter: function(v){return (v/1000).toFixed(0)+'千吨';} }, splitLine: { lineStyle: { color: C.border } } },
+    yAxis: { type: 'category', data: lcCompBarNames.slice().reverse(), axisLabel: { color: C.text, fontSize: 11 } },
     series: [{
-        type: 'bar', data: lcCompOutput.slice(1).reverse(),
+        type: 'bar', data: lcCompBarValues.slice().reverse(),
         itemStyle: { color: function(p){ return p.dataIndex < 3 ? C.primary : C.secondary; }, borderRadius: [0,4,4,0] },
-        label: { show: true, position: 'right', formatter: function(p){return (p.value/10000).toFixed(1)+'万';}, fontSize: 10, color: C.textLight }
+        label: { show: true, position: 'right', formatter: function(p){return (Math.round(p.value*10)/10).toLocaleString()+'吨';}, fontSize: 10, color: C.textLight }
     }]
 });
 
 // LC3: 碳酸锂企业饼图
-initChart('lc3', {
-    tooltip: { trigger: 'item', formatter: '{b}: {c}吨 ({d}%)' },
-    legend: { orient: 'vertical', right: 10, top: 'center', textStyle: { fontSize: 10 } },
-    series: [{
-        type: 'pie', radius: ['30%', '65%'], center: ['40%', '50%'],
-        data: lcCompNames.map(function(n,i){ return {name: n+' '+lcCompOutput[i]+'吨', value: lcCompOutput[i]}; }),
-        label: { show: true, formatter: '{b}', fontSize: 9, color: '#333' },
-        itemStyle: { color: colorFn(0) }
-    }]
-});
+// 🔴 2026-10-24 修复：改用全量（lcCompPie*）⇒ 占比之和 = 100%（原 TOP12 仅覆盖 77%）
+//    图例改为 scroll 单列分页 + 卡片加高，解决图例覆盖饼图问题（见 pieOption 注释）
+initChart('lc3', pieOption(window.lcCompPieNames || [], window.lcCompPieOutput || []));
 
 // LC4: 碳酸锂现货价走势
 initChart('lc4', {
@@ -570,15 +655,17 @@ initChart('lc4', {
 });
 
 // LC5: 碳酸锂出口贸易伙伴（最新月份TOP10）
+// 🔴 2026-10-24 修复：原 (window.lcExportPartners||[]).reverse() 为原地反转（污染 window 数据）
+//    改用 slice().reverse()；标签单位由「万」改为「吨」（最新月单月量级为百吨级，用「万」会全显示 0.0万）
 initChart('lc5', {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
     grid: { left: '3%', right: '15%', bottom: '3%', containLabel: true },
     xAxis: { type: 'value', splitLine: { lineStyle: { color: C.border } } },
-    yAxis: { type: 'category', data: (window.lcExportPartners||[]).reverse(), axisLabel: { color: C.text } },
+    yAxis: { type: 'category', data: (window.lcExportPartners||[]).slice().reverse(), axisLabel: { color: C.text } },
     series: [{
-        type: 'bar', data: (window.lcExportVols||[]).reverse(),
+        type: 'bar', data: (window.lcExportVols||[]).slice().reverse(),
         itemStyle: { color: function(p){ return p.dataIndex < 3 ? C.primary : C.secondary; }, borderRadius: [0,4,4,0] },
-        label: { show: true, position: 'right', formatter: function(p){ return (p.value/10000).toFixed(1)+'万'; }, fontSize: 9, color: C.textLight }
+        label: { show: true, position: 'right', formatter: function(p){ return (Math.round(p.value*10)/10).toLocaleString(); }, fontSize: 9, color: C.textLight }
     }]
 });
 
@@ -600,7 +687,8 @@ initChart('lc6', {
 initChart('lh1', {
     tooltip: { trigger: 'axis' },
     grid: gridOpt(),
-    xAxis: Object.assign({}, xAxis(), { data: lcMonths }),
+    // 🔴 2026-10-24 修复：原用 lcMonths（碳酸锂月份轴）⇒ 两库月份范围不同时会整体错位，改用 lhMonths
+    xAxis: Object.assign({}, xAxis(), { data: lhMonths }),
     yAxis: yAxis('产量（吨）'),
     series: [{
         type: 'bar', data: lhOutput,
@@ -610,36 +698,33 @@ initChart('lh1', {
 });
 
 // LH2: 氢氧化锂企业TOP10
+// 🔴 2026-10-24 修复：原用 lhCompNames.reverse()（原地反转）⇒ LH3 饼图数据被连带倒序；
+//    改用 slice().reverse()，剔除「其它」，单位改吨（千吨级用「万」全显示 0.x 万）。
+var lhCompBarNames  = lhCompNames.filter(function(n){ return n !== '其它'; }).slice(0, 10);
+var lhCompBarValues = lhCompBarNames.map(function(n){ return lhCompOutput[lhCompNames.indexOf(n)]; });
 initChart('lh2', {
     tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
     grid: { left: '3%', right: '15%', bottom: '3%', containLabel: true },
-    xAxis: { type: 'value', axisLabel: { formatter: function(v){return (v/10000).toFixed(0)+'万';} }, splitLine: { lineStyle: { color: C.border } } },
-    yAxis: { type: 'category', data: lhCompNames.reverse(), axisLabel: { color: C.text, fontSize: 11 } },
+    xAxis: { type: 'value', axisLabel: { formatter: function(v){return (v/1000).toFixed(0)+'千吨';} }, splitLine: { lineStyle: { color: C.border } } },
+    yAxis: { type: 'category', data: lhCompBarNames.slice().reverse(), axisLabel: { color: C.text, fontSize: 11 } },
     series: [{
-        type: 'bar', data: lhCompOutput.reverse(),
+        type: 'bar', data: lhCompBarValues.slice().reverse(),
         itemStyle: { color: function(p){ return p.dataIndex < 3 ? C.primary : C.secondary; }, borderRadius: [0,4,4,0] },
-        label: { show: true, position: 'right', formatter: function(p){return (p.value/10000).toFixed(1)+'万';}, fontSize: 10, color: C.textLight }
+        label: { show: true, position: 'right', formatter: function(p){return (Math.round(p.value*10)/10).toLocaleString()+'吨';}, fontSize: 10, color: C.textLight }
     }]
 });
 
 // LH3: 氢氧化锂企业饼图
-initChart('lh3', {
-    tooltip: { trigger: 'item', formatter: '{b}: {c}吨 ({d}%)' },
-    legend: { orient: 'vertical', right: 10, top: 'center', textStyle: { fontSize: 10 } },
-    series: [{
-        type: 'pie', radius: ['30%', '65%'], center: ['40%', '50%'],
-        data: lhCompNames.map(function(n,i){ return {name: n+' '+lhCompOutput[i]+'吨', value: lhCompOutput[i]}; }),
-        label: { show: true, formatter: '{b}', fontSize: 9, color: '#333' },
-        itemStyle: { color: colorFn(0) }
-    }]
-});
+// 🔴 2026-10-24 修复：改用全量（lhCompPie*）⇒ 占比之和 = 100%；图例改 scroll 单列（同 lc3）
+initChart('lh3', pieOption(window.lhCompPieNames || [], window.lhCompPieOutput || []));
 
 // LH4: 氢氧化锂出口（近12月，取年份月份）
 initChart('lh4', {
     tooltip: { trigger: 'axis', axisPointer: { type: 'cross' } },
     legend: { data: ['出口量（吨）','出口均价（万元/吨）'], top: 5 },
     grid: gridOpt(),
-    xAxis: Object.assign({}, xAxis(), { data: lcMonths }),
+    // 🔴 2026-10-24 修复：原用 lcMonths（碳酸锂月份轴）⇒ 氢氧化锂出口图月份错位，改用 lhExpMonths
+    xAxis: Object.assign({}, xAxis(), { data: lhExpMonths }),
     yAxis: [
         yAxis('吨'),
         { type: 'value', name: '万元/吨', position: 'right', axisLabel: { color: C.textLight }, splitLine: { show: false } }
@@ -647,7 +732,7 @@ initChart('lh4', {
     series: [
         { name: '出口量（吨）', type: 'bar', data: lhExpVol,
           itemStyle: { color: C.secondary, borderRadius: [4,4,0,0] },
-          label: { show: true, position: 'top', formatter: function(p){return (p.value/10000).toFixed(2)+'万';}, fontSize: 9, color: C.textLight } },
+          label: { show: true, position: 'top', formatter: function(p){return (Math.round(p.value*10)/10).toLocaleString()+'吨';}, fontSize: 9, color: C.textLight } },
         { name: '出口均价（万元/吨）', type: 'line', yAxisIndex: 1, smooth: true, lineStyle: { color: C.accent, width: 3 },
           itemStyle: { color: C.accent },
           label: { show: true, position: 'bottom', formatter: '{c}', fontSize: 9, color: C.accent, fontWeight: 'bold' } }
