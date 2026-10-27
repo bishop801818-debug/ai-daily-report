@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="html-version" content="20261026_001">
+<meta name="html-version" content="20261027_001">
 <title>事业部历史存档</title>
 <script src="inline_01.js"></script>
 <script src="bu_gate.js"></script>
@@ -970,6 +970,38 @@ function buildSectionsHTML(dept) {
     return bodyHtml;
   };
 
+  const parseMarketPriceItem = (item) => {
+    const content = item.content || '';
+    const title = item.title || item.raw || '';
+    const priceMatch = content.match(/价格[：:]\s*([^，]+)/);
+    const changeMatch = content.match(/涨跌[：:]\s*([^。]+)/);
+    const sourceMatch = content.match(/来源[：:]\s*(.+)$/);
+    if (priceMatch) {
+      return {
+        name: title,
+        price: priceMatch[1].trim(),
+        change: changeMatch ? changeMatch[1].trim() : '',
+        source: sourceMatch ? sourceMatch[1].trim() : ''
+      };
+    }
+    const priceRegex = /(\d+(?:\.\d+)?\s*(?:万元\/吨|元\/吨|万元|元|‰|％|%))/;
+    const priceMatch2 = content.match(priceRegex);
+    let changeText = '';
+    if (priceMatch2) {
+      const afterPrice = content.slice(content.indexOf(priceMatch2[0]) + priceMatch2[0].length);
+      changeText = afterPrice.split('\n')[0].trim();
+      changeText = changeText.replace(/^[\s，,]+/, '');
+    }
+    const sourceMatch2 = content.match(/来源[：:]\s*(.+)$/m);
+    const sourceText = sourceMatch2 ? sourceMatch2[1].trim() : '';
+    return {
+      name: title,
+      price: priceMatch2 ? priceMatch2[1].trim() : '',
+      change: changeText,
+      source: sourceText
+    };
+  };
+
   let html = '';
   // 新格式（数组）：不单独渲染 headline/lead，由 sectionsToHTML 统一处理
   if (dept.sections && !Array.isArray(dept.sections)) {
@@ -1008,6 +1040,46 @@ function buildSectionsHTML(dept) {
   ${source || itemDate ? `<div style="font-size:12px;color:#888;margin-top:4px">来源：${source}${source && itemDate ? '，' : ''}${itemDate}</div>` : ''}
 </div>`;
             });
+            html += `</div>`;
+          } else if (sec.dim === 'market') {
+            // ── 市场/价格：价格条目渲染为表格（2026-10-26 补齐）──
+            // 背景：内容生成由「飞书 openclaw」迁移到「WorkBuddy 本地生成」后，
+            //   market 板块格式从 {市场_价格:{价格数据表:[...]}} 旧 dict 形态
+            //   变为 [{dim:'market', items:[{title,content:'价格：X\n涨跌：Y\n来源：Z'}]}] 新数组形态。
+            //   本页原先只对旧 dict 形态做表格化（normalizeSections 内），新数组形态
+            //   走通用 renderItem ⇒ 市场/价格 只能逐条文字展示，��表格（与 index_v3.html 不一致）。
+            // 现补齐 index_v3 的做法：按「含价格标签或价格值+来源」筛出价格条目 → 表格化。
+            const priceItems = [];
+            const textItems = [];
+            for (const item of items) {
+              const content = (typeof item === 'object' ? (item.content || '') : String(item));
+              const hasPriceTag = /价格[：:]/.test(content);
+              const hasPriceValue = /\d+(?:\.\d+)?\s*(?:万元\/吨|元\/吨|万元|元|‰|％|%)/.test(content);
+              const hasSource = /来源[：:]/.test(content);
+              if (hasPriceTag || (hasPriceValue && hasSource)) priceItems.push(item);
+              else textItems.push(item);
+            }
+            html += `<div class="report-section"><h4>【${safe(sec.title || '市场/价格')}】</h4>`;
+            if (priceItems.length) {
+              const rows = priceItems.map(parseMarketPriceItem);
+              html += '<div style="overflow-x:auto;margin:8px 0"><table style="width:100%;border-collapse:collapse;font-size:13px">';
+              html += '<thead><tr>';
+              html += '<th style="background:#f5f5f5;padding:6px 8px;text-align:left;border-bottom:2px solid #ddd;white-space:nowrap">品种</th>';
+              html += '<th style="background:#f5f5f5;padding:6px 8px;text-align:left;border-bottom:2px solid #ddd;white-space:nowrap">价格</th>';
+              html += '<th style="background:#f5f5f5;padding:6px 8px;text-align:left;border-bottom:2px solid #ddd;white-space:nowrap">涨跌</th>';
+              html += '<th style="background:#f5f5f5;padding:6px 8px;text-align:left;border-bottom:2px solid #ddd;white-space:nowrap">来源</th>';
+              html += '</tr></thead><tbody>';
+              for (const row of rows) {
+                html += '<tr>';
+                html += `<td style="padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top">${safe(row.name)}</td>`;
+                html += `<td style="padding:5px 8px;border-bottom:1px solid #eee;white-space:nowrap;color:#2c3e50">${safe(row.price)}</td>`;
+                html += `<td style="padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top">${safe(row.change)}</td>`;
+                html += `<td style="padding:5px 8px;border-bottom:1px solid #eee;vertical-align:top;color:#888;font-size:12px">${safe(row.source)}</td>`;
+                html += '</tr>';
+              }
+              html += '</tbody></table></div>';
+            }
+            for (const item of textItems) { html += renderItem(item); }
             html += `</div>`;
           } else {
             html += `<div class="report-section"><h4>【${safe(sec.title || sec.dim)}】</h4>`;
