@@ -309,7 +309,7 @@ const REPORT_LIST = [
         done: true,
         allowedBu: ['czly'], // 仅常州锂源可见
         reportBase: 'lfp_report',
-        availableMonths: ['2026-07', '2026-06', '2026-05'],
+        availableMonths: ['2026-08', '2026-07', '2026-06', '2026-05'],
         dataHref: 'lfp_data_v2.html',
         chartHref: 'lfp_charts.html',
         tabs: '6个Tab',
@@ -323,7 +323,7 @@ const REPORT_LIST = [
         done: true,
         allowedBu: ['czly','lpsd','sdmd'], // 常州锂源、龙蟠时代、山东美多可见
         reportBase: 'carbonate_report',
-        availableMonths: ['2026-08', '2026-07', '2026-06', '2026-05'],
+        availableMonths: ['2026-09', '2026-08', '2026-07', '2026-06', '2026-05'],
         dataHref: 'carbonate_data_v2.html',
         chartHref: 'carbonate_charts.html',
         tabs: '6个Tab',
@@ -351,7 +351,7 @@ const REPORT_LIST = [
         done: true,
         allowedBu: ['felt'], // 仅法恩莱特可见
         reportBase: 'felt_report',
-        availableMonths: ['2026-08', '2026-07', '2026-06', '2026-05', '2026-04'],
+        availableMonths: ['2026-09', '2026-08', '2026-07', '2026-06', '2026-05', '2026-04'],
         dataHref: 'electrolyte_data_v2.html',
         chartHref: 'electrolyte_charts.html',
         tabs: '1个Tab',
@@ -365,7 +365,7 @@ const REPORT_LIST = [
         done: true,
         allowedBu: ['sdmd'], // 仅山东美多可见
         reportBase: 'recycling_report',
-        availableMonths: ['2026-08', '2026-07', '2026-06', '2026-05'],
+        availableMonths: ['2026-09', '2026-08', '2026-07', '2026-06', '2026-05'],
         dataHref: 'recycling_data_v2.html',
         chartHref: 'recycling_charts.html',
         tabs: '4个Tab',
@@ -379,7 +379,7 @@ const REPORT_LIST = [
         done: true,
         allowedBu: ['czly','lpsd','sdmd','felt','sjl','dhx','lhy','kls','bych'], // 全BU可见（无专门BU数据）
         reportBase: 'lib_battery_report',
-        availableMonths: ['2026-08', '2026-07', '2026-06'],
+        availableMonths: ['2026-09', '2026-08', '2026-07', '2026-06'],
         dataHref: 'lib_battery_data_v2.html',
         chartHref: 'lib_battery_charts.html',
         tabs: '5个Tab',
@@ -393,7 +393,7 @@ const REPORT_LIST = [
         done: true,
         allowedBu: ['czly','lpsd','sdmd','felt','sjl','dhx','lhy','kls','bych'], // 全BU可见（无专门BU数据）
         reportBase: 'automotive_report',
-        availableMonths: ['2026-07', '2026-06', '2026-05'],
+        availableMonths: ['2026-08', '2026-07', '2026-06', '2026-05'],
         dataHref: 'automotive_data_v2.html',
         chartHref: 'automotive_charts.html',
         tabs: '7个Part',
@@ -416,7 +416,13 @@ function buildReportCard(db) {
             const latest = db.availableMonths[0];
             // 月报文件名格式：三元/电解液/汽车行业用 YYYYMM（无下划线）；其余（磷酸铁锂/碳酸锂/回收/锂电池）用 YYYY_MM
             const flatFmtDbs = ['electrolyte', 'ternary', 'automotive'];
-            const buildHref = (m) => db.reportBase + '_' + (flatFmtDbs.includes(db.id) ? m.replace(/-/g, '') : m.replace('-', '_')) + '.html';
+            // 历史遗留命名：碳酸锂 2026年5月月报用的是 YYYYMM（无下划线），按「db:月份」定点覆盖
+            const hrefLegacy = { 'carbonate:2026-05': 'carbonate_report_202605.html' };
+            const buildHref = (m) => {
+                const k = db.id + ':' + m;
+                if (hrefLegacy[k]) return hrefLegacy[k];
+                return db.reportBase + '_' + (flatFmtDbs.includes(db.id) ? m.replace(/-/g, '') : m.replace('-', '_')) + '.html';
+            };
             const latestHref = buildHref(latest);
 
             const monthOptions = db.availableMonths.map(m => {
