@@ -2082,7 +2082,8 @@ function exportExcel() {
     var dimKeys = ['scale','profit','cost_eff','finance','growth'];
     var dimNames = ['规模与市场地位','盈利质量','成本与效率','运营与财务健康','成长潜力'];
     var qIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
-    var exportEntities = getDashboardEntities(data);
+    // 只导出「有 scores」的实体（剔除 isBenchmark/标杆等只入 entities 不入 scores 的，否则 data.scores[某id] 为 undefined 直接抛错、导出中断）
+    var exportEntities = getDashboardEntities(data).filter(function(e){ return !!(data.scores && data.scores[e.id]); });
     var ws1Data = [['维度'].concat(exportEntities.map(function(e){ return e.name; }))];
     dimKeys.forEach(function(k, i) {
         ws1Data.push([dimNames[i]].concat(exportEntities.map(function(e){ return data.scores[e.id][k][qIdx]; })));
