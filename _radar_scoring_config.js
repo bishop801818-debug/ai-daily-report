@@ -621,6 +621,103 @@ window.BU_SCORE_DETAIL = {
           { "name": "次月核心计划(项)", "prev": 0, "curr": 16, "unit": "项" }
         ]
       }
+    },
+    "2026-09": {
+      "dims": {
+        "d1": 1,
+        "d2": 85,
+        "d3": 80,
+        "d4": 80,
+        "d5": 97,
+        "d6": 82
+      },
+      "kpis": {
+        "d1": [95, 77, -53],
+        "d2": [100, 96, 86, 81],
+        "d3": [73, 100, 80, 238],
+        "d4": [80, 4, 8, 3],
+        "d5": [100, 99.5, 100, 100],
+        "d6": [8, 3, 13, 16]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "9月核心KPI达成率",
+        "period": "2026年9月",
+        "items": [
+          {"name": "产量(万吨)", "budget": 5.09, "target": 5.09, "actual": 4.79, "unit": "万吨"},
+          {"name": "发货量(万吨)", "budget": 5.13, "target": 5.13, "actual": 4.6, "unit": "万吨"},
+          {"name": "产销率(%)", "budget": 100, "target": 100, "actual": 96, "unit": "%"},
+          {"name": "一次合格率(%)", "budget": 100, "target": 100, "actual": 99.86, "unit": "%"},
+          {"name": "营业收入(亿元)", "budget": 26.51, "target": 26.51, "actual": 20.35, "unit": "亿元", "_basis": "集团《9月集团整体经营预测》表265052万元÷1亿"},
+          {"name": "净利润(万元)", "budget": 19290, "target": 19290, "actual": -10229, "unit": "万元", "_basis": "集团《9月集团整体经营预测》表19290万元"},
+          {"name": "客户投诉(次)", "budget": 0, "target": 0, "actual": 0, "unit": "次"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "9月核心KPI",
+        "format": "budget",
+        "items": [
+          {"name": "产量(万吨)", "budget": 5.09, "target": 5.09, "actual": 4.79, "unit": "万吨"},
+          {"name": "发货量(万吨)", "budget": 5.13, "target": 5.13, "actual": 4.6, "unit": "万吨"},
+          {"name": "产销率(%)", "budget": 100, "target": 100, "actual": 96, "unit": "%"},
+          {"name": "一次合格率(%)", "budget": 100, "target": 100, "actual": 99.86, "unit": "%"},
+          {"name": "营业收入(亿元)", "budget": 26.51, "target": 26.51, "actual": 20.35, "unit": "亿元", "_basis": "集团《9月集团整体经营预测》表265052万元÷1亿"},
+          {"name": "净利润(万元)", "budget": 19290, "target": 19290, "actual": -10229, "unit": "万元", "_basis": "集团《9月集团整体经营预测》表19290万元"},
+          {"name": "客户投诉(次)", "budget": 0, "target": 0, "actual": 0, "unit": "次"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "9月各基地发货达成",
+        "items": [
+          {"name": "江苏基地发货(吨)", "budget": 2600, "target": 2600, "actual": 2612, "unit": "吨"},
+          {"name": "天津基地发货(吨)", "budget": 68, "target": 68, "actual": 68, "unit": "吨"},
+          {"name": "四川基地发货(吨)", "budget": 14106, "target": 14106, "actual": 13542, "unit": "吨"},
+          {"name": "山东基地发货(吨)", "budget": 11024, "target": 11024, "actual": 9444, "unit": "吨"},
+          {"name": "湖北基地发货(吨)", "budget": 12015, "target": 12015, "actual": 9780, "unit": "吨"},
+          {"name": "印尼基地发货(吨)", "budget": 10468, "target": 10468, "actual": 10516, "unit": "吨"},
+          {"name": "合计发货(吨)", "budget": 51281, "target": 51281, "actual": 45962, "unit": "吨"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "9月运营效率",
+        "format": "mom",
+        "items": [
+          {"name": "整体产能利用率(%)", "prev": 93, "curr": 73, "unit": "%"},
+          {"name": "产品一次合格率(%)", "prev": 99.83, "curr": 99.86, "unit": "%"},
+          {"name": "OEE(%)", "prev": 73.31, "curr": 80.44, "unit": "%"},
+          {"name": "单吨物流成本(元)", "prev": 239, "curr": 238, "unit": "元"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "9月技术创新与市场",
+        "format": "mom",
+        "items": [
+          {"name": "月出库量(吨)", "prev": 31622, "curr": 40428, "unit": "吨"},
+          {"name": "行业产量排名(名)", "prev": 4, "curr": 4, "unit": "名"},
+          {"name": "新客户开发(家)", "prev": 10, "curr": 8, "unit": "家"},
+          {"name": "核心长协签订(份)", "prev": 1, "curr": 3, "unit": "份"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "9月安全环保合规",
+        "format": "mom",
+        "items": [
+          {"name": "可记录工伤事故(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "隐患整改率(%)", "prev": 99.5, "curr": 99.5, "unit": "%"},
+          {"name": "环保处罚(项)", "prev": 0, "curr": 0, "unit": "项"},
+          {"name": "职业健康体检率(%)", "prev": 100, "curr": 100, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "9月组织活力",
+        "format": "mom",
+        "items": [
+          {"name": "新客户开发(家)", "prev": 10, "curr": 8, "unit": "家"},
+          {"name": "长协签订(份)", "prev": 1, "curr": 3, "unit": "份"},
+          {"name": "在研项目(项)", "prev": 13, "curr": 13, "unit": "项"},
+          {"name": "次月核心计划(项)", "prev": 16, "curr": 16, "unit": "项"}
+        ]
+      }
     }
   },
   "sdmd": {
@@ -1541,6 +1638,87 @@ window.BU_SCORE_DETAIL = {
           {"name": "安全培训覆盖(人次)", "prev": 0, "curr": 566, "unit": "人次"}
         ]
       }
+    },
+    "2026-09": {
+      "dims": {
+        "d1": 34,
+        "d2": 65,
+        "d3": 78,
+        "d4": 86,
+        "d5": 61,
+        "d6": 84
+      },
+      "kpis": {
+        "d1": [49, 10, 85, 100],
+        "d2": [100, 44, 100, 49],
+        "d3": [82, 100, 91, 1.34],
+        "d4": [100, 106, 9, 3],
+        "d5": [100, 100, 92.16, 100],
+        "d6": [4, 281, 1, 1]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "9月核心KPI达成率",
+        "period": "2026年9月",
+        "items": [
+          {"name": "碳酸锂产量(T)", "budget": 330, "target": 330, "actual": 330, "unit": "T"},
+          {"name": "营业收入(万元)", "budget": 4323, "target": 4323, "actual": 2116, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 10.15, "target": 10.15, "actual": 8.99, "unit": "%"},
+          {"name": "净利润(万元)", "budget": 272, "target": 272, "actual": 27, "unit": "万元"},
+          {"name": "资产负债率(%)", "budget": 66.0, "target": 66.0, "actual": 80.0, "unit": "%"},
+          {"name": "产品一次合格率(%)", "budget": 100.0, "target": 100.0, "actual": 100.0, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "9月产品交付达成",
+        "format": "mom",
+        "items": [
+          {"name": "碳酸锂产量(T)", "prev": 376, "curr": 330, "unit": "T"},
+          {"name": "磷铁液产出(m³)", "prev": 3484.57, "curr": 2000, "unit": "m³"},
+          {"name": "磷铁液交付达成率(%)", "prev": 77.43, "curr": 44.44, "unit": "%"},
+          {"name": "碳酸锂达成率(%)", "prev": 113.94, "curr": 100.0, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "9月生产效率达成",
+        "format": "mom",
+        "items": [
+          {"name": "碳酸锂产出(T)", "prev": 376, "curr": 330, "unit": "T"},
+          {"name": "OEE(%)", "prev": 90.0, "curr": 91.0, "unit": "%"},
+          {"name": "设备故障率(%)", "prev": 2.0, "curr": 1.34, "unit": "%"},
+          {"name": "设备维修费(万元)", "prev": 5.6, "curr": 4.53, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "9月技术创新力",
+        "format": "mom",
+        "items": [
+          {"name": "技改完成率(%)", "prev": 100, "curr": 100, "unit": "%"},
+          {"name": "MCU降本(万元/年)", "prev": 67, "curr": 106, "unit": "万元/年"},
+          {"name": "专利受理(项)", "prev": 8, "curr": 9, "unit": "项"},
+          {"name": "精益改善(项)", "prev": 3, "curr": 3, "unit": "项"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "9月安全环保合规",
+        "format": "mom",
+        "items": [
+          {"name": "安全事故(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "环保违规(项)", "prev": 0, "curr": 0, "unit": "项"},
+          {"name": "隐患整改率(%)", "prev": 94.84, "curr": 92.16, "unit": "%"},
+          {"name": "新增诉讼(件)", "prev": 0, "curr": 0, "unit": "件"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "9月组织活力",
+        "format": "mom",
+        "items": [
+          {"name": "AI项目投用(个)", "prev": 3, "curr": 4, "unit": "个"},
+          {"name": "安全培训(人次)", "prev": 566, "curr": 281, "unit": "人次"},
+          {"name": "人才项目申报(项)", "prev": 0, "curr": 1, "unit": "项"},
+          {"name": "校企合作(项)", "prev": 0, "curr": 1, "unit": "项"}
+        ]
+      }
     }
   },
   "felt": {
@@ -2262,6 +2440,87 @@ window.BU_SCORE_DETAIL = {
           {"name": "新客户开发(家)", "prev": 3, "curr": 4, "unit": "家"},
           {"name": "人才引进(人)", "prev": 3, "curr": 2, "unit": "人"},
           {"name": "数字化项目(项)", "prev": 1, "curr": 2, "unit": "项"}
+        ]
+      }
+    },
+    "2026-09": {
+      "dims": {
+        "d1": 74,
+        "d2": 72,
+        "d3": 70,
+        "d4": 88,
+        "d5": 88,
+        "d6": 76
+      },
+      "kpis": {
+        "d1": [92, 92, 93, 98],
+        "d2": [89, 113, 100, 102],
+        "d3": [90, 93, 98, 100],
+        "d4": [110, 120, 100, 95],
+        "d5": [100, 100, 100, 4],
+        "d6": [2, 1, 2, 2]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "9月核心KPI达成率",
+        "period": "2026年9月",
+        "items": [
+          {"name": "销量(吨)", "budget": 7281, "target": 7281, "actual": 6723, "unit": "吨"},
+          {"name": "单吨制造加工成本(元/吨)", "budget": 1205, "target": 1205, "actual": 1296, "unit": "元/吨"},
+          {"name": "营业收入(亿元)", "budget": 1.82, "target": 1.82, "actual": 1.67, "unit": "亿元"},
+          {"name": "毛利率(%)", "budget": 1.68, "target": 1.68, "actual": 2.15, "unit": "%"},
+          {"name": "净利润(万元)", "budget": -49, "target": -49, "actual": 8, "unit": "万元"},
+          {"name": "到期回款率(%)", "budget": 90.0, "target": 90.0, "actual": 98.0, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "9月经营效益",
+        "format": "mom",
+        "items": [
+          {"name": "电解液销量(吨)", "prev": 7573, "curr": 6723, "unit": "吨"},
+          {"name": "均售价(元/吨)", "prev": 21927, "curr": 24793, "unit": "元/吨"},
+          {"name": "营业收入(万元)", "prev": 16605, "curr": 16667, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": -428, "curr": 8, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "9月运营效率",
+        "format": "mom",
+        "items": [
+          {"name": "交付目标达成率(%)", "prev": 100.0, "curr": 90.0, "unit": "%"},
+          {"name": "单吨加工成本(元/吨)", "prev": 1242, "curr": 1296, "unit": "元/吨"},
+          {"name": "到期回款率(%)", "prev": 88.0, "curr": 98.0, "unit": "%"},
+          {"name": "库存周转天数(天)", "prev": 17.5, "curr": 18.3, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "9月技术创新力",
+        "format": "mom",
+        "items": [
+          {"name": "量产导入项目(项)", "prev": 4, "curr": 6, "unit": "项"},
+          {"name": "研发测试项目(项)", "prev": 3, "curr": 4, "unit": "项"},
+          {"name": "客户审核通过(项)", "prev": 2, "curr": 4, "unit": "项"},
+          {"name": "钠电客户送样(家)", "prev": 2, "curr": 3, "unit": "家"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "9月风险合规",
+        "format": "mom",
+        "items": [
+          {"name": "安全事故(起)", "prev": 1, "curr": 0, "unit": "起"},
+          {"name": "环保违规(项)", "prev": 0, "curr": 0, "unit": "项"},
+          {"name": "客户投诉(次)", "prev": 5, "curr": 0, "unit": "次"},
+          {"name": "客户抱怨(起)", "prev": 3, "curr": 4, "unit": "起"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "9月组织活力",
+        "format": "mom",
+        "items": [
+          {"name": "研发管培生复试(人)", "prev": 0, "curr": 2, "unit": "人"},
+          {"name": "MES功能上线(项)", "prev": 1, "curr": 2, "unit": "项"},
+          {"name": "数字化项目(项)", "prev": 2, "curr": 2, "unit": "项"},
+          {"name": "AI应用场景(项)", "prev": 1, "curr": 1, "unit": "项"}
         ]
       }
     }
@@ -3346,6 +3605,88 @@ window.BU_SCORE_DETAIL = {
             "value": 1,
             "unit": "项"
           }
+        ]
+      }
+    },
+    "2026-09": {
+      "dims": {
+        "d1": 38,
+        "d2": 70,
+        "d3": 82,
+        "d4": 82,
+        "d5": 92,
+        "d6": 85
+      },
+      "kpis": {
+        "d1": [73, 78, 87, 33],
+        "d2": [38788, 43083, 10561],
+        "d3": [100, 101, 49],
+        "d4": [12, 68, 22],
+        "d5": [100, 100, 100, 100, 100],
+        "d6": [1, 6, 8]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "9月核心KPI达成率",
+        "period": "2026年9月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 14241, "target": 14241, "actual": 11115, "unit": "万元"},
+          {"name": "产量(吨)", "budget": 23397, "target": 23397, "actual": 17100, "unit": "吨"},
+          {"name": "净利润(万元)", "budget": 1295, "target": 1295, "actual": 431, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 22.56, "target": 22.56, "actual": 19.51, "unit": "%"},
+          {"name": "单吨生产成本(元/吨)", "budget": 4748, "target": 4748, "actual": 4748, "unit": "元/吨"},
+          {"name": "资产负债率(%)", "budget": 55, "target": 55, "actual": 49, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "9月经营效益",
+        "format": "mom",
+        "items": [
+          {"name": "冷却液YTD(万元)", "prev": 30491, "curr": 38788, "unit": "万元"},
+          {"name": "油品YTD(万元)", "prev": 22404, "curr": 43083, "unit": "万元"},
+          {"name": "海外市场YTD(万元)", "prev": 6471, "curr": 10561, "unit": "万元"},
+          {"name": "玻璃水YTD(万元)", "prev": 1165, "curr": 1447, "unit": "万元"},
+          {"name": "新客户开发(家)", "prev": 3, "curr": 6, "unit": "家"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "9月运营效率",
+        "format": "mom",
+        "items": [
+          {"name": "单吨生产成本(元/吨)", "prev": 5168, "curr": 4748, "unit": "元/吨"},
+          {"name": "营业收入(万元)", "prev": 10880, "curr": 11115, "unit": "万元"},
+          {"name": "到期回款率(%)", "prev": 88.0, "curr": 91.0, "unit": "%"},
+          {"name": "资产负债率(%)", "prev": 49.0, "curr": 49.0, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "9月技术创新力",
+        "items": [
+          {"name": "在研课题(项)", "value": 12, "unit": "项"},
+          {"name": "缓蚀剂库添加剂导入(款)", "value": 68, "unit": "款"},
+          {"name": "添加剂性能评估(款)", "value": 22, "unit": "款"},
+          {"name": "浸没式冷却油测试项(项)", "value": 4, "unit": "项"},
+          {"name": "技术服务项目(个)", "value": 20, "unit": "个"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "9月风险合规",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保处罚(项)", "value": 0, "unit": "项"},
+          {"name": "诉讼案件(件)", "value": 0, "unit": "件"},
+          {"name": "ISO27001再认证(%)", "value": 100, "unit": "%"},
+          {"name": "吉利ESG审核通过(%)", "value": 100, "unit": "%"},
+          {"name": "零碳工厂", "value": 100, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "9月组织活力",
+        "items": [
+          {"name": "研发AI项目(个)", "value": 1, "unit": "个"},
+          {"name": "新客户开发(家)", "value": 6, "unit": "家"},
+          {"name": "数字化项目(个)", "value": 8, "unit": "个"},
+          {"name": "海外意向客户对接(家)", "value": 9, "unit": "家"}
         ]
       }
     }
@@ -4929,6 +5270,103 @@ window.BU_SCORE_DETAIL = {
           {"name": "省级智能工厂/高企复审", "value": 100, "unit": "%"}
         ]
       }
+    },
+    "2026-09": {
+      "dims": {
+        "d1": 68,
+        "d2": 70,
+        "d3": 82,
+        "d4": 90,
+        "d5": 100,
+        "d6": 100
+      },
+      "kpis": {
+        "d1": [93, 55, 116, 59],
+        "d2": [70, 65, 70, 70],
+        "d3": [82, 82, 82, 82],
+        "d4": [90, 90, 90, 90],
+        "d5": [100, 100, 100, 100],
+        "d6": [100, 100, 100, 100]
+      },
+      "_kpiComparison": {
+        "title": "9月核心KPI达成率",
+        "period": "2026年9月",
+        "items": [
+          {"name": "营业收入(未税)(万元)", "budget": 3851, "target": 3851, "actual": 3600, "unit": "万元"},
+          {"name": "净利润(万元)", "budget": 390, "target": 390, "actual": 216, "unit": "万元"},
+          {"name": "经营现金流(万元)", "budget": 562, "target": 562, "actual": 650, "unit": "万元"},
+          {"name": "净利润率(%)", "budget": 10.1, "target": 10.1, "actual": 6, "unit": "%"},
+          {"name": "1-9月累计营收(万元)", "budget": 0, "target": 0, "actual": 36066, "unit": "万元"},
+          {"name": "1-9月营收同比(%)", "budget": 0, "target": 11.2, "actual": 11.2, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "9月核心KPI",
+        "format": "mom",
+        "items": [
+          {"name": "营业收入(万元)", "prev": 2807, "curr": 3600, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": 320, "curr": 216, "unit": "万元"},
+          {"name": "经营现金流(万元)", "prev": -56, "curr": 650, "unit": "万元"},
+          {"name": "净利润率(%)", "prev": 11.4, "curr": 6, "unit": "%"},
+          {"name": "1-9月累计营收(万元)", "prev": 28326, "curr": 36066, "unit": "万元"},
+          {"name": "1-9月营收同比(%)", "prev": 12, "curr": 11.2, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "9月经营效益",
+        "format": "snapshot",
+        "items": [
+          {"name": "毛利率(%)", "value": 23, "unit": "%"},
+          {"name": "单吨制费(元)", "value": 12833, "unit": "元"},
+          {"name": "净利润率(%)", "value": 6, "unit": "%"},
+          {"name": "营收同比(%)", "value": 11.2, "unit": "%"},
+          {"name": "320酯降本(元/吨)", "value": 440, "unit": "元"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "9月运营效率",
+        "format": "snapshot",
+        "items": [
+          {"name": "周转天数(天)", "value": 37, "unit": "天"},
+          {"name": "物流费用率(%)", "value": 0.14, "unit": "%"},
+          {"name": "超期库存(万元)", "value": 86, "unit": "万元"},
+          {"name": "501酯累计降本(万元)", "value": 108, "unit": "万元"},
+          {"name": "三废治理年节约(万元)", "value": 23, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "9月技术创新",
+        "format": "snapshot",
+        "items": [
+          {"name": "华为去离子冷却液中试", "value": 70, "unit": "%"},
+          {"name": "广汽领程MC500验证", "value": 60, "unit": "%"},
+          {"name": "寒武纪数据中心冷却液", "value": 75, "unit": "%"},
+          {"name": "中航光电冷却液", "value": 80, "unit": "%"},
+          {"name": "浸没式冷却液SGS测试", "value": 65, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "9月风险合规",
+        "format": "snapshot",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保违规(项)", "value": 0, "unit": "项"},
+          {"name": "诉讼案件(件)", "value": 0, "unit": "件"},
+          {"name": "隐患整改率(%)", "value": 93.67, "unit": "%"},
+          {"name": "三废排放合规率(%)", "value": 100, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "9月组织活力",
+        "format": "snapshot",
+        "items": [
+          {"name": "液冷销售团队搭建", "value": 95, "unit": "%"},
+          {"name": "印尼ODI备案", "value": 85, "unit": "%"},
+          {"name": "新加坡公司注册", "value": 100, "unit": "%"},
+          {"name": "苏州美名品申报", "value": 100, "unit": "%"},
+          {"name": "AI案例分享会", "value": 3, "unit": "次"}
+        ]
+      }
     }
   },
   "lpsd": {
@@ -5147,6 +5585,85 @@ window.BU_SCORE_DETAIL = {
           {"name": "技改项目(个)", "value": 10, "unit": "个"},
           {"name": "AI项目(个)", "value": 9, "unit": "个"},
           {"name": "专利受理(件)", "value": 22, "unit": "件"}
+        ]
+      }
+    },
+    "2026-09": {
+      "dims": {
+        "d1": 67,
+        "d2": 58,
+        "d3": 78,
+        "d4": 88,
+        "d5": 98,
+        "d6": 88
+      },
+      "kpis": {
+        "d1": [83, 100, 100, 75],
+        "d2": [89, 54, 31, 76],
+        "d3": [83, 100, 94, 66],
+        "d4": [100, 114, 109, 100],
+        "d5": [100, 100, 100, 100],
+        "d6": [108, 100, 108, 114]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "9月核心KPI达成率",
+        "period": "2026年9月",
+        "items": [
+          {"name": "产量(吨)", "budget": 3005.5, "target": 3005.5, "actual": 2495.31, "unit": "吨"},
+          {"name": "发货量(吨)", "budget": 2541.81, "target": 2541.81, "actual": 2541.81, "unit": "吨"},
+          {"name": "一次合格率(%)", "budget": 99.0, "target": 99.0, "actual": 100.0, "unit": "%"},
+          {"name": "单吨成本(元/吨)", "budget": 23661, "target": 23661, "actual": 31402, "unit": "元/吨"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "9月经营效益",
+        "format": "mom",
+        "items": [
+          {"name": "出货量(吨)", "prev": 2862, "curr": 2541.81, "unit": "吨"},
+          {"name": "营业收入(万元)", "prev": 32185, "curr": 17383, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": 2415, "curr": 743, "unit": "万元"},
+          {"name": "库存周转天数(天)", "prev": 17.0, "curr": 19.62, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "9月运营效率",
+        "format": "mom",
+        "items": [
+          {"name": "产出达成率(%)", "prev": 95.1, "curr": 83.0, "unit": "%"},
+          {"name": "一次合格率(%)", "prev": 100.0, "curr": 100.0, "unit": "%"},
+          {"name": "单吨生产成本(元/吨)", "prev": 33425, "curr": 31402, "unit": "元/吨"},
+          {"name": "单吨物流费用(元/吨)", "prev": 85.0, "curr": 79.8, "unit": "元/吨"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "9月技术创新力",
+        "format": "mom",
+        "items": [
+          {"name": "当月专利提交(件)", "prev": 7, "curr": 7, "unit": "件"},
+          {"name": "研发项目(项)", "prev": 7, "curr": 8, "unit": "项"},
+          {"name": "在研课题(项)", "prev": 11, "curr": 12, "unit": "项"},
+          {"name": "技改项目(项)", "prev": 3, "curr": 4, "unit": "项"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "9月风险合规",
+        "format": "mom",
+        "items": [
+          {"name": "安全事故(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "废气小时超标(条)", "prev": 0, "curr": 0, "unit": "条"},
+          {"name": "磁颗合格率(%)", "prev": 100, "curr": 100, "unit": "%"},
+          {"name": "客户投诉(次)", "prev": 0, "curr": 0, "unit": "次"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "9月组织活力",
+        "format": "mom",
+        "items": [
+          {"name": "AI应用案例(个)", "prev": 65, "curr": 70, "unit": "个"},
+          {"name": "数字化项目(项)", "prev": 3, "curr": 3, "unit": "项"},
+          {"name": "专项培训(周)", "prev": 13, "curr": 14, "unit": "周"},
+          {"name": "新客户开发(家)", "prev": 7, "curr": 8, "unit": "家"}
         ]
       }
     }

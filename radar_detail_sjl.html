@@ -1686,6 +1686,79 @@ const RADAR_HISTORY_SJLD = {
             ],
         },
     },
+            // 2026年09 data (src: 【三金锂电】9月总结10月计划-0929.pdf)
+    // src pages: 4, 5, 6, 20, 26, 29
+    // ============================================================
+    '2026-09': {
+        dims: { d1: 26, d2: 52, d3: 55, d4: 45, d5: 91, d6: 55 },
+        kpis: {
+            d1: [23, 0, 115, 48],
+            d2: [85, 1, 50, 15],
+            d3: [92, 0, 12231, 2],
+            d4: [0, 3, 2.26, 1],
+            d5: [0, 0, 98.16, 0],
+            d6: [85, 70, 3, 20],
+        },
+        _isCurrent: true,
+        _kpiComparison: {
+            title: '9月核心KPI达成率',
+            period: '2026年9月',
+            items: [
+                {name: '产量(T)', budget: 396, target: 396, actual: 92, unit: 'T'},
+                {name: '营业收入(万元)', budget: 3940, target: 3940, actual: 14, unit: '万元'},
+                {name: '净利润(万元)', budget: -404, target: -404, actual: -690, unit: '万元'},
+                {name: '毛利率(%)', budget: -1.7, target: -1.7, actual: -11, unit: '%'},
+                {name: '资产负债率(%)', budget: 73, target: 73, actual: 93, unit: '%'},
+                {name: '吨加工费(元/吨)', budget: 14000, target: 14000, actual: 12231.15, unit: '元/吨'}
+            ],
+        },
+        _dimComparison_d2: {
+            title: '9月基建进度',
+            items: [
+                {name: '竣工验收进度(%)', value: 85, unit: '%'},
+                {name: '正常化项目(项)', value: 1, unit: '项'},
+                {name: '机电板块进度(%)', value: 50, unit: '%'},
+                {name: '土建板块进度(%)', value: 15, unit: '%'}
+            ],
+        },
+        _dimComparison_d3: {
+            title: '9月运营准备',
+            items: [
+                {name: '前驱体产出(吨)', value: 92, unit: '吨'},
+                {name: '前驱体发货(吨)', value: 0, unit: '吨'},
+                {name: '吨加工费(元/吨)', value: 12231, unit: '元/吨'},
+                {name: '采购降本洽谈(项)', value: 2, unit: '项'}
+            ],
+        },
+        _dimComparison_d4: {
+            title: '9月客户开发与技术',
+            format: 'mom',
+            items: [
+                {name: '样品交付(吨)', prev: 0, curr: 2.26, unit: '吨'},
+                {name: 'BTR客户推进(阶段)', prev: 3, curr: 3, unit: '阶段'},
+                {name: 'Ni93样品交付(kg)', prev: 0, curr: 0, unit: 'kg'},
+                {name: '代工洽谈(家)', prev: 1, curr: 1, unit: '家'}
+            ],
+        },
+        _dimComparison_d5: {
+            title: '9月风险合规',
+            items: [
+                {name: '安全事故(起)', value: 0, unit: '起'},
+                {name: '环保违规(项)', value: 0, unit: '项'},
+                {name: '隐患整改率(%)', value: 98.16, unit: '%'},
+                {name: '客户投诉(起)', value: 0, unit: '起'}
+            ],
+        },
+        _dimComparison_d6: {
+            title: '9月组织活力',
+            items: [
+                {name: '关键岗位到岗率(%)', value: 85, unit: '%'},
+                {name: 'SAP系统上线(%)', value: 70, unit: '%'},
+                {name: 'AI应用台账(项)', value: 3, unit: '项'},
+                {name: '文件梳理进度(%)', value: 20.35, unit: '%'}
+            ],
+        },
+    },
 };
 
 
@@ -1694,10 +1767,10 @@ const RADAR_HISTORY_SJLD = {
 const RADAR_HISTORY_SJLD_EXTRA = {};
 
 // 当前选中月份
-var currentMonth = '2026-08';
+var currentMonth = '2026-09';
 
 // 月份列表
-var MONTHS = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08'];
+var MONTHS = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09'];
 
 function getMonthData(month) {
     var hist = RADAR_HISTORY_SJLD[month];
