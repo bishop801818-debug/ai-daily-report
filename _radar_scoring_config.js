@@ -5367,6 +5367,101 @@ window.BU_SCORE_DETAIL = {
           {"name": "AI案例分享会", "value": 3, "unit": "次"}
         ]
       }
+    },
+    "2026-10": {
+      "dims": {
+        "d1": 65,
+        "d2": 72,
+        "d3": 85,
+        "d4": 92,
+        "d5": 98,
+        "d6": 95
+      },
+      "kpis": {
+        "d1": [91, 68, 37, 75],
+        "d2": [72, 72, 72, 72],
+        "d3": [85, 85, 85, 85],
+        "d4": [92, 92, 92, 92],
+        "d5": [98, 98, 98, 98],
+        "d6": [95, 95, 95, 95]
+      },
+      "_kpiComparison": {
+        "title": "10月核心KPI达成率",
+        "period": "2026年10月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 4535, "target": 4535, "actual": 4118, "unit": "万元"},
+          {"name": "净利润(万元)", "budget": 488, "target": 488, "actual": 334, "unit": "万元"},
+          {"name": "经营现金流(万元)", "budget": 703, "target": 703, "actual": 260, "unit": "万元"},
+          {"name": "净利润率(%)", "budget": 10.8, "target": 10.8, "actual": 8.1, "unit": "%"},
+          {"name": "1-10月累计营收(万元)", "budget": 0, "target": 0, "actual": 40184, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "10月核心KPI",
+        "format": "mom",
+        "items": [
+          {"name": "营业收入(万元)", "prev": 3600, "curr": 4118, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": 216, "curr": 334, "unit": "万元"},
+          {"name": "经营现金流(万元)", "prev": 650, "curr": 260, "unit": "万元"},
+          {"name": "净利润率(%)", "prev": 6, "curr": 8.1, "unit": "%"},
+          {"name": "1-10月累计营收(万元)", "prev": 36066, "curr": 40184, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "10月经营效益",
+        "format": "snapshot",
+        "items": [
+          {"name": "毛利率(%)", "value": 20.4, "unit": "%"},
+          {"name": "净利润率(%)", "value": 8.1, "unit": "%"},
+          {"name": "营收同比(%)", "value": 11.2, "unit": "%"},
+          {"name": "资产负债率(%)", "value": 22, "unit": "%"},
+          {"name": "ROE(%)", "value": 0.7, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "10月运营效率",
+        "format": "snapshot",
+        "items": [
+          {"name": "存货周转天数(天)", "value": 37, "unit": "天"},
+          {"name": "首检中控合格率(%)", "value": 96, "unit": "%"},
+          {"name": "设备综合效率OEE(%)", "value": 73, "unit": "%"},
+          {"name": "应收账款周转天数(天)", "value": 73, "unit": "天"},
+          {"name": "应付账款周转天数(天)", "value": 60, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "10月技术创新",
+        "format": "snapshot",
+        "items": [
+          {"name": "华为去离子冷却液产业化(%)", "value": 75, "unit": "%"},
+          {"name": "寒武纪数据中心冷却液(%)", "value": 80, "unit": "%"},
+          {"name": "阻燃型低电导率冷却液(%)", "value": 85, "unit": "%"},
+          {"name": "浸没式冷却液(%)", "value": 100, "unit": "%"},
+          {"name": "高导热纳米流体(%)", "value": 85, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "10月风险合规",
+        "format": "snapshot",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保违规(项)", "value": 0, "unit": "项"},
+          {"name": "诉讼案件(件)", "value": 0, "unit": "件"},
+          {"name": "隐患整改率(%)", "value": 91, "unit": "%"},
+          {"name": "三废排放合规率(%)", "value": 100, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "10月组织活力",
+        "format": "snapshot",
+        "items": [
+          {"name": "印尼建厂推进(%)", "value": 85, "unit": "%"},
+          {"name": "新加坡公司注册(%)", "value": 100, "unit": "%"},
+          {"name": "江苏精品申报(%)", "value": 100, "unit": "%"},
+          {"name": "液冷销售团队(%)", "value": 95, "unit": "%"},
+          {"name": "AI应用项目(%)", "value": 80, "unit": "%"}
+        ]
+      }
     }
   },
   "lpsd": {
