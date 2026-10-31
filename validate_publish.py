@@ -59,6 +59,29 @@ CHROME_EXE = _resolve_chrome()
 
 BASE = "D:/trae/AI Daily report"
 DST = os.path.join(BASE, "dist-miaoda-test")          # 与线上发布同包
+
+# ---------- 探测上下文（per-page probe context）----------
+# 2026-10-31 新增。某些子页的守卫逻辑要求 URL 带 hash 才不会跳转：
+#   strategy_other_bu_finance.html 第 7 行：
+#     if (BU 白名单.indexOf(hash[0])<0 || hash.indexOf('_fin=1')<0)
+#         location.replace('strategy_hub.html');
+# 校验器原本用「无上下文 URL」探测 ⇒ 守卫触发整页跳转 ⇒ 浏览器在跳转前
+# 中止了尚未加载完的 echarts.min.js ⇒ 记为 REQFAIL ⇒ 该页被误判 FAIL
+# （2026-10-31 发布被此假阳性阻断，98/99）。
+#
+# 生产真实路径下该页恒带 hash（strategy_dashboard.html 的 iframe src 拼
+# '#unit&_fin=1'），Playwright 直连探针实测：带 hash → body 609 / 零
+# pageerror / 零 reqfail；不带 hash → 跳转 + REQFAIL。
+#
+# 处置：给这类页在「校验用 URL」上补上生产同款上下文，而非放宽判定。
+# 判定逻辑（nav_ok / no_crit / no_local_img_404 / content_ok）完全不变，
+# 真实缺资源、真实白屏仍照拦 —— 只是不再用生产上不会出现的 URL 形态探测。
+#
+# 键为包内页面路径（形如 "/strategy_other_bu_finance.html"），
+# 值为追加到 QA URL 的 hash 片段（不含 "#"）。
+PROBE_CONTEXT = {
+    "/strategy_other_bu_finance.html": "felt&_fin=1",
+}
 # 2026-10-14 根治（不再硬编码 managed 3.13.12）：
 #   BUILD_CMD 只调 auto_miaoda_daily_test.py 子进程，用标准库即可；用 find_python_exe() 探测。
 #   真正的 playwright 校验在 validate() 内 import（见模块顶部自检 → fail-fast）。
@@ -386,10 +409,14 @@ def check_page(browser, path):
     page.on("requestfailed", on_reqfail)
 
     res = {"path": path, "ok": False, "checks": {}}
+    # 探测 URL：哈希门控页补上生产同款 hash 上下文（见 PROBE_CONTEXT 注释）。
+    # 只影响「访问哪个 URL」，不改变任何判定阈值。
+    probe_hash = PROBE_CONTEXT.get(path, "")
+    probe_url = QA_URL + path + ("#" + probe_hash if probe_hash else "")
     try:
         # 使用 domcontentloaded 而非 load，避免等待所有资源（包括 defer 脚本）加载完成
         # defer 脚本是异步的，load 事件可能在它们执行完成前就触发
-        resp = page.goto(QA_URL + path, wait_until="domcontentloaded", timeout=30000)
+        resp = page.goto(probe_url, wait_until="domcontentloaded", timeout=30000)
         res["checks"]["nav_status"] = resp.status if resp else None
 
         # 等待关键元素出现，确保页面渲染完成（主页等待 .matrix-card，其他页等待 body 内容）
@@ -415,6 +442,24 @@ def check_page(browser, path):
         res["checks"]["overlay_hidden"] = overlay_hidden
         res["checks"]["matrix_cards"] = cards
         res["checks"]["body_text_len"] = body_len
+        # 2026-10-31 新增：记录探测后的最终 URL。
+        # 若守卫仍把页面带走（最终 path ≠ 请求 path），说明 PROBE_CONTEXT
+        # 给的上下文不对 / 守卫改了 —— 此时必须判 FAIL，不能因为"跳到了
+        # 另一个能正常渲染的页面"而蒙混过关（那等于校验了错的页面）。
+        try:
+            # 用 urlparse 不可靠（urllib.request 是函数内局部 import），这里直接
+            # 去掉 origin 与 hash 取 path：QA_URL 是固定前缀，剩余部分即页面路径。
+            _final = page.url or ""
+            for _pfx in ("http://localhost:%d" % QA_PORT, "http://127.0.0.1:%d" % QA_PORT):
+                if _final.startswith(_pfx):
+                    _final = _final[len(_pfx):]
+                    break
+            final_path = _final.split("#", 1)[0].split("?", 1)[0]
+            res["checks"]["final_path"] = final_path
+            res["checks"]["redirected_away"] = bool(final_path != path)
+        except Exception:
+            res["checks"]["final_path"] = None
+            res["checks"]["redirected_away"] = False
     except Exception as e:
         res["checks"]["exception"] = str(e)[:300]
 
@@ -436,8 +481,10 @@ def check_page(browser, path):
         content_ok = overlay_ok and cards >= 9 and body > 300
     else:
         content_ok = overlay_ok and body > 30
+    # 2026-10-31 新增：被守卫带走 = 校验的不是本页 ⇒ 判 FAIL（阈值未放宽）。
+    not_redirected = not res["checks"].get("redirected_away", False)
 
-    res["ok"] = bool(nav_ok and no_crit and no_local_img_404 and content_ok)
+    res["ok"] = bool(nav_ok and no_crit and no_local_img_404 and content_ok and not_redirected)
     page.close()
     return res
 
