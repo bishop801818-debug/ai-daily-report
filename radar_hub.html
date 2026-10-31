@@ -330,7 +330,10 @@
 // BU 元数据（由 BU_CONFIG 统一驱动）
 // ─────────────────────────────────────────────
 var BU_META = {};
+// hub 只展示独立事业部 BU 卡片；lvgu(绿瓜) 作为 lhy 页第二主体展示，不进 hub
+var BU_HUB_EXCLUDE = { lvgu: true };
 Object.keys(BU_CONFIG).forEach(function(buId) {
+    if (BU_HUB_EXCLUDE[buId]) return;
     var cfg = BU_CONFIG[buId];
     BU_META[buId] = {
         name: cfg.name,
@@ -387,6 +390,7 @@ var BU_HISTORY = {
         '2026-07': { d1: 92, d2: 88, d3: 90, d4: 68, d5: 83, d6: 82 },
         '2026-08': { d1: 64, d2: 62, d3: 78, d4: 78, d5: 88, d6: 80 },
         '2026-09': { d1: 38, d2: 70, d3: 82, d4: 82, d5: 92, d6: 85 },
+        '2026-10': { d1: 60, d2: 68, d3: 72, d4: 82, d5: 95, d6: 80 },
     },
     sjld: {
         '2026-03': { d1: 85, d2: 1, d3: 15, d4: 56, d5: 1, d6: 32 }, // 2026-03实际数据（基建期）
