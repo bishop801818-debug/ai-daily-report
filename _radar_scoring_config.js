@@ -738,6 +738,100 @@ window.BU_SCORE_DETAIL = {
           {"name": "次月核心计划(项)", "prev": 16, "curr": 16, "unit": "项"}
         ]
       }
+    },
+    "2026-10": {
+      "dims": {
+        "d1": 15,
+        "d2": 85,
+        "d3": 82,
+        "d4": 82,
+        "d5": 95,
+        "d6": 85
+      },
+      "kpis": {
+        "d1": [70, 0, 0, 40],
+        "d2": [100, 100, 86, 90],
+        "d3": [95, 100, 100, 70],
+        "d4": [85, 75, 80, 88],
+        "d5": [100, 100, 100, 100],
+        "d6": [90, 80, 97, 88]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "10月核心KPI达成率",
+        "period": "2026年10月",
+        "items": [
+          {"name": "产量(万吨)", "budget": 4.98, "target": 4.98, "actual": 5.15, "unit": "万吨", "_basis": "生产目标49794吨/实际51486吨(净产出4.64万吨)"},
+          {"name": "发货量(万吨)", "budget": 4.61, "target": 4.61, "actual": 4.68, "unit": "万吨", "_basis": "发货目标46142吨/实际46812吨"},
+          {"name": "产销率(%)", "budget": 92.7, "target": 92.7, "actual": 90.9, "unit": "%"},
+          {"name": "一次合格率(%)", "budget": 99.38, "target": 99.38, "actual": 99.72, "unit": "%"},
+          {"name": "营业收入(亿元)", "budget": 27.99, "target": 27.99, "actual": 19.7, "unit": "亿元", "_basis": "279901万元/197028万元÷1亿"},
+          {"name": "净利润(万元)", "budget": 17540, "target": 17540, "actual": -2229, "unit": "万元", "_basis": "期间费用6040万+碳酸锂价差432万拖累"},
+          {"name": "客户投诉(次)", "budget": 0, "target": 0, "actual": 0, "unit": "次"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "10月核心KPI",
+        "format": "budget",
+        "items": [
+          {"name": "产量(万吨)", "budget": 4.98, "target": 4.98, "actual": 5.15, "unit": "万吨"},
+          {"name": "发货量(万吨)", "budget": 4.61, "target": 4.61, "actual": 4.68, "unit": "万吨"},
+          {"name": "产销率(%)", "budget": 92.7, "target": 92.7, "actual": 90.9, "unit": "%"},
+          {"name": "一次合格率(%)", "budget": 99.38, "target": 99.38, "actual": 99.72, "unit": "%"},
+          {"name": "营业收入(亿元)", "budget": 27.99, "target": 27.99, "actual": 19.7, "unit": "亿元"},
+          {"name": "净利润(万元)", "budget": 17540, "target": 17540, "actual": -2229, "unit": "万元"},
+          {"name": "客户投诉(次)", "budget": 0, "target": 0, "actual": 0, "unit": "次"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "10月各基地发货达成",
+        "items": [
+          {"name": "发货目标(吨)", "budget": 46142, "target": 46142, "actual": 46812, "unit": "吨"},
+          {"name": "生产目标(吨)", "budget": 49794, "target": 49794, "actual": 51486, "unit": "吨"},
+          {"name": "LG出货(吨)", "budget": 18000, "target": 18000, "actual": 18570, "unit": "吨"},
+          {"name": "LG回款(万美元)", "budget": 5000, "target": 5000, "actual": 5697, "unit": "万美元"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "10月运营效率",
+        "format": "mom",
+        "items": [
+          {"name": "产能利用率-老线体(%)", "prev": 100, "curr": 119.5, "unit": "%"},
+          {"name": "产能利用率-新线体(%)", "prev": 92, "curr": 95, "unit": "%"},
+          {"name": "产品一次合格率(%)", "prev": 99.86, "curr": 99.72, "unit": "%"},
+          {"name": "单位产品能耗(元/吨)", "prev": 2250, "curr": 2173, "unit": "元/吨"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "10月技术创新与市场",
+        "format": "mom",
+        "items": [
+          {"name": "月出库量(吨)", "prev": 40428, "curr": 46812, "unit": "吨"},
+          {"name": "四代产品验证(项)", "prev": 0, "curr": 4, "unit": "项"},
+          {"name": "新客户开发(家)", "prev": 8, "curr": 9, "unit": "家"},
+          {"name": "长协签订(份)", "prev": 3, "curr": 4, "unit": "份"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "10月安全环保合规",
+        "format": "mom",
+        "items": [
+          {"name": "可记录工伤事故(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "隐患整改率(%)", "prev": 99.5, "curr": 99.5, "unit": "%"},
+          {"name": "环保处罚(项)", "prev": 0, "curr": 0, "unit": "项"},
+          {"name": "新增诉讼(件)", "prev": 0, "curr": 0, "unit": "件"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "10月组织活力",
+        "format": "mom",
+        "items": [
+          {"name": "万吨人数(人)", "prev": 32, "curr": 31.1, "unit": "人"},
+          {"name": "核心人才留存率(%)", "prev": 95, "curr": 97.2, "unit": "%"},
+          {"name": "培训完成率(%)", "prev": 100, "curr": 100, "unit": "%"},
+          {"name": "人事费用率(%)", "prev": 2.17, "curr": 2.1, "unit": "%"}
+        ]
+      }
     }
   },
   "sdmd": {
