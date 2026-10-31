@@ -136,6 +136,32 @@
         .bu-name { font-size: 22px; font-weight: bold; }
         .bu-subtitle { font-size: 13px; opacity: 0.8; }
 
+        /* 主体切换器（润滑油 / 绿瓜） */
+        .subject-switcher {
+            display: flex;
+            gap: 10px;
+            margin: 14px 0 18px;
+            flex-wrap: wrap;
+        }
+        .subject-btn {
+            padding: 8px 18px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 20px;
+            background: #fff;
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .subject-btn:hover { border-color: #27ae60; color: #1a4c35; }
+        .subject-btn.active {
+            background: linear-gradient(135deg, #1a4c35, #27ae60);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 3px 10px rgba(26,76,53,0.3);
+        }
+
         .container { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
 
         /* 综合评分概览 */
@@ -1013,13 +1039,19 @@
     <div class="header-row">
         <div style="width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;">🔋</div>
         <div>
-            <div class="bu-name">润滑油</div>
-            <div class="bu-subtitle">车用润滑油 · 冷却液 · 汽机油 · 柴机油</div>
+            <div class="bu-name" id="buName">润滑油</div>
+            <div class="bu-subtitle" id="buSubtitle">车用润滑油 · 冷却液 · 汽机油 · 柴机油</div>
         </div>
     </div>
 </div>
 
 <div class="container">
+    <!-- 主体切换（润滑油｜绿瓜） -->
+    <div class="subject-switcher" id="subjectSwitcher">
+        <button class="subject-btn active" id="subjBtn-lhy" onclick="switchSubject('lhy')">🔧 润滑油</button>
+        <button class="subject-btn" id="subjBtn-lvgu" onclick="switchSubject('lvgu')">🌿 湖北绿瓜</button>
+    </div>
+
     <!-- 月份切换 -->
     <div class="month-switcher" id="monthSwitcher"></div>
 
@@ -1203,7 +1235,7 @@
 // 润滑油事业部真实数据（来源：润滑油5月总结及6月规划.pdf）
 // -----------------------------------------------------------
 
-const BU_META_LHY = {
+var BU_META_LHY = {
     name: '润滑油',
     subtitle: '车用润滑油 · 冷却液 · 汽机油 · 柴机油',
     color: '#c0392b',
@@ -1214,9 +1246,9 @@ const BU_META_LHY = {
 </script>
 <script src="_radar_scoring_config.js?v=20260902_1851"></script>
 <script>
-const BU_ID_LHY = 'lhy';
-const BU_WEIGHTS_LHY = BU_CONFIG[BU_ID_LHY].weights;
-const DIMS_DEF_LHY = getDimsDef(BU_ID_LHY);
+var BU_ID_LHY = 'lhy';
+var BU_WEIGHTS_LHY = BU_CONFIG[BU_ID_LHY].weights;
+var DIMS_DEF_LHY = getDimsDef(BU_ID_LHY);
 </script>
 
 <script>
@@ -1234,17 +1266,87 @@ const DIMS_DEF_LHY_OLD = [
 ];
 
 // RADAR_HISTORY data migrated to _radar_scoring_config.js BU_SCORE_DETAIL
-const RADAR_HISTORY_LHY = (window.BU_SCORE_DETAIL && window.BU_SCORE_DETAIL["lhy"]) || {};
+var RADAR_HISTORY_LHY = (window.BU_SCORE_DETAIL && window.BU_SCORE_DETAIL["lhy"]) || {};
 
 
-const RADAR_HISTORY_LHY_EXTRA = {};
+var RADAR_HISTORY_LHY_EXTRA = {};
 
 
 // 当前选中月份
-var currentMonth = '2026-09';
+var currentMonth = '2026-10';
 
 // 月份列表
-var MONTHS = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09'];
+var MONTHS = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'];
+
+// ============================================================
+// 双主体切换器（润滑油 lhy / 湖北绿瓜 lvgu）
+// 2026-10 起绿瓜归润滑油事业部，本页支持在两主体间切换数据
+// ============================================================
+var ACTIVE_SUBJECT = 'lhy';
+var ACTIVE_DIM_NAMES = ['战略执行力', '经营效益', '运营效率', '技术创新力', '风险合规', '组织活力'];
+
+var SUBJECTS = {
+    lhy: {
+        id: 'lhy',
+        meta: { name: '润滑油', subtitle: '车用润滑油 · 冷却液 · 汽机油 · 柴机油', color: '#c0392b', accent: '#c0392b' },
+        dimNames: ['战略执行力', '经营效益', '运营效率', '技术创新力', '风险合规', '组织活力'],
+        months: ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'],
+        current: '2026-10',
+    },
+    lvgu: {
+        id: 'lvgu',
+        meta: { name: '湖北绿瓜', subtitle: '日化清洁 · 电商直播 · 自有品牌', color: '#27ae60', accent: '#27ae60' },
+        dimNames: ['核心考核', '经营效益', '运营效率', '技术创新', '风险合规', '组织活力'],
+        months: ['2026-10'],
+        current: '2026-10',
+    },
+};
+
+// 将当前主体的数据赋给全局渲染变量（这些变量被各渲染函数引用）
+function applySubject(id) {
+    var s = SUBJECTS[id];
+    if (!s) return;
+    ACTIVE_SUBJECT = id;
+    BU_ID_LHY = s.id;
+    BU_META_LHY = s.meta;
+    BU_WEIGHTS_LHY = BU_CONFIG[s.id].weights;
+    DIMS_DEF_LHY = getDimsDef(s.id);
+    RADAR_HISTORY_LHY = (window.BU_SCORE_DETAIL && window.BU_SCORE_DETAIL[s.id]) || {};
+    RADAR_HISTORY_LHY_EXTRA = {};
+    MONTHS = s.months.slice();
+    currentMonth = s.current;
+    ACTIVE_DIM_NAMES = s.dimNames;
+
+    // 更新头部标题
+    var nameEl = document.getElementById('buName');
+    var subEl = document.getElementById('buSubtitle');
+    if (nameEl) nameEl.textContent = s.meta.name;
+    if (subEl) subEl.textContent = s.meta.subtitle;
+
+    // 更新切换按钮高亮
+    document.querySelectorAll('.subject-btn').forEach(function(b) { b.classList.remove('active'); });
+    var btn = document.getElementById('subjBtn-' + id);
+    if (btn) btn.classList.add('active');
+
+    // 更新静态维度标签（dim-tags-row、dims 左侧导航）
+    var di = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6'];
+    var dn = s.dimNames;
+    di.forEach(function(d, i) {
+        var lbl = document.querySelector('.dim-tag[data-d="' + d + '"] .dim-label');
+        if (lbl) lbl.textContent = dn[i];
+        var nav = document.querySelector('.dims-nav-item[data-dim="' + d + '"]');
+        if (nav) nav.textContent = d.toUpperCase() + ' ' + dn[i];
+    });
+}
+
+// 用户点击切换主体
+function switchSubject(id) {
+    applySubject(id);
+    renderMonthSwitcher();
+    initTimeline();
+    renderAll();
+    refreshInsights();
+}
 
 function getMonthData(month) {
     var hist = RADAR_HISTORY_LHY[month];
@@ -1348,7 +1450,7 @@ function renderScoreOverview() {
 
     document.getElementById('bigScore').textContent = score;
 
-    var dimNames = ['战略执行力', '经营效益', '运营效率', '技术创新力', '风险合规', '组织活力'];
+    var dimNames = ACTIVE_DIM_NAMES;
     var scoreDimsEl = document.getElementById('scoreDims');
     scoreDimsEl.innerHTML = '';
     ['d1','d2','d3','d4','d5','d6'].forEach(function(d, i) {
@@ -1380,7 +1482,7 @@ function initTimeline() {
 
     var months = MONTHS; // ['2026-03','2026-04','2026-05']
     var count = months.length;
-    var pct = 100 / (count - 1);
+    var pct = count > 1 ? 100 / (count - 1) : 0;
 
     months.forEach(function(m, i) {
         var pos = i * pct;
@@ -1404,7 +1506,7 @@ function updateTimelineProgress() {
 
     var months = MONTHS;
     var count = months.length;
-    var pct = 100 / (count - 1);
+    var pct = count > 1 ? 100 / (count - 1) : 0;
     var idx = months.indexOf(currentMonth);
     if (idx < 0) idx = count - 1;
 
@@ -1519,7 +1621,7 @@ function renderRadar() {
 
     var dims = data.dims;
     var vals = [dims.d1, dims.d2, dims.d3, dims.d4, dims.d5, dims.d6];
-    var dimNames = ['战略执行力', '经营效益', '运营效率', '技术创新力', '风险合规', '组织活力'];
+    var dimNames = ACTIVE_DIM_NAMES;
 
     // 更新维度标签值
     ['d1','d2','d3','d4','d5','d6'].forEach(function(d, i) {
@@ -2933,6 +3035,7 @@ function refreshInsights() {
 
 // 初始化
 (function init() {
+    applySubject('lhy');
     renderMonthSwitcher();
     initTimeline();
     renderAll();
