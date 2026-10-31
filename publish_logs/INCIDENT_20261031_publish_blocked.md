@@ -1,10 +1,33 @@
 # 发布阻断事故报告 — 2026-10-31
 
-> 结论：**线上版本未变**（仍为 10-30 release `7702396090012994810`），展示正常（HTTP 200，latest_date=2026-10-30）。
-> 本轮**未发布**，两轮均被 fail-closed 门禁拦下（这是门禁按设计工作，不是发布链故障）。
-> 需人工决策 1 件事（见 §3 修复选项）。
+> **✅ 结论：已于 17:09 修复并发布成功。**
+> release_id **`7702756089877417152`**（平台侧 `finished` / `error_logs=[]`），真渲染 **99/99**，
+> 门禁 **78/78**，BU 口径 **P0 0 / P1 0**。线上版本戳 `20261031_1705`，三域名 HTTP 200。
+> 本报告保留完整根因与修复过程（附录 A 为事故原始记录，附录 B 为处置记录）。
 
 ---
+
+## 0. 处置结果速览
+
+| 项 | 事故时 | 修复后 |
+|---|---|---|
+| 真渲染 | 98/99（1 页假阳性 FAIL） | **99/99** ✅ |
+| 发布 | 未发布 | **成功**（release `7702756089877417152`，平台侧 `finished`） |
+| 线上版本戳 | `20261030_1750` | **`20261031_1705`** ✅ |
+| 3 个财务对标新页 | 线上仅妙搭外壳回退（288 KB） | **真实内容上线**（12.8–12.9 KB）✅ |
+| `strategy_hub.html` | 整块脚本重复 2 份，2 条 pageerror | **去重，pageerror 归零**，体积 -38.7% ✅ |
+| 门禁 | 78/78 | **78/78** ✅（权限未失效） |
+| 数据层 | 线上=本地 MD5 一致 | 线上=本地 MD5 一致（`a613f34c…`）✅ |
+
+提交：
+- `96f9030` 登记 prune 已回收的 10-28 热点配图删除（消除工作区空洞）
+- `f739073` P0-C 自动 sync baseline（75 → 78 页）
+- `63c4dd3` **校验器支持哈希门控页探测上下文 + strategy_hub.html 去重**
+- `e518cb2` 本报告
+
+---
+
+# 附录 A — 事故原始记录
 
 ## 1. 两轮执行时间线
 
@@ -12,8 +35,9 @@
 |------|------|--------|--------|------|
 | 第 1 轮 | 15:51 | 第 0 步 · 工作区完整性 | 1 | 未发布 |
 | 第 2 轮（修复空洞后重跑） | 16:00–16:05 | 第 1 步 · 本地真渲染 | 1 | 未发布 |
+| 第 3 轮（修复假阳性 + 去重后） | 17:05–17:09 | — | **0** | **✅ 发布成功** |
 
-日志：`publish_logs/auto_run_20261031_1545.log`、`auto_run_20261031_1558_rerun.log`
+日志：`publish_logs/auto_run_20261031_1545.log`、`auto_run_20261031_1558_rerun.log`、`auto_run_20261031_1710_fixed.log`
 
 ---
 
@@ -104,44 +128,77 @@ src 恒带 `#unit&...&_fin=1` 哈希，守卫不会触发。
 
 ---
 
-## 4. 修复选项（需人工决策）
+## 4. 修复选项（已于 17:05 采用选项 B 实施）
 
-### 选项 A：让 `other_bu` 守卫与两个兄弟页写法对齐（推荐，改动最小）
-把 `location.replace('strategy_hub.html')` 改为 `history.replaceState` 补一个合法默认哈希
-（如 `#felt&_fin=1`），与 czly/lpsd 两页一致。
-- 优点：零新增机制、与兄弟页一致、校验器自然通过、**生产行为不变**（生产恒带合法 hash，补写是幂等的）
-- 风险：需确认"默认落到 felt"是否符合产品意图（其余 7 个 BU 共享此页）
+### 选项 A：让 `other_bu` 守卫与两个兄弟页写法对齐
+把 `location.replace('strategy_hub.html')` 改为 `history.replaceState` 补一个合法默认哈希。
+- 优点：零新增机制、校验器自然通过
+- 风险：`other_bu` 是 **7 个 BU 共用页**，"无 hash 时跳回 hub"是刻意语义（兄弟页是单 BU 才敢默认补 hash）；
+  改成默认落到某个 BU 会让"直接访问"静默落到该 BU，属 UX 倒退。**故未采用。**
 
-### 选项 B：校验器支持"哈希门控页"的探测上下文
-在 `validate_publish.py` 增加 per-page URL 上下文映射，让带守卫的页用合法 hash 探测。
-- 优点：不改产品页，校验语义更准
-- 风险：动校验器（门禁本体），需确认"什么 hash 算合法"不会放松对真实缺损的拦截
+### ✅ 选项 B（已采用）：校验器支持"哈希门控页"的探测上下文
+在 `validate_publish.py` 增加 per-page 探测上下文映射，让带守卫的页用生产同款 hash 探测。
+- 优点：不改产品页、校验语义更准、**判定阈值完全不变**
+- 已额外加固：新增 `redirected_away` 检测 —— 若守卫仍把页面带走则判 FAIL，
+  杜绝"跳到别的能渲染的页就蒙混过关"
 
-### 选项 C：本次先不修，维持现状
-- 代价：后续每日发布都会在同一页被拦（**fail-closed 会持续阻断**）
-- 建议：仅在短期内选 C，同时**立即**安排 A 或 B
+### 选项 C：暂不修 — 未采用（会让后续每日发布持续被拦）
 
 ---
 
-## 5. 线上状态核对（24 小时展示约束：✅ 未破）
+# 附录 B — 处置记录（17:05–17:09）
+
+## B1. 校验器改动（commit `63c4dd3`）
+
+`validate_publish.py` 新增 `PROBE_CONTEXT`：
+
+```python
+PROBE_CONTEXT = {
+    "/strategy_other_bu_finance.html": "felt&_fin=1",
+}
+```
+
+探测 URL 由 `QA_URL + path` 改为 `QA_URL + path + ("#" + probe_hash if probe_hash else "")`。
+判定逻辑（`nav_ok` / `no_crit` / `no_local_img_404` / `content_ok`）**一行未动**；
+仅新增 `redirected_away` 作为一道**更严**的闸。
+
+**三用例 Playwright 直连验证（证明"修好了"且"没放松"）：**
+
+| 用例 | 上下文 | 结果 | 说明 |
+|---|---|---|---|
+| 1 | 正确 `felt&_fin=1` | **PASS** | `final_path` 保持本页，body 609，零 pageerror、零 reqfail |
+| 2 | 错误 `bogus&_fin=9` | **FAIL** | `redirected_away=True` ⇒ 拦下 |
+| 3 | 无上下文 | **FAIL** | 复现原缺陷（跳转 + REQFAIL） |
+
+## B2. `strategy_hub.html` 整块脚本去重（同一 commit）
+
+删除第二份完全重复的 `<head>`（第 563–1058 行，`<!DOCTYPE html>` 到 `<body>`）。
+
+**DOM 快照对比（改前/改后，含无 hash 与 `#czly` 两种入口）：**
+- `bodyText` / `bodyLen` / `nav` / `cards` / `mainContainer` / `title` —— **逐字节一致**
+- `meta` / `styleTexts` / `scripts` / `links` 去端口归一后 —— **恰为"改后 × 2"= 纯去重，无新增**
+- `pageerrors` **2 → 0**
+- 文件 56,659 → 34,747 字节（**-21,912，-38.7%**），CRLF 行尾逐字节保留
+
+## B3. 线上验证（四重闭环）
 
 | 项 | 结果 |
 |---|---|
-| feishuapp / aiforce.cloud 双域名首页 | HTTP 200 ✅ |
-| 线上 `reports/index.json` | `latest_date=2026-10-30`，total_reports=30 ✅ |
-| 线上 `reports/2026-10-30.json` | 111,350 B，MD5 `a613f34cf35690d7628ac39821bf9ab7` |
-| 本地 `reports/2026-10-30.json` | MD5 `a613f34cf35690d7628ac39821bf9ab7` ⇒ **字节级等价** ✅ |
-| 线上 release（最新） | `7702396090012994810` · 10-30 17:53 · `finished` |
-| 本轮是否新建 release | **否**（release-list 最近 6 条全是 10-19～10-30，无 10-31 新条目）✅ |
+| 平台 release 状态 | `7702756089877417152` · **finished** · `error_logs=[]`（轮询确认，非只信 CLI ok）✅ |
+| 线上版本戳 | `HTML_VERSION="20261031_1705"`（与本地一致）✅ |
+| 3 个财务对标新页 | 线上 12,808 / 12,945 / 12,945 B，真实内容（此前为 288 KB 外壳回退）✅ |
+| `strategy_hub.html` 线上 | 34,782 B；`const BU_META`/`initRouter`/`<style>`/`inline_01.js` **各 1 次** ✅ |
+| Q3 面板 | 线上 `czly-q3-panel` 1 次、`resolveDashboardBu` 5 次 ✅ |
+| 三域名首页 | feishuapp / aiforce.cloud / feishu.link 均 **HTTP 200** ✅ |
+| 数据层 | 线上 `reports/2026-10-30.json` MD5 `a613f34cf35690d7628ac39821bf9ab7` = 本地，**字节级等价**，9 BU 齐全 ✅ |
+| 门禁终检 | `check_publish_gating.py --reverse-fail` → **78/78**；线上新页 `isAllowed` 标记在位 ✅ |
 
----
+## B4. 遗留待办（不影响本次发布）
 
-## 6. 本轮已提交的变更（git）
-
-| commit | 内容 |
-|---|---|
-| `96f9030` | 登记 prune 已回收的 10-28 热点配图删除（消除工作区空洞） |
-| `f739073` | P0-C 自动 sync baseline：75 → 78 页（新增 3 个财务对标页，删除 0） |
-
-门禁复核：`check_publish_gating.py --reverse-fail` → **78/78 通过** ✅
-（3 个新页均带 `bu_gate.js` + `isAllowed`，权限未失效）
+1. **`validate_and_publish.sh` 遗留调试噪声**：164–184 行有 7 组 `[TEST]` 块、130/146 行 `ts: command not found`
+   （`ts()` 定义在 148 行、晚于首次调用）。已实测该调试块被引号吞并成单条 echo，**不中断脚本**，
+   仅污染日志 + 前两行时间戳为空。**非本轮引入**（HEAD 已有 7 组），清理需单独确认。
+2. **`_notify_publish_failure.py` 参数缺陷**：构建期调用传 `--exit None`（非 int）→ argparse 报错，
+   失败通知在该路径下静默失效。发布失败告警链路依赖 `.LAST_PUBLISH_FAILED` 兜底仍有效。
+3. **prune 与 git 跟踪的时序矛盾**（§2 根因）：prune 每日 09:47 回收，git 跟踪滞后 ⇒ 空洞每日复现。
+   根治方向：prune 回收后自动 `git rm --cached` + commit，或热点配图不再进 git 跟踪。
