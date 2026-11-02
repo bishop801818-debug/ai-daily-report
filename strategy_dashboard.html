@@ -66,6 +66,7 @@ body{font-family:-apple-system,'Microsoft YaHei',sans-serif;background:#f4f6fa;c
 .detail-table td{padding:8px 12px;border-bottom:1px solid #f0f0f0}
 .detail-table .total-row td{background:#fafafa;font-weight:700;border-top:2px solid #e0e0e0}
 .detail-table tr:last-child td{border-bottom:none}
+.supp-header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.supp-header h3{font-size:16px;color:#1e3c72}.supp-period{font-size:12px;color:#087454;background:#eaf5ef;border-radius:20px;padding:6px 12px;font-weight:600}.supp-nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}.supp-nav button{border:1px solid #dce4e1;background:#fff;color:#52655d;border-radius:20px;padding:7px 14px;cursor:pointer;font:inherit;font-size:12px}.supp-nav button.active{background:#075440;border-color:#075440;color:#fff}.supp-nav button:focus-visible,.supp-select:focus-visible,.supp-details summary:focus-visible{outline:3px solid #8dbeaa;outline-offset:2px}.supp-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.supp-chart-card{background:#f8faf9;border:1px solid #e5ece8;border-radius:12px;padding:15px 16px;min-width:0}.supp-chart-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}.supp-chart-head span{color:#779187;font-size:11px}.supp-select{max-width:100%;min-width:170px;border:1px solid #d8e4dd;border-radius:7px;background:#fff;color:#173b2d;padding:7px 10px;font:inherit;font-size:12px}.supp-chart{height:260px;width:100%}.supp-chart-caption{min-height:34px;color:#728179;font-size:11px;line-height:1.6}.supp-key{display:flex;gap:15px;align-items:center;flex-wrap:wrap;font-size:11px;color:#74867d;margin:10px 0}.supp-key i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px}.supp-details{margin-top:12px;border-top:1px solid #e6ece8;padding-top:12px}.supp-details summary{color:#087454;font-size:12px;font-weight:600;cursor:pointer;padding:5px 0}.supp-details[open] summary{margin-bottom:10px}@media(max-width:850px){.supp-chart-grid{grid-template-columns:1fr}.supp-chart{height:250px}.supp-header{align-items:flex-start}.supp-nav{gap:5px}.supp-nav button{padding:7px 10px}}
 #quarter-select{appearance:none;-webkit-appearance:none;padding:5px 28px 5px 12px;border:1px solid rgba(255,255,255,0.4);border-radius:6px;background:rgba(255,255,255,0.1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 6 5-6' fill='none' stroke='%23fff' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 10px center/12px 8px;color:#fff;font-size:13px;font-family:inherit;cursor:pointer}
 #quarter-select option{background:#064e3b;color:#fff}
 @media(max-width:900px){
@@ -241,10 +242,19 @@ html.bych-shell{overflow:hidden}
 (function(){
   // hash 形如 #czly 或 #czly&_fin=1；_fin=1 表示「纯财务页」模式（供新版界面的财务模块 iframe 内嵌）
   var segs=(location.hash||'').replace(/^#/,'').split('&');
-  var key=segs[0]||'czly';
-  var map={lubricant:'lhy',kelan:'kls',dkhx:'dhx',sjld:'sjl'};
-  key=map[key]||key;
+  // Explicit department in the hash wins over a stale id carried in the query.
+  // Resolve the same way for the outer shell, inner finance view and hash changes.
+  window.resolveDashboardBu=function(){
+    var map={lubricant:'lhy',kelan:'kls',dkhx:'dhx',sjld:'sjl'};
+    var valid=['czly','lpsd','felt','sjl','kls','sdmd','lhy','dhx','bych'];
+    var hashKey=(location.hash||'').replace(/^#/,'').split('&')[0];
+    var queryKey=new URLSearchParams(location.search).get('id')||'';
+    hashKey=map[hashKey]||hashKey; queryKey=map[queryKey]||queryKey;
+    return valid.indexOf(hashKey)>=0 ? hashKey : (valid.indexOf(queryKey)>=0 ? queryKey : 'czly');
+  };
+  var key=window.resolveDashboardBu();
   var isFin=segs.indexOf('_fin=1')!==-1;
+  window.__dashboardRouteAtLoad = key + ':' + (isFin ? 'finance' : 'shell');
   window.__CZLY_SHELL__=(key==='czly'&&!isFin);
   if(window.__CZLY_SHELL__) document.documentElement.classList.add('czly-shell');
   window.__LPSD_SHELL__=(key==='lpsd'&&!isFin);
@@ -300,6 +310,17 @@ html.bych-shell{overflow:hidden}
         <div id="quarter-pop" style="display:none;position:absolute;top:calc(100% + 8px);left:0;margin-left:0;background:#064e3b;border:1px solid rgba(255,255,255,0.2);border-radius:8px;padding:4px 0;min-width:140px;box-shadow:0 4px 16px rgba(0,0,0,0.3);z-index:100;"></div>
       </div>
     </div>
+<section id="czly-q3-panel" class="dashboard-body" style="display:none">
+ <div class="detail-section">
+ <h3>常州锂源 · 2026年前三季度财务对标</h3>
+ <p id="q3-state" style="font-size:12px;color:#667b70;line-height:1.7">数据加载中…</p>
+ <p style="font-size:12px;color:#946516;line-height:1.7">历史评分为已录入结果，尚无可验证的完整计算规则；前三季度综合评分与排名暂不展示。竞品为上市公司合并报表，富临精工包含其他业务。</p>
+ <div style="display:flex;justify-content:flex-end;margin:12px 0"><select class="supp-select" id="q3-metric" aria-label="选择对比指标"></select></div>
+ <div id="q3-chart" style="height:330px;width:100%"></div>
+ <p style="font-size:12px;color:#667b70;line-height:1.7">竞品周转天数采用期初期末平均余额和270天估算，应收计算含应收票据但不含应收款项融资；锂源采用内部看板原值，口径可能不同。ROE为上市公司披露的加权平均归母ROE；扣非归母净利润与锂源内部扣非口径待统一。缺少同期可靠员工人数及产能数据时不推算。速动比率为简化估算。</p>
+ <details open class="supp-details"><summary>查看全部指标数据</summary><div style="overflow-x:auto"><table id="q3-table" class="detail-table" style="min-width:800px"></table></div></details>
+ <p style="font-size:12px;color:#667b70;line-height:1.8">竞品来源：<a target="_blank" rel="noopener" href="https://static.cninfo.com.cn/finalpage/2026-10-29/1225634382.PDF">湖南裕能</a> · <a target="_blank" rel="noopener" href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12684367&amp;stockid=688275">万润新能</a> · <a target="_blank" rel="noopener" href="https://static.cninfo.com.cn/finalpage/2026-10-27/1225622877.PDF">富临精工</a> · <a target="_blank" rel="noopener" href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12679659&amp;stockid=300769">德方纳米</a></p>
+ </div></section>
 <div class="dashboard-body" id="dashboard-page">
   <div class="dashboard-row">
     <div class="dashboard-left">
@@ -313,6 +334,7 @@ html.bych-shell{overflow:hidden}
     </div>
   </div>
   <div class="detail-section">
+    <p id="lpsd-score-caveat" style="display:none;color:#946516;font-size:12px;margin:0 0 12px">龙蟠时代总资产和资产负债率已按内部截图更正；原有综合得分及雷达图尚未依据更正数据重新核算，仅供历史参考。</p>
     <div class="detail-header">
       <div class="dim-selector">
         <button class="dim-chip active" data-dim="scale" onclick="switchDim('scale')">规模与市场地位</button>
@@ -324,6 +346,38 @@ html.bych-shell{overflow:hidden}
     </div>
     <div id="detail-table"></div>
   </div>
+  <section class="detail-section" id="czly-finance-supplement" style="display:none">
+    <div hidden>
+    <div class="supp-header"><div><h3>财务分析 · 补充视角</h3><p style="font-size:12px;color:#718278;margin-top:5px">围绕盈利、费用、周转与现金流，探索评分之外的财务指标</p></div><span class="supp-period" id="czly-chart-period"></span></div>
+    <p style="font-size:12px;line-height:1.7;color:#667b70;margin:4px 0 14px">锂源数据来自合并报表截图，尚待原始账表复核；竞品为上市公司合并报表，富临精工包含其他业务。上方原评分中的存货周转天数口径与竞品平均余额口径不同，排名仅沿用原模型，不宜直接作为同口径结论；其他周转指标的竞品值按平均余额和90/180天计算，应收不含应收款项融资，与锂源截图口径可能不同。员工人数区间是根据公告研发人员及四舍五入后的占比反推，不是披露的精确人数。新增指标暂不参与评分。</p>
+    <div id="czly-peer-sources" style="font-size:12px;line-height:1.8;margin-bottom:12px;color:#577264"></div>
+    </div>
+    <div class="supp-nav" id="czly-chart-nav" aria-label="补充指标分类"></div>
+    <div class="supp-key"><span><i style="background:#087454"></i>常州锂源</span><span><i style="background:#6a9fd8"></i>上市公司竞品</span><span><i style="background:#c18a3d"></i>区间估算</span><span>待核或未找到数据不绘制为确定值</span></div>
+    <div class="supp-chart-grid"><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 01</span><select class="supp-select" id="czly-metric-a" aria-label="选择第一个对比指标" onchange="changeCzlyMetric(0,this.value)"></select><select class="supp-select" id="czly-fee-company" aria-label="选择费用构成公司" onchange="renderCzlySupplement()" style="display:none"><option value="czly">常州锂源</option><option value="hnyn">湖南裕能</option><option value="wrxn">万润新能</option><option value="fljg">富临精工</option><option value="dfnm">德方纳米</option></select></div><div id="czly-chart-a" class="supp-chart" role="img" aria-label="第一个指标公司对比图"></div><div class="supp-chart-caption" id="czly-chart-caption-a"></div></article><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 02</span><select class="supp-select" id="czly-metric-b" aria-label="选择第二个对比指标" onchange="changeCzlyMetric(1,this.value)"></select></div><div id="czly-chart-b" class="supp-chart" role="img" aria-label="第二个指标公司对比图"></div><div class="supp-chart-caption" id="czly-chart-caption-b"></div></article></div>
+    <details class="supp-details"><summary>查看全部指标数据及口径</summary><div style="overflow-x:auto"><table class="detail-table" style="min-width:850px"><thead><tr><th>指标</th><th id="czly-supp-period">常州锂源</th><th>2025年同期</th><th>湖南裕能</th><th>万润新能</th><th>富临精工</th><th>德方纳米</th><th>口径 / 状态</th></tr></thead><tbody id="czly-supp-body"></tbody></table></div></details>
+  </section>
+  <section class="detail-section" id="lpsd-finance-supplement" style="display:none">
+    <p id="lpsd-state" style="font-size:12px;color:#667b70;line-height:1.6"></p>
+    <div class="supp-nav" id="lpsd-nav" aria-label="补充指标分类"></div>
+    <div class="supp-key"><span><i style="background:#087454"></i>龙蟠时代</span><span><i style="background:#6a9fd8"></i>上市公司竞品</span><span>无可核实数据不绘制</span></div>
+    <div class="supp-chart-grid"><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 01</span><select class="supp-select" id="lpsd-metric-a" aria-label="选择第一个补充指标"></select><select class="supp-select" id="lpsd-fee-company" aria-label="选择费用构成公司" style="display:none"><option>赣锋锂业</option><option>龙蟠时代</option><option>天齐锂业</option><option>永兴材料</option><option>盐湖股份</option></select></div><div id="lpsd-chart-a" class="supp-chart" role="img"></div><div id="lpsd-caption-a" class="supp-chart-caption"></div></article><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 02</span><select class="supp-select" id="lpsd-metric-b" aria-label="选择第二个补充指标"></select></div><div id="lpsd-chart-b" class="supp-chart" role="img"></div><div id="lpsd-caption-b" class="supp-chart-caption"></div></article></div>
+    <details class="supp-details"><summary>查看全部指标数据及来源</summary><p id="lpsd-sources" style="font-size:12px;line-height:2"></p><div style="overflow-x:auto"><table class="detail-table" style="min-width:850px"><thead><tr><th>指标</th><th>龙蟠时代</th><th>赣锋锂业</th><th>天齐锂业</th><th>永兴材料</th><th>盐湖股份</th><th>口径</th></tr></thead><tbody id="lpsd-body"></tbody></table></div></details>
+  </section>
+  <section class="detail-section" id="felt-finance-supplement" style="display:none">
+    <p id="felt-state" style="font-size:12px;color:#667b70;line-height:1.6"></p>
+    <div class="supp-nav" id="felt-nav" aria-label="补充指标分类"></div>
+    <div class="supp-key"><span><i style="background:#087454"></i>法恩莱特</span><span><i style="background:#6a9fd8"></i>上市公司竞品</span><span>无可核实数据不绘制</span></div>
+    <div class="supp-chart-grid"><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 01</span><select class="supp-select" id="felt-metric-a" aria-label="选择第一个补充指标"></select><select class="supp-select" id="felt-fee-company" aria-label="选择费用构成公司" style="display:none"><option>法恩莱特</option><option>天赐材料</option><option>新宙邦</option><option>瑞泰新材</option><option>石大胜华</option></select></div><div id="felt-chart-a" class="supp-chart" role="img"></div><div id="felt-caption-a" class="supp-chart-caption"></div></article><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 02</span><select class="supp-select" id="felt-metric-b" aria-label="选择第二个补充指标"></select></div><div id="felt-chart-b" class="supp-chart" role="img"></div><div id="felt-caption-b" class="supp-chart-caption"></div></article></div>
+    <details class="supp-details"><summary>查看全部指标数据及来源</summary><p id="felt-sources" style="font-size:12px;line-height:2"></p><div style="overflow-x:auto"><table class="detail-table" style="min-width:850px"><thead><tr><th>指标</th><th>法恩莱特</th><th>天赐材料</th><th>新宙邦</th><th>瑞泰新材</th><th>石大胜华</th><th>口径</th></tr></thead><tbody id="felt-body"></tbody></table></div></details>
+  </section>
+  <section class="detail-section" id="sdmd-finance-supplement" style="display:none">
+    <p id="sdmd-state" style="font-size:12px;color:#667b70;line-height:1.6"></p>
+    <div class="supp-nav" id="sdmd-nav" aria-label="补充指标分类"></div>
+    <div class="supp-key"><span><i style="background:#087454"></i>山东美多</span><span><i style="background:#6a9fd8"></i>上市公司合并口径（含标杆）</span><span>无可核实数据不绘制</span></div>
+    <div class="supp-chart-grid"><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 01</span><select class="supp-select" id="sdmd-metric-a" aria-label="选择第一个补充指标"></select><select class="supp-select" id="sdmd-fee-company" aria-label="选择费用构成公司" style="display:none"><option>格林美</option><option>山东美多</option><option>天奇股份</option><option>赣锋锂业</option><option>宁德时代（标杆）</option></select></div><div id="sdmd-chart-a" class="supp-chart" role="img"></div><div id="sdmd-caption-a" class="supp-chart-caption"></div></article><article class="supp-chart-card"><div class="supp-chart-head"><span>对比指标 02</span><select class="supp-select" id="sdmd-metric-b" aria-label="选择第二个补充指标"></select></div><div id="sdmd-chart-b" class="supp-chart" role="img"></div><div id="sdmd-caption-b" class="supp-chart-caption"></div></article></div>
+    <details class="supp-details"><summary>查看全部指标数据及来源</summary><p id="sdmd-sources" style="font-size:12px;line-height:2"></p><div style="overflow-x:auto"><table class="detail-table" style="min-width:850px"><thead><tr><th>指标</th><th>山东美多</th><th>格林美</th><th>天奇股份</th><th>赣锋锂业</th><th>宁德时代（标杆）</th><th>口径</th></tr></thead><tbody id="sdmd-body"></tbody></table></div></details>
+  </section>
   <div class="detail-section" id="compare-section">
     <h3>一对一对比分析</h3>
     <div style="display:flex;gap:16px;align-items:center;margin-bottom:16px;flex-wrap:wrap;">
@@ -457,7 +511,7 @@ var LPSD_STRATEGY_DATA = {
     metrics: {
         scale: { name:'规模与市场地位', sub:[
             { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ lpsd:[4.36,13.14], ganfeng:[91.96,230.97], tianqi:[51.28,122.42], yongxing:[24.29,50.83], yanhu:[64.32,130.52], avg:[47.24,109.58] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ lpsd:[9.28,10.34], ganfeng:[1188.74,1222.60], tianqi:[794.35,831.05], yongxing:[151.08,157.21], yanhu:[584.03,615.66], avg:[545.50,567.37] } }
+            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ lpsd:[26.64,28.58], ganfeng:[1188.74,1222.60], tianqi:[794.35,831.05], yongxing:[151.08,157.21], yanhu:[584.03,615.66], avg:[548.97,571.02] } }
         ]},
         profit: { name:'盈利质量', sub:[
             { label:'毛利率', unit:'%', direction:1, w:50, values:{ lpsd:[14.97,17.34], ganfeng:[29.72,31.51], tianqi:[62.66,64.39], yongxing:[30.87,28.09], yanhu:[68.73,71.39], avg:[41.39,42.54] } },
@@ -468,7 +522,7 @@ var LPSD_STRATEGY_DATA = {
             { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ lpsd:[50.53,25.49], ganfeng:[202.40,172.38], tianqi:[133.92,115.50], yongxing:[50.99,51.65], yanhu:[56.37,69.54], avg:[98.84,82.66] } }
         ]},
         finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ lpsd:[186.88,176.47], ganfeng:[55.26,55.12], tianqi:[28.39,28.46], yongxing:[11.46,13.16], yanhu:[15.85,14.07], avg:[59.57,57.46] } },
+            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ lpsd:[65.14,63.83], ganfeng:[55.26,55.12], tianqi:[28.39,28.46], yongxing:[11.46,13.16], yanhu:[15.85,14.07], avg:[35.22,34.93] } },
             { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ lpsd:[-22.81,0.37], ganfeng:[8.55,5.75], tianqi:[5.05,18.07], yongxing:[12.20,21.34], yanhu:[47.96,48.13], avg:[10.19,18.73] } }
         ]},
         growth: { name:'成长潜力', sub:[
@@ -1053,13 +1107,223 @@ var SDMD_STRATEGY_DATA = {
 var currentDim = 'scale';
 var selectedQuarterIdx = null;  // null=最新季度
 
-function initRouter() {
-    var params = new URLSearchParams(location.search);
-    // 妙搭 Serving 丢弃 ?query，但保留 #hash；两者都读，兼容 localhost 与妙搭
-    var buId = params.get('id') || location.hash.replace('#','').split('&')[0] || 'czly';
-    renderDashboard(buId);
+// 竞品数据按公告原值（元）存储；空缺保持 null，不能当作零。
+var CZLY_PEERS = {
+ hnyn:[
+ {rev:14965443920.53,cost:12547451168,net:1359463120.28,owner:1356057561.29,adj:1338804499.03,eq:19103244245.26,fees:[10996077.46,158896101.34,180492673.74,61732201.10],cash:[-1044879879.56,-425243166.10,6151201353.05],inv:[3628716949.57,5112106151.26],ar:[6637535626.72,9580882066.26],notes:[2665661266.03,2513917206.61],ap:[7155940878.27,7785329417.30],pay:[4422008210.58,6370824598.62],ca:30298305721.60,cl:23506019982.18,roe:9.98},
+ {rev:34877330172.01,cost:29694415297.35,net:2929125341.46,owner:2909817706.47,adj:2958005493.44,eq:20469380471.21,fees:[30616224.70,330449417.73,403223643.98,121012947.96],cash:[-1762999343.84,-1240281596.12,4265883660.56],inv:[3628716949.57,7152989634.04],ar:[6637535626.72,10356880511.18],notes:[2665661266.03,2497542521.97],ap:[7155940878.27,10198045970.35],pay:[4422008210.58,6664778266.55],ca:31510617552.71,cl:25246240787.55,roe:17.39}],
+ wrxn:[
+ {rev:5380056775.35,cost:4608079673.12,net:421545038.69,owner:400978712.22,adj:423028198.97,eq:5488133149.14,fees:[8134554.70,77656114.85,45807434.74,54698385.19],cash:[-1100189111.55,-1352413944.74,2777005674.54],inv:[1155290298.11,1931100062.30],ar:[2533985770.72,3707348947.59],notes:[412049920.81,419307571.61],ap:[1738737898.97,1865551382.67],pay:[2397806428.46,3121221993.91],ca:13810272705.78,cl:15504599331.15,roe:7.55},
+ {rev:12426446346.01,cost:10989624248.44,net:633225169.24,owner:602148422.76,adj:682316189.43,eq:5619676194.96,fees:[18270904.78,174386970.06,114223903.43,110856564.46],cash:[-2830101353.97,-912711576.62,4500441106.04],inv:[1155290298.11,2487050563.26],ar:[2533985770.72,4769550053.10],notes:[412049920.81,876585780.92],ap:[1738737898.97,2411617255.80],pay:[2397806428.46,3636630637.90],ca:16551153880.32,cl:18413734164.25,roe:11.21}],
+ fljg:[
+ {rev:5054057692.87,cost:4581754247.62,net:233462243.25,owner:202794242.02,adj:193180755.48,eq:5300700513.39,fees:[43126519.11,72211542.06,72365655.17,20344793.78],cash:[381557625.08,-321109074.48,141619327.15],inv:[1073547432.19,1487612880.62],ar:[2373452083.08,2530626495.78],notes:[160865584.59,269015236.66],ap:[2433216686.25,2804494702.37],pay:[1557037734.09,749178181.39],ca:7221036180.48,cl:6765514208.66,roe:4.22},
+ {rev:11048243248.85,cost:10037965040.47,net:320720896.34,owner:281896856.97,adj:270065864.90,eq:5218066748.73,fees:[88940161.49,153511060.48,146281924.19,43585882.68],cash:[1271555641.94,-1314880551.74,702629750.99],inv:[1073547432.19,2070278667.43],ar:[2373452083.08,2946956702.35],notes:[160865584.59,1231131042.05],ap:[2433216686.25,4002898371.72],pay:[1557037734.09,1355388768.95],ca:10454072600.22,cl:9436780921.61,roe:5.84}],
+ dfnm:[
+ {rev:4336489226.78,cost:3747340239.01,net:300402854.88,owner:264946003.31,adj:255045539.14,eq:6329153726.15,fees:[7356009.39,54069866.93,34744884.68,58598241.31],cash:[-804924077.20,145145148.46,853289694.80],inv:[1246383669.16,1999029280.13],ar:[2299744098.95,3206682255.88],notes:null,ap:[2015191778.31,2461717982.55],pay:[1676785353.19,1925166630.12],ca:8467597187.83,cl:8637752064.26,roe:5.19},
+ {rev:10399817836.18,cost:9221029522.01,net:517463653.99,owner:455448105.69,adj:456402435.82,eq:6556596173.10,fees:[15215809.91,114659050.65,74802594.40,126890868.83],cash:[-1235507215.93,158134164.96,2005959713.43],inv:[1246383669.16,2705655609.99],ar:[2299744098.95,4314709214.27],notes:null,ap:[2015191778.31,3437443616.72],pay:[1676785353.19,2537123417.28],ca:12159160593.48,cl:11534374381.56,roe:8.75}]
+};
+var CZLY_CHART_GROUPS = {
+  '盈利与回报':['净利润','归母净利润','扣非净利润','净资产','ROE'],
+  '费用结构':['费用构成','期间费用率','销售费用率','管理费用率','财务费用率'],
+  '运营周转':['现金转换周期','应收账款及票据周转天数','应付账款及票据周转天数'],
+  '现金流':['经营活动现金流净额','投资活动现金流净额','筹资活动现金流净额'],
+  '人力效能':['员工人数','人均创收','人均创利'],
+  '偿债与产能':['流动比率','速动比率（估算）','产能利用率']
+};
+var czlyChartGroup = '盈利与回报';
+var czlyChartMetrics = ['净利润','归母净利润'];
+function setCzlyChartGroup(group) {
+    if (!CZLY_CHART_GROUPS[group]) return;
+    czlyChartGroup = group;
+    czlyChartMetrics = [CZLY_CHART_GROUPS[group][0], CZLY_CHART_GROUPS[group][1]];
+    renderCzlySupplement();
+    if (window.renderLpsdSupplement) window.renderLpsdSupplement();
+    if (window.renderSdmdSupplement) window.renderSdmdSupplement();
+    if (window.renderFeltSupplement) window.renderFeltSupplement();
 }
-window.addEventListener('hashchange', function(){ initRouter(); });
+function changeCzlyMetric(index, metric) {
+    if (CZLY_CHART_GROUPS[czlyChartGroup].indexOf(metric) < 0) return;
+    czlyChartMetrics[index] = metric;
+    renderCzlySupplement();
+    if (window.renderLpsdSupplement) window.renderLpsdSupplement();
+    if (window.renderSdmdSupplement) window.renderSdmdSupplement();
+    if (window.renderFeltSupplement) window.renderFeltSupplement();
+}
+function renderCzlySupplement() {
+    var section = document.getElementById('czly-finance-supplement');
+    if (!section) return;
+    if (window._curBuId !== 'czly') { section.style.display = 'none'; return; }
+    section.style.display = '';
+    var h1 = selectedQuarterIdx === 1;
+    document.getElementById('czly-supp-period').textContent = h1 ? '常州锂源 2026 H1' : '常州锂源 2026 Q1';
+    var rev = [5719894912.35,2604123899.27], cost = [4927296235.31,2497411149.29];
+    var sale = [13820919.83,10500222.21], admin = [92658239.45,72219801.80], rd = [205035341.88,103362796.21], fin = [119785915.11,109363348.32];
+    function billion(v) { return (v / 100000000).toFixed(2) + ' 亿元'; }
+    function pct(v, d) { return (v / d * 100).toFixed(2) + '%'; }
+    function rate(a) { return [pct(a[0],rev[0]), pct(a[1],rev[1])]; }
+    var sources = h1 ? [
+      ['湖南裕能','https://static.cninfo.com.cn/finalpage/2026-08-20/1225483090.PDF'],['万润新能','https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12566068&stockid=688275'],['富临精工','https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12546954&stockid=300432'],['德方纳米','https://static.cninfo.com.cn/finalpage/2026-08-28/1225517203.PDF']
+    ] : [
+      ['湖南裕能','https://static.cninfo.com.cn/finalpage/2026-04-28/1225204622.PDF'],['万润新能','https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12275104&stockid=688275'],['富临精工','https://disc.static.szse.cn/disc/disk03/finalpage/2026-04-29/9f87ba3b-a300-4b9d-bafd-6295708e4311.PDF'],['德方纳米','https://static.cninfo.com.cn/finalpage/2026-04-29/1225249583.PDF']
+    ];
+    document.getElementById('czly-peer-sources').innerHTML = '竞品原始报告（'+(h1?'2026 H1':'2026 Q1')+'）： '+sources.map(function(s){return '<a href="'+s[1]+'" target="_blank" rel="noopener noreferrer" style="color:#087454;margin-right:12px">'+s[0]+'</a>';}).join('')+(h1?' 人数估算依据：<a href="https://money.finance.sina.com.cn/corp/view/vCB_AllBulletinDetail.php?id=12566068&stockid=688275" target="_blank" rel="noopener noreferrer" style="color:#087454">万润半年报</a>、<a href="https://static.cninfo.com.cn/finalpage/2026-09-23/1225579459.PDF" target="_blank" rel="noopener noreferrer" style="color:#087454">德方问询回复</a>':'');
+    var lines = [
+        ['净利润',billion(348267418.83),billion(-177377408.85),'合并净利润'],
+        ['归母净利润',billion(325835606.02),billion(-173593063.41),'归属于母公司股东'],
+        ['扣非净利润',billion(387618824.14),billion(-231543149.76),'截图口径待复核'],
+        ['净资产',billion(1866816183.04),billion(1112477038.99),'所有者权益合计，含少数股东权益'],
+        ['销售费用率',rate(sale)[0],rate(sale)[1],'销售费用 / 营收'],
+        ['管理费用率',rate(admin)[0],rate(admin)[1],'管理费用 / 营收'],
+        ['研发费用率',rate(rd)[0],rate(rd)[1],'研发费用 / 营收'],
+        ['财务费用率',rate(fin)[0],rate(fin)[1],'财务费用 / 营收'],
+        ['期间费用率',pct(sale[0]+admin[0]+rd[0]+fin[0],rev[0]),pct(sale[1]+admin[1]+rd[1]+fin[1],rev[1]),'销售、管理、研发及财务费用之和 / 营收'],
+        ['存货周转天数','114.20 天','69.89 天','截图原值，口径待核'],
+        ['应收账款及票据周转天数','84.84 天','81.71 天','截图原值，口径待核'],
+        ['应付账款及票据周转天数','162.12 天','95.64 天','截图原值，口径待核'],
+        ['现金转换周期','36.92 天','55.96 天','按截图周转天数试算，口径待核'],
+        ['经营活动现金流净额',billion(-2562454542.24),billion(-193321504.82),'年初累计'],
+        ['投资活动现金流净额',billion(-480127178.24),billion(-1688932962.55),'年初累计'],
+        ['筹资活动现金流净额',billion(2799833636.19),billion(2113267831.41),'年初累计'],
+        ['员工人数','17,036 人','9,895 人','截图人数统计口径待确认'],
+        ['人均创收','335,753.40 元/人','263,175.74 元/人','截图原值，人数口径待确认'],
+        ['人均创利','20,443.03 元/人','-17,925.96 元/人','截图原值，人数口径待确认'],
+        ['ROE','待补','待补','缺少期初权益，需统一归母/合并口径'],
+        ['流动比率 / 速动比率','待补','待补','缺少完整流动资产及流动负债明细'],
+        ['产能利用率','待补','待补','缺少同口径有效产能']
+    ];
+    function peerValue(p, label, id) {
+        var days = h1 ? 180 : 90;
+        var prepaid = {hnyn:[1161159403.28,768050509.44],wrxn:[284655513.25,400187729.26],fljg:[248101273.85,150374409.30],dfnm:[160366241.77,207804307.97]}[id][h1?1:0];
+        var headcount = h1 ? {wrxn:[3949,3951],dfnm:[4055,4060]}[id] : null;
+        function perPerson(value) { return (value/headcount[1]).toFixed(2)+'–'+(value/headcount[0]).toFixed(2)+' 元/人（估）'; }
+        var inventory = (p.inv[0]+p.inv[1])/2 / p.cost * days;
+        var payables = (p.ap[0]+p.ap[1]+p.pay[0]+p.pay[1])/2 / p.cost * days;
+        var receivables = p.notes ? (p.ar[0]+p.ar[1]+p.notes[0]+p.notes[1])/2 / p.rev * days : null;
+        var map = {
+          '净利润':billion(p.net),'归母净利润':billion(p.owner),'扣非净利润':billion(p.adj),'净资产':billion(p.eq),
+          '销售费用率':pct(p.fees[0],p.rev),'管理费用率':pct(p.fees[1],p.rev),'研发费用率':pct(p.fees[2],p.rev),'财务费用率':pct(p.fees[3],p.rev),
+          '期间费用率':pct(p.fees[0]+p.fees[1]+p.fees[2]+p.fees[3],p.rev),
+          '存货周转天数':inventory.toFixed(2)+' 天','应收账款及票据周转天数':receivables===null?'待核':receivables.toFixed(2)+' 天',
+          '应付账款及票据周转天数':payables.toFixed(2)+' 天','现金转换周期':receivables===null?'待核':(inventory+receivables-payables).toFixed(2)+' 天',
+          '经营活动现金流净额':billion(p.cash[0]),'投资活动现金流净额':billion(p.cash[1]),'筹资活动现金流净额':billion(p.cash[2]),
+          '员工人数':headcount ? headcount[0]+'–'+headcount[1]+' 人（反推）' : '未找到当期人数',
+          '人均创收':headcount ? perPerson(p.rev) : '缺当期人数', '人均创利':headcount ? perPerson(p.net) : '缺当期人数',
+          'ROE':p.roe.toFixed(2)+'%','流动比率 / 速动比率':(p.ca/p.cl).toFixed(2)+' / '+((p.ca-p.inv[1]-prepaid)/p.cl).toFixed(2)+'（估）',
+          '产能利用率':h1 && ({hnyn:'95.92%',fljg:'101.06%',dfnm:'106.12%'})[id] ? ({hnyn:'95.92%',fljg:'101.06%',dfnm:'106.12%'})[id] : '未找到明确数值'
+        };
+        return Object.prototype.hasOwnProperty.call(map,label) ? map[label] : '待核';
+    }
+    document.getElementById('czly-supp-body').innerHTML = lines.filter(function(row){ return row[0]!=='存货周转天数' && row[0]!=='研发费用率'; }).map(function(row) {
+        var note = row[0]==='ROE'?'竞品为公告加权平均归母ROE；锂源口径待定':row[0]==='流动比率 / 速动比率'?'速动为（流动资产−存货−预付款）/流动负债的简化估算，其他流动资产未细分':row[0]==='产能利用率'?(h1?'半年报披露值；万润仅披露利用率提高，未给明确数值':'未找到四家公司可比的2026年一季度具体比例'):row[0]==='员工人数'?(h1?'锂源统计口径待确认；万润和德方为期末人数反推区间':'未找到可比的2026年一季度员工总数'):row[0]==='人均创收'||row[0]==='人均创利'?(h1?'按期末人数反推区间估算，不代表期间平均人数口径':'缺少同期可比人数'):row[3];
+        return '<tr><td>'+row[0]+'</td><td>'+(h1?row[1]:'待补')+'</td><td>'+(h1?row[2]:'待补')+'</td>'+['hnyn','wrxn','fljg','dfnm'].map(function(id){return '<td>'+peerValue(CZLY_PEERS[id][h1?1:0],row[0],id)+'</td>';}).join('')+'<td style="font-size:12px;color:#73847b">'+note+'</td></tr>';
+    }).join('');
+    document.getElementById('czly-chart-period').textContent = h1 ? '2026 H1 · 1—6月 / 6月末' : '2026 Q1 · 1—3月 / 3月末';
+    document.getElementById('czly-chart-nav').innerHTML = Object.keys(CZLY_CHART_GROUPS).map(function(group) {
+        return '<button type="button" class="'+(group===czlyChartGroup?'active':'')+'" aria-pressed="'+(group===czlyChartGroup?'true':'false')+'" onclick="setCzlyChartGroup(\''+group+'\')">'+group+'</button>';
+    }).join('');
+    var metrics = CZLY_CHART_GROUPS[czlyChartGroup];
+    document.getElementById('czly-fee-company').style.display = czlyChartMetrics[0]==='费用构成' ? '' : 'none';
+    ['a','b'].forEach(function(slot,index){
+        var select = document.getElementById('czly-metric-'+slot);
+        select.innerHTML = metrics.filter(function(metric){return index===0 || metric!=='费用构成';}).map(function(metric){return '<option value="'+metric+'">'+metric+'</option>';}).join('');
+        select.value = czlyChartMetrics[index];
+    });
+    function drawSupplementChart(slot, metric) {
+        if (metric === '费用构成') {
+            var pieEl = document.getElementById('czly-chart-'+slot);
+            var company = document.getElementById('czly-fee-company').value;
+            var companyNames = {czly:'常州锂源',hnyn:'湖南裕能',wrxn:'万润新能',fljg:'富临精工',dfnm:'德方纳米'};
+            var feeValues = company==='czly' ? (h1 ? [sale[0],admin[0],rd[0],fin[0]] : null) : CZLY_PEERS[company][h1?1:0].fees;
+            var pieCaption = document.getElementById('czly-chart-caption-'+slot);
+            pieEl.setAttribute('aria-label',companyNames[company]+'期间费用构成环形图');
+            if (typeof echarts==='undefined') { pieEl.textContent='图表暂不可用，请查看数据明细。'; return; }
+            var pie = echarts.getInstanceByDom(pieEl) || echarts.init(pieEl);
+            if (!feeValues || feeValues.some(function(v){return !Number.isFinite(v) || v<0;}) || feeValues.reduce(function(a,b){return a+b;},0)<=0) {
+                pie.clear(); pie.setOption({title:{text:'暂无可展示的费用构成',subtext:'缺少完整数据或存在负值，请查看明细',left:'center',top:'middle',textStyle:{fontSize:14,color:'#61776c'},subtextStyle:{fontSize:11}}});
+                pieCaption.textContent=companyNames[company]+'本期缺少适合绘制构成图的完整数据。';
+            } else {
+                pieCaption.textContent='按'+companyNames[company]+'销售、管理、研发及财务费用金额构成；比例之和为100%，并非占营业收入的比例。';
+                pie.setOption({color:['#087454','#5ba88b','#6499cb','#e3b45e'],tooltip:{trigger:'item',formatter:function(x){return x.name+'<br>'+ (x.value/100000000).toFixed(2)+' 亿元 · '+x.percent+'%';}},legend:{bottom:0,textStyle:{fontSize:11,color:'#52665b'}},title:{text:companyNames[company],subtext:'期间费用构成',left:'center',top:'39%',textStyle:{fontSize:14,color:'#174c3a'},subtextStyle:{fontSize:11,color:'#7d9085'}},series:[{type:'pie',radius:['45%','70%'],center:['50%','45%'],avoidLabelOverlap:true,label:{show:true,formatter:'{b} {d}%',fontSize:10},data:['销售费用','管理费用','研发费用','财务费用'].map(function(name,i){return {name:name,value:feeValues[i]};})}]},true);
+            }
+            if (typeof ResizeObserver!=='undefined' && !pieEl.__czlyObserver) {pieEl.__czlyObserver=new ResizeObserver(function(){var c=echarts.getInstanceByDom(pieEl);if(c && pieEl.clientWidth>0)c.resize();});pieEl.__czlyObserver.observe(pieEl);}
+            if (pieEl.clientWidth>0) pie.resize();
+            return;
+        }
+        var ratio = metric==='流动比率' || metric==='速动比率（估算）';
+        var baseLabel = ratio ? '流动比率 / 速动比率' : metric;
+        var row = lines.filter(function(x){return x[0]===baseLabel;})[0];
+        if (!row) return;
+        var ids = ['czly','hnyn','wrxn','fljg','dfnm'];
+        var names = ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米'];
+        function numeric(value) {
+            if (typeof value !== 'string' || /待|未找到|未披露|缺|反推|–/.test(value)) return null;
+            var part = ratio ? value.split('/')[metric==='流动比率'?0:1] : value;
+            if (!part) return null;
+            var match = part.replace(/,/g,'').trim().match(/^-?\d+(?:\.\d+)?/);
+            return match ? Number(match[0]) : null;
+        }
+        if (/人均|员工/.test(metric)) {
+            var elHuman=document.getElementById('czly-chart-'+slot);
+            var humanCaption=document.getElementById('czly-chart-caption-'+slot);
+            var humanUnit=metric==='员工人数'?'人':'元/人';
+            var humanData=ids.map(function(id,i){
+                var text=id==='czly'?(h1?row[1]:'原截图待补'):peerValue(CZLY_PEERS[id][h1?1:0],baseLabel,id);
+                var normalized=String(text).replace(/,/g,'');
+                var range=normalized.match(/(-?\d+(?:\.\d+)?)\s*–\s*(-?\d+(?:\.\d+)?)/);
+                if (range) return {kind:'range',min:Number(range[1]),max:Number(range[2]),text:text};
+                var single=numeric(text);
+                return single===null?{kind:'missing',text:id==='czly'?'截图待补':'未找到同期人数'}:{kind:'point',value:single,text:text};
+            });
+            humanCaption.textContent='橙色为根据公开资料反推的区间；锂源人数口径待确认，区间人效按期末人数估算，不等于期间平均人数口径。';
+            elHuman.setAttribute('aria-label',metric+'对比：'+names.map(function(n,i){return n+' '+humanData[i].text;}).join('；')+'。'+humanCaption.textContent);
+            if(typeof echarts==='undefined'){elHuman.textContent='图表暂不可用，请展开数据明细。';return;}
+            var humanChart=echarts.getInstanceByDom(elHuman)||echarts.init(elHuman);
+            var pointData=humanData.map(function(v,i){return v.kind==='point'?{name:names[i],value:[v.value,i],display:v.text}:null;}).filter(Boolean);
+            var intervalData=humanData.map(function(v,i){return v.kind==='range'?{name:names[i],value:[v.min,v.max,i],display:v.text}:null;}).filter(Boolean);
+            var missingData=humanData.map(function(v,i){return v.kind==='missing'?{name:names[i],value:[0,i],display:v.text}:null;}).filter(Boolean);
+            humanChart.setOption({animationDuration:350,tooltip:{trigger:'item',formatter:function(p){return p.name+'<br>'+metric+'：'+p.data.display;}},grid:{left:82,right:185,top:20,bottom:28},xAxis:{type:'value',axisLabel:{color:'#80928a',fontSize:10,formatter:function(v){return Math.abs(v)>=100000?(v/10000)+'万':v;}},splitLine:{lineStyle:{color:'#e5ede9',type:'dashed'}}},yAxis:{type:'category',inverse:true,data:names,axisTick:{show:false},axisLine:{show:false},axisLabel:{color:'#455b51',fontSize:11}},series:[
+              {type:'scatter',symbolSize:11,itemStyle:{color:'#087454'},data:pointData,label:{show:true,position:'right',fontSize:10,color:'#2d4d3e',formatter:function(p){return p.data.display;}}},
+              {type:'custom',encode:{x:[0,1],y:2},data:intervalData,renderItem:function(params,api){var a=api.coord([api.value(0),api.value(2)]),b=api.coord([api.value(1),api.value(2)]),text=params.dataIndex>=0?intervalData[params.dataIndex].display:'';return {type:'group',children:[{type:'line',shape:{x1:a[0],y1:a[1],x2:b[0],y2:b[1]},style:{stroke:'#c18a3d',lineWidth:4}},{type:'circle',shape:{cx:a[0],cy:a[1],r:4},style:{fill:'#c18a3d'}},{type:'circle',shape:{cx:b[0],cy:b[1],r:4},style:{fill:'#c18a3d'}},{type:'text',style:{x:b[0]+9,y:b[1],text:text.replace('（反推）','（估算）').replace('（估）','（估算）'),fill:'#8b642b',font:'10px sans-serif',textVerticalAlign:'middle'}}]};}},
+              {type:'custom',silent:true,encode:{x:0,y:1},data:missingData,renderItem:function(params,api){var pt=api.coord([api.value(0),api.value(1)]);return {type:'text',style:{x:pt[0]+8,y:pt[1],text:missingData[params.dataIndex].display,fill:'#87998e',font:'10px sans-serif',textVerticalAlign:'middle'}};}}
+            ]},true);
+            if(typeof ResizeObserver!=='undefined'&&!elHuman.__czlyObserver){elHuman.__czlyObserver=new ResizeObserver(function(){var c=echarts.getInstanceByDom(elHuman);if(c&&elHuman.clientWidth>0)c.resize();});elHuman.__czlyObserver.observe(elHuman);}
+            if(elHuman.clientWidth>0)humanChart.resize();
+            return;
+        }
+        var values = ids.map(function(id){return id==='czly'?(h1?numeric(row[1]):null):numeric(peerValue(CZLY_PEERS[id][h1?1:0],baseLabel,id));});
+        var missing = names.filter(function(name,i){return values[i]===null;});
+        var unit = /费用率|ROE|产能利用率/.test(metric)?'%':/周转|周期/.test(metric)?'天':/现金流|净利润|净资产/.test(metric)?'亿元':/人均/.test(metric)?'元/人':metric==='员工人数'?'人':'';
+        var caveat = ratio && metric==='速动比率（估算）'?'速动比率为简化估算，包含的流动资产可能存在不能快速变现项目。':/周转|周期/.test(metric)?'锂源截图与竞品试算口径可能不同，图形仅供观察，不宜直接排名。':/人均|员工/.test(metric)?'人数及人效的估算区间保留在明细中，不绘制为确定值。':metric==='ROE'?'竞品为公告加权平均归母ROE；锂源口径待定。':row[3];
+        var caption = document.getElementById('czly-chart-caption-'+slot);
+        caption.textContent = caveat + (missing.length ? ' 未绘制：'+missing.join('、')+'（无可比确定值）。' : '');
+        var el = document.getElementById('czly-chart-'+slot);
+        el.setAttribute('aria-label',metric+'公司对比图，单位'+(unit||'倍')+'。'+caption.textContent);
+        if (typeof echarts==='undefined') { el.textContent = '图表暂不可用，请展开下方数据明细。'; return; }
+        var chart = echarts.getInstanceByDom(el) || echarts.init(el);
+        chart.setOption({animationDuration:350,tooltip:{trigger:'item',formatter:function(p){var v=Array.isArray(p.value)?p.value[0]:p.value;return p.name+'<br>'+metric+'：'+v+' '+unit;}},grid:{left:82,right:80,top:20,bottom:28},xAxis:{type:'value',axisLabel:{color:'#80928a',fontSize:10},splitLine:{lineStyle:{color:'#e5ede9',type:'dashed'}}},yAxis:{type:'category',inverse:true,data:names,axisTick:{show:false},axisLine:{show:false},axisLabel:{color:'#455b51',fontSize:11}},series:[{type:'bar',silent:true,barWidth:2,data:values.map(function(v,i){return {value:v,itemStyle:{color:i===0?'#087454':'#91b9d7'}};})},{type:'scatter',symbolSize:11,data:values.map(function(v,i){return v===null?null:{name:names[i],value:[v,i],itemStyle:{color:i===0?'#087454':'#6a9fd8'}};}),label:{show:true,position:'right',color:'#2d4d3e',fontSize:11,formatter:function(p){return p.value[0].toFixed(2)+(unit?' '+unit:'');}}}]},true);
+        if (typeof ResizeObserver!=='undefined' && !el.__czlyObserver) {
+            el.__czlyObserver = new ResizeObserver(function(){var active=echarts.getInstanceByDom(el);if(active && el.clientWidth>0) active.resize();});
+            el.__czlyObserver.observe(el);
+        }
+        if (el.clientWidth>0) chart.resize();
+    }
+    drawSupplementChart('a',czlyChartMetrics[0]);
+    drawSupplementChart('b',czlyChartMetrics[1]);
+}
+
+function initRouter() {
+    // Reuse the shell's department resolver to prevent cross-department data.
+    renderDashboard(window.resolveDashboardBu());
+}
+window.addEventListener('hashchange', function(){
+    // The outer iframe and its CSS class are initialized once at page load.
+    // A same-document hash change must reload when switching BU or finance mode.
+    var parts=(location.hash||'').replace(/^#/,'').split('&');
+    var bu=window.resolveDashboardBu();
+    var route=bu+':'+(parts.indexOf('_fin=1')!==-1?'finance':'shell');
+    if (route !== window.__dashboardRouteAtLoad) { location.reload(); return; }
+    initRouter();
+});
 
 function renderDashboard(buId) {
     var BU_DATA_MAP = {
@@ -1089,12 +1353,18 @@ function renderDashboard(buId) {
     // bu-title removed from layout, no DOM element needed
     // update-time removed from layout
     window._curBuId = buId;
+    document.getElementById("lpsd-score-caveat").style.display = buId === "lpsd" ? "" : "none";
     renderCompareSelects(data, buId);
     renderQuarterSelect(data);
     renderRadar(data);
     renderSignalBoard(data);
     renderDetailTable(data, currentDim);
     renderCompare(data);
+    renderCzlySupplement();
+    if (window.renderLpsdSupplement) window.renderLpsdSupplement();
+    if (window.renderSdmdSupplement) window.renderSdmdSupplement();
+    if (window.renderFeltSupplement) window.renderFeltSupplement();
+    if (buId === 'czly' && window.czlyOpenQ3) window.czlyOpenQ3();
 }
 
 // ════════════════════════════════════════════════════════
@@ -1137,6 +1407,9 @@ function renderCompareSelects(data, currentId) {
 }
 
 function renderGenericRadar(data) {
+    var radarHost=document.getElementById('radar-chart');
+    if(window._curBuId==='lpsd' && selectedQuarterIdx===2 && window.renderLpsdQ3Radar){window.renderLpsdQ3Radar(data);return;}
+    if(radarHost && radarHost.dataset.lpsdRadar){radarHost.innerHTML='';delete radarHost.dataset.lpsdRadar;}
     var chart = safeInitChart('radar-chart');
     if (!chart) return;
     var dimKeys = ['scale','profit','cost_eff','finance','growth'];
@@ -1152,8 +1425,9 @@ function renderGenericRadar(data) {
             entities.forEach(function(e) {
                 var val = data.scores[e.id][dimKeys[dimIdx]][qIdx];
                 var avg = data.scores.avg[dimKeys[dimIdx]][qIdx];
-                var diff = e.id === 'avg' ? '' : ' <span style="color:' + (val >= avg ? '#1e3c72' : '#a8c8e8') + '">(' + (val >= avg ? '+' : '') + (val-avg).toFixed(1) + ')</span>';
-                html += '<span style="display:inline-block;width:76px">' + e.name + '</span>' + val.toFixed(1) + '/10' + diff + '<br/>';
+                var valid=typeof val==='number' && Number.isFinite(val) && typeof avg==='number' && Number.isFinite(avg);
+                var diff = e.id === 'avg' || !valid ? '' : ' <span style="color:' + (val >= avg ? '#1e3c72' : '#a8c8e8') + '">(' + (val >= avg ? '+' : '') + (val-avg).toFixed(1) + ')</span>';
+                html += '<span style="display:inline-block;width:76px">' + e.name + '</span>' + (valid?val.toFixed(1)+'/10':'待核') + diff + '<br/>';
             });
             return html;
         }},
@@ -1440,9 +1714,11 @@ function renderSignalBoard(data) {
             target: _dk==='growth'?7.0:5.0,
             mom: last>0 ? data.scores[_buId][_dk][last] - data.scores[_buId][_dk][last-1] : 0
         };
+        if (_buId === 'czly') data.current[_dk].mom = Number(data.current[_dk].mom.toFixed(1));
     });
     dims.forEach(function(d) {
         var cur = data.current[d.key];
+        if (_buId==='lpsd' && last===2 && (cur.val===null || !Number.isFinite(cur.val))) { html += '<div class="signal-card yellow"><div class="signal-title"><span>'+d.name+'</span><span class="signal-score">待核</span></div><div class="signal-meta">销售费用缺失，暂不计分</div></div>'; return; }
         var pct = Math.round(cur.val / cur.target * 100);
         var avgVal = data.scores.avg[d.key][last];
         var diff = cur.val - avgVal;
@@ -1457,15 +1733,16 @@ function renderSignalBoard(data) {
         html += '<div class="signal-meta">';
         html += '<span>目标 ' + cur.target + '</span>';
         html += '<span>行业均值 ' + avgVal.toFixed(1) + '</span>';
-        html += '<span style="color:' + (cur.mom>=0?'#27ae60':'#e74c3c') + '">' + arrow + ' ' + Math.abs(cur.mom) + ' 较上季</span>';
+        if (!(_buId==='lpsd' && last===2)) html += '<span style="color:' + (cur.mom>=0?'#27ae60':'#e74c3c') + '">' + arrow + ' ' + Math.abs(cur.mom) + (_buId === 'czly' ? ' 较上期</span>' : ' 较上季</span>');
         html += '</div></div>';
     });
     board.innerHTML = html;
+    if(_buId==='lpsd') document.getElementById('lpsd-score-caveat').textContent=last===2?'':'龙蟠时代总资产和资产负债率已按内部截图更正；原有综合得分及雷达图尚未依据更正数据重新核算，仅供历史参考。';
 }
 
 function renderQuarterSelect(data) {
     // 更新按钮文字
-    var isLatest = selectedQuarterIdx === null || selectedQuarterIdx === data.quarters.length - 1;
+    var isLatest = (selectedQuarterIdx === null || selectedQuarterIdx === data.quarters.length - 1) && window._curBuId !== 'czly';
     var displayIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
     document.getElementById('quarter-btn-text').textContent = data.quarters[displayIdx] + (isLatest ? '（最新）' : '');
     // 渲染popover选项
@@ -1474,9 +1751,9 @@ function renderQuarterSelect(data) {
     data.quarters.forEach(function(q, idx) {
         var isLast = idx === data.quarters.length - 1;
         var isActive = idx === displayIdx;
-        html += '<div onclick="selectQuarterFromPop(' + idx + ')" style="padding:6px 16px;cursor:pointer;font-size:13px;color:' + (isActive ? '#fff' : 'rgba(255,255,255,0.7)') + ';background:' + (isActive ? 'rgba(255,255,255,0.15)' : 'transparent') + ';white-space:nowrap;" onmouseover="this.style.background=\'rgba(255,255,255,0.1)\'" onmouseout="this.style.background=\'' + (isActive ? 'rgba(255,255,255,0.15)' : 'transparent') + '\'">' + q + (isLast ? ' ✓' : '') + '</div>';
+        html += '<div onclick="selectQuarterFromPop(' + idx + ')" style="padding:6px 16px;cursor:pointer;font-size:13px;color:' + (isActive ? '#fff' : 'rgba(255,255,255,0.7)') + ';background:' + (isActive ? 'rgba(255,255,255,0.15)' : 'transparent') + ';white-space:nowrap;" onmouseover="this.style.background=\'rgba(255,255,255,0.1)\'" onmouseout="this.style.background=\'' + (isActive ? 'rgba(255,255,255,0.15)' : 'transparent') + '\'">' + q + (isActive && !(window.czlyIsQ3 && window.czlyIsQ3()) ? ' ✓' : '') + '</div>';
     });
-    pop.innerHTML = html;
+    pop.innerHTML = html + (window.czlyQuarterOption ? window.czlyQuarterOption() : '');
 }
 
 function toggleQuarterPop() {
@@ -1499,6 +1776,7 @@ function toggleQuarterPop() {
 }
 
 function selectQuarterFromPop(idx) {
+    if (window.czlyCloseQ3) window.czlyCloseQ3();
     selectedQuarterIdx = idx;
     var data = window.currentData;
     renderQuarterSelect(data);
@@ -1506,6 +1784,10 @@ function selectQuarterFromPop(idx) {
     renderSignalBoard(data);
     renderDetailTable(data, currentDim);
     renderCompare();
+    renderCzlySupplement();
+    if (window.renderLpsdSupplement) window.renderLpsdSupplement();
+    if (window.renderSdmdSupplement) window.renderSdmdSupplement();
+    if (window.renderFeltSupplement) window.renderFeltSupplement();
     document.getElementById('quarter-pop').style.display = 'none';
 }
 
@@ -1524,6 +1806,25 @@ function renderGenericDetailTable(data, dim) {
     var targetId = window._curBuId;
     var cfg = data.metrics[dim];
     var qIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
+    if(targetId==='lpsd' && qIdx===2 && window.lpsdQ3Payload){
+        cfg=JSON.parse(JSON.stringify(cfg));
+        if(dim==='scale'){cfg.sub[0].w=100;cfg.sub[1].w=0;}
+        if(dim==='cost_eff'){
+            var expense=cfg.sub[0];expense.label='期间费用率';expense.unit='%';expense.direction=-1;expense.w=100;
+            var costIds=['lpsd','ganfeng','tianqi','yongxing','yanhu'],costValues=[];
+            costIds.forEach(function(id){var n=window.lpsdQ3Payload.values[id].expense;expense.values[id][qIdx]=Math.round(n*100)/100;costValues.push(n);});
+            expense.values.avg[qIdx]=Math.round(costValues.reduce(function(a,b){return a+b;},0)/costValues.length*100)/100;
+            cfg.sub[1].w=0;
+        }
+        if(dim==='finance'){
+            var ar=cfg.sub[0]; ar.label='应收账款周转天数'; ar.unit='天'; ar.direction=-1;
+            var ids=['lpsd','ganfeng','tianqi','yongxing','yanhu'], values=[];
+            ids.forEach(function(id){var n=Math.round(window.lpsdQ3Payload.values[id].ar_score*100)/100;ar.values[id][qIdx]=n;values.push(n);});
+            ar.values.avg[qIdx]=Math.round(values.reduce(function(a,b){return a+b;},0)/values.length*100)/100;
+            var debt=cfg.sub[1];debt.label='资产负债率';debt.unit='%';debt.direction=-1;
+            ids.concat(['avg']).forEach(function(id){debt.values[id][qIdx]=data.metrics.finance.sub[0].values[id][qIdx];});
+        }
+    }
     var target = entities.filter(function(e){ return e.id === targetId; })[0];
     function val(metric, id) { return metric.values[id][qIdx]; }
     function hasValue(value) { return typeof value === 'number' && isFinite(value); }
@@ -1554,7 +1855,7 @@ function renderGenericDetailTable(data, dim) {
             var style = e.id === targetId ? ' style="color:'+valueColor(metric)+';font-weight:600"' : '';
             html += '<td' + style + '>' + displayValue(val(metric,e.id)) + (hasValue(val(metric,e.id)) ? ' ' + (e.unit || metric.unit) : '') + '</td>';
         });
-        html += '<td>' + metric.w + '%</td><td style="color:' + (r===null?'#999':(r<=2?'#1e3c72':(r<=4?'#3a6bc5':'#a8c8e8'))) + ';font-weight:700">' + (r===null ? '—' : (r<=3 ? r+'名' : '垫底')) + '</td></tr>';
+        html += '<td>' + (metric.w==='—'?'—':metric.w+'%') + '</td><td style="color:' + (r===null?'#999':(r<=2?'#1e3c72':(r<=4?'#3a6bc5':'#a8c8e8'))) + ';font-weight:700">' + (r===null ? '—' : ((targetId==='lpsd' && qIdx===2 ? r<peers.length : r<=3) ? r+'名' : '垫底')) + '</td></tr>';
     });
     html += '<tr class="total-row"><td>维度综合得分</td>' + entities.map(function(e){
         var scoreValue = score(e.id);
@@ -1581,15 +1882,22 @@ function renderGenericDetailTable(data, dim) {
             ]
         };
     }
-    var scoreRows = peers.map(function(e){return {name:e.name,value:score(e.id)};}).sort(function(a,b){return b.value-a.value;});
+    var scoreRows = peers.map(function(e){return {name:e.name,value:score(e.id)};}).filter(function(row){return hasValue(row.value);}).sort(function(a,b){return b.value-a.value;});
     var scoreChart = safeInitChart('dim-chart-score');
     scoreChart.setOption(makeBar(cfg.name+'得分排名', scoreRows, '分', false, score('avg')));
     cfg.sub.forEach(function(metric, idx) {
         var rows = peers.map(function(e){return {name:e.name,value:val(metric,e.id)};}).filter(function(row){ return hasValue(row.value); })
             .sort(function(a,b){return metric.direction===1 ? b.value-a.value : a.value-b.value;});
-        rows.push({name:'行业均值',value:avg(metric)});
         var chart = safeInitChart(idx===0 ? 'dim-chart-0' : 'dim-chart-1');
-        chart.setOption(makeBar(metric.label + '（' + (metric.direction===1?'越高越好':'越低越好') + '）', rows, metric.unit, true, avg(metric)));
+        var targetValue = val(metric,targetId);
+        if (metric.label==='资产负债率' && hasValue(targetValue) && targetValue>=0 && targetValue<=100) {
+            chart.setOption({color:['#087454','#bfded1'],title:{text:target.name+' · 资产结构',subtext:'负债和权益占总资产比例',left:'center',top:4,textStyle:{fontSize:12,color:'#1e3c72'},subtextStyle:{fontSize:10,color:'#718278'}},tooltip:{trigger:'item',formatter:'{b}: {c}%'},legend:{bottom:18,textStyle:{fontSize:10}},series:[{type:'pie',radius:['42%','65%'],center:['50%','52%'],label:{formatter:'{b}\n{c}%',fontSize:10},data:[{name:'负债',value:targetValue},{name:'权益（按余额推算）',value:Number((100-targetValue).toFixed(2))}]}]});
+        } else {
+            if (hasValue(avg(metric))) rows.push({name:'行业均值',value:avg(metric)});
+            var names=rows.map(function(r){return r.name;});
+            var vals=rows.map(function(r){return r.value;});
+            chart.setOption({title:{text:metric.label+'（'+(metric.direction===1?'越高越好':'越低越好')+'）',left:'center',top:4,textStyle:{fontSize:12,color:'#1e3c72'}},tooltip:{trigger:'item',formatter:function(p){return p.name+'<br>'+metric.label+'：'+p.value[0]+metric.unit;}},grid:{top:50,bottom:28,left:80,right:58,containLabel:true},xAxis:{type:'value',axisLabel:{fontSize:9,color:'#80928a'},splitLine:{lineStyle:{type:'dashed',color:'#e5ede9'}}},yAxis:{type:'category',inverse:true,data:names,axisLabel:{fontSize:10,color:'#455b51'},axisTick:{show:false},axisLine:{show:false}},series:[{type:'bar',silent:true,barWidth:2,data:vals.map(function(v,i){return {value:v,itemStyle:{color:names[i]===target.name?'#087454':'#a4c6df'}};})},{type:'scatter',symbolSize:10,data:vals.map(function(v,i){return {name:names[i],value:[v,i],itemStyle:{color:names[i]===target.name?'#087454':names[i]==='行业均值'?'#aebac2':'#6a9fd8'}};}),label:{show:true,position:'right',fontSize:9,formatter:function(p){return p.value[0]+metric.unit;}}}]});
+        }
     });
 }
 
@@ -1641,6 +1949,7 @@ function renderDetailTable(data, dim) {
             ]
         }
     };
+    if (window._curBuId === 'czly' && window.czlyHistoricalMetrics) window.czlyHistoricalMetrics(dimMap);
     var qIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
     var metricKeys = ['czly','hnyn','wrxn','fljg','dfnm','avg'];
     Object.keys(dimMap).forEach(function(dimKey) {
@@ -1689,8 +1998,9 @@ function renderDetailTable(data, dim) {
         html += '<td>' + s.fljg + ' ' + s.unit + '</td>';
         html += '<td>' + s.dfnm + ' ' + s.unit + '</td>';
         html += '<td>' + s.avg + ' ' + s.unit + '</td>';
-        html += '<td>' + s.w + '%</td>';
-        html += '<td style="color:' + rankColor(r) + ';font-weight:700">' + (r<=3?r+'名':'垫底') + '</td>';
+        var scoreWeights = {'营业收入':'100%','总资产':'不计分','毛利率':'50%','净利率':'50%','营业成本率':'不计分','存货周转天数':'不计分','资产负债率':'50%','经营现金流/营收':'不计分','营收同比增长率':'50%','研发费用率':'50%'};
+        html += '<td>' + (window._curBuId === 'czly' && window.czlyScoresFor && window.czlyScoresFor(0) ? scoreWeights[s.label] : s.w + '%') + '</td>';
+        html += '<td style="color:' + rankColor(r) + ';font-weight:700">' + (window._curBuId==='czly' && r===4 ? '4名' : (r<=3?r+'名':'垫底')) + '</td>';
         html += '</tr>';
     });
     html += '<tr class="total-row"><td>维度综合得分</td>';
@@ -2182,6 +2492,32 @@ function resetRadarHighlight() {
     }
 }
 </script>
+    <script>
+(function(){
+  // Scope redesigned finance views to the specified business unit.
+  var parts=(location.hash||'').replace(/^#/,'').split('&');
+  var unit=window.resolveDashboardBu && window.resolveDashboardBu();
+  if(['lpsd','czly','felt','dhx','sjl','sdmd','lhy','kls','bych'].indexOf(unit)<0 || parts.indexOf('_fin=1')<0 || parts.indexOf('_legacy=1')>=0)return;
+  window.addEventListener('load',function(){
+    // The pre-existing permission listener runs first and removes this node on denial.
+    if(!document.getElementById('dashboard-page'))return;
+    var frame=document.createElement('iframe');
+    frame.title=unit==='czly'?'常州锂源财务对标':unit==='lpsd'?'龙蟠时代财务对标':'事业部财务对标';
+    frame.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:100001;background:#f3f7f4';
+    var frameParts=parts.slice(1);if(parts[0]&&parts[0].indexOf('=')>=0)frameParts.unshift(parts[0]);
+    frame.src=(unit==='czly'?'strategy_czly_finance.html':unit==='lpsd'?'strategy_lpsd_finance.html':'strategy_other_bu_finance.html')+location.search+'#'+unit+'&'+frameParts.join('&');
+    frame.addEventListener('error',function(){frame.remove();});
+    document.body.appendChild(frame);
+  });
+})();
+</script>
+    <script src="assets/czly_unified_score.js"></script>
+    <script src="assets/czly_q3_dashboard.js"></script>
+    <script src="assets/lpsd-finance-supplement.js"></script>
+    <script src="assets/lpsd_q3.js"></script>
+    <script src="assets/lpsd-radar-q3.js"></script>
+    <script src="assets/sdmd-finance-supplement.js"></script>
+    <script src="assets/felt-finance-supplement.js"></script>
     <script src="assets/ai_fab_inject.js"></script>
 <script>
 (function(){

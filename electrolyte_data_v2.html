@@ -8,7 +8,7 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <meta name="html-version" content="20260928_1325">
-    <script src="electrolyte_embedded_data.js?v=20260923_1508"></script>
+    <script src="electrolyte_embedded_data.js?v=20261020_1530"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -134,6 +134,7 @@
         .nav-btn-home { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; }
         .nav-btn-db { background: linear-gradient(135deg, #667eea, #764ba2); color: white; }
         .nav-btn-viz { background: linear-gradient(135deg, #11998e, #38ef7d); color: white; }
+        .nav-btn-rpt { background: linear-gradient(135deg, #c62828, #e53935); color: white; }
 
         .content-section { display: none; animation: fadeIn 0.3s ease; flex: none !important; width: 100% !important; box-sizing: border-box; }
         .content-section.active { display: block; }
@@ -144,8 +145,8 @@
 
         .metrics-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 15px; margin-bottom: 20px;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 12px; margin-bottom: 20px;
         }
         .metric-card {
             background: white; border-radius: 12px; padding: 20px;
@@ -159,7 +160,7 @@
         }
         .metric-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(30,60,114,0.15); }
         .metric-label { color: #666; font-size: 13px; margin-bottom: 8px; }
-        .metric-value { color: var(--primary-dark); font-size: 26px; font-weight: bold; }
+        .metric-value { color: var(--primary-dark); font-size: 22px; font-weight: bold; }
         .metric-unit { font-size: 14px; color: #888; font-weight: normal; }
 
         .data-card {
@@ -381,6 +382,7 @@
                 <a href="http://localhost:8888/index_v3.html" class="nav-btn nav-btn-home">🏠 返回首页</a>
                 <a href="http://localhost:8888/database_hub.html" class="nav-btn nav-btn-db">📊 返回数据库</a>
                 <a href="http://localhost:8888/electrolyte_charts.html" class="nav-btn nav-btn-viz">📈 可视化看板</a>
+                <a href="felt_report_202609.html" class="nav-btn nav-btn-rpt">📑 9月行业分析报告</a>
             </div>
             <div class="update-info">数据更新时间: <span id="updateTime">加载中...</span></div>
         </div>
@@ -937,6 +939,205 @@
                 }
                 updateCardSubtitle(section, tableName, rawData);
             }
+
+            // 高亮卡片：用最新日期那行的真实值替换写死数值
+            renderMetricCards(allData);
+        }
+
+        // ========== 高亮卡片：从 EMBEDDED_DATA 取最新真实值 ==========
+        // 卡片模式：5张产量型（最新月份/产量/产能/利用率/环比） 4张价格型（最新日期/最低/最高/均价）
+        //          5张添加剂产量型 4张FEC（文本列日期）
+
+        // HTML 展示名(data-card-title) → JSON 表名(table_name)。详见 _archive 中的 mapping 备注
+        const CARD_TITLE_TO_TABLE = {
+            '六氟-行业整体产量': '六氟磷酸锂-行业总产量',
+            '六氟-主流市场价格': '六氟磷酸锂价格-主流市场',
+            '六氟-出口价格': '六氟磷酸锂价格-出口',
+            '六氟-出口-总量': '六氟磷酸锂出口-总量',
+            'VC-行业整体产量': '添加剂VC-产量',
+            'FEC-行业整体产量': '添加剂FEC-产量',
+            'VC-市场价格': '添加剂VC-价格',
+            'PS-市场价格': '添加剂PS-价格',
+            'FEC-市场价格': '添加剂FEC-价格',
+            // 其他 9 张标题与 table_name 一致，可直接命中（如「电解液-行业整体产量」「电解液-LFP动力型价格」等）
+            // 电解液价格类需特殊处理：HTML 是「电解液-LFP动力型价格」，JSON 是「电解液价格-磷酸铁锂动力型」
+            '电解液-LFP动力型价格': '电解液价格-磷酸铁锂动力型',
+            '电解液-LFP储能型价格': '电解液价格-磷酸铁锂储能型',
+            '电解液-三元动力型价格': '电解液价格-三元动力型',
+            '电解液-圆柱2600mAh价格': '电解液价格-圆柱2600mAh',
+            '电解液-圆柱2200mAh价格': '电解液价格-圆柱2200mAh',
+            '电解液-高压>4.4V价格': '高压电解液价格-4.4V以上',
+            '电解液-高压4.4V价格': '高压电解液价格-4.4V',
+            '电解液-高压4.35V价格': '高压电解液价格-4.35V',
+        };
+
+        function resolveTableName(title) {
+            if (!title) return null;
+            if (CARD_TITLE_TO_TABLE[title]) return CARD_TITLE_TO_TABLE[title];
+            // 默认：HTML 标题与 JSON 表名相同
+            return title;
+        }
+
+        function renderMetricCards(allData) {
+            if (!allData || typeof allData !== 'object') return;
+
+            // 表名 → 卡片字段映射。
+            // 取最新日期原则：datetime 类按时间排序取最大；年月类(2026年3月)按月数字大小取最大；
+            //                  FEC 类用「文本」字段。
+            const PROD_FIELDS = [
+                { label: '最新月份', pick: pickLatestMonthLabel },
+                { label: '产量（吨）', pick: pickField('产量'), format: formatNumber },
+                { label: '产能',      pick: pickField('产能'), format: formatNumber },
+                { label: '产能利用率', pick: pickField('产能利用率'), format: formatPctCard },
+                { label: '环比',     pick: pickField('环比'), format: formatPctCard },
+            ];
+            const PRICE_FIELDS = [
+                { label: '最新日期', pick: pickLatestDayLabel },
+                { label: '最低价',   pick: pickField('最低价') },
+                { label: '最高价',   pick: pickField('最高价') },
+                { label: '均价',     pick: pickField('均价') },
+            ];
+
+            const cards = document.querySelectorAll('.content-section');
+            for (const section of cards) {
+                const grid = section.querySelector('.metrics-grid');
+                if (!grid) continue;
+
+                // 通过 data-card-title 反推所属表名
+                const title = section.querySelector('.data-card-title');
+                if (!title) continue;
+                const tableName = resolveTableName(title.textContent.trim());
+                const data = allData[tableName];
+                if (!data || !data.length) continue;
+
+                // 检测模式：第一张卡片为「最新月份」= 产量 5字段；为「最新日期」= 价格 4字段
+                const labels = [...grid.querySelectorAll('.metric-label')].map(e => e.textContent.trim());
+                let spec;
+                if (labels.length >= 1 && labels[0] === '最新月份') {
+                    spec = PROD_FIELDS;
+                } else if (labels.length >= 1 && labels[0] === '最新日期') {
+                    spec = PRICE_FIELDS;
+                } else {
+                    continue;  // 跳过分企业横向、top15 等没有卡片的 section
+                }
+
+                const values = [...grid.querySelectorAll('.metric-value')];
+                for (let i = 0; i < Math.min(spec.length, values.length); i++) {
+                    const cfg = spec[i];
+                    const v = cfg.pick(data, tableName);
+                    const txt = (v === null || v === undefined || v === '') ? '-' : (cfg.format ? cfg.format(v) : String(v));
+                    values[i].textContent = txt;
+                }
+            }
+        }
+
+        // ============ 字段取值工具 ============
+        function pickField(name) {
+            return (data) => {
+                if (!data.length) return null;
+                // 找最大日期/月份的那行
+                const row = pickLatestRow(data);
+                if (!row) return null;
+                if (row[name] !== undefined && row[name] !== null) return row[name];
+                // 兼容带前后空格的字段名（电解液 top15 等是 text）
+                const ks = Object.keys(row);
+                for (const k of ks) {
+                    if (k.trim() === name && row[k] !== null && row[k] !== '') return row[k];
+                }
+                return null;
+            };
+        }
+
+        function pickLatestMonthLabel(data, tableName) {
+            const row = pickLatestRow(data);
+            if (!row) return '-';
+            const v = row['日期'] !== undefined ? row['日期'] : row['数据年月'];
+            return formatMonth(v);
+        }
+
+        function pickLatestDayLabel(data) {
+            const row = pickLatestRow(data);
+            if (!row) return '-';
+            const v = row['日期'] !== undefined ? row['日期'] : row['文本'];
+            return formatDay(v);
+        }
+
+        function pickLatestRow(data) {
+            // 增强：datetime 类型字符串可比较；月份字符串支持 YYYY-MM-DD、YYYY-MM、YYYYMM、YYYY年M月、YYYY年M月-D日
+            let best = data[0];
+            for (const r of data) {
+                const k = dateKey(r);
+                if (!k) continue;
+                if (dateKey(best) === undefined || k > dateKey(best)) best = r;
+            }
+            return best;
+        }
+
+        function dateKey(row) {
+            const v = row['日期'] !== undefined ? row['日期'] : (row['月份'] !== undefined ? row['月份'] : (row['数据年月'] !== undefined ? row['数据年月'] : (row['文本'] !== undefined ? row['文本'] : '')));
+            return normalizeDateKey(v);
+        }
+
+        function normalizeDateKey(v) {
+            if (v === null || v === undefined) return '';
+            const s = String(v).trim();
+            // 2026年1-9月 -> 2026-09；2026年3月 -> 2026-03
+            let m = s.match(/^(\d{4})年(\d{1,2})(?:-(\d{1,2}))?月?$/);
+            if (m) return m[1] + (m[3] ? '-' + (m[2].length === 1 ? '0' + m[2] : m[2]) : '-' + (m[2].length === 1 ? '0' + m[2] : m[2]));
+            // 2026-09-01 -> 2026-09-01
+            m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (m) return m[1] + '-' + (m[2].length === 1 ? '0' + m[2] : m[2]) + '-' + (m[3].length === 1 ? '0' + m[3] : m[3]);
+            // 2026-09 -> 2026-09
+            m = s.match(/^(\d{4})-(\d{1,2})/);
+            if (m) return m[1] + '-' + (m[2].length === 1 ? '0' + m[2] : m[2]);
+            // 202609 -> 2026-09
+            m = s.match(/^(\d{4})(\d{2})$/);
+            if (m) return m[1] + '-' + m[2];
+            return s;
+        }
+
+        function formatMonth(v) {
+            if (v === null || v === undefined) return '-';
+            const s = String(v);
+            // 2026年3月 / 2026年1-9月 / 2026年3月1日
+            let m = s.match(/^(\d{4})年(\d{1,2})(?:-(\d{1,2}))?月/);
+            if (m) return m[1] + '年' + parseInt(m[2]) + (m[3] ? '-' + parseInt(m[3]) : '') + '月';
+            m = s.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?/);
+            if (m) return m[1] + '-' + (m[2].length === 1 ? '0' + m[2] : m[2]);
+            return s;
+        }
+
+        function formatDay(v) {
+            if (v === null || v === undefined) return '-';
+            const s = String(v);
+            const m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+            if (m) return m[2] + '-' + (m[3].length === 1 ? '0' + m[3] : m[3]);
+            return s;
+        }
+
+        function formatNumber(v) {
+            if (v === null || v === undefined) return '-';
+            const s = String(v).replace(/,/g, '').trim();
+            const f = parseFloat(s);
+            if (isNaN(f)) return String(v);
+            // 千分位逗号
+            return f.toLocaleString('en-US', { maximumFractionDigits: 4 });
+        }
+
+        function formatPctCard(v) {
+            if (v === null || v === undefined) return '-';
+            const s = String(v).trim();
+            if (s === '' || s === '-') return s === '' ? '-' : '-';
+            if (s.endsWith('%')) {
+                const n = parseFloat(s);
+                return isNaN(n) ? '-' : n.toFixed(2) + '%';
+            }
+            const f = parseFloat(s);
+            if (isNaN(f)) return String(v);
+            // 数据层可能是小数 0.0529 / 也可能 '5.29%' / 也可能是 '5.29'
+            // 这里按 5.29% 显示：< 2 的小数视作百分比小数
+            if (Math.abs(f) > 1.5) return f.toFixed(2) + '%';   // 已经是 5.29 这种百分比数值
+            return (f * 100).toFixed(2) + '%';
         }
 
         function renderHorizontalTable(table, tbody, data) {

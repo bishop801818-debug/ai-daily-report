@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>可视化看板 - 锂电池行业数据</title>
     <script src="./echarts.min.js"></script>
-    <script src="lib_battery_embedded_data.js?v=20260923_1310"></script>
+    <script src="lib_battery_embedded_data.js?v=20261019_1630"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Microsoft YaHei', sans-serif; background: #f5f5f5; }
@@ -152,6 +152,8 @@
                 <div class="chart-card"><div class="chart-header"><div class="chart-title">企业铁锂排产TOP10</div></div><div class="chart-container" id="f2"></div></div>
                 <div class="chart-card"><div class="chart-header"><div class="chart-title">企业三元排产TOP10</div></div><div class="chart-container" id="f3"></div></div>
                 <div class="chart-card full"><div class="chart-header"><div class="chart-title">价格预测趋势</div></div><div class="chart-container" id="f4"></div></div>
+                <div class="chart-card full"><div class="chart-header"><div class="chart-title">产业链排产（全链路）：电池环节当期 vs 下期</div><div class="chart-subtitle">单位 GWh</div></div><div class="chart-container" id="f5"></div></div>
+                <div class="chart-card full"><div class="chart-header"><div class="chart-title">产业链各环节企业环比</div><div class="chart-subtitle">按环节着色（%）</div></div><div class="chart-container" id="f6"></div></div>
             </div>
         </div>
 
@@ -462,6 +464,31 @@
         };
     }
 
+    // 处理产业链排产（全链路）数据
+    function processChainData() {
+        const data = allData['锂电池产业链排产（全链路）'] || [];
+        const order = {'电池':0,'正极':1,'负极':2,'隔膜':3,'电解液':4};
+        const hjColors = {'电池':'#1e3c72','正极':'#e74c3c','负极':'#4facfe','隔膜':'#f59e0b','电解液':'#10b981'};
+        const sorted = [...data].sort((a, b) => {
+            const oa = order[a['环节']] === undefined ? 9 : order[a['环节']];
+            const ob = order[b['环节']] === undefined ? 9 : order[b['环节']];
+            if (oa !== ob) return oa - ob;
+            return String(a['企业简称'] || '').localeCompare(String(b['企业简称'] || ''), 'zh');
+        });
+        const bat = sorted.filter(d => d['环节'] === '电池');
+        const batNames = bat.map(d => d['企业简称']);
+        const batCur = bat.map(d => (parseFloat(d['当期铁锂产量'])||0) + (parseFloat(d['当期三元产量'])||0) + (parseFloat(d['当期其他产量'])||0));
+        const batNext = bat.map(d => (parseFloat(d['下期铁锂规划'])||0) + (parseFloat(d['下期三元规划'])||0) + (parseFloat(d['下期其他规划'])||0));
+        const labels = sorted.map(d => d['环节'] + '-' + d['企业简称']);
+        const mom = sorted.map(d => {
+            const v = d['环比'];
+            if (v === null || v === undefined || v === '') return null;
+            return parseFloat((parseFloat(v) * 100).toFixed(2));
+        });
+        const colors = sorted.map(d => hjColors[d['环节']] || '#999');
+        return { batNames, batCur, batNext, labels, mom, colors };
+    }
+
     // 初始化所有图表
     function initAllCharts() {
         const specData = processIndustrySpecData();
@@ -475,6 +502,7 @@
         const installData = processInstall();
         const installCompany = processInstallCompany();
         const installLfp = processInstallLfp();
+        const chainData = processChainData();
 
         // ========== 概览Tab ==========
         // 行业产量走势
@@ -630,6 +658,32 @@
                   lineStyle: { color: C.secondary, width: 3 }, itemStyle: { color: C.secondary },
                   label: { show: true, position: 'bottom', formatter: '{c}', fontSize: 9, color: C.secondary } }
             ]
+        });
+
+        // 产业链排产（全链路）：电池环节当期 vs 下期规划
+        initChart('f5', {
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' } },
+            legend: { data: ['当期实际', '下期规划'], top: 5 },
+            grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
+            xAxis: { type: 'category', data: chainData.batNames, axisLabel: { color: C.textLight } },
+            yAxis: { type: 'value', name: 'GWh', axisLabel: { color: C.textLight }, splitLine: { lineStyle: { color: C.border } } },
+            series: [
+                { name: '当期实际', type: 'bar', data: chainData.batCur.map(v => v.toFixed(2)), itemStyle: { color: C.primary, borderRadius: [4,4,0,0] },
+                  label: { show: true, position: 'top', formatter: '{c}', fontSize: 9, color: C.primary } },
+                { name: '下期规划', type: 'bar', data: chainData.batNext.map(v => v.toFixed(2)), itemStyle: { color: C.secondary, borderRadius: [4,4,0,0] },
+                  label: { show: true, position: 'top', formatter: '{c}', fontSize: 9, color: C.secondary } }
+            ]
+        });
+
+        // 产业链各环节企业环比
+        initChart('f6', {
+            tooltip: { trigger: 'axis', axisPointer: { type: 'shadow' }, formatter: '{b}: {c}%' },
+            grid: { left: '3%', right: '12%', bottom: '3%', containLabel: true },
+            xAxis: { type: 'value', name: '%', axisLabel: { formatter: '{value}%', color: C.textLight }, splitLine: { lineStyle: { color: C.border } } },
+            yAxis: { type: 'category', data: chainData.labels.slice().reverse(), axisLabel: { color: C.text, fontSize: 9 } },
+            series: [{ type: 'bar', data: chainData.mom.slice().reverse(),
+                itemStyle: { color: function(p){ return chainData.colors.slice().reverse()[p.dataIndex]; }, borderRadius: [0,4,4,0] },
+                label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.textLight } }]
         });
 
         // ========== 销量与出口Tab ==========

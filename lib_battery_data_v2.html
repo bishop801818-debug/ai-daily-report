@@ -645,6 +645,11 @@
                 <span class="nav-item-text">电池排产预测</span>
                 <span class="nav-item-badge" id="badge-lib-forecast">0</span>
             </div>
+            <div class="nav-item" onclick="showTab('lib-chain', this)" data-tab="lib-chain">
+                <div class="nav-item-icon">🔗</div>
+                <span class="nav-item-text">产业链排产（全链路）</span>
+                <span class="nav-item-badge" id="badge-lib-chain">0</span>
+            </div>
         </div>
 
         <div class="nav-section">
@@ -808,6 +813,30 @@
                             <tr><th>日期</th><th>企业名称</th><th>铁锂排产（GWh）</th><th>三元排产（GWh）</th><th>钴酸锂排产（GWh）</th><th>铁锂价格预测（元/wh）</th><th>三元价格预测（元/wh）</th></tr>
                         </thead>
                         <tbody id="lib-forecast-body"><tr><td colspan="7" class="loading">数据加载中</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- 锂电池产业链排产（全链路） -->
+        <div id="lib-chain" class="content-section">
+            <div class="metrics-grid" id="lib-chain-metrics"></div>
+            <div class="data-card">
+                <div class="data-card-header">
+                    <div class="data-card-title">🔗 锂电池产业链排产（全链路）</div>
+                    <div class="data-card-actions">
+                        <button class="action-btn" onclick="exportTable('lib-chain-table')">📥 导出</button>
+                    </div>
+                </div>
+                <div style="padding:6px 16px 0;color:#64748b;font-size:13px;">
+                    口径：电池=铁锂/三元/其他；正极=铁锂/三元/钴酸锂；隔膜=湿法/干法；负极、电解液=单列产量。当期=上月实际，下期=规划月（见排产月份）。
+                </div>
+                <div class="table-container">
+                    <table class="data-table" id="lib-chain-table">
+                        <thead>
+                            <tr><th>环节</th><th>企业</th><th>当期铁锂</th><th>当期三元</th><th>当期其他</th><th>下期铁锂</th><th>下期三元</th><th>下期其他</th><th>环比</th><th>单位</th><th>当期价格</th><th>下期价格预计</th><th>备注</th></tr>
+                        </thead>
+                        <tbody id="lib-chain-body"><tr><td colspan="13" class="loading">数据加载中</td></tr></tbody>
                     </table>
                 </div>
             </div>
@@ -1007,6 +1036,7 @@
                 '锂电池分企业产量（分规格）': 'badge-lib-company-spec',
                 '锂电池分企业产量产能（不分规格）': 'badge-lib-company-total',
                 '电池排产预测': 'badge-lib-forecast',
+                '锂电池产业链排产（全链路）': 'badge-lib-chain',
                 '锂电池行业销量': 'badge-lib-sales',
                 '锂电池出口': 'badge-lib-export',
                 '锂电池装机量': 'badge-lib-install',
@@ -1028,6 +1058,7 @@
             renderCompanySpec();
             renderCompanyTotal();
             renderForecast();
+            renderChain();
             renderSales();
             renderExport();
             renderInstall();
@@ -1152,6 +1183,60 @@
                 </tr>
             `).join('');
             document.getElementById('lib-forecast-body').innerHTML = html || '<tr><td colspan="7" class="loading">暂无数据</td></tr>';
+        }
+
+        // 锂电池产业链排产（全链路）
+        function renderChain() {
+            const data = allData['锂电池产业链排产（全链路）'] || [];
+            tableData['lib-chain'] = data;
+            const order = {'电池':0,'正极':1,'负极':2,'隔膜':3,'电解液':4};
+            const sorted = [...data].sort((a, b) => {
+                const oa = order[a['环节']], ob = order[b['环节']];
+                if ((oa===undefined?9:oa) !== (ob===undefined?9:ob)) return (oa===undefined?9:oa) - (ob===undefined?9:ob);
+                return String(a['企业简称']||'').localeCompare(String(b['企业简称']||''), 'zh');
+            });
+            const month = sorted[0] ? (sorted[0]['数据月份'] || '-') : '-';
+            const bat = sorted.filter(d => d['环节'] === '电池');
+            const sumCur = bat.reduce((s, d) => s + (parseFloat(d['当期铁锂产量'])||0) + (parseFloat(d['当期三元产量'])||0) + (parseFloat(d['当期其他产量'])||0), 0);
+            const sumNext = bat.reduce((s, d) => s + (parseFloat(d['下期铁锂规划'])||0) + (parseFloat(d['下期三元规划'])||0) + (parseFloat(d['下期其他规划'])||0), 0);
+            const nHj = new Set(sorted.map(d => d['环节'])).size;
+            document.getElementById('lib-chain-metrics').innerHTML = `
+                <div class="metric-card">
+                    <div class="metric-label">排产月份</div>
+                    <div class="metric-value">${month}</div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">电池当期合计</div>
+                    <div class="metric-value">${sumCur.toFixed(2)}<span class="metric-unit">GWh</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">电池下期规划</div>
+                    <div class="metric-value">${sumNext.toFixed(2)}<span class="metric-unit">GWh</span></div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-label">覆盖环节</div>
+                    <div class="metric-value">${nHj}<span class="metric-unit">个</span></div>
+                </div>
+            `;
+            const num = (v) => (v === null || v === undefined || v === '') ? '-' : (parseFloat(v)||0).toFixed(2);
+            let html = sorted.map(d => `
+                <tr>
+                    <td>${d['环节'] || '-'}</td>
+                    <td>${d['企业简称'] || '-'}</td>
+                    <td>${num(d['当期铁锂产量'])}</td>
+                    <td>${num(d['当期三元产量'])}</td>
+                    <td>${num(d['当期其他产量'])}</td>
+                    <td>${num(d['下期铁锂规划'])}</td>
+                    <td>${num(d['下期三元规划'])}</td>
+                    <td>${num(d['下期其他规划'])}</td>
+                    <td>${fmtPct(d['环比'])}</td>
+                    <td>${d['单位'] || '-'}</td>
+                    <td>${d['当期价格'] || '-'}</td>
+                    <td>${d['下期价格预计'] || '-'}</td>
+                    <td>${d['备注'] || '-'}</td>
+                </tr>
+            `).join('');
+            document.getElementById('lib-chain-body').innerHTML = html || '<tr><td colspan="13" class="loading">暂无数据</td></tr>';
         }
 
         // 锂电池行业销量

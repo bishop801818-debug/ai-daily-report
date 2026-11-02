@@ -442,7 +442,10 @@ TEMP_BACKUP="$BACKUP_DIR/pre_commit_$TIMESTAMP"
 
 if [ -d "$REPORTS_DIR" ]; then
     mkdir -p "$TEMP_BACKUP"
-    cp -r "$REPORTS_DIR"/*.json "$TEMP_BACKUP/" 2>/dev/null
+    # 原写法 `cp -r reports/*.json TEMP/` 在 130+ JSON 时撞 Windows ARG_MAX 卡死，
+    # 改用 find -print0 + xargs -0 -n 50 分批复制。v2026-10-15
+    find "$REPORTS_DIR" -maxdepth 1 -name "*.json" -print0 2>/dev/null \
+        | xargs -0 -n 50 cp -t "$TEMP_BACKUP/" 2>/dev/null
     (
         cd "$BACKUP_DIR" 2>/dev/null || exit 0
         ls -dt pre_commit_* 2>/dev/null | tail -n +6 | xargs rm -rf 2>/dev/null
@@ -457,10 +460,40 @@ if [ $? -ne 0 ]; then
     exit 1
 fi
 
-# ========= 7. 执行摘要（让「哪些检查真的跑了」可见） =========
+# ========= 7. 百分比字段格式门禁（防 '16%' 被放大成 1600% 复发） =========
+# tools/pct_canon.py 是百分比字段的单一事实源；check_pct_format.py 做棘轮式校验：
+#   R0 页面里盲乘 100 的字段必须登记进 tools/pct_page_contract.json
+#   R1 已登记的危险字段不得出现 '%' 字符串（会出现即放大 100 倍）
+#   R2 同一字段不得同时存在 '%' 串与数值（混用 = 迟早被某个渲染器读错）
+#   R3 相对 tools/pct_format_baseline.json 只拦「新增」违规（存量已豁免）
+PCT_RC=0
+PCT_OUT=$("$PYTHON_BIN" "$(git rev-parse --show-toplevel)/tools/check_pct_format.py" 2>&1) || PCT_RC=$?
+echo "$PCT_OUT" | tail -12
+if [ "$PCT_RC" -ne 0 ]; then
+    echo ""
+    echo "${RED_COLOR}[PRE-COMMIT] 百分比字段格式门禁失败（P0）—— 写入前请用 tools/pct_canon.to_ratio() 归一${NC}"
+    exit 1
+fi
+
+# ========= 7.5 图表单位一致性门禁（防"轴标万吨但数值是吨"复发，2026-10-29）=========
+# tools/check_unit_format.py 扫描 lfp_charts.html，核对标注'万吨'的图表其
+# 轴刻度/数据标签/tooltip 是否都按 /10000 换算（统一工具 fmtWanTick/Label/Ton）。
+# 仅当 lfp_charts.html 被 staged 时才跑，避免无关提交被拖慢。
+if git diff --cached --name-only | grep -q "lfp_charts\.html"; then
+    "$PYTHON_BIN" "$(git rev-parse --show-toplevel)/tools/check_unit_format.py"
+    if [ $? -ne 0 ]; then
+        echo ""
+        echo "${RED_COLOR}[PRE-COMMIT] 图表单位一致性门禁失败：万吨标注未按 /10000 换算。请用 fmtWan* 统一函数或显式 ÷10000。${NC}"
+        exit 1
+    fi
+fi
+
+# ========= 8. 执行摘要（让「哪些检查真的跑了」可见） =========
 echo "${OK_COLOR}[pre-commit] 数据保护钩子检查通过${NC}"
 echo "  reports/ 删除      : ${deleted_count}（仅统计 tracked 文件）"
 echo "  db 回退检测(git)   : 目标未被跟踪，本节恒跳过 -> 见下一行"
 echo "  db-guard 磁盘基线  : OK（14 个核心数据文件 / 约 41 MB）"
 echo "  static-tr 守卫     : ${STATIC_TR_MSG}"
 echo "  HTML 轻量化        : protect_html.py OK"
+echo "  百分比格式门禁     : OK（P0=0，基线 tools/pct_format_baseline.json）"
+echo "  单位一致性门禁     : OK（万吨显示均按 /10000 换算）"

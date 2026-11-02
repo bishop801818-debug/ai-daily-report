@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>数据看板 - 锂电池回收行业数据库</title>
-<script src="embedded/recycling_embedded_data.js?v=20260928_1423" charset="UTF-8"></script>
+<script src="embedded/recycling_embedded_data.js?v=20261020_1050" charset="UTF-8"></script>
 <script src="./echarts.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -222,9 +222,15 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
       function aggMonthly(rows, dateCol, valCol, yoyCol, momCol) {
         var by = {};
         for (var i = 0; i < rows.length; i++) {
-          var r = rows[i], ym = parseYM(r[dateCol]);
+          var r = rows[i];
+          // 日期列容错：指定的列不存在时回落到 当前日期/日期/时间
+          var rawDate = (dateCol && r[dateCol] !== undefined) ? r[dateCol] : getDate(r);
+          var ym = parseYM(rawDate);
           if (!ym) continue;
-          var v = fl(r[valCol]);
+          // 值列容错：指定的列不存在时回落到 总计/当月总计
+          var rawVal = (valCol && r[valCol] !== undefined) ? r[valCol]
+                     : (r['当月总计'] !== undefined ? r['当月总计'] : r['总计']);
+          var v = fl(rawVal);
           if (!by[ym]) by[ym] = { total: v, yoy: yoyCol ? pctv(r[yoyCol]) : null, mom: momCol ? pctv(r[momCol]) : null };
           else if (v !== null) by[ym].total = v;
         }
@@ -247,9 +253,9 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
       var tNCM = getTable('黑粉处理量-三元+钴酸锂');
       var tLFP = getTable('黑粉处理量-铁锂');
 
-      var allBy  = aggMonthly(tAll, '日期', '当月总计', '同比', '环比');
-      var ncmBy  = aggMonthly(tNCM, '日期', '当月总计');
-      var lfpBy  = aggMonthly(tLFP, '日期', '当月总计');
+      var allBy  = aggMonthly(tAll, '当前日期', '总计', '同比', '环比');
+      var ncmBy  = aggMonthly(tNCM, '当前日期', '总计');
+      var lfpBy  = aggMonthly(tLFP, '当前日期', '总计');
 
       var allMonths = Object.keys(allBy).sort().reverse().slice(0,28).reverse();
 
@@ -272,11 +278,11 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
         if (parseYM(getDate(tEnt[i])) === latestEntYM) entLatest.push(tEnt[i]);
       }
       entLatest.sort(function(a,b){
-        return (fl(b['三元'])||0) - (fl(a['三元'])||0);
+        return (fl(b['当月总计'])||0) - (fl(a['当月总计'])||0);
       });
       var top10 = entLatest.slice(0,10);
       window.TOP10_NAMES = top10.map(function(r){ return r['企业']||''; });
-      window.TOP10_VALS  = top10.map(function(r){ return fl(r['三元'])||0; });
+      window.TOP10_VALS  = top10.map(function(r){ return fl(r['当月总计'])||0; });
 
       // window.PIE_DATA
       var entByTotal = entLatest.slice().sort(function(a,b){
@@ -360,9 +366,11 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
       var lm = window.LATEST_MONTH;
       var lmTotal = allBy[lm] ? allBy[lm].total : null;
       var lmYoy   = allBy[lm] ? allBy[lm].yoy : null;
+      var lmMom   = allBy[lm] ? allBy[lm].mom : null;
       var yoyStr  = lmYoy !== null ? (lmYoy >= 0 ? '+' : '') + lmYoy.toFixed(1) + '% 同比' : '';
+      var momStr  = lmMom !== null ? ' · ' + (lmMom >= 0 ? '+' : '') + lmMom.toFixed(1) + '% 环比' : '';
       setStat('s0', '黑粉当月处理量', lmTotal, '吨',
-              '<span class="' + (lmYoy>=0?'up':'down') + '">' + yoyStr + '</span>');
+              '<span class="' + (lmYoy>=0?'up':'down') + '">' + yoyStr + momStr + '</span>');
 
       var t6a = window.T6_AVG || [];
       if (t6a.length >= 1) {
@@ -440,8 +448,8 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
     // ── overview top10 ──
     init('c-ov-top10', {tooltip:mkTip('axis'),grid:{left:'3%',right:'18%',bottom:'3%',top:'10%',containLabel:true},
       xAxis:{type:'value',axisLabel:mkAx(),splitLine:mkSL()},
-      yAxis:{type:'category',data:window.TOP10_NAMES.reverse(),axisLabel:{color:C.text,fontSize:11}},
-      series:[{type:'bar',data:window.TOP10_VALS.reverse(),
+      yAxis:{type:'category',data:window.TOP10_NAMES.slice().reverse(),axisLabel:{color:C.text,fontSize:11}},
+      series:[{type:'bar',data:window.TOP10_VALS.slice().reverse(),
         itemStyle:{color:function(p){return COLORS[p.dataIndex%COLORS.length];},borderRadius:[0,4,4,0]},
         label:{show:true,position:'right',formatter:'{c}',fontSize:10,color:C.textLight}}]
     });
@@ -449,13 +457,17 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
     // ── proc total with YoY ──
     init('c-pr-total', {tooltip:mkTip(),legend:{data:['处理量','同比','环比'],top:5},grid:mkGrid(),
       xAxis:{type:'category',data:window.T0_MONTHS,axisLabel:mkAx(),axisLine:{lineStyle:{color:C.textLight}}},
-      yAxis:{type:'value',name:'吨',axisLabel:mkAx(),splitLine:mkSL()},
+      yAxis:[
+        {type:'value',name:'吨',axisLabel:mkAx(),splitLine:mkSL()},
+        {type:'value',name:'%',position:'right',scale:true,splitLine:{show:false},
+         axisLabel:{color:C.textLight,formatter:'{value}%'}}
+      ],
       series:[
-        {name:'处理量',type:'bar',data:window.T0_TOTALS,itemStyle:{color:C.primary,borderRadius:[4,4,0,0]},
+        {name:'处理量',type:'bar',yAxisIndex:0,data:window.T0_TOTALS,itemStyle:{color:C.primary,borderRadius:[4,4,0,0]},
          label:{show:true,position:'top',formatter:'{c}',fontSize:9,color:C.textLight}},
-        {name:'同比',type:'line',yAxisIndex:0,data:window.T0_YOY,smooth:true,lineStyle:{color:C.orange,width:2},
+        {name:'同比',type:'line',yAxisIndex:1,data:window.T0_YOY,smooth:true,lineStyle:{color:C.orange,width:2},
          itemStyle:{color:C.orange},label:{show:true,position:'bottom',formatter:'{c}%',fontSize:9,color:C.orange}},
-        {name:'环比',type:'line',yAxisIndex:0,data:window.T0_MOM,smooth:true,lineStyle:{color:C.green,width:2,type:'dashed'},
+        {name:'环比',type:'line',yAxisIndex:1,data:window.T0_MOM,smooth:true,lineStyle:{color:C.green,width:2,type:'dashed'},
          itemStyle:{color:C.green}}
       ]
     });
@@ -475,8 +487,8 @@ body{font-family:"Microsoft YaHei","PingFang SC",Arial,sans-serif;background:#f0
     // ── proc rank ──
     init('c-pr-rank', {tooltip:mkTip('axis'),grid:{left:'3%',right:'18%',bottom:'3%',top:'10%',containLabel:true},
       xAxis:{type:'value',axisLabel:mkAx(),splitLine:mkSL()},
-      yAxis:{type:'category',data:window.TOP10_NAMES.reverse(),axisLabel:{color:C.text,fontSize:11}},
-      series:[{type:'bar',data:window.TOP10_VALS.reverse(),
+      yAxis:{type:'category',data:window.TOP10_NAMES.slice().reverse(),axisLabel:{color:C.text,fontSize:11}},
+      series:[{type:'bar',data:window.TOP10_VALS.slice().reverse(),
         itemStyle:{color:function(p){return COLORS[p.dataIndex%COLORS.length];},borderRadius:[0,4,4,0]},
         label:{show:true,position:'right',formatter:'{c}',fontSize:10,color:C.textLight}}]
     });
