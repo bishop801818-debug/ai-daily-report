@@ -6110,7 +6110,65 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         }
     }
 
-    </style>
+    <style>
+/* ==== 方案B 行情监控 v2 就地替换 scoped ==== */
+
+    --bg:#f4f6f8; --card:#ffffff; --border:#e2e6ea;
+    --text:#1f2933; --muted:#6b7683; --accent:#185FA5;
+    --up:#d32f2f; --down:#1e9e4a; --flat:#6b7683;
+  }
+  .wrap{max-width:1280px;margin:0 auto;}
+  /* 页头 */
+#market-section .page-head{display:flex;align-items:baseline;gap:16px;margin-bottom:18px;flex-wrap:wrap;}
+#market-section .page-head h1{font-size:22px;font-weight:600;}
+#market-section .page-head .meta{font-size:12px;color:var(--muted);}
+#market-section .badge-test{background:#185FA5;color:#fff;font-size:12px;padding:2px 10px;border-radius:12px;}
+  /* 分类 tab */
+#market-section .cat-tabs{display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+#market-section .cat-tab{padding:7px 18px;border-radius:20px;border:1px solid var(--border);background:var(--card);cursor:pointer;font-size:13px;color:var(--muted);}
+#market-section .cat-tab.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+  /* 速览卡带 */
+#market-section .overview-section{margin-bottom:18px;}
+#market-section .section-title{font-size:15px;font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+#market-section .section-title .hint{font-size:12px;color:var(--muted);font-weight:400;}
+#market-section .card-strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+#market-section .quote-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:12px 14px;cursor:pointer;transition:box-shadow .15s,border-color .15s;position:relative;}
+#market-section .quote-card:hover{border-color:var(--accent);box-shadow:0 2px 8px rgba(24,95,165,.12);}
+#market-section .quote-card.selected{border-color:var(--accent);box-shadow:0 0 0 2px rgba(24,95,165,.25);}
+#market-section .quote-card .cat-chip{position:absolute;top:10px;right:10px;font-size:10px;color:var(--muted);background:var(--bg);padding:1px 7px;border-radius:10px;}
+#market-section .quote-card .name{font-size:13px;font-weight:600;margin-bottom:6px;}
+#market-section .quote-card .price{font-size:20px;font-weight:700;margin-bottom:2px;}
+#market-section .quote-card .pct{font-size:13px;font-weight:600;}
+#market-section .quote-card .foot{font-size:11px;color:var(--muted);margin-top:8px;display:flex;justify-content:space-between;}
+#market-section .up{color:var(--up);} .down{color:var(--down);} .flat{color:var(--flat);}
+#market-section .pill{font-size:10px;padding:1px 7px;border-radius:10px;background:var(--bg);color:var(--muted);}
+  /* 总览对比区 */
+#market-section .compare-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px;}
+#market-section .compare-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
+#market-section .range-btns{display:flex;gap:6px;}
+#market-section .range-btn{padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px;color:var(--muted);}
+#market-section .range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
+#market-section .chart-box{position:relative;height:340px;}
+#market-section .legend-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
+#market-section .legend-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--border);border-radius:12px;background:#fafbfc;cursor:pointer;}
+#market-section .legend-item .dot{width:9px;height:9px;border-radius:50%;}
+#market-section .legend-item.off{opacity:.4;text-decoration:line-through;}
+  /* 下钻详情 */
+#market-section .detail-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;display:none;}
+#market-section .detail-head{display:flex;align-items:baseline;gap:16px;margin-bottom:6px;flex-wrap:wrap;}
+#market-section .detail-head h3{font-size:18px;}
+#market-section .detail-head .up, #market-section .detail-head .down, #market-section .detail-head .flat{font-size:15px;font-weight:600;}
+#market-section .detail-meta{font-size:12px;color:var(--muted);margin-bottom:12px;display:flex;gap:12px;flex-wrap:wrap;}
+#market-section .detail-chart{position:relative;height:320px;}
+#market-section .dfoot{font-size:11px;color:var(--muted);margin-top:8px;}
+#market-section .loading{text-align:center;color:var(--muted);padding:30px;font-size:13px;}
+#market-section .err{color:var(--down);}
+
+#market-section .wrap{max-width:1280px;margin:0 auto;}
+
+#market-section .page-head{padding:0;}
+
+    </style></style>
 
     <!-- 页面加载动画 -->
     <div class="loading-overlay" id="loadingOverlay">
@@ -6513,611 +6571,56 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
 
         <div class="market-dashboard" id="market-section">
-            <div class="section-title" style="margin-top: 30px; margin-bottom: 20px; text-align: center;">📊 市场行情监控</div>
-            <div class="dashboard-layout">
-                <nav class="dashboard-nav">
-                    <div class="mk-nav-icon-wrap"><span class="mk-nav-expand-icon">› ›</span></div>
-                    <div class="dashboard-nav-inner">
-                        <div class="dashboard-nav-title">行情分类</div>
-                        <div class="mk-nav-item active" data-category="lithium" onclick="switchCategory('lithium')">
-                            <span class="mk-nav-icon"></span>
-                            <span class="mk-nav-text">锂电板块</span>
-                            <div class="mk-nav-status updated" id="status-lithium"></div>
-                        </div>
-                        <div class="mk-nav-item" data-category="energy" onclick="switchCategory('energy')">
-                            <span class="mk-nav-icon"></span>
-                            <span class="mk-nav-text">有色金属</span>
-                            <div class="mk-nav-status updated" id="status-energy"></div>
-                        </div>
-                        <div class="mk-nav-item" data-category="chemical" onclick="switchCategory('chemical')">
-                            <span class="mk-nav-icon"></span>
-                            <span class="mk-nav-text">化工板块</span>
-                            <div class="mk-nav-status updated" id="status-chemical"></div>
-                        </div>
-                    </div>
-                </nav>
-                <div class="dashboard-content">
-                    <div class="mk-category-panel active" id="panel-lithium">
-                        <div class="mk-category-header">
-                            <div class="mk-category-title">
-                                <span class="mk-category-icon">🔋</span>锂电板块行情
-                            </div>
-                            <div class="mk-category-update-time">
-                                最后更新: <span id="lithium-update-time">--</span>
-                                <span class="refresh-btn" onclick="refreshMarketData()" title="刷新数据" style="margin-left:10px;cursor:pointer;">🔄</span>
-                            </div>
-                        </div>
-                        <!-- Tab切换按钮组 -->
-                        <div class="category-tab-group" id="lithiumCategoryTabs">
-                            <button class="category-tab active" data-subcategory="lfp" onclick="switchLithiumSubCategory('lfp')">磷酸铁锂产业</button>
-                            <button class="category-tab" data-subcategory="electrolyte" onclick="switchLithiumSubCategory('electrolyte')">电解液</button>
-                            <button class="category-tab" data-subcategory="recycling" onclick="switchLithiumSubCategory('recycling')">锂电池回收</button>
-                        </div>
-                        <div id="gantt-chart-container"><div class="market-loading">📊 正在加载市场数据...</div></div>
-                        <div class="mk-chart-grid">
-                            <!-- 碳酸锂期货（独占整行） -->
-                            <div class="mk-chart-card" id="sec-lc-futures">
-<div class="lc-futures-chart-wrapper">
-                <div class="chart-header">
-                    <div class="chart-title-centered">碳酸锂期货</div>
-                    <div class="chart-info-row">
-                        <div class="chart-legend-left"></div>
-                        <div class="chart-price-right">
-                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="chartLatestPrice">--</span>
-                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="chartLatestChange"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-container" id="lcChartContainer">
-                    <svg id="lcFuturesChart" width="800" height="260" viewBox="0 0 800 260">
-                        <defs>
-                            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#d32f2f" stop-opacity="0.3"/>
-                                <stop offset="100%" stop-color="#d32f2f" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <!-- Chart rendered by JS -->
-                        <g id="lcChartGrid"></g>
-                        <g id="lcChartArea"></g>
-                        <g id="lcChartLine"></g>
-                        <g id="lcChartDots"></g>
-                        <g id="lcChartAxisX"></g>
-                        <g id="lcChartAxisY"></g>
-                    </svg>
-                    <div class="chart-loading" id="chartLoading">数据加载中...</div>
-                    <div class="chart-no-data" id="chartNoData" style="display:none">暂无数据</div>
-                </div>
-                <div class="chart-footer">
-                    <span class="chart-source">数据来源: AkShare-广州期货交易所</span>
-                    <span class="chart-updated" id="chartUpdated"></span>
-                </div>
-            </div>
-                            </div>
-                        </div>
-                        <div class="mk-chart-grid spot-pair-layout">
-                                <!-- 电池级碳酸锂现货价格图表 -->
-                                <div class="mk-chart-card" id="sec-lc-spot">
-                                    <div class="lc-spot-chart-wrapper">
-                                        <div class="chart-header">
-                                            <div class="chart-title-centered">电池级碳酸锂（现货）</div>
-                                            <div class="chart-info-row">
-                                                <div class="chart-legend-left"></div>
-                                                <div class="chart-price-right">
-                                                    <span class="price-label">最新价：</span><span class="chart-latest-price" id="batteryLatestPrice">--</span>
-                                                    <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="batteryLatestChange"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="chart-container" id="batteryChartContainer">
-                                        <svg id="batteryChart" width="400" height="200" viewBox="0 0 400 200">
-                                            <defs>
-                                                <linearGradient id="batteryChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stop-color="#1e88e5" stop-opacity="0.3"/>
-                                                    <stop offset="100%" stop-color="#1e88e5" stop-opacity="0"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <g id="batteryChartGrid"></g>
-                                            <g id="batteryChartArea"></g>
-                                            <g id="batteryChartLine"></g>
-                                            <g id="batteryChartDots"></g>
-                                            <g id="batteryChartAxisX"></g>
-                                            <g id="batteryChartAxisY"></g>
-                                            </svg>
-                                            <div class="chart-loading" id="batteryChartLoading">数据加载中...</div>
-                                            <div class="chart-no-data" id="batteryChartNoData" style="display:none">暂无数据</div>
-                                        </div>
-                                        <div class="chart-footer">
-                                            <span class="chart-source">数据来源: 金投价格网/行业数据库</span>
-                                            <span class="chart-updated" id="batteryChartUpdated"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <!-- 工业级碳酸锂现货价格图表 -->
-                                <div class="mk-chart-card">
-                                    <div class="lc-spot-chart-wrapper">
-                                        <div class="chart-header">
-                                            <div class="chart-title-centered">工业级碳酸锂（现货）</div>
-                                            <div class="chart-info-row">
-                                                <div class="chart-legend-left"></div>
-                                                <div class="chart-price-right">
-                                                    <span class="price-label">最新价：</span><span class="chart-latest-price" id="industrialLatestPrice">--</span>
-                                                    <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="industrialLatestChange"></span>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        <div class="chart-container" id="industrialChartContainer">
-                                            <svg id="industrialChart" width="400" height="200" viewBox="0 0 400 200">
-                                                <defs>
-                                                    <linearGradient id="industrialChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                        <stop offset="0%" stop-color="#43a047" stop-opacity="0.3"/>
-                                                        <stop offset="100%" stop-color="#43a047" stop-opacity="0"/>
-                                                    </linearGradient>
-                                                </defs>
-                                                <g id="industrialChartGrid"></g>
-                                                <g id="industrialChartArea"></g>
-                                                <g id="industrialChartLine"></g>
-                                                <g id="industrialChartDots"></g>
-                                                <g id="industrialChartAxisX"></g>
-                                                <g id="industrialChartAxisY"></g>
-                                            </svg>
-                                            <div class="chart-loading" id="industrialChartLoading">数据加载中...</div>
-                                            <div class="chart-no-data" id="industrialChartNoData" style="display:none">暂无数据</div>
-                                        </div>
-                                        <div class="chart-footer">
-                                            <span class="chart-source">数据来源: 行业数据库</span>
-                                            <span class="chart-updated" id="industrialChartUpdated"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                        </div>
-                        <div class="mk-chart-grid">
-                            <div class="mk-chart-card" id="sec-lfp">
-<!-- 磷酸铁锂价格走势对比（动力型 vs 储能型） -->
-            <div class="lc-futures-chart-wrapper" style="margin-top:30px;border-top:1px solid #eee;padding-top:20px;">
-                <div class="chart-header">
-                    <div class="chart-title-centered">磷酸铁锂</div>
-                    <div class="chart-info-row">
-                        <div class="chart-legend-left">
-                            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#1e88e5;"></span>动力型</span>
-                            <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#43a047;"></span>储能型</span>
-                        </div>
-                        <div class="chart-price-right">
-                            <span class="chart-latest-price" id="lfpDualLatestPrice" style="font-size:12px;">--</span>
-                            <span class="chart-latest-change" id="lfpDualChange" style="font-size:12px;"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-container" id="lfpDualChartContainer">
-                    <svg id="lfpDualChart" width="800" height="260" viewBox="0 0 800 260">
-                        <defs>
-                            <linearGradient id="lfpPowerChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#1e88e5" stop-opacity="0.2"/>
-                                <stop offset="100%" stop-color="#1e88e5" stop-opacity="0"/>
-                            </linearGradient>
-                            <linearGradient id="lfpStorageChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#43a047" stop-opacity="0.2"/>
-                                <stop offset="100%" stop-color="#43a047" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <g id="lfpDualChartGrid"></g>
-                        <g id="lfpDualChartAreaPower"></g>
-                        <g id="lfpDualChartAreaStorage"></g>
-                        <g id="lfpDualChartLinePower"></g>
-                        <g id="lfpDualChartLineStorage"></g>
-                        <g id="lfpDualChartAxisX"></g>
-                        <g id="lfpDualChartAxisY"></g>
-                        <g id="lfpDualChartMarkers"></g>
-                    </svg>
-                    <div class="chart-loading" id="lfpDualChartLoading">数据加载中...</div>
-                    <div class="chart-no-data" id="lfpDualChartNoData" style="display:none">暂无数据</div>
-                </div>
-                <div class="chart-footer">
-                    <span class="chart-source">数据来源: 长江有色金属网/Mysteel</span>
-                    <span class="chart-updated" id="lfpDualChartUpdated"></span>
-                </div>
-            </div>
-                            </div>
-                            <div class="mk-chart-card">
-<!-- 磷酸铁价格走势 -->
-            <div class="lc-futures-chart-wrapper" style="margin-top:30px;border-top:1px solid #eee;padding-top:20px;">
-                <div class="chart-header">
-                    <div class="chart-title-centered">磷酸铁</div>
-                    <div class="chart-info-row">
-                        <div class="chart-legend-left"></div>
-                        <div class="chart-price-right">
-                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="fpLatestPrice">--</span>
-                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="fpLatestChange"></span>
-                        </div>
-                    </div>
-                </div>
-                <div class="chart-container" id="fpChartContainer">
-                    <svg id="fpChart" width="800" height="260" viewBox="0 0 800 260">
-                        <defs>
-                            <linearGradient id="fpChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stop-color="#ff9800" stop-opacity="0.2"/>
-                                <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
-                            </linearGradient>
-                        </defs>
-                        <g id="fpChartGrid"></g>
-                        <g id="fpChartArea"></g>
-                        <g id="fpChartLine"></g>
-                        <g id="fpChartAxisX"></g>
-                        <g id="fpChartAxisY"></g>
-                        <g id="fpChartMarkers"></g>
-                    </svg>
-                    <div class="chart-loading" id="fpChartLoading">数据加载中...</div>
-                    <div class="chart-no-data" id="fpChartNoData" style="display:none">暂无数据</div>
-                </div>
-                <div class="chart-footer">
-                    <span class="chart-source">数据来源: 我的钢铁网(Mysteel)/铁锂行业数据库</span>
-                    <span class="chart-updated" id="fpChartUpdated"></span>
-                </div>
-            </div>
-                            </div>
-                        </div>
-                    
-                        <!-- 锂辉石精矿价格走势 -->
-                        <div class="mk-chart-grid" style="margin-top: 30px;">
-                            <div class="mk-chart-card" id="sec-spod">
-                                <div class="lc-futures-chart-wrapper" style="padding: 20px;">
-                                    <div class="chart-header">
-                                        <div class="chart-title-centered">锂辉石精矿（5%澳洲）</div>
-                                        <div class="chart-info-row">
-                                            <div class="chart-legend-left">
-                                                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#e91e63;"></span>均价（美元/吨）</span>
-                                            </div>
-                                            <div class="chart-price-right">
-                                                <span class="price-label">最新价：</span><span class="chart-latest-price" id="lithiumOreLatestPrice">--</span>
-                                                <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="lithiumOreLatestChange"></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="chart-container" id="lithiumOreChartContainer">
-                                        <svg id="lithiumOreChart" width="800" height="260" viewBox="0 0 800 260">
-                                            <defs>
-                                                <linearGradient id="lithiumOreChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stop-color="#e91e63" stop-opacity="0.2"/>
-                                                    <stop offset="100%" stop-color="#e91e63" stop-opacity="0"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <g id="lithiumOreChartGrid"></g>
-                                            <g id="lithiumOreChartArea"></g>
-                                            <g id="lithiumOreChartLine"></g>
-                                            <g id="lithiumOreChartAxisX"></g>
-                                            <g id="lithiumOreChartAxisY"></g>
-                                            <g id="lithiumOreChartMarkers"></g>
-                                        </svg>
-                                        <div class="chart-loading" id="lithiumOreChartLoading">数据加载中...</div>
-                                        <div class="chart-no-data" id="lithiumOreChartNoData" style="display:none">暂无数据</div>
-                                    </div>
-                                    <div class="chart-footer">
-                                        <span class="chart-source">数据来源: 碳酸锂行业数据库</span>
-                                        <span class="chart-updated" id="lithiumOreChartUpdated"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="mk-chart-card" id="sec-lep">
-                                <div class="lc-futures-chart-wrapper" style="padding: 20px;">
-                                    <div class="chart-header">
-                                        <div class="chart-title-centered">锂云母（2-2.5%Li）</div>
-                                        <div class="chart-info-row">
-                                            <div class="chart-legend-left">
-                                                <span class="chart-legend-item"><span class="chart-legend-dot" style="background:#9c27b0;"></span>均价（元/吨）</span>
-                                            </div>
-                                            <div class="chart-price-right">
-                                                <span class="price-label">最新价：</span><span class="chart-latest-price" id="lepidoliteLatestPrice">--</span>
-                                                <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="lepidoliteLatestChange"></span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="chart-container" id="lepidoliteChartContainer">
-                                        <svg id="lepidoliteChart" width="800" height="260" viewBox="0 0 800 260">
-                                            <defs>
-                                                <linearGradient id="lepidoliteChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                    <stop offset="0%" stop-color="#9c27b0" stop-opacity="0.2"/>
-                                                    <stop offset="100%" stop-color="#9c27b0" stop-opacity="0"/>
-                                                </linearGradient>
-                                            </defs>
-                                            <g id="lepidoliteChartGrid"></g>
-                                            <g id="lepidoliteChartArea"></g>
-                                            <g id="lepidoliteChartLine"></g>
-                                            <g id="lepidoliteChartAxisX"></g>
-                                            <g id="lepidoliteChartAxisY"></g>
-                                            <g id="lepidoliteChartMarkers"></g>
-                                        </svg>
-                                        <div class="chart-loading" id="lepidoliteChartLoading">数据加载中...</div>
-                                        <div class="chart-no-data" id="lepidoliteChartNoData" style="display:none">暂无数据</div>
-                                    </div>
-                                    <div class="chart-footer">
-                                        <span class="chart-source">数据来源: 碳酸锂行业数据库</span>
-                                        <span class="chart-updated" id="lepidoliteChartUpdated"></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+<div class="wrap">
+  <div class="page-head">
+    <h1>市场行情监控</h1><span class="pill" style="font-size:11px;">三层结构</span>
+    <span class="meta" id="pageMeta">加载中...</span>
+  </div>
 
-                    <!-- 产业链全景图 -->
-                    <div class="industry-chain-panel" id="chain-panel" style="margin-top: 30px; padding: 20px; background: rgba(248,255,251,0.85); backdrop-filter: blur(12px); border-radius: 12px; border: 1px solid rgba(220,238,230,0.5);">
-                        <div class="comparison-title" style="font-size: 16px; font-weight: 600; color: #1e3c72; margin-bottom: 15px;">磷酸铁锂产业链全景图</div>
-                        <div class="chain-flow" id="chain-flow" style="display: flex; align-items: center; justify-content: center; gap: 15px; margin: 20px 0; flex-wrap: wrap;">
-                            <div style="color:#999;">加载中...</div>
-                        </div>
-                    </div>
-                    </div>
-                    <div class="mk-category-panel" id="panel-energy">
-                        <div class="mk-category-header">
-                            <div class="mk-category-title">
-                                <span class="mk-category-icon">🟡</span>有色金属行情
-                            </div>
-                            <div class="mk-category-update-time">
-                                最后更新: <span id="energy-update-time">--</span>
-                            </div>
-                        </div>
-                        <div id="gantt-chart-container-metals"></div>
-                        <div class="mk-chart-grid single">
-                            <!-- 铂期货主力 -->
-                            <div class="mk-chart-card">
-                                <div class="chart-header">
-                                    <div class="chart-title-centered">铂期货主力</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="ptChartLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="ptChartLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="ptChartContainer">
-                                    <svg id="ptFuturesChart" width="800" height="260" viewBox="0 0 800 260">
-                                        <defs>
-                                            <linearGradient id="ptChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#d32f2f" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#d32f2f" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <g id="ptChartGrid"></g>
-                                        <g id="ptChartArea"></g>
-                                        <g id="ptChartLine"></g>
-                                        <g id="ptChartDots"></g>
-                                        <g id="ptChartAxisX"></g>
-                                        <g id="ptChartAxisY"></g>
-                                    </svg>
-                                    <div class="chart-loading" id="ptChartLoading">数据加载中...</div>
-                                    <div class="chart-no-data" id="ptChartNoData" style="display:none">暂无数据</div>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 东方财富</span>
-                                    <span class="chart-updated" id="ptChartUpdated"></span>
-                                </div>
-                            </div>
-                            <!-- 钯期货主力 -->
-                            <div class="mk-chart-card">
-                                <div class="chart-header">
-                                    <div class="chart-title-centered">钯期货主力</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="pdChartLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="pdChartLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="pdChartContainer">
-                                    <svg id="pdFuturesChart" width="800" height="260" viewBox="0 0 800 260">
-                                        <defs>
-                                            <linearGradient id="pdChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#d32f2f" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#d32f2f" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <g id="pdChartGrid"></g>
-                                        <g id="pdChartArea"></g>
-                                        <g id="pdChartLine"></g>
-                                        <g id="pdChartDots"></g>
-                                        <g id="pdChartAxisX"></g>
-                                        <g id="pdChartAxisY"></g>
-                                    </svg>
-                                    <div class="chart-loading" id="pdChartLoading">数据加载中...</div>
-                                    <div class="chart-no-data" id="pdChartNoData" style="display:none">暂无数据</div>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 东方财富</span>
-                                    <span class="chart-updated" id="pdChartUpdated"></span>
-                                </div>
-                            </div>
-                            <!-- 铁矿石 -->
-                            <div class="mk-chart-card" id="sec-iron">
-                                <div class="chart-header">
-                                    <div class="chart-title-centered">铁矿石</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="iChartLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="iChartLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="iChartContainer">
-                                    <svg id="iFuturesChart" width="800" height="260" viewBox="0 0 800 260">
-                                        <defs>
-                                            <linearGradient id="iChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#d32f2f" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#d32f2f" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <g id="iChartGrid"></g>
-                                        <g id="iChartArea"></g>
-                                        <g id="iChartLine"></g>
-                                        <g id="iChartDots"></g>
-                                        <g id="iChartAxisX"></g>
-                                        <g id="iChartAxisY"></g>
-                                    </svg>
-                                    <div class="chart-loading" id="iChartLoading">数据加载中...</div>
-                                    <div class="chart-no-data" id="iChartNoData" style="display:none">暂无数据</div>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 东方财富</span>
-                                    <span class="chart-updated" id="iChartUpdated"></span>
-                                </div>
-                            </div>
-                            <!-- 磷矿石30%品位 -->
-                            <div class="mk-chart-card">
-                                <div class="chart-header">
-                                    <div class="chart-title-centered">磷矿石30%品位（现货）</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="phosphateLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="phosphateLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="phosphateChartContainer">
-                                    <svg id="phosphateChart" width="800" height="260" viewBox="0 0 800 260">
-                                        <defs>
-                                            <linearGradient id="phosphateChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#ff9800" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#ff9800" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <g id="phosphateChartGrid"></g>
-                                        <g id="phosphateChartArea"></g>
-                                        <g id="phosphateChartLine"></g>
-                                        <g id="phosphateChartDots"></g>
-                                        <g id="phosphateChartAxisX"></g>
-                                        <g id="phosphateChartAxisY"></g>
-                                    </svg>
-                                    <div class="chart-loading" id="phosphateChartLoading">数据加载中...</div>
-                                    <div class="chart-no-data" id="phosphateChartNoData" style="display:none">暂无数据</div>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 金投价格网/行业数据库</span>
-                                    <span class="chart-updated" id="phosphateChartUpdated"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="mk-category-panel" id="panel-chemical">
-                        <div class="mk-category-header">
-                            <div class="mk-category-title">
-                                <span class="mk-category-icon">🏭</span>化工板块行情
-                            </div>
-                            <div class="mk-category-update-time">
-                                最后更新: <span id="chemical-update-time">--</span>
-                            </div>
-                        </div>
-                        <div id="gantt-chart-container-chemical"></div>
-                        <div class="mk-chart-grid single">
-                            <div class="mk-chart-card" id="sec-urea">
-                                <div class="chart-header" style="padding:0 10px;">
-                                    <div class="chart-title-centered">尿素期货</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="urChartLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="urChartLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="urChartContainer">
-                                    <svg id="urFuturesChart" viewBox="0 0 800 260" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;">
-                                        <defs>
-                                            <linearGradient id="chartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#d32f2f" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#d32f2f" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <!-- Chart rendered by JS -->
-                                        <g id="urChartGrid"></g>
-                                        <g id="urChartArea"></g>
-                                        <g id="urChartLine"></g>
-                                        <g id="urChartDots"></g>
-                                        <g id="urChartAxisX"></g>
-                                        <g id="urChartAxisY"></g>
-                                    </svg>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 东方财富</span>
-                                    <span class="chart-updated" id="urChartUpdated"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="mk-chart-grid single">
-                            <div class="mk-chart-card" id="sec-wti">
-                                <div class="chart-header">
-                                    <div class="chart-title-centered">WTI原油</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="wtiChartLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="wtiChartLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="wtiChartContainer">
-                                    <svg id="wtiFuturesChart" width="800" height="260" viewBox="0 0 800 260">
-                                        <defs>
-                                            <linearGradient id="wtiChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#7b1fa2" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#7b1fa2" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <g id="wtiChartGrid"></g>
-                                        <g id="wtiChartArea"></g>
-                                        <g id="wtiChartLine"></g>
-                                        <g id="wtiChartDots"></g>
-                                        <g id="wtiChartAxisX"></g>
-                                        <g id="wtiChartAxisY"></g>
-                                    </svg>
-                                    <div class="chart-loading" id="wtiChartLoading">数据加载中...</div>
-                                    <div class="chart-no-data" id="wtiChartNoData" style="display:none">暂无数据</div>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 东方财富</span>
-                                    <span class="chart-updated" id="wtiChartUpdated"></span>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- 乙二醇 -->
-                        <div class="mk-chart-grid single">
-                            <div class="mk-chart-card" id="sec-eg">
-                                <div class="chart-header">
-                                    <div class="chart-title-centered">乙二醇</div>
-                                    <div class="chart-info-row">
-                                        <div class="chart-legend-left"></div>
-                                        <div class="chart-price-right">
-                                            <span class="price-label">最新价：</span><span class="chart-latest-price" id="egChartLatestPrice">--</span>
-                                            <span class="change-label">涨跌幅：</span><span class="chart-latest-change" id="egChartLatestChange"></span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="chart-container" id="egChartContainer">
-                                    <svg id="egFuturesChart" width="800" height="260" viewBox="0 0 800 260">
-                                        <defs>
-                                            <linearGradient id="egChartGrad" x1="0" y1="0" x2="0" y2="1">
-                                                <stop offset="0%" stop-color="#2196f3" stop-opacity="0.3"/>
-                                                <stop offset="100%" stop-color="#2196f3" stop-opacity="0"/>
-                                            </linearGradient>
-                                        </defs>
-                                        <g id="egChartGrid"></g>
-                                        <g id="egChartArea"></g>
-                                        <g id="egChartLine"></g>
-                                        <g id="egChartDots"></g>
-                                        <g id="egChartAxisX"></g>
-                                        <g id="egChartAxisY"></g>
-                                    </svg>
-                                    <div class="chart-loading" id="egChartLoading">数据加载中...</div>
-                                    <div class="chart-no-data" id="egChartNoData" style="display:none">暂无数据</div>
-                                </div>
-                                <div class="chart-footer">
-                                    <span class="chart-source">数据来源: 东方财富</span>
-                                    <span class="chart-updated" id="egChartUpdated"></span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+  <div class="cat-tabs" id="catTabs">
+    <button class="cat-tab active" data-cat="all">全部</button>
+    <button class="cat-tab" data-cat="lithium">锂电板块</button>
+    <button class="cat-tab" data-cat="metal">有色金属</button>
+    <button class="cat-tab" data-cat="chemical">化工/能源</button>
+  </div>
+
+  <!-- ① 速览卡带 -->
+  <div class="overview-section">
+    <div class="section-title">① 行情速览 <span class="hint">点击卡片可选中/取消，用于下方对比；再次进入可查看详情</span></div>
+    <div class="card-strip" id="cardStrip"><div class="loading">正在加载行情数据...</div></div>
+  </div>
+
+  <!-- ② 总览对比 -->
+  <div class="compare-wrap">
+    <div class="compare-head">
+      <div class="section-title" style="margin:0;">② 多品种对比（归一化累积涨跌幅 %）</div>
+      <div class="range-btns" id="rangeBtns">
+        <button class="range-btn active" data-range="ytd">年初至今</button>
+        <button class="range-btn" data-range="3m">近3月</button>
+        <button class="range-btn" data-range="1m">近1月</button>
+        <button class="range-btn" data-range="1w">近1周</button>
+      </div>
+    </div>
+    <div class="chart-box"><canvas id="compareChart"></canvas></div>
+    <div class="legend-strip" id="compareLegend"></div>
+  </div>
+
+  <!-- ③ 下钻详情 -->
+  <div class="detail-wrap" id="detailWrap">
+    <div class="detail-head">
+      <h3 id="dtName">--</h3>
+      <span id="dtPct">--</span>
+    </div>
+    <div class="detail-meta">
+      <span>最新价：<b id="dtPrice">--</b></span>
+      <span>涨跌：<b id="dtChange">--</b></span>
+      <span>数据来源：<b id="dtSource">--</b></span>
+      <span>更新时间：<b id="dtUpdated">--</b></span>
+    </div>
+    <div class="detail-chart"><canvas id="detailChart"></canvas></div>
+    <div class="dfoot" id="dtFoot"></div>
+  </div>
+</div>
         </div>
 
 
@@ -7283,7 +6786,9 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 </div>
 
 
-</body>
+        <script src="chart.min.js"></script>
+        <script src="inline_02.js"></script>
+    </body>
 </html>
 <div id="aiChatDialog">
     <div class="ai-dialog-header">
