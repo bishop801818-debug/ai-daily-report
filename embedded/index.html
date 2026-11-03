@@ -6104,6 +6104,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
 #market-section .range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 #market-section .chart-box{position:relative;height:340px;}
+.range-tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.97);border:1px solid #d7dbe0;border-radius:6px;padding:6px 12px;font-size:12px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.10);white-space:nowrap;pointer-events:none;display:none;}
+.range-tag .up{color:#d32f2f;font-weight:600;}
+.range-tag .down{color:#388e3c;font-weight:600;}
+.range-tag .rt-hint{color:#9aa3ad;}
 #market-section .chart-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;pointer-events:none;z-index:2;}
 #market-section .quote-card .card-actions{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0;transition:opacity .15s;z-index:3;}
 #market-section .quote-card:hover .card-actions,#market-section .quote-card.selected .card-actions{opacity:1;}
@@ -6571,7 +6575,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <button class="range-btn" data-range="1w">近1周</button>
       </div>
     </div>
-    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><canvas id="compareChart"></canvas></div>
+    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><div class="range-tag" id="rangeTag"><span class="rt-hint">左键拖拽选择区间，展示区间涨跌幅</span></div><canvas id="compareChart"></canvas></div>
   </div>
 
   <!-- ③ 下钻详情 -->

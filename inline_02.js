@@ -300,7 +300,56 @@
 
 
 
-function renderCompare(){
+
+  // ------- 品种走势图拖拽选框：展示区间涨跌幅 -------
+  let drag={on:false,x0:0,x1:0};
+  const rangeSelPlugin={ id:'rangeSel', beforeDatasetsDraw(chart){ if(!drag.on) return; const ctx=chart.ctx, {top,bottom}=chart.chartArea; const x0=Math.min(drag.x0,drag.x1), x1=Math.max(drag.x0,drag.x1); ctx.save(); ctx.fillStyle='rgba(37,99,235,0.10)'; ctx.strokeStyle='rgba(37,99,235,0.75)'; ctx.lineWidth=1; ctx.beginPath(); ctx.rect(x0,top,x1-x0,bottom-top); ctx.fill(); ctx.stroke(); ctx.restore(); } };
+  function hideRangeTag(){ const t=document.getElementById('rangeTag'); if(t) t.style.display='none'; }
+  function showRangeStat(i0,i1){
+    const chart=state.compareChart; if(!chart||!chart.data||!chart.data.labels) return;
+    const L=chart.data.labels, D=(chart.data.datasets&&chart.data.datasets[0])?chart.data.datasets[0].data:null;
+    if(!L||!L.length||!D) return;
+    let a=Math.max(0,Math.round(i0)), b=Math.min(L.length-1,Math.round(i1));
+    if(a>b){const t=a;a=b;b=t;}
+    if(b-a<1) return;
+    const v0=D[a], v1=D[b];
+    if(v0==null||v1==null||v0===0) return;
+    const pct=(v1/v0-1)*100;
+    const cls=pct>=0?'up':'down';
+    const tag=document.getElementById('rangeTag'); if(!tag) return;
+    tag.innerHTML=(L[a]||'')+' → '+(L[b]||'')+'　区间涨跌幅：<span class="'+cls+'">'+(pct>=0?'+':'')+pct.toFixed(2)+'%</span>';
+    tag.style.display='block';
+  }
+  function initRangeSelect(){
+    const cv=document.getElementById('compareChart'); if(!cv) return;
+    cv.addEventListener('mousedown', ev=>{
+      if(ev.button!==0) return;
+      const r=cv.getBoundingClientRect();
+      drag.on=true; drag.x0=ev.clientX-r.left; drag.x1=ev.clientX-r.left;
+      if(state.compareChart) state.compareChart.update();
+      ev.preventDefault();
+    });
+    window.addEventListener('mousemove', ev=>{
+      if(!drag.on) return;
+      const r=cv.getBoundingClientRect();
+      drag.x1=ev.clientX-r.left;
+      if(state.compareChart) state.compareChart.draw();
+    });
+    window.addEventListener('mouseup', ev=>{
+      if(!drag.on) return;
+      const chart=state.compareChart;
+      let i0=null, i1=null;
+      if(chart && chart.scales && chart.scales.x){
+        try{ i0=chart.scales.x.getValueForPixel(drag.x0); i1=chart.scales.x.getValueForPixel(drag.x1); }catch(e){}
+      }
+      drag.on=false;
+      if(chart) chart.update();
+      if(i0!=null && i1!=null) showRangeStat(i0,i1); else hideRangeTag();
+    });
+  }
+
+  function renderCompare(){
+    hideRangeTag();
     const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium' || state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
     const ctx=$('compareChart').getContext('2d');
     if(keys.length===0){
@@ -436,6 +485,8 @@ function renderCompare(){
     renderCompare();
   });
 
+  Chart.register(rangeSelPlugin);
+  initRangeSelect();
   loadAll().catch(err=>{
     $('cardStrip').innerHTML = '<div class="loading err">加载失败：' + err.message + '</div>';
     $('pageMeta').textContent = '加载失败，请确认在 root 服务器下访问';
