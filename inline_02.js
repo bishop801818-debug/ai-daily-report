@@ -35,6 +35,7 @@
     selected: new Set(),
     range:'ytd',
     cat:'lithium',
+    openSubs: new Set(['lfp']),
     compareChart:null,
     detailChart:null,
     detailKey:null,
@@ -135,9 +136,12 @@
     if(cat==='lithium'){
       ['lfp','electrolyte','recycle'].forEach(g => {
         const gItems = list.filter(p => p.subcat===g);
-        if(gItems.length) html +=
-          '<div class="subgroup-head" data-g="'+g+'"><span class="gname">' + (SUB_NAMES[g]||g) + '</span><span class="cnt">' + gItems.length + '个</span><span class="arrow">\u25b8</span></div>' +
-          '<div class="subgroup-body" data-g="'+g+'">' + gItems.map(cardHtml).join('') + '</div>';
+        if(gItems.length){
+          const open = state.openSubs.has(g);
+          html +=
+            '<div class="subgroup-head' + (open?' open':'') + '" data-g="'+g+'"><span class="gname">' + (SUB_NAMES[g]||g) + '</span><span class="cnt">' + gItems.length + '个</span><span class="arrow">\u25b8</span></div>' +
+            '<div class="subgroup-body' + (open?' open':'') + '" data-g="'+g+'">' + gItems.map(cardHtml).join('') + '</div>';
+        }
       });
     } else {
       html = list.map(cardHtml).join('');
@@ -149,6 +153,8 @@
         const body = strip.querySelector('.subgroup-body[data-g="'+g+'"]');
         const open = body.classList.toggle('open');
         h.classList.toggle('open', open);
+        if(open) state.openSubs.add(g); else state.openSubs.delete(g);
+        renderCompare();
       });
     });
 
@@ -185,7 +191,7 @@
 
   function renderCompare(){
     // 选中的品种；若无选中，默认全部
-    const keys = state.selected.size ? [...state.selected] : PRODUCTS.filter(p=>p.cat===state.cat).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    const keys = state.selected.size ? [...state.selected] : PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium' || state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
     const ctx = $('compareChart').getContext('2d');
     if(state.compareChart) state.compareChart.destroy();
     const labels = new Set();
