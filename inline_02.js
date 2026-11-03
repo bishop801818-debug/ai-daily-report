@@ -45,6 +45,7 @@
   const state = {
     series:{},      // key -> {dates:[], values:[], latestPrc, prevPrc, dayPct, updateTime, source, name, unit, cat}
     selected: new Set(),
+    cmp: new Set(),
     range:'ytd',
     cat:'lithium',
     openSubs: new Set(['lfp']),
@@ -157,6 +158,7 @@
         '<span class="card-actions">' +
         '<button data-act="chart" title="在下方查看走势">走势</button>' +
         '<button data-act="detail" title="查看详情">详情</button>' +
+        '<button data-act="cmp" title="加入对比">对比</button>' +
         '</span>' +
         '<div class="name">' + p.name + '</div>' +
         '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
@@ -217,6 +219,7 @@
           e.stopPropagation();
           const k = card.dataset.key;
           if(btn.dataset.act==='detail'){ showDetail(k); }
+          else if(btn.dataset.act==='cmp'){ toggleCmp(k); }
           else { focusCard(k); }
         });
       });
@@ -404,6 +407,8 @@
     const key = state.focusKey;
     const s = state.series[key];
     if(state.compareChart) state.compareChart.destroy();
+    const cmpKeys = [...state.cmp].filter(k=>state.series[k]&&state.series[k].ok);
+    if(cmpKeys.length>=2){ renderCompareMulti(cmpKeys); return; }
     if(!s || !s.ok){
       state.compareChart = new Chart(ctx,{type:'line',data:{labels:[],datasets:[]},options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
       showPh('暂无数据或加载中…');
@@ -436,6 +441,59 @@
         }
       }
     });
+  }
+  function renderCompareMulti(cmpKeys){
+    hidePh();
+    const series = cmpKeys.map(k=>{
+      const s = state.series[k];
+      const cut = rangeCut(s.dates.map((d,i)=>({date:d, price:s.values[i]})));
+      return { key:k, s, dates:cut.map(r=>r.date), vals:cut.map(r=>r.price) };
+    });
+    const set = new Set();
+    series.forEach(x=>x.dates.forEach(d=>set.add(d)));
+    const xAll = Array.from(set).sort();
+    const datasets = series.map(x=>{
+      const map = new Map();
+      x.dates.forEach((d,i)=>map.set(d, x.vals[i]));
+      let base = null;
+      for(const d of xAll){ if(map.has(d)){ base=map.get(d); break; } }
+      const data = xAll.map(d=> map.has(d)? (base>0? (map.get(d)/base-1)*100 : null) : null);
+      let lastN=null; for(let i=xAll.length-1;i>=0;i--){ if(data[i]!=null){ lastN=data[i]; break; } }
+      const lbl = x.s.p.name + (lastN!=null? '  '+pctTxt(lastN):'');
+      return { label:lbl, data, borderColor:state.palette[x.key], backgroundColor:state.palette[x.key]+'22', borderWidth:2, pointRadius:0, pointHoverRadius:6, tension:.25, fill:false };
+    });
+    const cmpLbl = cmpKeys.map(k=>state.series[k].p.name).join(' / ');
+    const bar=document.getElementById('cmpBar');
+    if(bar){ bar.style.display='flex'; bar.innerHTML='<span class="cmp-lbl">对比：'+cmpLbl+'</span><button class="cmp-clear" id="cmpClear" type="button">清除对比</button>'; const cc=bar.querySelector('#cmpClear'); if(cc) cc.addEventListener('click', clearCmp); }
+    const ctx=$('compareChart').getContext('2d');
+    if(state.compareChart) state.compareChart.destroy();
+    state.compareChart = new Chart(ctx,{
+      type:'line',
+      data:{ labels: xAll, datasets },
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        interaction:{ mode:'index', intersect:false },
+        plugins:{
+          legend:{ display:true, position:'top', labels:{ boxWidth:12, font:{size:11}, color:'#374151' } },
+          tooltip:{ intersect:false, mode:'index', callbacks:{ title:(arr)=>{ return '日期：'+(xAll[arr[0].dataIndex]||''); }, label:(c)=>{ const v=c.parsed.y; const nm=state.series[cmpKeys[c.datasetIndex]].p.name; return nm+'：'+(v!=null?((v>0?'+':'')+v.toFixed(2)+'%'):'--'); } } }
+        },
+        scales:{
+          x:{ grid:{display:false}, ticks:{ maxTicksLimit:8, font:{size:11}, color:'#6b7683' } },
+          y:{ grid:{color:'#eef1f4'}, ticks:{ font:{size:11}, color:'#6b7683', callback:v=>v+'%' } }
+        }
+      }
+    });
+  }
+  function toggleCmp(k){
+    if(state.cmp.has(k)) state.cmp.delete(k); else state.cmp.add(k);
+    document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('in-cmp', state.cmp.has(c.dataset.key)));
+    renderCompare();
+  }
+  function clearCmp(){
+    state.cmp.clear();
+    const bar=document.getElementById('cmpBar'); if(bar) bar.style.display='none';
+    document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('in-cmp', false));
+    renderCompare();
   }
 
   // ------- ③ 下钻详情 -------
