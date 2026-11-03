@@ -185,7 +185,7 @@
 
   function renderCompare(){
     // 选中的品种；若无选中，默认全部
-    const keys = state.selected.size ? [...state.selected] : PRODUCTS.map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    const keys = state.selected.size ? [...state.selected] : PRODUCTS.filter(p=>p.cat===state.cat).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
     const ctx = $('compareChart').getContext('2d');
     if(state.compareChart) state.compareChart.destroy();
     const labels = new Set();
@@ -298,7 +298,9 @@
     document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     state.cat = btn.dataset.cat;
+    state.selected.clear();
     renderCards();
+    renderCompare();
   });
   $('rangeBtns').addEventListener('click', e=>{
     const btn = e.target.closest('.range-btn'); if(!btn) return;
