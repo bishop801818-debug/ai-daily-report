@@ -47,6 +47,7 @@
     selected: new Set(),
     cmp: new Set(),
     sort:'default',
+    customRange:null,
     range:'ytd',
     cat:'lithium',
     openSubs: new Set(['lfp']),
@@ -337,6 +338,7 @@
   function hideTip(){ if(tipEl) tipEl.style.display = 'none'; }
   function focusCard(key){
     state.focusKey = key;
+    state.customRange = null;
     state.selected = new Set([key]);
     document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===key));
     renderCompare();
@@ -364,8 +366,12 @@
     const pct=(v1/v0-1)*100;
     const cls=pct>=0?'up':'down';
     const tag=document.getElementById('rangeTag'); if(!tag) return;
-    tag.innerHTML=(L[a]||'')+' → '+(L[b]||'')+'　区间涨跌幅：<span class="'+cls+'">'+(pct>=0?'+':'')+pct.toFixed(2)+'%</span>';
+    tag.innerHTML=(L[a]||'')+' → '+(L[b]||'')+'　区间涨跌幅：<span class="'+cls+'">'+(pct>=0?'+':'')+pct.toFixed(2)+'%</span>'+
+      '<button class="rt-apply" id="rtApply" type="button">作为大图区间</button><button class="rt-clear" id="rtClear" type="button">清除</button>';
     tag.style.display='block';
+    const ap=tag.querySelector('#rtApply'), cl=tag.querySelector('#rtClear');
+    if(ap) ap.addEventListener('click', ev=>{ ev.stopPropagation(); state.customRange=[L[a],L[b]]; hideRangeTag(); renderCompare(); });
+    if(cl) cl.addEventListener('click', ev=>{ ev.stopPropagation(); state.customRange=null; hideRangeTag(); renderCompare(); });
   }
   function initRangeSelect(){
     const cv=document.getElementById('compareChart'); if(!cv) return;
@@ -423,7 +429,10 @@
       return;
     }
     const all = s.dates.map((d,i)=>({date:d,price:s.values[i]}));
-    const cut = rangeCut(all);
+    let cut = rangeCut(all);
+    if(state.customRange && state.customRange.length===2){
+      cut = cut.filter(r=> r.date>=state.customRange[0] && r.date<=state.customRange[1]);
+    }
     const labels = cut.map(r=>r.date);
     const vals = cut.map(r=>r.price);
     const base = cut.length? cut[0].price : 0;
@@ -563,11 +572,13 @@
     document.querySelectorAll('.range-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     state.range = btn.dataset.range;
+    state.customRange = null;
     renderCards();
     renderCompare();
   });
   $('focusSelect').addEventListener('change', e=>{
     state.focusKey = e.target.value;
+    state.customRange = null;
     state.selected = new Set([state.focusKey]);
     document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===state.focusKey));
     renderCompare();
@@ -577,6 +588,7 @@
     if(!keys.length) return;
     let i = keys.indexOf(state.focusKey); if(i<0) i=0;
     state.focusKey = keys[(i-1+keys.length)%keys.length];
+    state.customRange = null;
     state.selected = new Set([state.focusKey]);
     document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===state.focusKey));
     renderCompare();
@@ -586,6 +598,7 @@
     if(!keys.length) return;
     let i = keys.indexOf(state.focusKey); if(i<0) i=0;
     state.focusKey = keys[(i+1)%keys.length];
+    state.customRange = null;
     state.selected = new Set([state.focusKey]);
     document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===state.focusKey));
     renderCompare();
