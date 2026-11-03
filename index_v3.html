@@ -6168,6 +6168,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .cmp-bar .cmp-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #market-section .cmp-bar .cmp-clear{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;color:#374151;white-space:nowrap;}
 #market-section .quote-card.in-cmp{outline:2px solid #4C8BF5;}
+#market-section .sort-sel{padding:4px 8px;border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--muted);background:#fff;height:26px;margin-left:8px;}
+#market-section .rank-tag{display:inline-block;font-size:10px;line-height:1;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;}
+#market-section .rank-tag.hi{color:#b3261e;background:#ffe9e7;border:1px solid #f5b3ae;}
+#market-section .rank-tag.lo{color:#0a7d3a;background:#e7f6ee;border:1px solid #a9ddbd;}
 .range-tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.97);border:1px solid #d7dbe0;border-radius:6px;padding:6px 12px;font-size:12px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.10);white-space:nowrap;pointer-events:none;display:none;}
 .range-tag .up{color:#d32f2f;font-weight:600;}
 .range-tag .down{color:#388e3c;font-weight:600;}
@@ -6641,6 +6645,11 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <button class="range-btn" data-range="1m">近1月</button>
         <button class="range-btn" data-range="1w">近1周</button>
         <button class="range-btn" data-range="hist">历史行情</button>
+        <select id="sortSel" class="sort-sel" title="卡片排序">
+          <option value="default">默认排序</option>
+          <option value="ytd">按年内涨跌</option>
+          <option value="day">按日涨跌</option>
+        </select>
       </div>
     </div>
     <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><div class="range-tag" id="rangeTag"><span class="rt-hint">左键拖拽选择区间，展示区间涨跌幅</span></div><div class="stale-tag" id="staleTag" style="display:none"></div><div class="cmp-bar" id="cmpBar" style="display:none"></div><canvas id="compareChart"></canvas></div>

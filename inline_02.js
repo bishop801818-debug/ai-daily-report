@@ -46,6 +46,7 @@
     series:{},      // key -> {dates:[], values:[], latestPrc, prevPrc, dayPct, updateTime, source, name, unit, cat}
     selected: new Set(),
     cmp: new Set(),
+    sort:'default',
     range:'ytd',
     cat:'lithium',
     openSubs: new Set(['lfp']),
@@ -129,7 +130,7 @@
     const list = PRODUCTS.filter(p => cat==='all' || p.cat===cat);
     if(list.length===0){ strip.innerHTML='<div class="loading">该分类暂无品种</div>'; return; }
     const SUB_NAMES = {lfp:'磷酸铁锂', electrolyte:'电解液', recycle:'回收'};
-    const cardHtml = p => {
+    const cardHtml = (p, rank) => {
       const s = state.series[p.key];
       const ok = s && s.ok;
       const priceTxt = ok ? fmtPrice(s.latestPrc, '') : '--';
@@ -160,7 +161,7 @@
         '<button data-act="detail" title="查看详情">详情</button>' +
         '<button data-act="cmp" title="加入对比">对比</button>' +
         '</span>' +
-        '<div class="name">' + p.name + '</div>' +
+        '<div class="name">' + p.name + (rank==='hi'?'<span class="rank-tag hi">强</span>':rank==='lo'?'<span class="rank-tag lo">弱</span>':'')  + '</div>' +
         '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
         '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
         (sInfo? '<div class="stale-badge '+sInfo.lv+'">'+sInfo.txt+'</div>' : '') +
@@ -173,19 +174,26 @@
           : '') +
       '</div>';
     };
+    const sorter = arr=>{
+      if(state.sort==='default') return arr;
+      const sk=a=>{ const s=state.series[a.key]; if(!s||!s.ok) return -Infinity; if(state.sort==='day') return s.dayPct; if(state.sort==='ytd'){ const c=cutYtd(s.dates.map((dd,i)=>({date:dd,price:s.values[i]}))); return c.length>1?(c[c.length-1].price/c[0].price-1)*100:-Infinity; } return 0; };
+      return arr.slice().sort((a,b)=>sk(b)-sk(a));
+    };
+    const rankFor=(i,len)=> state.sort!=='default' ? (i===0?'hi':(i===len-1&&len>1?'lo':'')) : '';
     let html = '';
     if(cat==='lithium'){
       ['lfp','electrolyte','recycle'].forEach(g => {
-        const gItems = list.filter(p => p.subcat===g);
+        const gItems = sorter(list.filter(p => p.subcat===g));
         if(gItems.length){
           const open = state.openSubs.has(g);
           html +=
             '<div class="subgroup-head' + (open?' open':'') + '" data-g="'+g+'"><span class="gname">' + (SUB_NAMES[g]||g) + '</span><span class="cnt">' + gItems.length + '个</span><span class="arrow">\u25b8</span></div>' +
-            '<div class="subgroup-body' + (open?' open':'') + '" data-g="'+g+'">' + gItems.map(cardHtml).join('') + '</div>';
+            '<div class="subgroup-body' + (open?' open':'') + '" data-g="'+g+'">' + gItems.map((p,i)=>cardHtml(p, rankFor(i,gItems.length))).join('') + '</div>';
         }
       });
     } else {
-      html = list.map(cardHtml).join('');
+      const s2 = sorter(list);
+      html = s2.map((p,i)=>cardHtml(p, rankFor(i,s2.length))).join('');
     }
     strip.innerHTML = html;
     strip.querySelectorAll('.subgroup-head').forEach(h => {
@@ -548,6 +556,8 @@
     renderCards();
     renderCompare();
   });
+  const sortSelEl=document.getElementById('sortSel');
+  if(sortSelEl) sortSelEl.addEventListener('change', e=>{ state.sort=e.target.value; renderCards(); });
   $('rangeBtns').addEventListener('click', e=>{
     const btn = e.target.closest('.range-btn'); if(!btn) return;
     document.querySelectorAll('.range-btn').forEach(b=>b.classList.remove('active'));
