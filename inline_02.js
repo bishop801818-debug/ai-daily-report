@@ -5,34 +5,34 @@
   // ------- 品种配置（数据源与中台 index_v3 一致） -------
   // url/priceKey 对应各 JSON 中历史序列的取值字段
   const PRODUCTS = [
-    { key:'lc_futures', subcat:'lfp', name:'碳酸锂期货',   cat:'lithium',  url:'reports/lc_futures_history.json',          histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'广期所', freq:'期货·实时' },
-    { key:'lc_battery', subcat:'lfp', name:'电池级碳酸锂', cat:'lithium',  url:'data/carbonate_spot_price_merged.json',    histPath:['data','battery_grade'], priceKey:'price', unit:'元/吨', source:'金投/行业库', freq:'现货·日更' },
-    { key:'lc_industrial', subcat:'lfp', name:'工业级碳酸锂', cat:'lithium', url:'data/carbonate_spot_price_merged.json',  histPath:['data','industrial_grade'], priceKey:'price', unit:'元/吨', source:'行业库', freq:'现货·日更' },
-    { key:'lfp_power', subcat:'lfp', name:'磷酸铁锂(动力型)', cat:'lithium', url:'reports/lfp_power_history.json',        histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'Mysteel', freq:'日更' },
-    { key:'lfp_storage', subcat:'lfp', name:'磷酸铁锂(储能型)', cat:'lithium', url:'reports/lfp_storage_history.json',    histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'Mysteel', freq:'日更' },
-    { key:'iron_phosphate', subcat:'lfp', name:'磷酸铁',    cat:'lithium',  url:'reports/iron_phosphate_history.json',     histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'Mysteel', freq:'日更' },
-    { key:'spodumene', subcat:'lfp', name:'锂辉石精矿',    cat:'lithium',  url:'data/lithium_ore_price_history.json',     histPath:['history'],        priceKey:'avg_price', unit:'元/吨', source:'SMM', freq:'日更' },
-    { key:'lepidolite', subcat:'lfp', name:'锂云母精矿',   cat:'lithium',  url:'data/lepidolite_price_history.json',      histPath:['history'],        priceKey:'avg_price', unit:'元/吨', source:'SMM', freq:'日更' },
-    { key:'electrolyte_lfp_power', subcat:'electrolyte',  name:'电解液·磷酸铁锂动力', cat:'lithium', url:'reports/electrolyte_lfp_power_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'electrolyte_ternary_power', subcat:'electrolyte', name:'电解液·三元动力', cat:'lithium', url:'reports/electrolyte_ternary_power_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'lifsi', subcat:'electrolyte',  name:'LiFSI',    cat:'lithium', url:'reports/lifsi_history.json',  histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'dmc_solvent', subcat:'electrolyte', name:'溶剂DMC', cat:'lithium', url:'reports/dmc_solvent_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'electrolyte_lfp_storage', subcat:'electrolyte', name:'电解液·磷酸铁锂储能', cat:'lithium', url:'reports/electrolyte_lfp_storage_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'vc', subcat:'electrolyte',  name:'添加剂VC',    cat:'lithium', url:'reports/vc_history.json',  histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'fec', subcat:'electrolyte',  name:'添加剂FEC',   cat:'lithium', url:'reports/fec_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'ec_solvent', subcat:'electrolyte', name:'溶剂EC', cat:'lithium', url:'reports/ec_solvent_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'emc_solvent', subcat:'electrolyte', name:'溶剂EMC', cat:'lithium', url:'reports/emc_solvent_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
-    { key:'rc_lfp_black_powder', subcat:'recycle', name:'磷酸铁锂黑粉', cat:'lithium', url:'reports/rc_lfp_black_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_ternary_black_powder', subcat:'recycle', name:'三元黑粉', cat:'lithium', url:'reports/rc_ternary_black_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_lfp_scrap_battery', subcat:'recycle', name:'废旧磷酸铁锂电', cat:'lithium', url:'reports/rc_lfp_scrap_battery_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_ternary_pack', subcat:'recycle', name:'三元电池包', cat:'lithium', url:'reports/rc_ternary_pack_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_ternary_scrap', subcat:'recycle', name:'三元废料', cat:'lithium', url:'reports/rc_ternary_scrap_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_lfp_pos_power', subcat:'recycle', name:'磷酸铁锂动力正极片', cat:'lithium', url:'reports/rc_lfp_pos_power_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_lfp_pos_storage', subcat:'recycle', name:'磷酸铁锂储能正极片', cat:'lithium', url:'reports/rc_lfp_pos_storage_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_cobalt_pack', subcat:'recycle', name:'钴酸锂电池包', cat:'lithium', url:'reports/rc_cobalt_pack_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_ternary_softpack', subcat:'recycle', name:'三元软包电池包', cat:'lithium', url:'reports/rc_ternary_softpack_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_al_powder', subcat:'recycle', name:'铝粉', cat:'lithium', url:'reports/rc_al_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
-    { key:'rc_cu_powder', subcat:'recycle', name:'铜粉', cat:'lithium', url:'reports/rc_cu_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'lc_futures', subcat:'lfp', name:'碳酸锂期货',   cat:'lfp',  url:'reports/lc_futures_history.json',          histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'广期所', freq:'期货·实时' },
+    { key:'lc_battery', subcat:'lfp', name:'电池级碳酸锂', cat:'lfp',  url:'data/carbonate_spot_price_merged.json',    histPath:['data','battery_grade'], priceKey:'price', unit:'元/吨', source:'金投/行业库', freq:'现货·日更' },
+    { key:'lc_industrial', subcat:'lfp', name:'工业级碳酸锂', cat:'lfp', url:'data/carbonate_spot_price_merged.json',  histPath:['data','industrial_grade'], priceKey:'price', unit:'元/吨', source:'行业库', freq:'现货·日更' },
+    { key:'lfp_power', subcat:'lfp', name:'磷酸铁锂(动力型)', cat:'lfp', url:'reports/lfp_power_history.json',        histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'Mysteel', freq:'日更' },
+    { key:'lfp_storage', subcat:'lfp', name:'磷酸铁锂(储能型)', cat:'lfp', url:'reports/lfp_storage_history.json',    histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'Mysteel', freq:'日更' },
+    { key:'iron_phosphate', subcat:'lfp', name:'磷酸铁',    cat:'lfp',  url:'reports/iron_phosphate_history.json',     histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'Mysteel', freq:'日更' },
+    { key:'spodumene', subcat:'lfp', name:'锂辉石精矿',    cat:'lfp',  url:'data/lithium_ore_price_history.json',     histPath:['history'],        priceKey:'avg_price', unit:'元/吨', source:'SMM', freq:'日更' },
+    { key:'lepidolite', subcat:'lfp', name:'锂云母精矿',   cat:'lfp',  url:'data/lepidolite_price_history.json',      histPath:['history'],        priceKey:'avg_price', unit:'元/吨', source:'SMM', freq:'日更' },
+    { key:'electrolyte_lfp_power', subcat:'electrolyte',  name:'电解液·磷酸铁锂动力', cat:'electrolyte', url:'reports/electrolyte_lfp_power_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'electrolyte_ternary_power', subcat:'electrolyte', name:'电解液·三元动力', cat:'electrolyte', url:'reports/electrolyte_ternary_power_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'lifsi', subcat:'electrolyte',  name:'LiFSI',    cat:'electrolyte', url:'reports/lifsi_history.json',  histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'dmc_solvent', subcat:'electrolyte', name:'溶剂DMC', cat:'electrolyte', url:'reports/dmc_solvent_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'electrolyte_lfp_storage', subcat:'electrolyte', name:'电解液·磷酸铁锂储能', cat:'electrolyte', url:'reports/electrolyte_lfp_storage_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'vc', subcat:'electrolyte',  name:'添加剂VC',    cat:'electrolyte', url:'reports/vc_history.json',  histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'fec', subcat:'electrolyte',  name:'添加剂FEC',   cat:'electrolyte', url:'reports/fec_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'ec_solvent', subcat:'electrolyte', name:'溶剂EC', cat:'electrolyte', url:'reports/ec_solvent_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'emc_solvent', subcat:'electrolyte', name:'溶剂EMC', cat:'electrolyte', url:'reports/emc_solvent_history.json', histPath:['history'], priceKey:'close', unit:'元/吨', source:'SMM', freq:'现货·日更' },
+    { key:'rc_lfp_black_powder', subcat:'recycle', name:'磷酸铁锂黑粉', cat:'recycle', url:'reports/rc_lfp_black_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_ternary_black_powder', subcat:'recycle', name:'三元黑粉', cat:'recycle', url:'reports/rc_ternary_black_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_lfp_scrap_battery', subcat:'recycle', name:'废旧磷酸铁锂电', cat:'recycle', url:'reports/rc_lfp_scrap_battery_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_ternary_pack', subcat:'recycle', name:'三元电池包', cat:'recycle', url:'reports/rc_ternary_pack_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_ternary_scrap', subcat:'recycle', name:'三元废料', cat:'recycle', url:'reports/rc_ternary_scrap_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_lfp_pos_power', subcat:'recycle', name:'磷酸铁锂动力正极片', cat:'recycle', url:'reports/rc_lfp_pos_power_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_lfp_pos_storage', subcat:'recycle', name:'磷酸铁锂储能正极片', cat:'recycle', url:'reports/rc_lfp_pos_storage_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_cobalt_pack', subcat:'recycle', name:'钴酸锂电池包', cat:'recycle', url:'reports/rc_cobalt_pack_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_ternary_softpack', subcat:'recycle', name:'三元软包电池包', cat:'recycle', url:'reports/rc_ternary_softpack_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_al_powder', subcat:'recycle', name:'铝粉', cat:'recycle', url:'reports/rc_al_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
+    { key:'rc_cu_powder', subcat:'recycle', name:'铜粉', cat:'recycle', url:'reports/rc_cu_powder_history.json', histPath:['history'], priceKey:'close', unit:'万元/吨', source:'富宝/SMM', freq:'现货·日更' },
     { key:'pt',     name:'铂期货主力',      cat:'metal',     url:'reports/pt_futures_history.json',         histPath:['history'],        priceKey:'close',   unit:'元/克',   source:'东方财富', freq:'期货' },
     { key:'pd',     name:'钯期货主力',      cat:'metal',     url:'reports/pd_futures_history.json',         histPath:['history'],        priceKey:'close',   unit:'元/克',   source:'东方财富', freq:'期货' },
     { key:'iron_ore', name:'铁矿石主连',    cat:'metal',     url:'reports/i_futures_history.json',          histPath:['history'],        priceKey:'close',   unit:'元/吨',   source:'大商所', freq:'期货' },
@@ -49,8 +49,7 @@
     sort:'default',
     customRange:null,
     range:'ytd',
-    cat:'lithium',
-    openSubs: new Set(['lfp']),
+    cat:'lfp',
     focusKey:'lc_futures',
     compareChart:null,
     detailChart:null,
@@ -130,7 +129,7 @@
     const cat = state.cat;
     const list = PRODUCTS.filter(p => cat==='all' || p.cat===cat);
     if(list.length===0){ strip.innerHTML='<div class="loading">该分类暂无品种</div>'; return; }
-    const SUB_NAMES = {lfp:'磷酸铁锂', electrolyte:'电解液', recycle:'回收'};
+    const CAT_NAMES = {lfp:'磷酸铁锂', electrolyte:'电解液', recycle:'电池回收', metal:'有色', chemical:'化工'};
     const cardHtml = (p, rank) => {
       const s = state.series[p.key];
       const ok = s && s.ok;
@@ -140,7 +139,7 @@
       const pct = ok ? s.dayPct : 0;
       const pc = pctClass(pct);
       const sel = state.selected.has(p.key);
-      const chip = (p.subcat && SUB_NAMES[p.subcat]) || {lithium:'锂电',metal:'有色',chemical:'化工'}[p.cat];
+      const chip = CAT_NAMES[p.cat] || '';
       const sInfo = ok? staleInfo(staleDays(s)) : null;
       let rHas=false, rHi=null, rLo=null, rPct=0;
       if(ok){
@@ -187,33 +186,9 @@
       return arr.slice().sort((a,b)=>sk(b)-sk(a));
     };
     const rankFor=(i,len)=> state.sort!=='default' ? (i===0?'hi':(i===len-1&&len>1?'lo':'')) : '';
-    let html = '';
-    if(cat==='lithium'){
-      ['lfp','electrolyte','recycle'].forEach(g => {
-        const gItems = sorter(list.filter(p => p.subcat===g));
-        if(gItems.length){
-          const open = state.openSubs.has(g);
-          html +=
-            '<div class="subgroup-head' + (open?' open':'') + '" data-g="'+g+'"><span class="gname">' + (SUB_NAMES[g]||g) + '</span><span class="cnt">' + gItems.length + '个</span><span class="arrow">\u25b8</span></div>' +
-            '<div class="subgroup-body' + (open?' open':'') + '" data-g="'+g+'">' + gItems.map((p,i)=>cardHtml(p, rankFor(i,gItems.length))).join('') + '</div>';
-        }
-      });
-    } else {
-      const s2 = sorter(list);
-      html = s2.map((p,i)=>cardHtml(p, rankFor(i,s2.length))).join('');
-    }
+    const s2 = sorter(list);
+    const html = s2.map((p,i)=>cardHtml(p, rankFor(i,s2.length))).join('');
     strip.innerHTML = html;
-    strip.querySelectorAll('.subgroup-head').forEach(h => {
-      h.addEventListener('click', () => {
-        const g = h.dataset.g;
-        const body = strip.querySelector('.subgroup-body[data-g="'+g+'"]');
-        const open = body.classList.toggle('open');
-        h.classList.toggle('open', open);
-        if(open) state.openSubs.add(g); else state.openSubs.delete(g);
-        renderCompare();
-      });
-    });
-
     // 点击行为：单击 = 选中/取消(对比)；建议把“详情”放第二次点击或直接点图表
     strip.querySelectorAll('.quote-card').forEach(card => {
       card.addEventListener('click', () => {
@@ -409,7 +384,7 @@
 
   function renderCompare(){
     hideRangeTag();
-    const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium' || state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    const keys = PRODUCTS.filter(p=>p.cat===state.cat).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
     const ctx=$('compareChart').getContext('2d');
     if(keys.length===0){
       if(state.compareChart) state.compareChart.destroy();
@@ -617,7 +592,7 @@
     renderCompare();
   });
   $('focusPrev').addEventListener('click', ()=>{
-    const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium'||state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    const keys = PRODUCTS.filter(p=>p.cat===state.cat).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
     if(!keys.length) return;
     let i = keys.indexOf(state.focusKey); if(i<0) i=0;
     state.focusKey = keys[(i-1+keys.length)%keys.length];
@@ -627,7 +602,7 @@
     renderCompare();
   });
   $('focusNext').addEventListener('click', ()=>{
-    const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium'||state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    const keys = PRODUCTS.filter(p=>p.cat===state.cat).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
     if(!keys.length) return;
     let i = keys.indexOf(state.focusKey); if(i<0) i=0;
     state.focusKey = keys[(i+1)%keys.length];
