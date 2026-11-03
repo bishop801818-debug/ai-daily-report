@@ -6112,7 +6112,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
     <style>
 /* ==== 方案B 行情监控 v2 就地替换 scoped ==== */
-
+#market-section{
     --bg:#f4f6f8; --card:#ffffff; --border:#e2e6ea;
     --text:#1f2933; --muted:#6b7683; --accent:#185FA5;
     --up:#d32f2f; --down:#1e9e4a; --flat:#6b7683;
@@ -6860,5 +6860,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 })();
 
 </script>
+
+<style>
+/* 方案B行情监控-作用域CSS变量(补:原:root在scoped并入时被剥落,变量规则被样式块结构吞掉未生效) */
+#market-section{--bg:#f4f6f8;--card:#ffffff;--border:#e2e6ea;--text:#1f2933;--muted:#6b7683;--accent:#185FA5;--up:#d32f2f;--down:#1e9e4a;--flat:#6b7683;}
+</style>
 </body>
 </html>
