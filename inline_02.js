@@ -474,7 +474,7 @@
     bar.style.display='flex';
     const names = cmpKeys.map(k=>state.series[k]?state.series[k].p.name:k);
     const lbl = cmpKeys.length>=2
-      ? '对比：'+names.join(' / ')
+      ? '对比：'+names.join(' / ')+'（缺口按前值延续）'
       : '已对比：'+names[0]+'（再选 1 个品种开始叠加）';
     bar.innerHTML='<span class="cmp-lbl">'+lbl+'</span><button class="cmp-clear" id="cmpClear" type="button">清除对比</button>';
     const cc=bar.querySelector('#cmpClear'); if(cc) cc.addEventListener('click', clearCmp);
@@ -494,10 +494,16 @@
       x.dates.forEach((d,i)=>map.set(d, x.vals[i]));
       let base = null;
       for(const d of xAll){ if(map.has(d)){ base=map.get(d); break; } }
-      const data = xAll.map(d=> map.has(d)? (base>0? (map.get(d)/base-1)*100 : null) : null);
+      // 缺失日期沿用最近一次有效报价（前值填充），保证叠加折线连续不断层
+      let last = null;
+      const data = xAll.map(d=>{
+        if(map.has(d)) last = map.get(d);
+        return (last!=null && base>0) ? (last/base-1)*100 : null;
+      });
+      const rawPrices = xAll.map(d=> map.has(d)? map.get(d) : null);
       let lastN=null; for(let i=xAll.length-1;i>=0;i--){ if(data[i]!=null){ lastN=data[i]; break; } }
       const lbl = x.s.p.name + (lastN!=null? '  '+pctTxt(lastN):'');
-      return { label:lbl, data, borderColor:state.palette[x.key], backgroundColor:state.palette[x.key]+'22', borderWidth:2, pointRadius:0, pointHoverRadius:6, tension:.25, fill:false };
+      return { label:lbl, data, rawPrices, spanGaps:true, borderColor:state.palette[x.key], backgroundColor:state.palette[x.key]+'22', borderWidth:2, pointRadius:0, pointHoverRadius:6, tension:.25, fill:false };
     });
     updateCmpBar(cmpKeys);
     const ctx=$('compareChart').getContext('2d');
@@ -510,7 +516,7 @@
         interaction:{ mode:'index', intersect:false },
         plugins:{
           legend:{ display:true, position:'top', labels:{ boxWidth:12, font:{size:11}, color:'#374151' } },
-          tooltip:{ intersect:false, mode:'index', callbacks:{ title:(arr)=>{ return '日期：'+(xAll[arr[0].dataIndex]||''); }, label:(c)=>{ const v=c.parsed.y; const nm=state.series[cmpKeys[c.datasetIndex]].p.name; return nm+'：'+(v!=null?((v>0?'+':'')+v.toFixed(2)+'%'):'--'); } } }
+          tooltip:{ intersect:false, mode:'index', callbacks:{ title:(arr)=>{ return '日期：'+(xAll[arr[0].dataIndex]||''); }, label:(c)=>{ const v=c.parsed.y; const sk=state.series[cmpKeys[c.datasetIndex]]; const nm=sk?sk.p.name:'--'; const unit=(sk&&sk.p.unit)||''; const raw=c.dataset.rawPrices?c.dataset.rawPrices[c.dataIndex]:null; const out=[nm+'：'+(v!=null?((v>0?'+':'')+v.toFixed(2)+'%'):'--')]; if(raw!=null) out.push('现价：'+Number(raw).toLocaleString()+' '+unit); else out.push('当日无报价·沿用前值'); return out; } } }
         },
         scales:{
           x:{ grid:{display:false}, ticks:{ maxTicksLimit:8, font:{size:11}, color:'#6b7683' } },
