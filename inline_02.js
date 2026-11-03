@@ -140,7 +140,7 @@
       let rHas=false, rHi=null, rLo=null, rPct=0;
       if(ok){
         const rows = s.dates.map((dd,i)=>({date:dd, price:s.values[i]}));
-        const cut = rangeCut(rows);
+        const cut = cutYtd(rows);
         if(cut.length){
           rHas=true; let hi=-Infinity, lo=Infinity;
           for(const r of cut){ if(r.price>hi)hi=r.price; if(r.price<lo)lo=r.price; }
@@ -150,7 +150,7 @@
         }
       }
 
-      const RNAME = ({ytd:'年初至今',hist:'历史行情','3m':'近3月','1m':'近1月','1w':'近1周'})[state.range] || '区间';
+      const RNAME = '年内行情';
       return '<div class="quote-card ' + (sel?'selected':'') + '" data-key="' + p.key + '">' +
         '<span class="cat-chip">' + chip + '</span>' +
         '<span class="card-actions">' +
@@ -219,6 +219,13 @@
         });
       });
     });
+  }
+
+  // 卡片区间统计固定为「年内」：当前年份1月1日至今（与大图区间解耦）
+  function cutYtd(rows){
+    const y = new Date().getFullYear();
+    const i = rows.findIndex(r=> r.date >= (y+'-01-01'));
+    return i<0 ? [] : rows.slice(i);
   }
 
   // ------- ② 总览对比（归一化累积涨跌幅） -------
