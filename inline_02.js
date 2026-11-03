@@ -36,7 +36,7 @@
     range:'ytd',
     cat:'lithium',
     openSubs: new Set(['lfp']),
-    focusKey:null,
+    focusKey:'lc_futures',
     compareChart:null,
     detailChart:null,
     detailKey:null,
@@ -127,6 +127,10 @@
       const chip = (p.subcat && SUB_NAMES[p.subcat]) || {lithium:'锂电',metal:'有色',chemical:'化工'}[p.cat];
       return '<div class="quote-card ' + (sel?'selected':'') + '" data-key="' + p.key + '">' +
         '<span class="cat-chip">' + chip + '</span>' +
+        '<span class="card-actions">' +
+        '<button data-act="chart" title="在下方查看走势">走势</button>' +
+        '<button data-act="detail" title="查看详情">详情</button>' +
+        '</span>' +
         '<div class="name">' + p.name + '</div>' +
         '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
         '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
@@ -171,6 +175,17 @@
       card.addEventListener('dblclick', () => {
         showDetail(card.dataset.key);
       });
+
+      card.addEventListener('mouseenter', ()=>showTip(card, card.dataset.key));
+      card.addEventListener('mouseleave', hideTip);
+      card.querySelectorAll('[data-act]').forEach(btn=>{
+        btn.addEventListener('click', (e)=>{
+          e.stopPropagation();
+          const k = card.dataset.key;
+          if(btn.dataset.act==='detail'){ showDetail(k); }
+          else { focusCard(k); }
+        });
+      });
     });
   }
 
@@ -190,29 +205,103 @@
     return i<0 ? rows : rows.slice(i);
   }
 
-  function renderCompare(){
+    // ------- 悬浮卡片 / 快捷按钮 -------
+  let tipEl = null;
+  function ensureTip(){
+    if(tipEl) return tipEl;
+    tipEl = document.createElement('div');
+    tipEl.className = 'quote-tip';
+    tipEl.innerHTML =
+      '<div class="tip-head"><span class="tip-name"></span><span class="tip-pct"></span></div>' +
+      '<div class="tip-price"></div>' +
+      '<div class="tip-row"><span>数据来源</span><b class="tip-src"></b></div>' +
+      '<div class="tip-row"><span>更新频率</span><b class="tip-freq"></b></div>' +
+      '<div class="tip-row"><span>更新时间</span><b class="tip-time"></b></div>' +
+      '<div class="tip-row"><span>数据点数</span><b class="tip-n"></b></div>' +
+      '<canvas class="tip-spark" width="212" height="44"></canvas>';
+    document.body.appendChild(tipEl);
+    return tipEl;
+  }
+  function drawSpark(cv, s){
+    const c = cv.getContext('2d');
+    const w = cv.width, h = cv.height;
+    c.clearRect(0,0,w,h);
+    if(!s || !s.ok || s.values.length < 2) return;
+    const step = Math.max(2, Math.floor(s.values.length/120));
+    const arr = s.values.filter((_,i)=> i%step===0).slice(-120);
+    if(arr.length < 2) return;
+    const min = Math.min.apply(null,arr), max = Math.max.apply(null,arr), span=(max-min)||1;
+    c.strokeStyle = (s.p && state.palette[s.p.key]) || '#185FA5';
+    c.lineWidth = 1.5;
+    c.beginPath();
+    arr.forEach((v,i)=>{
+      const x = i/(arr.length-1)*w;
+      const y = h-4 - (v-min)/span*(h-8);
+      if(i===0) c.moveTo(x,y); else c.lineTo(x,y);
+    });
+    c.stroke();
+  }
+  function showTip(card, key){
+    const tip = ensureTip();
+    const s = state.series[key];
+    if(!s){ tip.style.display='none'; return; }
+    const p = s.p || {};
+    tip.querySelector('.tip-name').textContent = p.name || key;
+    const pcEl = tip.querySelector('.tip-pct');
+    pcEl.textContent = s.ok ? pctTxt(s.dayPct) : '--';
+    pcEl.className = 'tip-pct ' + (s.ok ? pctClass(s.dayPct) : 'flat');
+    tip.querySelector('.tip-price').textContent = s.ok ? fmtPrice(s.latestPrc, p.unit) : '无数据';
+    tip.querySelector('.tip-src').textContent = p.source || '--';
+    tip.querySelector('.tip-freq').textContent = p.freq || '--';
+    tip.querySelector('.tip-time').textContent = (s.updateTime||'').slice(0,16).replace('T',' ') || '--';
+    tip.querySelector('.tip-n').textContent = s.dates ? s.dates.length + ' 个' : '--';
+    drawSpark(tip.querySelector('.tip-spark'), s);
+    tip.style.display = 'block';
+    const r = card.getBoundingClientRect();
+    const tw = tip.offsetWidth || 240, th = tip.offsetHeight || 200;
+    let left = r.right + 10, top = r.top;
+    if(left + tw > window.innerWidth - 8) left = r.left - tw - 10;
+    if(left < 8) left = 8;
+    if(top + th > window.innerHeight - 8) top = window.innerHeight - th - 8;
+    if(top < 8) top = 8;
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }
+  function hideTip(){ if(tipEl) tipEl.style.display = 'none'; }
+  function focusCard(key){
+    state.focusKey = key;
+    state.selected = new Set([key]);
+    document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===key));
+    renderCompare();
+  }
+  function showPh(msg){ const el=$('comparePh'); if(el){ el.style.display='flex'; if(msg) el.textContent=msg; } }
+  function hidePh(){ const el=$('comparePh'); if(el) el.style.display='none'; }
+
+
+
+
+function renderCompare(){
     const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium' || state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    const ctx=$('compareChart').getContext('2d');
     if(keys.length===0){
-      const ctx=$('compareChart').getContext('2d');
       if(state.compareChart) state.compareChart.destroy();
       state.compareChart = new Chart(ctx, {type:'line',data:{labels:[],datasets:[]},options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
       $('focusSelect').innerHTML='';
+      showPh('暂无数据或加载中…');
       return;
     }
     if(!state.focusKey || keys.indexOf(state.focusKey)<0) state.focusKey = keys[0];
-    // 填充下拉
     const sel = $('focusSelect');
     sel.innerHTML = keys.map(k=>{
       const p = state.series[k] && state.series[k].p;
       return '<option value="'+k+'"' + (k===state.focusKey?' selected':'') + '>' + (p?p.name:k) + '</option>';
     }).join('');
-    // 绘制单品种
     const key = state.focusKey;
     const s = state.series[key];
-    const ctx = $('compareChart').getContext('2d');
     if(state.compareChart) state.compareChart.destroy();
     if(!s || !s.ok){
       state.compareChart = new Chart(ctx,{type:'line',data:{labels:[],datasets:[]},options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
+      showPh('暂无数据或加载中…');
       return;
     }
     const all = s.dates.map((d,i)=>({date:d,price:s.values[i]}));
@@ -222,6 +311,7 @@
     const base = cut.length? cut[0].price : 0;
     const last = cut.length? cut[cut.length-1].price : 0;
     const pct = (base>0 && cut.length>1) ? (last/base-1)*100 : 0;
+    hidePh();
     state.compareChart = new Chart(ctx,{
       type:'line',
       data:{ labels:labels, datasets:[{

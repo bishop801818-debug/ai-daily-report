@@ -6154,6 +6154,20 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
 #market-section .range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 #market-section .chart-box{position:relative;height:340px;}
+#market-section .chart-ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;pointer-events:none;z-index:2;}
+#market-section .quote-card .card-actions{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0;transition:opacity .15s;z-index:3;}
+#market-section .quote-card:hover .card-actions,#market-section .quote-card.selected .card-actions{opacity:1;}
+#market-section .quote-card:hover .cat-chip{opacity:0;}
+#market-section .card-actions button{padding:2px 9px;border:1px solid var(--border);background:#fff;color:var(--accent);font-size:11px;line-height:1.6;border-radius:6px;cursor:pointer;}
+#market-section .card-actions button:hover{border-color:var(--accent);background:var(--accent);color:#fff;}
+.quote-tip{position:fixed;z-index:9999;background:#fff;border:1px solid #e6eaf0;border-radius:10px;box-shadow:0 8px 24px rgba(15,23,42,.14);padding:12px 14px;width:232px;display:none;font-family:inherit;color:#1f2937;pointer-events:none;}
+.quote-tip .tip-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;}
+.quote-tip .tip-name{font-size:14px;font-weight:700;}
+.quote-tip .tip-pct{font-size:13px;font-weight:600;}
+.quote-tip .tip-price{font-size:22px;font-weight:700;margin:2px 0 6px;}
+.quote-tip .tip-row{font-size:12px;color:#6b7683;display:flex;justify-content:space-between;margin-top:3px;}
+.quote-tip .tip-row b{color:#374151;font-weight:600;}
+.quote-tip canvas.tip-spark{width:100%;height:44px;margin-top:8px;border-top:1px dashed #e6eaf0;}
 #market-section .legend-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
 #market-section .legend-item{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:5px;padding:2px 8px;border:1px solid var(--border);border-radius:12px;background:#fafbfc;cursor:pointer;}
 #market-section .legend-item .dot{width:9px;height:9px;border-radius:50%;}
@@ -6610,7 +6624,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <button class="range-btn" data-range="1w">近1周</button>
       </div>
     </div>
-    <div class="chart-box"><canvas id="compareChart"></canvas></div>
+    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><canvas id="compareChart"></canvas></div>
   </div>
 
   <!-- ③ 下钻详情 -->
