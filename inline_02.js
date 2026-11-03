@@ -125,6 +125,19 @@
       const pc = pctClass(pct);
       const sel = state.selected.has(p.key);
       const chip = (p.subcat && SUB_NAMES[p.subcat]) || {lithium:'锂电',metal:'有色',chemical:'化工'}[p.cat];
+      let rHas=false, rHi=null, rLo=null, rPct=0;
+      if(ok){
+        const rows = s.dates.map((dd,i)=>({date:dd, price:s.values[i]}));
+        const cut = rangeCut(rows);
+        if(cut.length){
+          rHas=true; let hi=-Infinity, lo=Infinity;
+          for(const r of cut){ if(r.price>hi)hi=r.price; if(r.price<lo)lo=r.price; }
+          rHi=hi; rLo=lo;
+          const b0=cut[0].price, b1=cut[cut.length-1].price;
+          rPct = (b0>0 && cut.length>1) ? (b1/b0-1)*100 : 0;
+        }
+      }
+
       return '<div class="quote-card ' + (sel?'selected':'') + '" data-key="' + p.key + '">' +
         '<span class="cat-chip">' + chip + '</span>' +
         '<span class="card-actions">' +
@@ -134,6 +147,13 @@
         '<div class="name">' + p.name + '</div>' +
         '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
         '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
+        (rHas
+          ? '<div class="range">' +
+              '<div class="r-item"><span>区间最高</span><b>' + fmtPrice(rHi,'') + '</b></div>' +
+              '<div class="r-item"><span>区间最低</span><b>' + fmtPrice(rLo,'') + '</b></div>' +
+              '<div class="r-item"><span>区间涨跌</span><b class="' + pctClass(rPct) + '">' + pctTxt(rPct) + '</b></div>' +
+            '</div>'
+          : '') +
         '<div class="foot"><span>' + (p.source||'') + '</span><span class="pill">' + (ok?p.freq:'--') + '</span></div>' +
       '</div>';
     };
@@ -388,6 +408,7 @@ function renderCompare(){
     document.querySelectorAll('.range-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     state.range = btn.dataset.range;
+    renderCards();
     renderCompare();
   });
   $('focusSelect').addEventListener('change', e=>{
