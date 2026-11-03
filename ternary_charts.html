@@ -6,7 +6,7 @@
     <title>可视化看板 - 三元材料数据库</title>
     <meta name="html-version" content="20260530a">
     <script src="./echarts.min.js"></script>
-    <script src="./embedded/ternary_embedded_data.js"></script>
+    <script src="./ternary_embedded_data.js"></script>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Microsoft YaHei', sans-serif; background: #f5f5f5; }
@@ -367,6 +367,16 @@ function toNum(v) {
     if (typeof v === 'string') return parseFloat(v.replace(/[,%]/g, '')) || 0;
     return 0;
 }
+// 归一化百分比值：数据库真值恒为小数比率(0.603)，历史可能为字符串('60.3%'/'0.603')
+// 统一返回「百分数值」(60.3) 供图表以 % 展示
+function ratePct(v) {
+    if (v === null || v === undefined || v === '') return 0;
+    var isStr = (typeof v === 'string');
+    var n = isStr ? (parseFloat(v.replace(/[,%]/g, '')) || 0) : (typeof v === 'number' ? v : 0);
+    if (isStr && /%/.test(v)) return n;              // 已是 '60.3%'
+    if (n > 1 || n < 0) return n;                     // 已是百分数值(60.3)
+    return Math.round(n * 100 * 10) / 10;             // 小数比率 0.603 -> 60.3
+}
 function fmtMonth(m) {
     var s = m['月份'] || m['日期'] || '';
     if (s.length === 7) return s.slice(2,4)+'\''+s.slice(5,7);
@@ -473,12 +483,12 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
     if (ncmInd.length) {
         var last = ncmInd[0];
         document.getElementById('stat-ncm-output').innerHTML = (toNum(last['月度产量'])/10000).toFixed(2) + '<span class="unit">万吨</span>';
-        document.getElementById('stat-ncm-date').textContent = last['月份'] + ' | 利用率 ' + (last['产能利用率']||'—');
+        document.getElementById('stat-ncm-date').textContent = last['月份'] + ' | 利用率 ' + ratePct(last['产能利用率']) + '%';
     }
     if (preInd.length) {
         var last = preInd[0];
         document.getElementById('stat-pre-output').innerHTML = (toNum(last['月度产量'])/10000).toFixed(2) + '<span class="unit">万吨</span>';
-        document.getElementById('stat-pre-date').textContent = last['月份'] + ' | 利用率 ' + (last['产能利用率']||'—');
+        document.getElementById('stat-pre-date').textContent = last['月份'] + ' | 利用率 ' + ratePct(last['产能利用率']) + '%';
     }
     // NCM811 latest price
     var ncmPrice = getTable('NCM-现货市场价 万元吨');
@@ -520,7 +530,7 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
     });
 
     // ov2: NCM util rate
-    var ncmUtil = ncmLast12.map(function(d){ return parseFloat((d['产能利用率']||'0').replace('%','')); }).reverse();
+    var ncmUtil = ncmLast12.map(function(d){ return ratePct(d['产能利用率']); }).reverse();
     initChart('ov2', {
         tooltip: { trigger: 'axis', formatter: '{b}: {c}%' },
         grid: { left: '3%', right: '4%', bottom: '3%', containLabel: true },
@@ -530,7 +540,7 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
     });
 
     // ov3: Precursor util rate
-    var preUtil = preLast12.map(function(d){ return parseFloat((d['产能利用率']||'0').replace('%','')); }).reverse();
+    var preUtil = preLast12.map(function(d){ return ratePct(d['产能利用率']); }).reverse();
     var preMonths = preLast12.map(fmtMonth).reverse();
     initChart('ov3', {
         tooltip: { trigger: 'axis', formatter: '{b}: {c}%' },
@@ -610,8 +620,8 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
     // ca4: TOP10 company util rate
     if (ncmCompany.length && top10) {
         // Filter companies with valid util rate, sort by output then util
-        var utilTop = monthData.filter(function(d){ return d['产能利用率'] && parseFloat(String(d['产能利用率']).replace('%',''))>0; });
-        utilTop.sort(function(a,b){ return parseFloat(String(b['产能利用率']).replace('%','')) - parseFloat(String(a['产能利用率']).replace('%','')); });
+        var utilTop = monthData.filter(function(d){ return d['产能利用率'] && ratePct(d['产能利用率'])>0; });
+        utilTop.sort(function(a,b){ return ratePct(b['产能利用率']) - ratePct(a['产能利用率']); });
         var top10u = utilTop.slice(0, 10);
         if (top10u.length) {
             initChart('ca4', {
@@ -619,7 +629,7 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
                 grid: { left: '3%', right: '15%', bottom: '3%', containLabel: true },
                 xAxis: { type: 'value', splitLine: { lineStyle: { color: C.border } } },
                 yAxis: { type: 'category', data: top10u.map(function(d){ return d['企业名称']||''; }).reverse(), axisLabel: { color: C.text, fontSize: 10 } },
-                series: [{ type: 'bar', data: top10u.map(function(d){ return parseFloat(String(d['产能利用率']).replace('%','')); }).reverse(), itemStyle: { color: function(p){ return COLORS[p.dataIndex % COLORS.length]; }, borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.textLight } }]
+                series: [{ type: 'bar', data: top10u.map(function(d){ return ratePct(d['产能利用率']); }).reverse(), itemStyle: { color: function(p){ return COLORS[p.dataIndex % COLORS.length]; }, borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.textLight } }]
             });
         }
     }
@@ -768,8 +778,8 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
         var sorted2 = preCompany.slice().sort(function(a,b){ return String(b['月份']||'').localeCompare(a['月份']||''); });
         var lm = sorted2[0] ? sorted2[0]['月份'] : '';
         var md = sorted2.filter(function(d){ return d['月份']===lm; });
-        var utilTop = md.filter(function(d){ return d['产能利用率'] && parseFloat(String(d['产能利用率']).replace('%',''))>0; });
-        utilTop.sort(function(a,b){ return parseFloat(String(b['产能利用率']).replace('%','')) - parseFloat(String(a['产能利用率']).replace('%','')); });
+        var utilTop = md.filter(function(d){ return d['产能利用率'] && ratePct(d['产能利用率'])>0; });
+        utilTop.sort(function(a,b){ return ratePct(b['产能利用率']) - ratePct(a['产能利用率']); });
         var top10u = utilTop.slice(0, 10);
         if (top10u.length) {
             initChart('pr4', {
@@ -777,7 +787,7 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
                 grid: { left: '3%', right: '15%', bottom: '3%', containLabel: true },
                 xAxis: { type: 'value', splitLine: { lineStyle: { color: C.border } } },
                 yAxis: { type: 'category', data: top10u.map(function(d){ return d['企业名称']||''; }).reverse(), axisLabel: { color: C.text, fontSize: 10 } },
-                series: [{ type: 'bar', data: top10u.map(function(d){ return parseFloat(String(d['产能利用率']).replace('%','')); }).reverse(), itemStyle: { color: function(p){ return COLORS[p.dataIndex % COLORS.length]; }, borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.textLight } }]
+                series: [{ type: 'bar', data: top10u.map(function(d){ return ratePct(d['产能利用率']); }).reverse(), itemStyle: { color: function(p){ return COLORS[p.dataIndex % COLORS.length]; }, borderRadius: [0,4,4,0] }, label: { show: true, position: 'right', formatter: '{c}%', fontSize: 9, color: C.textLight } }]
             });
         }
     }
@@ -879,7 +889,7 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
     if (coInd.length) {
         var last = coInd[coInd.length-1];
         document.getElementById('stat-co3o4-output').innerHTML = (toNum(last['月度产量'])/10000).toFixed(2) + '<span class="unit">万吨</span>';
-        document.getElementById('stat-co3o4-date').textContent = last['月份'] + ' | 利用率 ' + (last['产能利用率']||'—');
+        document.getElementById('stat-co3o4-date').textContent = last['月份'] + ' | 利用率 ' + ratePct(last['产能利用率']) + '%';
     }
 
     // rw1: Raw material prices multi-line
@@ -948,7 +958,7 @@ document.getElementById('data-time').textContent = EMBEDDED_DATA.update_time || 
     if (coInd.length) {
         var coMonths = coInd.map(fmtMonth).reverse();
         var coOutput = coInd.map(function(d){ return toNum(d['月度产量']); }).reverse();
-        var coUtil = coInd.map(function(d){ return parseFloat((d['产能利用率']||'0').replace('%','')); }).reverse();
+        var coUtil = coInd.map(function(d){ return ratePct(d['产能利用率']); }).reverse();
         initChart('rw4', {
             tooltip: { trigger: 'axis' },
             legend: { data: ['月度产量','产能利用率'], top: 5 },

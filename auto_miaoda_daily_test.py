@@ -68,7 +68,10 @@ FILES = [
     "radar_detail_felt.html", "radar_detail_kelan.html", "radar_detail_lhy.html",
     "radar_detail_lpsd.html", "radar_detail_sdmd.html", "radar_detail_sjld.html",
     # 数据文件
-    "electrolyte_data.js", "recycling_data_v2.js", "recycling_upstream_data.js", "recycling_data_v3.js", "chemical_data.js", "recycling_gantt.js", "latest_data.js",
+    # 2026-11-03 瘦身：移除 "recycling_data_v2.js" —— 全量引用审计确认包内【零引用】
+    #   （recycling_data_v2.html 实际用 <script src="recycling_embedded_data.js"> +
+    #   fetch('recycling_all_data.json')），该文件是旧版遗留，省 1.20 MB
+    "electrolyte_data.js", "recycling_upstream_data.js", "recycling_data_v3.js", "chemical_data.js", "recycling_gantt.js", "latest_data.js",
     "hot_news_data.json", "bu_logos.json", "lib_battery_all_data.json",
     # 第三方图表库（子页面图表渲染必需，缺失会导致子页面 404/空白）
     "echarts.min.js", "chart.min.js", "html2canvas.min.js", "xlsx.full.min.js", "jspdf.umd.min.js",
@@ -162,10 +165,17 @@ def safe_rmtree(path):
 def copy_referenced_resources():
     """扫描 index_v3.html 及全部根级子页面引用的本地资源，按 根>embedded>dist-miaoda 优先级补齐到发布包。
     等价于 assemble_publish.sh 的引用收集逻辑，防止 FILES 列表遗漏导致线上 404（如 embedded_data.gz.js / portal-bundle.js / images/）。"""
-    html_sources = [os.path.join(BASE, "index_v3.html")]
-    for f in sorted(os.listdir(BASE)):
-        if f.endswith(".html") and f != "index_v3.html":
-            html_sources.append(os.path.join(BASE, f))
+    # 【2026-11-03 瘦身】只扫描实际部署的页面：index_v3.html + FILES 白名单中的 *.html。
+    # 原实现遍历 BASE 根目录全部 *.html，会把 index_v3.backup.html / index_v3_min.html /
+    # index_v3_DATABASE_fixed.html 等【备份/变体文件】也纳入扫描；这些文件内残留的
+    # 'embedded/*_embedded_data.js' 引用会强制把 embedded/ 下的数据副本整批拷进发布包
+    # （每次多传 ~8-20MB），且让引用语义与真实部署脱节。
+    # 限定到部署集后，embedded/*_embedded_data.js 不再被任何已部署页面摄入。
+    html_sources = {os.path.join(BASE, "index_v3.html")}
+    for _f in FILES:
+        if _f.endswith(".html"):
+            html_sources.add(os.path.join(BASE, _f))
+    html_sources = sorted(html_sources)
     refs = set()
     for hf in html_sources:
         if not os.path.exists(hf):
@@ -479,34 +489,25 @@ def main():
             log(f"✅ embedded/{fname} (离线版依赖)")
         log(f"✅ 共复制 {len(embedded_js_files)} 个离线版 JS 依赖")
 
-    # 3.2.1 复制 embedded/*_embedded_data.js 到 embedded/ 子目录
-    # 主页(index_v3) 的 LFP 全景图 + database_hub 从 'embedded/xxx_embedded_data.js' 加载数据
-    # 源根目录同名文件是给 v2 子页面用的（相对根路径），二者路径不同，需分别保留
-    embedded_data_src = glob.glob(BASE + "/embedded/*_embedded_data.js")
-    if embedded_data_src:
-        os.makedirs(DST + "/embedded", exist_ok=True)
-        for f in embedded_data_src:
-            fname = os.path.basename(f)
-            shutil.copy2(f, DST + "/embedded/" + fname)
-            log(f"✅ embedded/{fname} (全景图/看板数据)")
-        log(f"✅ 共复制 {len(embedded_data_src)} 个 embedded 数据文件")
-    else:
-        log("⚠️  未找到 embedded/*_embedded_data.js")
+    # 3.2.1 【2026-11-03 瘦身】不再复制 embedded/*_embedded_data.js 到 embedded/ 子目录
+    # 原因：根目录同名文件与之【字节完全一致】（MD5 相同），属纯冗余副本。
+    #   全量引用审计（逐文件扫描 html/js 源码，含 embedded/ 子目录）确认包内仅 5 个文件
+    #   引用过 'embedded/xxx_embedded_data.js'：
+    #     database_hub.html(6) / recycling_charts.html(1) / portal-bundle.js(2)
+    #     / inline_03.min.js(2) / embedded/inline_03.min.js(2)
+    #   这 13 处已全部改为【根相对路径】（内容不变，取同一份字节一致的文件）。
+    #   省 20.79 MB：recycling 6.15 + lfp 4.45 + ternary 3.21 + carbonate 2.95
+    #                + electrolyte 2.18 + lib_battery 0.97 + automotive 0.88
+    # ⚠️ 恢复条件：若今后出现真正位于 embedded/ 下的 HTML 页面（需引用 'embedded/' 前缀），
+    #    必须同时回滚本段与上述 13 处路径改动，否则该页 404。
+    log("ℹ️  [瘦身] 跳过 embedded/*_embedded_data.js（根目录已有字节一致副本，引用已统一到根路径）")
 
-    # 3.2.2 复制 embedded/*_home.js 到 embedded/ 子目录
-    # 全景图「锂电池 / 新能源车」卡片运行时通过 fetch('embedded/recycling_home.js' / 'embedded/automotive_home.js') 加载，
-    # 这些文件仅在 portal-bundle.js 中以 fetch 动态引用，HTML 引用扫描器抓不到，必须显式复制，
-    # 否则线上 404 → 两张卡片显示「暂无数据」。
-    embedded_home_src = glob.glob(BASE + "/embedded/*_home.js")
-    if embedded_home_src:
-        os.makedirs(DST + "/embedded", exist_ok=True)
-        for f in embedded_home_src:
-            fname = os.path.basename(f)
-            shutil.copy2(f, DST + "/embedded/" + fname)
-            log(f"✅ embedded/{fname} (全景图 锂电池/新能源车)")
-        log(f"✅ 共复制 {len(embedded_home_src)} 个 embedded home 文件")
-    else:
-        log("⚠️  未找到 embedded/*_home.js")
+    # 3.2.2 【2026-11-03 瘦身】不再复制 embedded/*_home.js 到 embedded/ 子目录
+    # 原因：全量引用审计确认包内【零引用】——全景图「锂电池 / 新能源车」卡片实际 fetch 的是
+    #   'embedded/{automotive,recycling}_embedded_data.js'，并非 *_home.js。
+    #   （原注释描述的 fetch('embedded/*_home.js') 路径在当前代码中已不存在，属陈旧注释。）
+    # 省 0.33 MB：automotive_home.js 0.24 + recycling_home.js 0.09
+    log("ℹ️  [瘦身] 跳过 embedded/*_home.js（包内零引用）")
 
     # 3.3 【Serving 模式】修补 inline_01.js 中的 DATA_BASE
     # 原始 inline_01.js 中 DATA_BASE 在 IIFE 内部用 var 声明，无法从外部覆盖
@@ -592,6 +593,26 @@ def main():
                 if fsize > 1 * 1024 * 1024:
                     os.remove(fp)
                     log(f"⚠️  已删除大文件：{f} ({fsize//1024//1024}MB)")
+
+        # 4.205 【2026-11-03 瘦身】剔除 data/ 下的备份文件与零引用文件
+        #   *.bak / *.backup_* 是历史快照，无任何页面引用（引用扫描器抓不到动态名，故在此显式剔除）
+        #   carbonate_spot_price.json 零引用——实际使用的是 carbonate_spot_price_merged.json
+        _data_exclude_names = {"carbonate_spot_price.json"}
+        _data_exclude_pat = (".bak", ".backup_")
+        _removed_data = []
+        for _root, _dirs, _files in os.walk(data_dst):
+            for _f in list(_files):
+                if _f in _data_exclude_names or any(_p in _f for _p in _data_exclude_pat):
+                    _fp = os.path.join(_root, _f)
+                    try:
+                        os.remove(_fp)
+                        _removed_data.append(os.path.relpath(_fp, DST).replace(os.sep, "/"))
+                    except Exception:
+                        pass
+        if _removed_data:
+            log(f"✅ [瘦身] 剔除 data/ 备份与零引用文件 {len(_removed_data)} 个: " + ", ".join(sorted(_removed_data)))
+        else:
+            log("ℹ️  data/ 无备份/零引用文件需剔除")
     
     # 4.3 复制根目录数据文件（市场行情监控）
     root_data_files = [

@@ -338,8 +338,50 @@ cd "$BASE" || { echo "[$(ts)] ❌ 无法切换工作目录 $BASE"; exit 1; }
 # d:\c\Users 导致模块找不到；--path 用相对路径（脚本已 cd 到 BASE）。
 # ⚠️ 务必在 cmd.exe 中执行本脚本，PowerShell 会静默吞掉 lark-cli 的 JSON 报错（见文件头）。
 LARK_CLI="C:/Users/1/.workbuddy/binaries/node/cli-connector-packages/lark-cli.cmd"
-"$LARK_CLI" apps +html-publish --app-id "$APP" --path "$QA_PKG"
-PUB=$?
+
+# ---- 发布（含传输类失败退避重试）----
+# 【2026-11-03 加固】背景：TOS 上传曾因沙箱代理出口瞬时传输中断而失败
+# （type=network / subtype=transport / retryable=true，本项目历史首例，且同窗口并行探针
+# 也出现瞬时连接中断、复检后自愈）。此类为【瞬时故障】，有限次退避重试可自愈、风险低。
+# 但业务/门禁/鉴权等【确定性错误】重试无益（会徒增失败告警），必须保持 fail-closed 语义
+# （不发布、保留线上旧版、交人工）。规则：
+#   · 仅当 lark-cli 返回 JSON 标记 `"retryable": true`（传输层）才重试，最多 3 次、指数退避 30s/60s。
+#   · 其余任何失败立即 exit 1 不发布（宁留旧版，不发白屏/权限失效版）。
+OUT_TMP=""
+publish_attempt() {
+  OUT_TMP="$("$LARK_CLI" apps +html-publish --app-id "$APP" --path "$QA_PKG" 2>&1)"
+  return $?
+}
+publish_with_retry() {
+  local attempt=0 max=3 delay=30 code=1
+  while [ "$attempt" -lt "$max" ]; do
+    attempt=$((attempt+1))
+    echo "[$(ts)] 📤 发布尝试 $attempt/$max（app=$APP，推送 $QA_PKG）..."
+    publish_attempt
+    code=$?
+    echo "[$(ts)]     退出码=$code → $(printf '%s' "$OUT_TMP" | tr '\n' ' ' | head -c 300)"
+    if [ "$code" -eq 0 ]; then
+      return 0
+    fi
+    # 仅对可重试的传输层失败做退避重试；其余直接 fail-closed
+    if printf '%s' "$OUT_TMP" | grep -q '"retryable"[[:space:]]*:[[:space:]]*true'; then
+      if [ "$attempt" -lt "$max" ]; then
+        echo "[$(ts)] ⚠️ 传输类瞬时失败（retryable=true），${delay}s 后重试..."
+        sleep "$delay"
+        delay=$((delay*2))
+        continue
+      fi
+    fi
+    break
+  done
+  return 1
+}
+
+if publish_with_retry; then
+  PUB=0
+else
+  PUB=1
+fi
 if [ "$PUB" -ne 0 ]; then
   echo "[$(ts)] ❌ 发布失败（lark-cli 退出码 $PUB）。线上版本未变，请检查网络/登录态。"
   NOTIFY_STAGE="3·发布"

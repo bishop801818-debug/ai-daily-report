@@ -243,7 +243,7 @@ window.BU_GATE = {
 
 })();
 
-      window.HTML_VERSION="20261102_1030"; // 版本号（2026-07-14早报更新）
+      window.HTML_VERSION="20261103_1843"; // 版本号（2026-07-14早报更新）
 
       /* ========== 全局 fetch 去重（防止并发重复请求同一资源）========== */
       (function() {
@@ -715,7 +715,7 @@ window.BU_GATE = {
 
 /* ============== inline_00.js ============== */
 
-      window.HTML_VERSION="20261102_1030"; // 版本号（2026-07-24早报更新）
+      window.HTML_VERSION="20261103_1843"; // 版本号（2026-07-24早报更新）
 
       /* ========== 全局 fetch 去重（防止并发重复请求同一资源）========== */
       (function() {
@@ -3071,8 +3071,8 @@ var __domContentLoadedCallbacks = [];
                 (function loadHeavyChainData() {
                     const _ts = new Date().getTime();
                     Promise.allSettled([
-                        fetch('embedded/automotive_embedded_data.js?t=' + _ts),
-                        fetch('embedded/recycling_embedded_data.js?t=' + _ts)
+                        fetch('automotive_embedded_data.js?t=' + _ts),
+                        fetch('recycling_embedded_data.js?t=' + _ts)
                     ]).then(async ([_ar, _rr]) => {
                         try {
                             if (_ar && _ar.status === 'fulfilled' && _ar.value.ok) {
