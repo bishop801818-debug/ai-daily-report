@@ -626,8 +626,8 @@
     function getCell(row, f) {
         var v = row[f];
         if (v === null || v === undefined || v === '') return '-';
-        if (f === '同比' || f === '环比') return fmt(v, 'pct');
-        var pct_fields = ['新能源渗透率','BEV份额','PHEV份额','合计份额','当月占比','占比','份额','渗透率'];
+        if (f === '同比' || f === '环比' || f === '累计同比') return fmt(v, 'pct');
+        var pct_fields = ['新能源渗透率','BEV份额','PHEV份额','合计份额','当月占比','占比','份额','渗透率','乘用车出口总量占比','乘用车出口累计占比'];
         if (pct_fields.indexOf(f) >= 0) return fmt(v, 'share');
         var wan_fields = ['本期销量（万辆）','本期出口量（万辆）','出口量（万辆）','交强险（万台）','新能源交强险量','新能源交强险（万台）'];
         if (wan_fields.indexOf(f) >= 0) return fmt(v, 'wan0');
