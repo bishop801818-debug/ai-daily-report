@@ -135,12 +135,22 @@
     if(cat==='lithium'){
       ['lfp','electrolyte','recycle'].forEach(g => {
         const gItems = list.filter(p => p.subcat===g);
-        if(gItems.length) html += '<div class="subgroup-head">' + (SUB_NAMES[g]||g) + '</div>' + gItems.map(cardHtml).join('');
+        if(gItems.length) html +=
+          '<div class="subgroup-head" data-g="'+g+'"><span class="gname">' + (SUB_NAMES[g]||g) + '</span><span class="cnt">' + gItems.length + '个</span><span class="arrow">\u25b8</span></div>' +
+          '<div class="subgroup-body" data-g="'+g+'">' + gItems.map(cardHtml).join('') + '</div>';
       });
     } else {
       html = list.map(cardHtml).join('');
     }
     strip.innerHTML = html;
+    strip.querySelectorAll('.subgroup-head').forEach(h => {
+      h.addEventListener('click', () => {
+        const g = h.dataset.g;
+        const body = strip.querySelector('.subgroup-body[data-g="'+g+'"]');
+        const open = body.classList.toggle('open');
+        h.classList.toggle('open', open);
+      });
+    });
 
     // 点击行为：单击 = 选中/取消(对比)；建议把“详情”放第二次点击或直接点图表
     strip.querySelectorAll('.quote-card').forEach(card => {
