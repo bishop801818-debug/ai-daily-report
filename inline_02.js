@@ -36,6 +36,7 @@
     range:'ytd',
     cat:'lithium',
     openSubs: new Set(['lfp']),
+    focusKey:null,
     compareChart:null,
     detailChart:null,
     detailKey:null,
@@ -162,9 +163,9 @@
     strip.querySelectorAll('.quote-card').forEach(card => {
       card.addEventListener('click', () => {
         const key = card.dataset.key;
-        if(state.selected.has(key)) state.selected.delete(key);
-        else state.selected.add(key);
-        card.classList.toggle('selected');
+        state.focusKey = key;
+        state.selected = new Set([key]);
+        strip.querySelectorAll('.quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===key));
         renderCompare();
       });
       card.addEventListener('dblclick', () => {
@@ -190,69 +191,53 @@
   }
 
   function renderCompare(){
-    // 选中的品种；若无选中，默认全部
-    const keys = state.selected.size ? [...state.selected] : PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium' || state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
-    const ctx = $('compareChart').getContext('2d');
-    if(state.compareChart) state.compareChart.destroy();
-    const labels = new Set();
-    const datasets = [];
-    keys.forEach(key => {
-      const s = state.series[key];
-      if(!s || !s.ok) return;
-      const all = s.dates.map((d,i)=>({date:d, price:s.values[i]}));
-      const cut = rangeCut(all);
-      if(cut.length < 2) return;
-      // 归一化：以cut首点为100
-      const base = cut[0].price;
-      if(base<=0) return;
-      const pts = cut.map(row => ({x:row.date, y:(row.price/base-1)*100}));
-      pts.forEach(p=>labels.add(p.x));
-      const pct = (cut[cut.length-1].price/base-1)*100;
-      datasets.push({
-        label: s.p.name + '  ' + pctTxt(pct),
-        data: pts,
-        borderColor: state.palette[key],
-        backgroundColor: state.palette[key],
-        borderWidth: 2, pointRadius: 0, tension: .25, fill:false
-      });
-    });
-    if(datasets.length===0){
-      state.compareChart = new Chart(ctx, {type:'line', data:{labels:[],datasets:[]},
-        options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
-      $('compareLegend').innerHTML = '<span class="loading">无数据</span>';
+    const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium' || state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    if(keys.length===0){
+      const ctx=$('compareChart').getContext('2d');
+      if(state.compareChart) state.compareChart.destroy();
+      state.compareChart = new Chart(ctx, {type:'line',data:{labels:[],datasets:[]},options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
+      $('focusSelect').innerHTML='';
       return;
     }
-    const sortedLabels = [...labels].sort();
-    state.compareChart = new Chart(ctx, {
+    if(!state.focusKey || keys.indexOf(state.focusKey)<0) state.focusKey = keys[0];
+    // 填充下拉
+    const sel = $('focusSelect');
+    sel.innerHTML = keys.map(k=>{
+      const p = state.series[k] && state.series[k].p;
+      return '<option value="'+k+'"' + (k===state.focusKey?' selected':'') + '>' + (p?p.name:k) + '</option>';
+    }).join('');
+    // 绘制单品种
+    const key = state.focusKey;
+    const s = state.series[key];
+    const ctx = $('compareChart').getContext('2d');
+    if(state.compareChart) state.compareChart.destroy();
+    if(!s || !s.ok){
+      state.compareChart = new Chart(ctx,{type:'line',data:{labels:[],datasets:[]},options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
+      return;
+    }
+    const all = s.dates.map((d,i)=>({date:d,price:s.values[i]}));
+    const cut = rangeCut(all);
+    const labels = cut.map(r=>r.date);
+    const vals = cut.map(r=>r.price);
+    const base = cut.length? cut[0].price : 0;
+    const last = cut.length? cut[cut.length-1].price : 0;
+    const pct = (base>0 && cut.length>1) ? (last/base-1)*100 : 0;
+    state.compareChart = new Chart(ctx,{
       type:'line',
-      data:{ labels: sortedLabels, datasets },
+      data:{ labels:labels, datasets:[{
+        label: s.p.name + '  ' + pctTxt(pct),
+        data: vals,
+        borderColor: state.palette[key], backgroundColor: state.palette[key]+'22',
+        borderWidth: 2, pointRadius: 0, tension:.25, fill:false
+      }]},
       options:{
         responsive:true, maintainAspectRatio:false,
-        interaction:{mode:'index', intersect:false},
-        plugins:{
-          legend:{ display:false },
-          tooltip:{ callbacks:{ label:(c)=> c.dataset.label } }
-        },
+        plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(c)=>{ const v=c.parsed.y; return '价格：'+v.toLocaleString()+' '+ (s.p.unit||''); } } } },
         scales:{
           x:{ grid:{display:false}, ticks:{ maxTicksLimit:8, font:{size:11}, color:'#6b7683' } },
-          y:{ grid:{color:'#eef1f4'}, ticks:{ callback:v=> v.toFixed(0)+'%', font:{size:11}, color:'#6b7683' } }
+          y:{ grid:{color:'#eef1f4'}, ticks:{ font:{size:11}, color:'#6b7683' } }
         }
       }
-    });
-    // 图例
-    $('compareLegend').innerHTML = datasets.map((ds,i)=>{
-      const key = keys[i];
-      return '<span class="legend-item" data-i="'+i+'"><span class="dot" style="background:'+ds.borderColor+'"></span>'+ds.label+'</span>';
-    }).join('');
-    // 图例点击 toggle（简化：控制 dataset.hidden 并重绘）
-    $('compareLegend').querySelectorAll('.legend-item').forEach(li=>{
-      li.addEventListener('click', ()=>{
-        const i = +li.dataset.i;
-        const ds = state.compareChart.data.datasets[i];
-        ds.hidden = !ds.hidden;
-        li.classList.toggle('off', !!ds.hidden);
-        state.compareChart.update();
-      });
     });
   }
 
@@ -304,7 +289,7 @@
     document.querySelectorAll('.cat-tab').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     state.cat = btn.dataset.cat;
-    state.selected.clear();
+    state.focusKey = null;
     renderCards();
     renderCompare();
   });
@@ -313,6 +298,30 @@
     document.querySelectorAll('.range-btn').forEach(b=>b.classList.remove('active'));
     btn.classList.add('active');
     state.range = btn.dataset.range;
+    renderCompare();
+  });
+  $('focusSelect').addEventListener('change', e=>{
+    state.focusKey = e.target.value;
+    state.selected = new Set([state.focusKey]);
+    document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===state.focusKey));
+    renderCompare();
+  });
+  $('focusPrev').addEventListener('click', ()=>{
+    const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium'||state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    if(!keys.length) return;
+    let i = keys.indexOf(state.focusKey); if(i<0) i=0;
+    state.focusKey = keys[(i-1+keys.length)%keys.length];
+    state.selected = new Set([state.focusKey]);
+    document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===state.focusKey));
+    renderCompare();
+  });
+  $('focusNext').addEventListener('click', ()=>{
+    const keys = PRODUCTS.filter(p=>p.cat===state.cat && (state.cat!=='lithium'||state.openSubs.has(p.subcat))).map(p=>p.key).filter(k=>state.series[k]&&state.series[k].ok);
+    if(!keys.length) return;
+    let i = keys.indexOf(state.focusKey); if(i<0) i=0;
+    state.focusKey = keys[(i+1)%keys.length];
+    state.selected = new Set([state.focusKey]);
+    document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('selected', c.dataset.key===state.focusKey));
     renderCompare();
   });
 

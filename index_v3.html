@@ -6147,7 +6147,11 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .compare-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:18px;}
 #market-section .compare-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:10px;}
 #market-section .range-btns{display:flex;gap:6px;}
-#market-section .range-btn{padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px;color:var(--muted);}
+#market-section .range-btn{padding:4px 12px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:12px;color:var(--muted);}#market-section .focus-nav{display:flex;align-items:center;gap:6px;margin-left:auto;}
+#market-section .focus-nav select#focusSelect{padding:5px 10px;border:1px solid var(--border);border-radius:8px;font-size:13px;color:var(--text);background:var(--card);cursor:pointer;max-width:170px;}
+#market-section .fv-btn{padding:4px 10px;border-radius:6px;border:1px solid var(--border);background:#fff;cursor:pointer;font-size:13px;color:var(--muted);line-height:1.5;}
+#market-section .fv-btn:hover{border-color:var(--accent);color:var(--accent);}
+
 #market-section .range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 #market-section .chart-box{position:relative;height:340px;}
 #market-section .legend-strip{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;}
@@ -6590,10 +6594,15 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <div class="card-strip" id="cardStrip"><div class="loading">正在加载行情数据...</div></div>
   </div>
 
-  <!-- ② 总览对比 -->
+  <!-- ② 品种走势 -->
   <div class="compare-wrap">
     <div class="compare-head">
-      <div class="section-title" style="margin:0;">② 多品种对比（归一化累积涨跌幅 %）</div>
+      <div class="section-title" style="margin:0;">② 品种走势 <span class="hint">点击左侧卡片或下拉切换品种</span></div>
+      <div class="focus-nav">
+        <button class="fv-btn" id="focusPrev">◀</button>
+        <select id="focusSelect" title="切换品种"></select>
+        <button class="fv-btn" id="focusNext">▶</button>
+      </div>
       <div class="range-btns" id="rangeBtns">
         <button class="range-btn active" data-range="ytd">年初至今</button>
         <button class="range-btn" data-range="3m">近3月</button>
@@ -6602,7 +6611,6 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
       </div>
     </div>
     <div class="chart-box"><canvas id="compareChart"></canvas></div>
-    <div class="legend-strip" id="compareLegend"></div>
   </div>
 
   <!-- ③ 下钻详情 -->
