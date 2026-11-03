@@ -424,11 +424,13 @@
       const p = state.series[k] && state.series[k].p;
       return '<option value="'+k+'"' + (k===state.focusKey?' selected':'') + '>' + (p?p.name:k) + '</option>';
     }).join('');
+    const cmpKeys = [...state.cmp].filter(k=>state.series[k]&&state.series[k].ok);
+    if(cmpKeys.length>=2){ renderCompareMulti(cmpKeys); return; }
+    if(cmpKeys.length===1) state.focusKey = cmpKeys[0];
     const key = state.focusKey;
     const s = state.series[key];
     if(state.compareChart) state.compareChart.destroy();
-    const cmpKeys = [...state.cmp].filter(k=>state.series[k]&&state.series[k].ok);
-    if(cmpKeys.length>=2){ renderCompareMulti(cmpKeys); return; }
+    updateCmpBar(cmpKeys);
     if(!s || !s.ok){
       state.compareChart = new Chart(ctx,{type:'line',data:{labels:[],datasets:[]},options:{plugins:{legend:{display:false}},scales:{x:{display:false}}}});
       showPh('暂无数据或加载中…');
@@ -465,6 +467,18 @@
       }
     });
   }
+  function updateCmpBar(cmpKeys){
+    const bar=document.getElementById('cmpBar');
+    if(!bar) return;
+    if(!cmpKeys.length){ bar.style.display='none'; return; }
+    bar.style.display='flex';
+    const names = cmpKeys.map(k=>state.series[k]?state.series[k].p.name:k);
+    const lbl = cmpKeys.length>=2
+      ? '对比：'+names.join(' / ')
+      : '已对比：'+names[0]+'（再选 1 个品种开始叠加）';
+    bar.innerHTML='<span class="cmp-lbl">'+lbl+'</span><button class="cmp-clear" id="cmpClear" type="button">清除对比</button>';
+    const cc=bar.querySelector('#cmpClear'); if(cc) cc.addEventListener('click', clearCmp);
+  }
   function renderCompareMulti(cmpKeys){
     hidePh();
     const series = cmpKeys.map(k=>{
@@ -485,9 +499,7 @@
       const lbl = x.s.p.name + (lastN!=null? '  '+pctTxt(lastN):'');
       return { label:lbl, data, borderColor:state.palette[x.key], backgroundColor:state.palette[x.key]+'22', borderWidth:2, pointRadius:0, pointHoverRadius:6, tension:.25, fill:false };
     });
-    const cmpLbl = cmpKeys.map(k=>state.series[k].p.name).join(' / ');
-    const bar=document.getElementById('cmpBar');
-    if(bar){ bar.style.display='flex'; bar.innerHTML='<span class="cmp-lbl">对比：'+cmpLbl+'</span><button class="cmp-clear" id="cmpClear" type="button">清除对比</button>'; const cc=bar.querySelector('#cmpClear'); if(cc) cc.addEventListener('click', clearCmp); }
+    updateCmpBar(cmpKeys);
     const ctx=$('compareChart').getContext('2d');
     if(state.compareChart) state.compareChart.destroy();
     state.compareChart = new Chart(ctx,{
