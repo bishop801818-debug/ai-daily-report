@@ -136,6 +136,7 @@
       const ok = s && s.ok;
       const priceTxt = ok ? fmtPrice(s.latestPrc, '') : '--';
       const unitS = ok ? '<span style="font-size:12px;">' + (p.unit||'') + '</span>' : '';
+      const lastDate = ok && s.dates.length ? s.dates[s.dates.length-1] : '';
       const pct = ok ? s.dayPct : 0;
       const pc = pctClass(pct);
       const sel = state.selected.has(p.key);
@@ -163,8 +164,13 @@
         '<button data-act="cmp" title="加入对比">对比</button>' +
         '</span>' +
         '<div class="name">' + p.name + (rank==='hi'?'<span class="rank-tag hi">强</span>':rank==='lo'?'<span class="rank-tag lo">弱</span>':'')  + '</div>' +
-        '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
-        '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
+        '<div class="price-line">' +
+          '<div class="price-main">' +
+            '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
+            '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
+          '</div>' +
+          (ok && lastDate ? '<div class="price-date">' + lastDate + '</div>' : '') +
+        '</div>' +
         (sInfo? '<div class="stale-badge '+sInfo.lv+'">'+sInfo.txt+'</div>' : '') +
         (rHas
           ? '<div class="range">' +
