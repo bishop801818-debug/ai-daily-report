@@ -318,11 +318,11 @@ function renderCompare(){
         label: s.p.name + '  ' + pctTxt(pct),
         data: vals,
         borderColor: state.palette[key], backgroundColor: state.palette[key]+'22',
-        borderWidth: 2, pointRadius: 0, tension:.25, fill:false
+        borderWidth: 2, pointRadius: 0, pointHoverRadius:7, pointHoverBorderWidth:2, pointHoverBackgroundColor:state.palette[key], tension:.25, fill:false
       }]},
       options:{
         responsive:true, maintainAspectRatio:false,
-        plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(c)=>{ const v=c.parsed.y; return '价格：'+v.toLocaleString()+' '+ (s.p.unit||''); } } } },
+        interaction:{ mode:'index', intersect:false }, plugins:{ legend:{display:false}, tooltip:{ intersect:false, mode:'index', callbacks:{ title:(arr)=>{ return '日期：'+(labels[arr[0].dataIndex]||''); }, label:(c)=>{ const i=c.dataIndex, v=c.parsed.y; const unit=s.p.unit||''; const prev=i>0?c.dataset.data[i-1]:null; let chg='较前一日：--'; if(prev!=null&&prev!==0){ const pct=(v/prev-1)*100; chg='较前一日：'+(pct>0?'+':'')+pct.toFixed(2)+'%'; } return ['价格：'+v.toLocaleString()+' '+unit, chg]; } } } },
         scales:{
           x:{ grid:{display:false}, ticks:{ maxTicksLimit:8, font:{size:11}, color:'#6b7683' } },
           y:{ grid:{color:'#eef1f4'}, ticks:{ font:{size:11}, color:'#6b7683' } }
