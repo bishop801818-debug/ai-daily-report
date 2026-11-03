@@ -161,28 +161,7 @@ _notify_on_exit() {
 }
 trap '_notify_on_exit $?' EXIT
 
-echo "[$(ts)] echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-echo "[TEST] PY=$PY"
-echo "[TEST] PY_PW=$PY_PW"
-exit 0
-===== 发布前校验 + 发布 开始 ====="
+echo "[$(ts)] ===== 发布前校验 + 发布 开始 ====="
 
 # ---------------------------------------------------------------------------
 # 第 0 步：工作区完整性（静默丢文件哨兵）
