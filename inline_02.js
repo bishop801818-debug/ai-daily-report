@@ -150,7 +150,7 @@
         }
       }
 
-      const RNAME = ({ytd:'年初至今','3m':'近3月','1m':'近1月','1w':'近1周'})[state.range] || '区间';
+      const RNAME = ({ytd:'年初至今',hist:'历史行情','3m':'近3月','1m':'近1月','1w':'近1周'})[state.range] || '区间';
       return '<div class="quote-card ' + (sel?'selected':'') + '" data-key="' + p.key + '">' +
         '<span class="cat-chip">' + chip + '</span>' +
         '<span class="card-actions">' +
@@ -225,13 +225,16 @@
   function rangeCut(rows){
     // rows: sorted [{date,price}]
     const now = rows.length? new Date(rows[rows.length-1].date).getTime() : 0;
-    const days = { ytd:null, '3m':90, '1m':30, '1w':7 };
-    const d = days[state.range];
-    if(d==null){
-      const y0 = (rows[0]||{}).date||'';
-      const i = rows.findIndex(r=> r.date >= (y0.slice(0,4)+'-01-01'));
-      return i<0 ? rows : rows.slice(i);
+    const days = { '3m':90, '1m':30, '1w':7 };
+    const range = state.range;
+    if(range==='hist'){ return rows; }
+    if(range==='ytd'){
+      const y = new Date().getFullYear();
+      const i = rows.findIndex(r=> r.date >= (y+'-01-01'));
+      return i<0 ? [] : rows.slice(i);
     }
+    const d = days[range];
+    if(d==null){ return rows; }
     const cutoff = now - d*86400000;
     const i = rows.findIndex(r => new Date(r.date).getTime() >= cutoff);
     return i<0 ? rows : rows.slice(i);
