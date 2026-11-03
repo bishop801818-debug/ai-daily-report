@@ -6114,6 +6114,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .cmp-bar{position:absolute;bottom:8px;left:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:#334155;background:#f4f6f8;border:1px solid #e2e8f0;border-radius:8px;padding:6px 10px;z-index:3;max-width:72%;}
 #market-section .cmp-bar .cmp-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
 #market-section .cmp-bar .cmp-clear{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 8px;font-size:11px;cursor:pointer;color:#374151;white-space:nowrap;}
+#market-section .cmp-exit{position:absolute;top:8px;right:12px;z-index:5;display:none;align-items:center;gap:4px;font-size:11px;line-height:1;padding:5px 10px;border-radius:14px;border:1px solid #cbd5e1;background:rgba(255,255,255,.96);color:#475569;cursor:pointer;box-shadow:0 1px 4px rgba(15,23,42,.08);white-space:nowrap;}#market-section .cmp-exit:hover{border-color:#94a3b8;color:#1e293b;background:#fff;}#market-section .chart-box.has-stale .cmp-exit{top:38px;}
 #market-section .quote-card.in-cmp{outline:2px solid #4C8BF5;}
 #market-section .sort-sel{padding:4px 8px;border-radius:6px;border:1px solid var(--border);font-size:12px;color:var(--muted);background:#fff;height:26px;margin-left:8px;}
 #market-section .rank-tag{display:inline-block;font-size:10px;line-height:1;padding:2px 6px;border-radius:5px;margin-left:6px;vertical-align:middle;}
@@ -6599,7 +6600,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         </select>
       </div>
     </div>
-    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><div class="range-tag" id="rangeTag"><span class="rt-hint">左键拖拽选择区间，展示区间涨跌幅</span></div><div class="stale-tag" id="staleTag" style="display:none"></div><div class="cmp-bar" id="cmpBar" style="display:none"></div><canvas id="compareChart"></canvas></div>
+    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><div class="range-tag" id="rangeTag"><span class="rt-hint">左键拖拽选择区间，展示区间涨跌幅</span></div><div class="stale-tag" id="staleTag" style="display:none"></div><div class="cmp-bar" id="cmpBar" style="display:none"></div><button class="cmp-exit" id="cmpExit" type="button" style="display:none" title="退出叠加对比，恢复单品种走势图">✕ 退出叠加</button><canvas id="compareChart"></canvas></div>
   </div>
 
   <!-- ③ 下钻详情 -->

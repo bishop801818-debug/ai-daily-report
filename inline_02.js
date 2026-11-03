@@ -448,7 +448,7 @@
     const pct = (base>0 && cut.length>1) ? (last/base-1)*100 : 0;
     hidePh();
     const stEl=document.getElementById('staleTag');
-    if(stEl){ const st=staleInfo(staleDays(s)); stEl.textContent=st?st.txt:''; stEl.style.display=st?'block':'none'; stEl.className='stale-tag'+(st?' '+st.lv:''); }
+    if(stEl){ const st=staleInfo(staleDays(s)); stEl.textContent=st?st.txt:''; stEl.style.display=st?'block':'none'; stEl.className='stale-tag'+(st?' '+st.lv:''); const cb=stEl.closest('.chart-box'); if(cb) cb.classList.toggle('has-stale', !!st); }
     state.compareChart = new Chart(ctx,{
       type:'line',
       data:{ labels:labels, datasets:[{
@@ -459,6 +459,7 @@
       }]},
       options:{
         responsive:true, maintainAspectRatio:false,
+        layout:{ padding:{ bottom: cmpKeys.length? 22 : 0 } },
         interaction:{ mode:'index', intersect:false }, plugins:{ legend:{display:false}, tooltip:{ intersect:false, mode:'index', callbacks:{ title:(arr)=>{ return '日期：'+(labels[arr[0].dataIndex]||''); }, label:(c)=>{ const i=c.dataIndex, v=c.parsed.y; const unit=s.p.unit||''; const prev=i>0?c.dataset.data[i-1]:null; let chg='较前一日：--'; if(prev!=null&&prev!==0){ const pct=(v/prev-1)*100; chg='较前一日：'+(pct>0?'+':'')+pct.toFixed(2)+'%'; } return ['价格：'+v.toLocaleString()+' '+unit, chg]; } } } },
         scales:{
           x:{ grid:{display:false}, ticks:{ maxTicksLimit:8, font:{size:11}, color:'#6b7683' } },
@@ -469,6 +470,8 @@
   }
   function updateCmpBar(cmpKeys){
     const bar=document.getElementById('cmpBar');
+    const ex=document.getElementById('cmpExit');
+    if(ex) ex.style.display = cmpKeys.length ? 'inline-flex' : 'none';
     if(!bar) return;
     if(!cmpKeys.length){ bar.style.display='none'; return; }
     bar.style.display='flex';
@@ -513,6 +516,7 @@
       data:{ labels: xAll, datasets },
       options:{
         responsive:true, maintainAspectRatio:false,
+        layout:{ padding:{ bottom: 22 } },
         interaction:{ mode:'index', intersect:false },
         plugins:{
           legend:{ display:true, position:'top', labels:{ boxWidth:12, font:{size:11}, color:'#374151' } },
@@ -533,8 +537,13 @@
   function clearCmp(){
     state.cmp.clear();
     const bar=document.getElementById('cmpBar'); if(bar) bar.style.display='none';
+    const ex=document.getElementById('cmpExit'); if(ex) ex.style.display='none';
     document.querySelectorAll('#cardStrip .quote-card').forEach(c=>c.classList.toggle('in-cmp', false));
     renderCompare();
+  }
+  function exitCmp(){
+    // 退出叠加对比：清空对比集合并回到单品种大图
+    clearCmp();
   }
 
   // ------- ③ 下钻详情 -------
@@ -628,6 +637,8 @@
     renderCompare();
   });
 
+  const exitBtn=document.getElementById('cmpExit');
+  if(exitBtn) exitBtn.addEventListener('click', (e)=>{ e.stopPropagation(); exitCmp(); });
   Chart.register(rangeSelPlugin);
   initRangeSelect();
   loadAll().catch(err=>{
