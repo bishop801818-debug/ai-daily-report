@@ -137,6 +137,7 @@
       const pc = pctClass(pct);
       const sel = state.selected.has(p.key);
       const chip = (p.subcat && SUB_NAMES[p.subcat]) || {lithium:'锂电',metal:'有色',chemical:'化工'}[p.cat];
+      const sInfo = ok? staleInfo(staleDays(s)) : null;
       let rHas=false, rHi=null, rLo=null, rPct=0;
       if(ok){
         const rows = s.dates.map((dd,i)=>({date:dd, price:s.values[i]}));
@@ -160,6 +161,7 @@
         '<div class="name">' + p.name + '</div>' +
         '<div class="price ' + (ok?pc:'') + '">' + priceTxt + ' ' + unitS + '</div>' +
         '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
+        (sInfo? '<div class="stale-badge '+sInfo.lv+'">'+sInfo.txt+'</div>' : '') +
         (rHas
           ? '<div class="range">' +
               '<div class="r-item"><span>' + RNAME + '最高</span><b>' + fmtPrice(rHi,'') + '</b></div>' +
@@ -219,6 +221,18 @@
         });
       });
     });
+  }
+
+  function staleDays(s){
+    if(!s || !s.dates || !s.dates.length) return 0;
+    const last = new Date(s.dates[s.dates.length-1]).getTime();
+    const days = Math.floor((Date.now()-last)/86400000);
+    return Math.max(0, days);
+  }
+  function staleInfo(days){
+    if(days>30) return {lv:'s3', txt:'已停更 '+days+' 天'};
+    if(days>7)  return {lv:'s2', txt:days+' 天未更新'};
+    return null;
   }
 
   // 卡片区间统计固定为「年内」：当前年份1月1日至今（与大图区间解耦）
@@ -403,6 +417,8 @@
     const last = cut.length? cut[cut.length-1].price : 0;
     const pct = (base>0 && cut.length>1) ? (last/base-1)*100 : 0;
     hidePh();
+    const stEl=document.getElementById('staleTag');
+    if(stEl){ const st=staleInfo(staleDays(s)); stEl.textContent=st?st.txt:''; stEl.style.display=st?'block':'none'; stEl.className='stale-tag'+(st?' '+st.lv:''); }
     state.compareChart = new Chart(ctx,{
       type:'line',
       data:{ labels:labels, datasets:[{

@@ -6158,6 +6158,12 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
 #market-section .range-btn.active{background:var(--accent);color:#fff;border-color:var(--accent);}
 #market-section .chart-box{position:relative;height:340px;}
+#market-section .stale-badge{display:inline-block;margin-top:6px;font-size:11px;line-height:1;padding:3px 8px;border-radius:6px;}
+#market-section .stale-badge.s2{color:#8a5a00;background:#fff7e0;border:1px solid #f0d78c;}
+#market-section .stale-badge.s3{color:#b3261e;background:#ffe9e7;border:1px solid #f5b3ae;}
+#market-section .stale-tag{position:absolute;top:8px;right:12px;font-size:11px;line-height:1;padding:4px 10px;border-radius:8px;z-index:3;pointer-events:none;}
+#market-section .stale-tag.s2{color:#8a5a00;background:#fff7e0;border:1px solid #f0d78c;}
+#market-section .stale-tag.s3{color:#b3261e;background:#ffe9e7;border:1px solid #f5b3ae;}
 .range-tag{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:6;background:rgba(255,255,255,.97);border:1px solid #d7dbe0;border-radius:6px;padding:6px 12px;font-size:12px;color:#333;box-shadow:0 2px 10px rgba(0,0,0,.10);white-space:nowrap;pointer-events:none;display:none;}
 .range-tag .up{color:#d32f2f;font-weight:600;}
 .range-tag .down{color:#388e3c;font-weight:600;}
@@ -6633,7 +6639,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <button class="range-btn" data-range="hist">历史行情</button>
       </div>
     </div>
-    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><div class="range-tag" id="rangeTag"><span class="rt-hint">左键拖拽选择区间，展示区间涨跌幅</span></div><canvas id="compareChart"></canvas></div>
+    <div class="chart-box"><div class="chart-ph" id="comparePh">加载数据中…</div><div class="range-tag" id="rangeTag"><span class="rt-hint">左键拖拽选择区间，展示区间涨跌幅</span></div><div class="stale-tag" id="staleTag" style="display:none"></div><canvas id="compareChart"></canvas></div>
   </div>
 
   <!-- ③ 下钻详情 -->
