@@ -138,6 +138,7 @@
         }
       }
 
+      const RNAME = ({ytd:'年初至今','3m':'近3月','1m':'近1月','1w':'近1周'})[state.range] || '区间';
       return '<div class="quote-card ' + (sel?'selected':'') + '" data-key="' + p.key + '">' +
         '<span class="cat-chip">' + chip + '</span>' +
         '<span class="card-actions">' +
@@ -149,12 +150,11 @@
         '<div class="pct ' + (ok?pc:'flat') + '">' + (ok?pctTxt(pct):'无数据') + '</div>' +
         (rHas
           ? '<div class="range">' +
-              '<div class="r-item"><span>区间最高</span><b>' + fmtPrice(rHi,'') + '</b></div>' +
-              '<div class="r-item"><span>区间最低</span><b>' + fmtPrice(rLo,'') + '</b></div>' +
-              '<div class="r-item"><span>区间涨跌</span><b class="' + pctClass(rPct) + '">' + pctTxt(rPct) + '</b></div>' +
+              '<div class="r-item"><span>' + RNAME + '最高</span><b>' + fmtPrice(rHi,'') + '</b></div>' +
+              '<div class="r-item"><span>' + RNAME + '最低</span><b>' + fmtPrice(rLo,'') + '</b></div>' +
+              '<div class="r-item"><span>' + RNAME + '涨跌</span><b class="' + pctClass(rPct) + '">' + pctTxt(rPct) + '</b></div>' +
             '</div>'
           : '') +
-        '<div class="foot"><span>' + (p.source||'') + '</span><span class="pill">' + (ok?p.freq:'--') + '</span></div>' +
       '</div>';
     };
     let html = '';
