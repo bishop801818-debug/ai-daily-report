@@ -6233,11 +6233,14 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     }
     .mn-title { font-size: 16px; font-weight: 600; color: #000000; }
 
-    .mn-list-wrap { flex: 1; overflow-y: auto; margin-top: 0; display: flex; flex-direction: column; }
-    .mn-list-wrap::-webkit-scrollbar { width: 5px; }
-    .mn-list-wrap::-webkit-scrollbar-thumb { background: rgba(31,29,26,0.15); border-radius: 3px; }
-    #mnEventList { flex: 1 0 auto; display: flex; flex-direction: column; }
-    #mnEventList .mn-item { display: flex; flex-direction: column; justify-content: center; flex: 1 0 auto; }
+    .mn-list-wrap { flex: 1; overflow: hidden; margin-top: 0; position: relative; }
+    #mnEventList { display: flex; flex-direction: column; }
+    #mnEventList .mn-item { display: flex; flex-direction: column; justify-content: center; }
+
+    /* 自动滚动遮罩（上下渐变淡出，提示可滚动；不可滚动时隐藏） */
+    .mn-fade-top, .mn-fade-bottom { position: absolute; left: 0; right: 0; height: 18px; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s; }
+    .mn-fade-top { top: 0; background: linear-gradient(180deg, #ffffff, rgba(255,255,255,0)); }
+    .mn-fade-bottom { bottom: 0; background: linear-gradient(0deg, #ffffff, rgba(255,255,255,0)); }
 
     .mn-item { padding: 11px 16px; border-bottom: 1px dashed rgba(31,29,26,0.1); cursor: pointer; transition: background .15s; }
     .mn-item:hover { background: #f7faf8; }
@@ -6581,9 +6584,11 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                     <div class="mn-head">
                         <div class="mn-title">宏观·行业要闻</div>
                     </div>
-                    <div class="mn-list-wrap">
-                        <div id="mnEventList"><div class="mn-hint">正在加载宏观要闻...</div></div>
-                    </div>
+                        <div class="mn-list-wrap" id="mnListWrap">
+                            <div class="mn-fade-top"></div>
+                            <div id="mnEventList"><div class="mn-hint">正在加载宏观要闻...</div></div>
+                            <div class="mn-fade-bottom"></div>
+                        </div>
                     <div class="mn-live" id="mnLiveRate"><span class="dot"></span><span class="lr-lab">实时参考</span> 人民币汇率 加载中...</div>
                 </div>
             </div>
@@ -7007,6 +7012,40 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 var items = MACRO_ITEMS.slice().sort(function(a,b){ return b.days - a.days; });
                 items = items.filter(function(i){ return i.days <= win; });
                 renderItems(items);
+                startAutoScroll();
+            }
+            // 自动上下滚动：内容超出一屏时平滑逐行上滚，悬停/点击暂停
+            function startAutoScroll(){
+                var wrap = document.getElementById('mnListWrap');
+                var list = document.getElementById('mnEventList');
+                if(!wrap || !list) return;
+                var raf = null, paused = false, pos = 0;
+                function canScroll(){
+                    return list.scrollHeight > wrap.clientHeight + 4;
+                }
+                function step(){
+                    if(!paused){
+                        var max = list.scrollHeight - wrap.clientHeight;
+                        if(max > 0){
+                            pos += 0.6;                       // 每帧 0.6px ≈ 36px/s
+                            if(pos >= max){ pos = 0; }
+                            wrap.scrollTop = pos;
+                        }
+                    }
+                    raf = requestAnimationFrame(step);
+                }
+                if(!canScroll()) return;                     // 内容不满一屏则不滚动
+                raf = requestAnimationFrame(step);
+                wrap.addEventListener('mouseenter', function(){ paused = true; });
+                wrap.addEventListener('mouseleave', function(){ paused = false; });
+                wrap.addEventListener('click', function(){
+                    paused = true;
+                    setTimeout(function(){ paused = false; }, 8000);   // 点击后暂停8s再看
+                });
+                // 遮罩仅在可滚动时显示
+                var ft = wrap.querySelector('.mn-fade-top'), fb = wrap.querySelector('.mn-fade-bottom');
+                if(ft) ft.style.opacity = 1;
+                if(fb) fb.style.opacity = 1;
             }
             if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
             else boot();
