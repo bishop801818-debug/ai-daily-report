@@ -387,7 +387,7 @@ html.bych-shell{overflow:hidden}
         <option value="wrxn">万润新能</option>
         <option value="fljg">富临精工</option>
         <option value="dfnm">德方纳米</option>
-        <option value="avg">行业均值</option>
+        <option value="avg">竞品均值</option>
       </select>
       <span style="font-size:18px;color:#999;">vs</span>
       <select id="compare-b" onchange="renderCompare()" style="padding:6px 12px;border:1px solid #d0d0d0;border-radius:6px;font-size:13px;">
@@ -396,713 +396,66 @@ html.bych-shell{overflow:hidden}
         <option value="wrxn">万润新能</option>
         <option value="fljg">富临精工</option>
         <option value="dfnm">德方纳米</option>
-        <option value="avg">行业均值</option>
+        <option value="avg">竞品均值</option>
       </select>
     </div>
     <div id="compare-chart" style="width:100%;height:300px;"></div>
   </div>
 </div>
 <script>
-var BU_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    quarters: ['Q1-2026','H1-2026'],
-    scores: {
-        czly: { scale:[2.0,2.0], profit:[4.5,8.5], cost_eff:[2.0,3.0], finance:[1.5,1.0], growth:[4.0,7.5] },
-        hnyn: { scale:[10.0,10.0], profit:[9.5,9.5], cost_eff:[9.5,9.0], finance:[9.5,9.5], growth:[9.5,9.0] },
-        wrxn: { scale:[6.0,6.5], profit:[7.5,7.5], cost_eff:[7.5,8.0], finance:[5.5,4.5], growth:[7.5,8.0] },
-        fljg: { scale:[7.0,7.0], profit:[4.0,4.0], cost_eff:[5.0,5.5], finance:[5.5,6.5], growth:[8.0,8.0] },
-        dfnm: { scale:[7.0,7.0], profit:[7.0,6.5], cost_eff:[5.0,5.0], finance:[5.0,5.0], growth:[7.0,7.0] },
-        avg:  { scale:[6.4,6.5], profit:[6.5,7.2], cost_eff:[5.8,6.1], finance:[5.4,5.3], growth:[7.2,7.9] }
-    },
-    current: {
-        scale:    { val: 2.0, target: 5.0, mom: 0.0 },
-        profit:   { val: 4.5, target: 5.0, mom: 0.0 },
-        cost_eff: { val: 2.0, target: 5.0, mom: 0.0 },
-        finance:  { val: 1.5, target: 5.0, mom: 0.0 },
-        growth:   { val: 4.0, target: 7.0, mom: 0.0 }
-    }
-};
+var BU_STRATEGY_DATA = null;
 
 // 法恩莱特电解液事业部：与常州锂源共用同一套看板结构，数据口径为合并报表。
 // 存货周转天数沿用本页面既有算法：期末存货 ÷ 当期营业成本 × 报告期天数。
-var FELT_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'felt',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        felt: { name: '法恩莱特', sub: '电解液事业部' },
-        tcci: { name: '天赐材料', sub: '电解液' },
-        capchem: { name: '新宙邦', sub: '电解液' },
-        ruitai: { name: '瑞泰新材', sub: '电解液' },
-        shenghua: { name: '石大胜华', sub: '电解液' }
-    },
-    entities: [
-        { id:'felt', name:'法恩莱特', color:'#1e3c72' },
-        { id:'tcci', name:'天赐材料', color:'#6a9fd8' },
-        { id:'capchem', name:'新宙邦', color:'#7f8c8d' },
-        { id:'ruitai', name:'瑞泰新材', color:'#e67e22' },
-        { id:'shenghua', name:'石大胜华', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        felt:     { scale:[2.0,2.0], profit:[2.0,2.0], cost_eff:[3.0,2.5], finance:[6.0,6.5], growth:[6.0,3.5] },
-        tcci:     { scale:[10.0,10.0], profit:[10.0,10.0], cost_eff:[9.5,9.5], finance:[9.0,8.5], growth:[9.0,10.0] },
-        capchem:  { scale:[8.0,8.0], profit:[8.5,8.5], cost_eff:[6.5,6.5], finance:[7.5,9.0], growth:[7.5,8.0] },
-        ruitai:   { scale:[4.0,4.0], profit:[7.5,6.5], cost_eff:[6.5,5.5], finance:[8.5,9.0], growth:[6.5,6.0] },
-        shenghua: { scale:[6.0,6.0], profit:[7.5,6.5], cost_eff:[7.0,6.5], finance:[4.5,4.5], growth:[5.5,6.5] },
-        avg:      { scale:[6.0,6.0], profit:[7.1,6.7], cost_eff:[6.5,6.1], finance:[7.1,7.5], growth:[6.9,6.8] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ felt:[2.11,4.83], tcci:[66.73,147.10], capchem:[33.61,74.63], ruitai:[6.77,14.60], shenghua:[22.30,47.85], avg:[26.30,57.60] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ felt:[11.45,11.05], tcci:[298.81,320.65], capchem:[217.57,237.56], ruitai:[95.28,94.20], shenghua:[125.28,128.08], avg:[149.68,158.31] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ felt:[0.45,-1.35], tcci:[38.65,33.55], capchem:[24.28,23.91], ruitai:[9.15,12.99], shenghua:[23.37,19.59], avg:[19.18,17.74] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ felt:[-8.89,-7.13], tcci:[24.68,19.35], capchem:[14.43,13.37], ruitai:[19.13,12.91], shenghua:[13.59,9.88], avg:[12.59,9.68] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ felt:[99.55,101.35], tcci:[61.35,66.45], capchem:[75.72,76.09], ruitai:[90.85,87.01], shenghua:[76.63,80.41], avg:[80.82,82.26] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ felt:[32.34,25.74], tcci:[50.17,47.36], capchem:[54.60,57.29], ruitai:[37.16,40.51], shenghua:[50.08,43.65], avg:[44.87,42.91] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ felt:[59.04,58.08], tcci:[35.56,36.22], capchem:[46.73,50.16], ruitai:[21.70,21.78], shenghua:[55.03,56.49], avg:[43.61,44.55] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ felt:[2.97,11.33], tcci:[-0.32,2.70], capchem:[4.12,15.10], ruitai:[-22.91,-17.85], shenghua:[-40.33,-25.82], avg:[-11.29,-2.91] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ felt:[81.75,46.72], tcci:[91.29,109.28], capchem:[67.85,75.66], ruitai:[45.49,49.77], shenghua:[40.45,58.91], avg:[65.37,68.07] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ felt:[0.61,0.50], tcci:[4.27,4.17], capchem:[4.30,3.95], ruitai:[2.71,2.70], shenghua:[4.70,4.62], avg:[3.32,3.19] } }
-        ]}
-    }
-};
+var FELT_STRATEGY_DATA = null;
 
 // 龙蟠时代碳酸锂事业部：目标公司采用内部合并数据；同行采用上市公司合并报表。
 // 存货周转天数沿用本页面既有算法：期末存货 ÷ 当期营业成本 × 报告期天数。
-var LPSD_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'lpsd',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        lpsd: { name: '龙蟠时代', sub: '碳酸锂事业部' },
-        ganfeng: { name: '赣锋锂业', sub: '锂资源及锂盐' },
-        tianqi: { name: '天齐锂业', sub: '锂资源及锂盐' },
-        yongxing: { name: '永兴材料', sub: '锂云母及碳酸锂' },
-        yanhu: { name: '盐湖股份', sub: '盐湖提锂及碳酸锂' }
-    },
-    entities: [
-        { id:'lpsd', name:'龙蟠时代', color:'#2e75b6' },
-        { id:'ganfeng', name:'赣锋锂业', color:'#6a9fd8' },
-        { id:'tianqi', name:'天齐锂业', color:'#7f8c8d' },
-        { id:'yongxing', name:'永兴材料', color:'#e67e22' },
-        { id:'yanhu', name:'盐湖股份', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    // 依照既有看板的同业相对评分方式，以规模、利润、成本效率、财务健康及成长性分别落分。
-    scores: {
-        lpsd:    { scale:[2.0,2.0], profit:[4.5,5.0], cost_eff:[4.0,5.0], finance:[2.0,3.0], growth:[2.0,4.0] },
-        ganfeng: { scale:[10.0,10.0], profit:[8.0,8.0], cost_eff:[5.0,5.0], finance:[7.0,7.0], growth:[10.0,10.0] },
-        tianqi:  { scale:[8.5,8.5], profit:[10.0,10.0], cost_eff:[9.5,10.0], finance:[9.0,9.5], growth:[8.5,9.0] },
-        yongxing:{ scale:[5.0,5.0], profit:[8.0,8.0], cost_eff:[7.5,7.0], finance:[9.5,10.0], growth:[4.0,4.0] },
-        yanhu:   { scale:[8.0,8.0], profit:[10.0,10.0], cost_eff:[10.0,10.0], finance:[10.0,10.0], growth:[8.0,7.0] },
-        avg:     { scale:[6.7,6.7], profit:[8.1,8.2], cost_eff:[7.2,7.4], finance:[7.5,7.9], growth:[6.5,6.8] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ lpsd:[4.36,13.14], ganfeng:[91.96,230.97], tianqi:[51.28,122.42], yongxing:[24.29,50.83], yanhu:[64.32,130.52], avg:[47.24,109.58] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ lpsd:[26.64,28.58], ganfeng:[1188.74,1222.60], tianqi:[794.35,831.05], yongxing:[151.08,157.21], yanhu:[584.03,615.66], avg:[548.97,571.02] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ lpsd:[14.97,17.34], ganfeng:[29.72,31.51], tianqi:[62.66,64.39], yongxing:[30.87,28.09], yanhu:[68.73,71.39], avg:[41.39,42.54] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ lpsd:[7.36,10.38], ganfeng:[20.90,19.19], tianqi:[55.40,56.83], yongxing:[20.72,19.30], yanhu:[54.26,55.55], avg:[31.73,32.25] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ lpsd:[85.03,82.66], ganfeng:[70.28,68.49], tianqi:[37.34,35.61], yongxing:[69.13,71.91], yanhu:[31.27,28.61], avg:[58.61,57.46] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ lpsd:[50.53,25.49], ganfeng:[202.40,172.38], tianqi:[133.92,115.50], yongxing:[50.99,51.65], yanhu:[56.37,69.54], avg:[98.84,82.66] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ lpsd:[65.14,63.83], ganfeng:[55.26,55.12], tianqi:[28.39,28.46], yongxing:[11.46,13.16], yanhu:[15.85,14.07], avg:[35.22,34.93] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ lpsd:[-22.81,0.37], ganfeng:[8.55,5.75], tianqi:[5.05,18.07], yongxing:[12.20,21.34], yanhu:[47.96,48.13], avg:[10.19,18.73] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ lpsd:[-2.75,27.34], ganfeng:[143.81,175.75], tianqi:[98.44,153.32], yongxing:[35.82,37.62], yanhu:[94.89,79.88], avg:[74.04,94.78] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ lpsd:[4.04,3.70], ganfeng:[3.90,3.20], tianqi:[0.25,0.21], yongxing:[3.43,3.86], yanhu:[0.31,0.42], avg:[2.39,2.28] } }
-        ]}
-    }
-};
+var LPSD_STRATEGY_DATA = null;
 
 // 迪克化学汽车化学品事业部：目标公司采用内部合并数据；同行采用上市公司合并报表。
 // 存货周转天数沿用本页面既有算法：期末存货 ÷ 当期营业成本 × 报告期天数。
-var DKHX_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'dhx',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        dhx:     { name:'迪克化学', sub:'汽车化学品事业部' },
-        delian:  { name:'德联集团', sub:'汽车精细化学品' },
-        juhua:   { name:'巨化股份', sub:'氟化工及制冷剂' },
-        yonghe:  { name:'永和股份', sub:'氟化工及制冷剂' },
-        tongyi:  { name:'统一股份', sub:'润滑油及汽车化学品' },
-        compton: { name:'康普顿', sub:'润滑油及汽车化学品' }
-    },
-    entities: [
-        { id:'dhx', name:'迪克化学', color:'#16a085' },
-        { id:'delian', name:'德联集团', color:'#6a9fd8' },
-        { id:'juhua', name:'巨化股份', color:'#7f8c8d' },
-        { id:'yonghe', name:'永和股份', color:'#e67e22' },
-        { id:'tongyi', name:'统一股份', color:'#8e44ad' },
-        { id:'compton', name:'康普顿', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    // 依照既有看板的同业相对评分方式，以规模、利润、成本效率、财务健康及成长性分别落分。
-    scores: {
-        dhx:     { scale:[2.0,2.0], profit:[6.5,6.5], cost_eff:[6.5,6.5], finance:[8.5,8.5], growth:[8.5,8.0] },
-        delian:  { scale:[5.0,5.0], profit:[2.5,2.5], cost_eff:[2.0,2.0], finance:[2.0,3.0], growth:[5.0,3.5] },
-        juhua:   { scale:[10.0,10.0], profit:[10.0,10.0], cost_eff:[8.5,9.0], finance:[5.5,6.5], growth:[4.0,5.0] },
-        yonghe:  { scale:[7.0,7.0], profit:[8.0,8.5], cost_eff:[5.5,8.0], finance:[6.5,6.0], growth:[8.0,9.0] },
-        tongyi:  { scale:[4.0,4.0], profit:[5.0,4.5], cost_eff:[7.0,5.5], finance:[5.5,3.0], growth:[9.0,9.5] },
-        compton: { scale:[3.0,3.0], profit:[8.5,7.0], cost_eff:[8.5,7.0], finance:[10.0,10.0], growth:[2.0,2.0] },
-        avg:     { scale:[5.2,5.2], profit:[6.8,6.5], cost_eff:[6.3,6.3], finance:[6.3,6.2], growth:[6.1,6.2] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ dhx:[1.08,2.21], delian:[11.76,25.01], juhua:[60.18,133.40], yonghe:[13.24,31.34], tongyi:[8.79,18.18], compton:[3.14,5.26], avg:[16.36,35.90] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ dhx:[6.07,5.80], delian:[54.10,52.40], juhua:[403.85,414.31], yonghe:[86.70,90.08], tongyi:[22.17,23.55], compton:[15.23,14.32], avg:[98.02,100.08] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ dhx:[22.90,22.15], delian:[13.75,11.55], juhua:[34.39,34.03], yonghe:[27.21,30.43], tongyi:[22.52,18.96], compton:[29.44,24.52], avg:[25.04,23.61] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ dhx:[9.47,10.53], delian:[2.60,2.17], juhua:[21.62,22.32], yonghe:[13.66,16.42], tongyi:[9.20,4.93], compton:[14.95,8.41], avg:[11.92,10.80] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ dhx:[77.10,77.85], delian:[86.25,88.45], juhua:[65.61,65.97], yonghe:[72.79,69.57], tongyi:[77.48,81.04], compton:[70.56,75.48], avg:[74.96,76.39] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ dhx:[62.19,51.34], delian:[90.23,92.14], juhua:[64.55,59.91], yonghe:[83.52,70.01], tongyi:[21.34,22.25], compton:[46.11,54.23], avg:[61.33,58.31] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ dhx:[22.85,18.52], delian:[34.48,31.79], juhua:[38.41,38.67], yonghe:[31.52,32.90], tongyi:[58.91,61.22], compton:[15.03,12.21], avg:[33.53,32.55] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ dhx:[20.04,12.83], delian:[3.16,0.07], juhua:[15.64,17.47], yonghe:[15.65,13.53], tongyi:[30.23,5.94], compton:[41.89,18.31], avg:[21.10,11.36] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ dhx:[17.25,17.68], delian:[8.19,-3.65], juhua:[3.75,0.07], yonghe:[16.37,28.16], tongyi:[17.70,36.40], compton:[-13.27,-8.54], avg:[8.33,11.68] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ dhx:[2.83,3.18], delian:[1.05,1.06], juhua:[3.03,3.85], yonghe:[2.22,2.05], tongyi:[1.65,1.67], compton:[2.90,2.90], avg:[2.28,2.45] } }
-        ]}
-    }
-};
+var DKHX_STRATEGY_DATA = null;
 
 
 </script>
 <script>
 // 三金锂电三元材料事业部
-var SJL_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'sjl',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        sjl:    { name: '三金锂电', sub: '三元正极材料事业部' },
-        ronbay: { name: '容百科技', sub: '高镍三元' },
-        easpring:{ name: '当升科技', sub: '三元正极' },
-        zhenhua:{ name: '振华新材', sub: '三元正极' },
-        changyuan:{ name: '长远锂科', sub: '三元正极' }
-    },
-    entities: [
-        { id:'sjl', name:'三金锂电', color:'#34495e' },
-        { id:'ronbay', name:'容百科技', color:'#6a9fd8' },
-        { id:'easpring', name:'当升科技', color:'#7f8c8d' },
-        { id:'zhenhua', name:'振华新材', color:'#e67e22' },
-        { id:'changyuan', name:'长远锂科', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        sjl:       { scale:[2.0,2.0], profit:[3.0,3.5], cost_eff:[5.0,5.5], finance:[4.0,4.5], growth:[5.0,6.0] },
-        ronbay:    { scale:[10.0,10.0], profit:[8.5,8.5], cost_eff:[8.0,8.0], finance:[7.0,7.0], growth:[9.0,9.5] },
-        easpring:  { scale:[9.0,9.0], profit:[9.0,9.0], cost_eff:[7.5,7.5], finance:[8.0,8.0], growth:[6.0,6.5] },
-        zhenhua:   { scale:[5.5,5.5], profit:[5.5,5.0], cost_eff:[6.5,6.5], finance:[7.5,7.5], growth:[7.0,7.5] },
-        changyuan: { scale:[6.0,6.0], profit:[4.5,4.0], cost_eff:[5.5,5.5], finance:[5.5,5.5], growth:[6.5,7.0] },
-        avg:       { scale:[6.5,6.5], profit:[6.1,6.0], cost_eff:[6.5,6.5], finance:[6.4,6.5], growth:[6.7,7.1] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ sjl:[1.85,4.32], ronbay:[45.34,98.50], easpring:[36.78,82.40], zhenhua:[18.50,42.30], changyuan:[24.60,55.20], avg:[25.41,55.54] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ sjl:[10.20,10.85], ronbay:[186.30,198.50], easpring:[152.40,168.20], zhenhua:[95.20,98.50], changyuan:[108.30,112.50], avg:[110.48,113.71] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ sjl:[10.50,12.30], ronbay:[18.50,19.20], easpring:[22.30,21.50], zhenhua:[13.20,12.80], changyuan:[9.50,9.20], avg:[14.80,14.00] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ sjl:[3.20,4.50], ronbay:[10.50,10.20], easpring:[13.20,12.80], zhenhua:[6.80,6.50], changyuan:[4.20,3.80], avg:[7.58,7.56] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ sjl:[89.50,87.70], ronbay:[81.50,80.80], easpring:[77.70,78.50], zhenhua:[86.80,87.20], changyuan:[90.50,90.80], avg:[85.20,85.00] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ sjl:[60.50,55.30], ronbay:[52.30,48.50], easpring:[55.20,52.80], zhenhua:[68.50,65.30], changyuan:[75.30,72.80], avg:[62.36,58.94] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ sjl:[55.20,53.80], ronbay:[48.30,47.50], easpring:[42.30,43.20], zhenhua:[38.50,39.80], changyuan:[52.30,53.50], avg:[47.32,49.56] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ sjl:[5.30,8.50], ronbay:[12.50,15.20], easpring:[15.30,18.50], zhenhua:[8.50,10.20], changyuan:[3.50,5.80], avg:[9.02,11.64] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ sjl:[35.20,42.50], ronbay:[78.50,85.30], easpring:[52.30,58.50], zhenhua:[45.20,48.50], changyuan:[38.50,42.30], avg:[49.94,55.42] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ sjl:[3.20,3.50], ronbay:[5.20,5.10], easpring:[4.80,4.70], zhenhua:[4.50,4.30], changyuan:[3.80,3.70], avg:[4.30,4.26] } }
-        ]}
-    }
-};
+var SJL_STRATEGY_DATA = null;
 
 // 山东美多回收事业部
-var SDMD_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'sdmd',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        sdmd:    { name: '山东美多', sub: '动力电池回收事业部' },
-        gem:     { name: '格林美', sub: '电池回收与材料' },
-        cnge:    { name: '华友钴业', sub: '钴镍与回收' },
-        bpr:     { name: '邦普循环', sub: '动力电池回收' },
-        glp:     { name: '赣州豪鹏', sub: '废旧电池回收' }
-    },
-    entities: [
-        { id:'sdmd', name:'山东美多', color:'#215732' },
-        { id:'gem', name:'格林美', color:'#6a9fd8' },
-        { id:'cnge', name:'华友钴业', color:'#7f8c8d' },
-        { id:'bpr', name:'邦普循环', color:'#e67e22' },
-        { id:'glp', name:'赣州豪鹏', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        sdmd: { scale:[2.0,2.5], profit:[5.0,6.0], cost_eff:[7.0,7.5], finance:[6.0,6.5], growth:[7.0,7.5] },
-        gem:  { scale:[10.0,10.0], profit:[9.0,9.0], cost_eff:[8.5,8.5], finance:[8.0,8.0], growth:[9.5,9.5] },
-        cnge: { scale:[9.5,9.5], profit:[9.5,9.5], cost_eff:[9.0,9.0], finance:[7.5,7.5], growth:[8.5,8.5] },
-        bpr:  { scale:[8.5,8.5], profit:[8.0,8.0], cost_eff:[7.5,7.5], finance:[9.0,9.0], growth:[7.5,8.0] },
-        glp:  { scale:[3.0,3.5], profit:[4.5,5.0], cost_eff:[6.5,6.5], finance:[7.0,7.0], growth:[5.5,6.0] },
-        avg:  { scale:[6.6,6.8], profit:[7.2,7.5], cost_eff:[7.7,7.8], finance:[7.5,7.6], growth:[7.6,7.9] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ sdmd:[3.65,7.83], gem:[68.20,142.50], cnge:[55.30,118.40], bpr:[45.20,98.60], glp:[5.80,12.50], avg:[35.63,74.97] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ sdmd:[18.50,19.20], gem:[320.50,348.50], cnge:[285.20,310.50], bpr:[180.30,195.50], glp:[32.50,35.20], avg:[167.40,177.78] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ sdmd:[18.50,20.20], gem:[22.30,22.50], cnge:[25.50,25.80], bpr:[20.30,20.50], glp:[15.20,16.50], avg:[20.36,21.10] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ sdmd:[8.20,9.50], gem:[12.50,12.80], cnge:[15.20,15.50], bpr:[10.50,10.80], glp:[5.50,6.20], avg:[10.38,10.96] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ sdmd:[81.50,79.80], gem:[77.70,77.50], cnge:[74.50,74.20], bpr:[79.70,79.50], glp:[84.80,83.50], avg:[79.64,78.90] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ sdmd:[45.20,42.50], gem:[55.30,52.50], cnge:[68.50,65.20], bpr:[50.50,48.30], glp:[38.50,36.50], avg:[51.60,49.00] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ sdmd:[52.30,50.50], gem:[58.50,57.80], cnge:[62.30,61.50], bpr:[45.50,44.80], glp:[48.50,47.20], avg:[53.42,52.36] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ sdmd:[12.50,15.80], gem:[8.50,10.20], cnge:[6.50,8.50], bpr:[15.20,18.50], glp:[10.20,12.80], avg:[10.58,13.16] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ sdmd:[45.30,52.50], gem:[35.20,38.50], cnge:[42.50,45.30], bpr:[28.50,32.50], glp:[38.50,42.50], avg:[38.00,42.26] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ sdmd:[3.50,3.80], gem:[4.50,4.80], cnge:[5.20,5.50], bpr:[3.80,4.00], glp:[2.50,2.80], avg:[3.90,4.18] } }
-        ]}
-    }
-};
+var SDMD_STRATEGY_DATA = null;
 
 // 润滑油事业部（lhy）
-var LHY_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'lhy',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        lhy:    { name: '润滑油事业部', sub: '润滑油及养护品' },
-        kunlun: { name: '昆仑润滑油', sub: '润滑油央企' },
-        greatwall:{ name: '长城润滑油', sub: '润滑油央企' },
-        unify:  { name: '统一石化', sub: '润滑油及养护品' },
-        compton:{ name: '康普顿', sub: '润滑油上市公司' }
-    },
-    entities: [
-        { id:'lhy', name:'润滑油事业部', color:'#c0392b' },
-        { id:'kunlun', name:'昆仑润滑油', color:'#6a9fd8' },
-        { id:'greatwall', name:'长城润滑油', color:'#7f8c8d' },
-        { id:'unify', name:'统一石化', color:'#e67e22' },
-        { id:'compton', name:'康普顿', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        lhy:      { scale:[3.0,3.0], profit:[5.5,5.5], cost_eff:[6.5,6.5], finance:[7.0,7.0], growth:[6.5,6.5] },
-        kunlun:   { scale:[10.0,10.0], profit:[8.0,8.0], cost_eff:[7.5,7.5], finance:[9.5,9.5], growth:[5.0,5.0] },
-        greatwall:{ scale:[9.0,9.0], profit:[7.5,7.5], cost_eff:[7.0,7.0], finance:[9.0,9.0], growth:[5.5,5.5] },
-        unify:    { scale:[5.5,5.5], profit:[6.0,6.0], cost_eff:[6.5,6.5], finance:[5.5,5.5], growth:[7.5,7.5] },
-        compton:  { scale:[3.0,3.0], profit:[7.5,7.5], cost_eff:[8.5,8.5], finance:[9.0,9.0], growth:[3.0,3.0] },
-        avg:      { scale:[6.1,6.1], profit:[6.9,6.9], cost_eff:[7.2,7.2], finance:[8.0,8.0], growth:[5.5,5.5] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ lhy:[4.50,9.80], kunlun:[85.20,178.50], greatwall:[62.50,128.40], unify:[6.20,13.80], compton:[3.50,7.20], avg:[32.38,67.54] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ lhy:[15.20,16.50], kunlun:[185.50,195.30], greatwall:[125.30,135.50], unify:[12.50,13.20], compton:[8.20,8.80], avg:[69.34,73.86] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ lhy:[22.50,22.80], kunlun:[18.50,18.20], greatwall:[15.30,15.50], unify:[25.50,25.80], compton:[28.50,29.20], avg:[22.06,22.30] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ lhy:[8.20,8.50], kunlun:[5.50,5.30], greatwall:[4.80,4.50], unify:[9.50,9.80], compton:[12.50,12.80], avg:[8.10,8.18] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ lhy:[77.50,77.20], kunlun:[81.50,81.80], greatwall:[84.70,84.50], unify:[74.50,74.20], compton:[71.50,70.80], avg:[77.94,77.70] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ lhy:[45.20,42.50], kunlun:[38.50,36.50], greatwall:[42.30,40.50], unify:[50.50,48.20], compton:[55.30,52.80], avg:[46.36,44.10] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ lhy:[48.50,47.20], kunlun:[35.50,34.80], greatwall:[38.20,37.80], unify:[55.30,54.50], compton:[28.50,27.80], avg:[41.20,40.42] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ lhy:[10.50,12.80], kunlun:[15.20,18.50], greatwall:[12.50,15.20], unify:[8.20,10.50], compton:[18.50,22.30], avg:[12.98,15.86] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ lhy:[12.50,15.20], kunlun:[5.20,5.80], greatwall:[3.50,4.20], unify:[18.50,20.50], compton:[2.50,2.80], avg:[8.44,9.70] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ lhy:[2.80,3.00], kunlun:[1.50,1.60], greatwall:[1.20,1.30], unify:[3.50,3.80], compton:[4.20,4.50], avg:[2.64,2.84] } }
-        ]}
-    }
-};
+var LHY_STRATEGY_DATA = null;
 
 // 可兰素事业部（kls）— 车用尿素
-var KLS_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'kls',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        kls:    { name: '可兰素', sub: '车用尿素事业部' },
-        mefeng: { name: '美丰化工', sub: '车用尿素/化肥' },
-        scmf:   { name: '四川美丰', sub: '车用尿素/化肥' },
-        hetai:  { name: '禾泰车用尿素', sub: '车用尿素' },
-        lorry:  { name: '龙蟠车用', sub: '车用尿素' }
-    },
-    entities: [
-        { id:'kls', name:'可兰素', color:'#d35400' },
-        { id:'mefeng', name:'美丰化工', color:'#6a9fd8' },
-        { id:'scmf', name:'四川美丰', color:'#7f8c8d' },
-        { id:'hetai', name:'禾泰车用尿素', color:'#e67e22' },
-        { id:'lorry', name:'龙蟠车用', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        kls:    { scale:[5.0,5.5], profit:[7.0,7.5], cost_eff:[7.5,7.5], finance:[8.0,8.0], growth:[8.0,8.5] },
-        mefeng: { scale:[8.0,8.0], profit:[7.5,7.5], cost_eff:[6.5,6.5], finance:[7.0,7.0], growth:[5.0,5.0] },
-        scmf:   { scale:[9.0,9.5], profit:[8.0,8.0], cost_eff:[7.0,7.0], finance:[7.5,7.5], growth:[6.5,7.0] },
-        hetai:  { scale:[3.5,3.5], profit:[5.5,5.5], cost_eff:[6.0,6.0], finance:[5.5,5.5], growth:[5.5,5.5] },
-        lorry:  { scale:[3.0,3.0], profit:[5.0,5.0], cost_eff:[5.5,5.5], finance:[5.0,5.0], growth:[4.5,4.5] },
-        avg:    { scale:[5.7,5.9], profit:[6.6,6.7], cost_eff:[6.5,6.5], finance:[6.6,6.6], growth:[5.9,6.1] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ kls:[4.80,10.20], mefeng:[18.50,38.20], scmf:[25.30,52.80], hetai:[3.50,7.80], lorry:[2.20,4.80], avg:[10.86,22.76] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ kls:[12.50,13.20], mefeng:[45.20,48.50], scmf:[62.30,68.50], hetai:[8.50,9.20], lorry:[6.20,6.80], avg:[26.94,29.24] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ kls:[28.50,29.20], mefeng:[22.30,22.50], scmf:[24.50,24.80], hetai:[18.50,18.80], lorry:[16.20,16.50], avg:[22.00,22.36] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ kls:[12.50,13.20], mefeng:[8.50,8.80], scmf:[9.50,9.80], hetai:[6.50,6.80], lorry:[5.20,5.50], avg:[8.44,8.82] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ kls:[71.50,70.80], mefeng:[77.70,77.50], scmf:[75.50,75.20], hetai:[81.50,81.20], lorry:[83.80,83.50], avg:[78.00,77.64] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ kls:[38.50,35.20], mefeng:[42.30,40.50], scmf:[45.20,42.80], hetai:[55.30,52.50], lorry:[60.20,58.50], avg:[48.30,45.90] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ kls:[35.50,34.20], mefeng:[42.50,41.80], scmf:[38.50,37.80], hetai:[48.50,47.50], lorry:[52.30,51.80], avg:[43.46,42.62] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ kls:[15.20,18.50], mefeng:[12.50,14.80], scmf:[10.20,12.50], hetai:[8.50,10.20], lorry:[5.50,7.20], avg:[10.38,12.64] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ kls:[25.50,28.50], mefeng:[8.20,9.50], scmf:[15.50,17.20], hetai:[18.50,20.50], lorry:[12.50,14.20], avg:[16.04,17.98] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ kls:[3.50,3.80], mefeng:[2.20,2.30], scmf:[2.80,2.90], hetai:[1.50,1.60], lorry:[1.20,1.30], avg:[2.24,2.38] } }
-        ]}
-    }
-};
+var KLS_STRATEGY_DATA = null;
 
 // 可兰素 2026 年真实对标数据（覆盖旧占位数据）。
 // 心连心港交所Q1/H1公告未披露的经营现金流、Q1存货及H1研发费用以“—”展示，并不参与该项均值或排名。
-var KLS_STRATEGY_DATA = {
-    update_time:'2026-09-05', defaultBu:'kls', quarters:['Q1-2026','H1-2026'],
-    meta:{kls:{name:'可兰素',sub:'车用尿素事业部'},scmf:{name:'四川美丰',sub:'尿素及车用尿素'},hbyh:{name:'湖北宜化',sub:'尿素及化肥化工'},xlx:{name:'心连心',sub:'尿素及高效肥'}},
-    entities:[{id:'kls',name:'可兰素',color:'#d35400'},{id:'scmf',name:'四川美丰',color:'#6a9fd8'},{id:'hbyh',name:'湖北宜化',color:'#e67e22'},{id:'xlx',name:'心连心',color:'#8e44ad'},{id:'avg',name:'行业均值',color:'#b0c4de',isAvg:true}],
-    // 依照既有看板的同业相对评分方式，以规模、利润、成本效率、财务健康及成长性分别落分。
-    scores:{
-        kls:{scale:[2,2],profit:[10,10],cost_eff:[10,10],finance:[8,7.5],growth:[5,4]}, scmf:{scale:[4,4],profit:[2,2],cost_eff:[2,2],finance:[6,6.5],growth:[2,3]}, hbyh:{scale:[10,9.5],profit:[5,5.5],cost_eff:[6,6],finance:[5,6],growth:[9,7]}, xlx:{scale:[9.5,10],profit:[7.5,8],cost_eff:[8,8.5],finance:[5.5,6],growth:[10,10]}, avg:{scale:[6.4,6.4],profit:[6.1,6.4],cost_eff:[6.5,6.6],finance:[6.1,6.5],growth:[6.5,6]}
-    },
-    current:{},
-    metrics:{
-        scale:{name:'规模与市场地位',sub:[
-            {label:'营业收入',unit:'亿元',direction:1,w:50,values:{kls:[1.49,2.87],scmf:[8.81,18.91],hbyh:[67.56,133.92],xlx:[68.22,157.40],avg:[36.52,78.27]}},
-            {label:'总资产',unit:'亿元',direction:1,w:50,values:{kls:[14.00,16.93],scmf:[47.89,47.23],hbyh:[470.56,473.42],xlx:[421.15,440.62],avg:[238.40,244.55]}}
-        ]},
-        profit:{name:'盈利质量',sub:[
-            {label:'毛利率',unit:'%',direction:1,w:50,values:{kls:[28.15,26.55],scmf:[7.96,8.35],hbyh:[13.96,14.34],xlx:[18.74,19.27],avg:[17.20,17.13]}},
-            {label:'净利率',unit:'%',direction:1,w:50,values:{kls:[13.53,11.98],scmf:[-3.29,-2.74],hbyh:[4.63,4.29],xlx:[6.17,7.81],avg:[5.26,5.33]}}
-        ]},
-        cost_eff:{name:'成本与效率',sub:[
-            {label:'营业成本率',unit:'%',direction:-1,w:50,values:{kls:[71.85,73.45],scmf:[92.04,91.65],hbyh:[86.04,85.66],xlx:[81.26,80.73],avg:[82.80,82.87]}},
-            {label:'存货周转天数',unit:'天',direction:-1,w:50,values:{kls:[24.84,26.13],scmf:[45.57,49.77],hbyh:[43.81,45.87],xlx:[null,32.39],avg:[38.07,38.54]}}
-        ]},
-        finance:{name:'运营与财务健康',sub:[
-            {label:'资产负债率',unit:'%',direction:-1,w:50,values:{kls:[41.76,50.43],scmf:[13.88,13.10],hbyh:[70.45,68.91],xlx:[67.90,67.80],avg:[48.50,50.06]}},
-            {label:'经营现金流/营收',unit:'%',direction:1,w:50,values:{kls:[13.20,11.65],scmf:[-23.02,-13.70],hbyh:[14.04,11.63],xlx:[null,null],avg:[1.41,3.19]}}
-        ]},
-        growth:{name:'成长潜力',sub:[
-            {label:'营收同比增长率',unit:'%',direction:1,w:50,values:{kls:[4.06,2.85],scmf:[-3.24,1.72],hbyh:[15.03,11.56],xlx:[16.70,24.27],avg:[8.14,10.10]}},
-            {label:'研发费用率',unit:'%',direction:1,w:50,values:{kls:[4.23,4.18],scmf:[1.15,1.25],hbyh:[2.10,2.85],xlx:[1.86,null],avg:[2.33,2.76]}}
-        ]}
-    }
-};
+var KLS_STRATEGY_DATA = null;
 
 // 铂源催化事业部（bych）— 氢能/催化
-var BYCH_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'bych',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        bych:    { name: '铂源催化', sub: '氢能催化剂事业部' },
-        guiyan:  { name: '贵研铂业', sub: '贵金属催化剂' },
-        beifang: { name: '北方稀土', sub: '稀土催化材料' },
-        kaili:   { name: '凯立新材', sub: '贵金属催化' },
-        zhongcu:{ name: '中触媒氢能', sub: '氢能催化材料' }
-    },
-    entities: [
-        { id:'bych', name:'铂源催化', color:'#8e44ad' },
-        { id:'guiyan', name:'贵研铂业', color:'#6a9fd8' },
-        { id:'beifang', name:'北方稀土', color:'#7f8c8d' },
-        { id:'kaili', name:'凯立新材', color:'#e67e22' },
-        { id:'zhongcu', name:'中触媒氢能', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        bych:    { scale:[2.0,2.5], profit:[4.0,4.5], cost_eff:[6.0,6.0], finance:[5.0,5.0], growth:[8.0,8.5] },
-        guiyan:  { scale:[10.0,10.0], profit:[8.5,8.5], cost_eff:[8.0,8.0], finance:[8.5,8.5], growth:[7.5,7.5] },
-        beifang: { scale:[9.5,9.5], profit:[9.5,9.5], cost_eff:[7.5,7.5], finance:[7.0,7.0], growth:[8.0,8.0] },
-        kaili:   { scale:[4.5,4.5], profit:[7.5,7.5], cost_eff:[7.0,7.0], finance:[6.5,6.5], growth:[8.5,8.5] },
-        zhongcu: { scale:[3.0,3.5], profit:[5.5,5.5], cost_eff:[6.5,6.5], finance:[5.5,5.5], growth:[9.0,9.0] },
-        avg:     { scale:[5.8,6.0], profit:[7.0,7.0], cost_eff:[7.0,7.0], finance:[6.5,6.5], growth:[8.2,8.3] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ bych:[1.85,4.20], guiyan:[62.50,135.80], beifang:[85.20,178.50], kaili:[5.50,12.30], zhongcu:[3.80,8.50], avg:[31.77,67.86] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ bych:[8.50,9.20], guiyan:[125.30,138.50], beifang:[185.20,198.50], kaili:[18.50,20.20], zhongcu:[12.50,13.80], avg:[70.00,76.04] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ bych:[18.50,19.20], guiyan:[22.30,22.50], beifang:[28.50,28.80], kaili:[25.20,25.50], zhongcu:[20.50,20.80], avg:[23.00,23.36] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ bych:[5.20,5.80], guiyan:[10.20,10.50], beifang:[15.20,15.50], kaili:[12.50,12.80], zhongcu:[7.50,7.80], avg:[10.12,10.48] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ bych:[81.50,80.80], guiyan:[77.70,77.50], beifang:[71.50,71.20], kaili:[74.80,74.50], zhongcu:[79.50,79.20], avg:[77.00,76.64] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ bych:[65.20,62.50], guiyan:[58.50,55.30], beifang:[45.20,42.80], kaili:[52.30,49.50], zhongcu:[68.50,65.20], avg:[57.94,55.06] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ bych:[55.20,54.50], guiyan:[42.30,41.80], beifang:[35.20,34.50], kaili:[38.50,37.80], zhongcu:[48.50,47.50], avg:[43.94,43.22] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ bych:[3.20,5.50], guiyan:[8.50,10.20], beifang:[15.20,18.50], kaili:[10.50,12.80], zhongcu:[5.50,7.20], avg:[8.58,10.84] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ bych:[45.20,52.50], guiyan:[18.50,20.20], beifang:[12.50,14.20], kaili:[35.20,38.50], zhongcu:[42.50,45.20], avg:[30.78,34.12] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ bych:[6.50,6.80], guiyan:[4.50,4.80], beifang:[3.50,3.80], kaili:[5.20,5.50], zhongcu:[5.80,6.20], avg:[5.10,5.42] } }
-        ]}
-    }
-};
+var BYCH_STRATEGY_DATA = null;
 
 // 三金锂电 2026 年真实对标数据（覆盖旧占位数据）。
 // 四家同业均取 2026 年 Q1/H1 合并报表；存货周转天数=期末存货÷当期营业成本×90/180。
-var SJL_STRATEGY_DATA = {
-    update_time:'2026-09-05', defaultBu:'sjl', quarters:['Q1-2026','H1-2026'],
-    meta:{
-        sjl:{name:'三金锂电',sub:'三元材料事业部'},
-        zhongwei:{name:'中伟股份',sub:'三元前驱体/电池材料'},
-        rongbai:{name:'容百科技',sub:'高镍三元正极'},
-        huayou:{name:'华友钴业',sub:'三元材料一体化'},
-        gem:{name:'格林美',sub:'三元前驱体及循环材料'}
-    },
-    entities:[
-        {id:'sjl',name:'三金锂电',color:'#34495e'},
-        {id:'zhongwei',name:'中伟股份',color:'#6a9fd8'},
-        {id:'rongbai',name:'容百科技',color:'#7f8c8d'},
-        {id:'huayou',name:'华友钴业',color:'#e67e22'},
-        {id:'gem',name:'格林美',color:'#f56c6c'},
-        {id:'avg',name:'行业均值',color:'#b0c4de',isAvg:true}
-    ],
-    // 延续既有看板的同业相对评分：规模、利润、成本效率、财务健康及成长性分别落分。
-    scores:{
-        sjl:{scale:[2,2],profit:[2,2],cost_eff:[2,2.5],finance:[2,2],growth:[9,8.5]},
-        zhongwei:{scale:[8.5,8.5],profit:[7,7],cost_eff:[5.5,5.5],finance:[7.5,7.5],growth:[5.5,6]},
-        rongbai:{scale:[4.5,4.5],profit:[3.5,4],cost_eff:[6.5,5.5],finance:[4,4.5],growth:[4.5,5]},
-        huayou:{scale:[10,10],profit:[10,10],cost_eff:[6,6],finance:[7,7],growth:[5.5,5.5]},
-        gem:{scale:[7,7],profit:[8,8],cost_eff:[6.5,6],finance:[6.5,6.5],growth:[2,2]},
-        avg:{scale:[6.4,6.4],profit:[6.1,6.2],cost_eff:[5.3,5.1],finance:[5.4,5.5],growth:[5.3,5.4]}
-    },
-    current:{},
-    metrics:{
-        scale:{name:'规模与市场地位',sub:[
-            {label:'营业收入',unit:'亿元',direction:1,w:50,values:{sjl:[0.38,0.91],zhongwei:[157.50,335.84],rongbai:[37.81,87.21],huayou:[258.04,555.68],gem:[99.82,179.87],avg:[110.71,231.90]}},
-            {label:'总资产',unit:'亿元',direction:1,w:50,values:{sjl:[6.92,6.88],zhongwei:[834.32,897.25],rongbai:[242.98,263.26],huayou:[1746.69,1859.58],gem:[740.06,733.60],avg:[714.20,752.11]}}
-        ]},
-        profit:{name:'盈利质量',sub:[
-            {label:'毛利率',unit:'%',direction:1,w:50,values:{sjl:[-21.90,-14.18],zhongwei:[12.42,13.32],rongbai:[9.43,9.40],huayou:[20.69,19.59],gem:[17.47,13.53],avg:[7.62,8.33]}},
-            {label:'净利率',unit:'%',direction:1,w:50,values:{sjl:[-55.07,-44.63],zhongwei:[4.95,5.35],rongbai:[0.20,1.23],huayou:[12.22,9.30],gem:[6.50,6.51],avg:[-6.24,-4.45]}}
-        ]},
-        cost_eff:{name:'成本与效率',sub:[
-            {label:'营业成本率',unit:'%',direction:-1,w:50,values:{sjl:[121.90,114.18],zhongwei:[87.58,86.68],rongbai:[90.57,90.60],huayou:[79.31,80.41],gem:[82.53,86.47],avg:[92.38,91.67]}},
-            {label:'存货周转天数',unit:'天',direction:-1,w:50,values:{sjl:[58.26,51.78],zhongwei:[106.01,105.39],rongbai:[68.07,99.38],huayou:[133.29,129.79],gem:[116.33,130.75],avg:[96.39,103.42]}}
-        ]},
-        finance:{name:'运营与财务健康',sub:[
-            {label:'资产负债率',unit:'%',direction:-1,w:50,values:{sjl:[87.76,90.46],zhongwei:[59.25,61.82],rongbai:[67.38,69.33],huayou:[63.57,64.28],gem:[65.41,65.94],avg:[68.67,70.36]}},
-            {label:'经营现金流/营收',unit:'%',direction:1,w:50,values:{sjl:[-35.78,-24.88],zhongwei:[0.15,4.75],rongbai:[-16.53,-1.98],huayou:[4.55,3.87],gem:[2.53,3.38],avg:[-9.02,-2.97]}}
-        ]},
-        growth:{name:'成长潜力',sub:[
-            {label:'营收同比增长率',unit:'%',direction:1,w:50,values:{sjl:[1119.65,739.77],zhongwei:[46.00,57.51],rongbai:[27.58,39.57],huayou:[44.62,49.39],gem:[5.12,2.43],avg:[248.59,177.73]}},
-            {label:'研发费用率',unit:'%',direction:1,w:50,values:{sjl:[8.52,5.16],zhongwei:[1.93,1.75],rongbai:[2.71,2.40],huayou:[2.23,2.02],gem:[2.82,3.51],avg:[3.64,2.97]}}
-        ]}
-    }
-};
+var SJL_STRATEGY_DATA = null;
 
 // 铂源催化事业部（bych）— 2026年Q1/H1实际对标数据
 // 口径：各上市公司合并报表；存货周转天数=期末存货÷当期营业成本×期间天数。
-var BYCH_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'bych',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        bych:   { name:'铂源催化', sub:'氢能催化剂事业部' },
-        kaida:  { name:'凯大催化', sub:'贵金属催化剂' },
-        kaili:  { name:'凯立新材', sub:'贵金属催化材料' },
-        guiyan: { name:'贵研铂业', sub:'贵金属新材料' }
-    },
-    entities: [
-        { id:'bych', name:'铂源催化', color:'#8e44ad' },
-        { id:'kaida', name:'凯大催化', color:'#16a085' },
-        { id:'kaili', name:'凯立新材', color:'#e67e22' },
-        { id:'guiyan', name:'贵研铂业', color:'#6a9fd8' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    // 评分沿用既有相对评分法：同时衡量同业排序、体量差异及指标的可持续性。
-    scores: {
-        bych:   { scale:[2.0,2.0], profit:[5.0,4.0], cost_eff:[9.0,9.5], finance:[6.0,5.5], growth:[9.0,8.5] },
-        kaida:  { scale:[4.5,4.5], profit:[7.5,4.5], cost_eff:[7.5,6.5], finance:[9.0,7.5], growth:[5.5,3.5] },
-        kaili:  { scale:[6.0,6.0], profit:[8.0,8.0], cost_eff:[5.0,5.0], finance:[3.0,3.5], growth:[4.0,5.0] },
-        guiyan: { scale:[10.0,10.0], profit:[5.5,5.5], cost_eff:[3.0,3.5], finance:[4.0,7.0], growth:[2.0,2.0] },
-        avg:    { scale:[5.6,5.6], profit:[6.5,5.5], cost_eff:[6.1,6.1], finance:[5.5,5.9], growth:[5.1,4.8] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ bych:[0.04,0.08], kaida:[2.90,4.99], kaili:[7.55,15.39], guiyan:[130.17,226.52], avg:[35.16,61.75] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ bych:[0.36,0.33], kaida:[8.77,9.22], kaili:[26.41,26.49], guiyan:[236.15,252.74], avg:[67.92,72.20] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ bych:[21.39,17.32], kaida:[13.26,8.28], kaili:[12.50,8.36], guiyan:[3.63,4.43], avg:[12.70,9.60] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ bych:[-5.03,-14.93], kaida:[4.53,-2.34], kaili:[6.30,3.31], guiyan:[1.80,1.66], avg:[1.90,-3.07] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ bych:[78.61,82.68], kaida:[86.74,91.72], kaili:[87.50,91.64], guiyan:[96.37,95.57], avg:[87.31,90.40] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ bych:[59.57,40.52], kaida:[52.91,60.66], kaili:[76.02,81.24], guiyan:[82.57,76.71], avg:[67.77,64.78] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ bych:[34.62,31.91], kaida:[25.74,28.58], kaili:[56.80,58.16], guiyan:[64.91,62.49], avg:[45.52,45.28] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ bych:[-14.53,-13.17], kaida:[3.30,-3.60], kaili:[-55.87,-27.71], guiyan:[-17.04,3.17], avg:[-21.03,-10.33] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ bych:[773.91,404.85], kaida:[38.28,9.73], kaili:[20.59,51.72], guiyan:[-0.84,-23.36], avg:[207.98,110.74] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ bych:[18.37,23.60], kaida:[1.13,0.78], kaili:[1.64,1.86], guiyan:[0.61,0.71], avg:[5.44,6.74] } }
-        ]}
-    }
-};
+var BYCH_STRATEGY_DATA = null;
 
 // 润滑油事业部（lhy）— 2026年Q1/H1实际对标数据
 // 口径：国内公司为合并报表；存货周转天数=期末存货÷当期营业成本×期间天数。
 // 壳牌为国际标杆，金额以亿美元展示，不参与国内评分、均值、排名及雷达图。
-var LHY_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'lhy',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        lhy:     { name:'润滑油事业部', sub:'润滑油业务' },
-        unify:   { name:'统一股份', sub:'润滑油及相关业务' },
-        compton: { name:'康普顿', sub:'润滑油及汽车养护品' },
-        shell:   { name:'壳牌（国际标杆）', sub:'集团口径·美元' }
-    },
-    entities: [
-        { id:'lhy', name:'润滑油事业部', color:'#0e7490' },
-        { id:'unify', name:'统一股份', color:'#16a085' },
-        { id:'compton', name:'康普顿', color:'#e67e22' },
-        { id:'shell', name:'壳牌（国际标杆）', color:'#6c7a89', isBenchmark:true, unit:'亿美元' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    scores: {
-        lhy:     { scale:[5.5,5.5], profit:[7.5,9.0], cost_eff:[6.0,5.5], finance:[5.5,5.5], growth:[6.5,7.0] },
-        unify:   { scale:[10.0,10.0], profit:[6.0,5.0], cost_eff:[8.0,8.0], finance:[6.0,4.0], growth:[8.0,10.0] },
-        compton: { scale:[4.0,4.0], profit:[10.0,7.5], cost_eff:[7.0,7.5], finance:[10.0,10.0], growth:[3.0,2.0] },
-        avg:     { scale:[6.5,6.5], profit:[7.8,7.2], cost_eff:[7.0,7.0], finance:[7.2,6.5], growth:[5.8,6.3] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ lhy:[3.37,7.00], unify:[8.79,18.18], compton:[3.14,5.26], shell:[696.91,1643.55], avg:[5.10,10.15] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ lhy:[16.77,20.14], unify:[22.17,23.55], compton:[15.23,14.32], shell:[null,3805.13], avg:[18.06,19.34] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ lhy:[27.60,27.72], unify:[22.52,18.96], compton:[29.44,24.52], shell:[null,null], avg:[26.52,23.73] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ lhy:[11.85,12.33], unify:[9.20,4.93], compton:[14.95,8.24], shell:[8.26,10.08], avg:[12.00,8.50] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ lhy:[72.40,72.28], unify:[77.48,81.04], compton:[70.56,75.48], shell:[null,null], avg:[73.48,76.27] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ lhy:[65.79,68.10], unify:[21.34,22.25], compton:[46.11,54.23], shell:[null,null], avg:[44.41,48.19] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ lhy:[42.08,49.61], unify:[58.91,61.22], compton:[15.03,12.21], shell:[null,52.23], avg:[38.67,41.01] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ lhy:[11.54,8.05], unify:[30.23,5.94], compton:[41.89,18.31], shell:[8.70,16.73], avg:[27.89,10.77] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ lhy:[0.96,12.00], unify:[17.70,36.40], compton:[-13.27,-8.54], shell:[6.55,22.07], avg:[1.80,13.29] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ lhy:[3.73,3.57], unify:[1.65,1.67], compton:[2.90,2.90], shell:[0.24,0.27], avg:[2.76,2.71] } }
-        ]}
-    }
-};
+var LHY_STRATEGY_DATA = null;
 
 // 山东美多事业部（sdmd）— 2026年Q1/H1实际对标数据
 // 口径：核心同业为上市公司合并报表；格林美、天奇（天奇金泰阁）与赣锋（赣锋循环）纳入评分。
 // 宁德时代（邦普循环）为产业链标杆，仅按集团公开口径展示，不参与均值、排名、雷达或评分。
-var SDMD_STRATEGY_DATA = {
-    update_time: '2026-09-05',
-    defaultBu: 'sdmd',
-    quarters: ['Q1-2026','H1-2026'],
-    meta: {
-        sdmd:    { name:'山东美多', sub:'废旧锂离子电池综合回收' },
-        gem:     { name:'格林美', sub:'核心同业·回收与再生材料' },
-        tianqi:  { name:'天奇股份', sub:'核心同业·天奇金泰阁' },
-        ganfeng: { name:'赣锋锂业', sub:'核心同业·赣锋循环' },
-        catl:    { name:'宁德时代（邦普循环）', sub:'产业链标杆·不参与国内评分' }
-    },
-    entities: [
-        { id:'sdmd', name:'山东美多', color:'#8e44ad' },
-        { id:'gem', name:'格林美', color:'#16a085' },
-        { id:'tianqi', name:'天奇股份', color:'#e67e22' },
-        { id:'ganfeng', name:'赣锋锂业', color:'#3f78be' },
-        { id:'catl', name:'宁德时代（邦普循环）', color:'#6c7a89', isBenchmark:true },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
-    ],
-    // 相对评分沿用既有五维逻辑，并结合回收业务相关性；集团口径仅作为公开财务支撑，不等同于回收板块单体损益。
-    scores: {
-        sdmd:    { scale:[2.5,2.5], profit:[6.5,5.5], cost_eff:[7.5,7.0], finance:[2.5,3.5], growth:[10.0,10.0] },
-        gem:     { scale:[10.0,10.0], profit:[6.5,5.5], cost_eff:[5.5,5.0], finance:[5.5,5.5], growth:[4.0,3.5] },
-        tianqi:  { scale:[4.0,4.0], profit:[4.0,4.0], cost_eff:[6.5,6.5], finance:[6.0,6.0], growth:[6.5,7.5] },
-        ganfeng: { scale:[8.5,8.5], profit:[10.0,10.0], cost_eff:[8.5,9.5], finance:[7.0,7.5], growth:[8.5,9.0] },
-        avg:     { scale:[6.25,6.25], profit:[6.75,6.25], cost_eff:[7.0,7.0], finance:[5.25,5.63], growth:[7.25,7.5] }
-    },
-    current: {},
-    metrics: {
-        scale: { name:'规模与市场地位', sub:[
-            { label:'营业收入', unit:'亿元', direction:1, w:50, values:{ sdmd:[1.67,3.81], gem:[99.82,179.87], tianqi:[7.25,14.61], ganfeng:[91.96,230.97], catl:[1291.31,2769.17], avg:[50.18,107.32] } },
-            { label:'总资产', unit:'亿元', direction:1, w:50, values:{ sdmd:[4.36,4.80], gem:[740.06,733.60], tianqi:[55.12,56.11], ganfeng:[1188.74,1222.60], catl:[10463.29,11388.81], avg:[497.07,504.28] } }
-        ]},
-        profit: { name:'盈利质量', sub:[
-            { label:'毛利率', unit:'%', direction:1, w:50, values:{ sdmd:[19.30,14.01], gem:[17.47,13.53], tianqi:[20.05,19.79], ganfeng:[29.72,31.51], catl:[24.82,23.93], avg:[21.64,19.71] } },
-            { label:'净利率', unit:'%', direction:1, w:50, values:{ sdmd:[5.40,7.76], gem:[5.23,5.98], tianqi:[3.40,3.08], ganfeng:[19.98,18.43], catl:[16.06,15.63], avg:[8.50,8.81] } }
-        ]},
-        cost_eff: { name:'成本与效率', sub:[
-            { label:'营业成本率', unit:'%', direction:-1, w:50, values:{ sdmd:[80.70,85.99], gem:[82.53,86.47], tianqi:[79.95,80.21], ganfeng:[70.28,68.49], catl:[75.18,76.07], avg:[78.37,80.29] } },
-            { label:'存货周转天数', unit:'天', direction:-1, w:50, values:{ sdmd:[77.21,67.40], gem:[116.32,130.75], tianqi:[92.11,106.42], ganfeng:[202.38,172.38], catl:[100.98,111.80], avg:[122.01,119.24] } }
-        ]},
-        finance: { name:'运营与财务健康', sub:[
-            { label:'资产负债率', unit:'%', direction:-1, w:50, values:{ sdmd:[81.49,78.90], gem:[65.41,65.94], tianqi:[62.96,63.71], ganfeng:[55.26,55.12], catl:[62.32,63.65], avg:[66.28,65.92] } },
-            { label:'经营现金流/营收', unit:'%', direction:1, w:50, values:{ sdmd:[1.46,10.17], gem:[2.53,3.38], tianqi:[10.60,5.60], ganfeng:[8.55,5.75], catl:[26.08,21.75], avg:[5.79,6.23] } }
-        ]},
-        growth: { name:'成长潜力', sub:[
-            { label:'营收同比增长率', unit:'%', direction:1, w:50, values:{ sdmd:[3016.50,2075.50], gem:[5.12,2.43], tianqi:[16.47,17.17], ganfeng:[143.81,175.75], catl:[52.45,54.80], avg:[795.48,567.71] } },
-            { label:'研发费用率', unit:'%', direction:1, w:50, values:{ sdmd:[1.18,1.08], gem:[2.82,3.51], tianqi:[5.62,5.18], ganfeng:[3.90,3.20], catl:[4.11,4.11], avg:[3.38,3.24] } }
-        ]}
-    }
-};
+var SDMD_STRATEGY_DATA = null;
 
 var currentDim = 'scale';
 var selectedQuarterIdx = null;  // null=最新季度
@@ -1311,9 +664,29 @@ function renderCzlySupplement() {
     drawSupplementChart('b',czlyChartMetrics[1]);
 }
 
+var SHARED_FINANCE_KEYS = { czly:'CZLY', felt:'FELT', lpsd:'LPSD', dhx:'DKHX', sjl:'SJL', sdmd:'SDMD', lhy:'LHY', kls:'KLS', bych:'BYCH' };
+var sharedFinanceBaseline = null;
+var sharedFinanceBaselinePromise = null;
+function loadSharedFinanceBaseline() {
+    if (sharedFinanceBaseline) return Promise.resolve(sharedFinanceBaseline);
+    if (!sharedFinanceBaselinePromise) {
+        sharedFinanceBaselinePromise = fetch('data/finance_benchmark_baselines.json', { cache:'no-store' })
+            .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+            .then(function(json){ sharedFinanceBaseline=json; return json; });
+    }
+    return sharedFinanceBaselinePromise;
+}
 function initRouter() {
-    // Reuse the shell's department resolver to prevent cross-department data.
-    renderDashboard(window.resolveDashboardBu());
+    // All nine departments load their financial benchmark from the shared file.
+    var bu = window.resolveDashboardBu();
+    if (SHARED_FINANCE_KEYS[bu]) {
+        loadSharedFinanceBaseline().then(function(){ renderDashboard(bu); }).catch(function(err){
+            var page=document.getElementById('dashboard-page');
+            if(page) page.innerHTML='<div style="margin:40px;padding:24px;background:#fff;border-radius:16px;color:#9b3d36">财务底表加载失败：'+String(err.message||err)+'。请确认本地服务正常后刷新页面。</div>';
+        });
+        return;
+    }
+    renderDashboard(bu);
 }
 window.addEventListener('hashchange', function(){
     // The outer iframe and its CSS class are initialized once at page load.
@@ -1337,7 +710,8 @@ function renderDashboard(buId) {
         kls: KLS_STRATEGY_DATA,
         bych: BYCH_STRATEGY_DATA
     };
-    var data = BU_DATA_MAP[buId] || BU_STRATEGY_DATA;
+    var sharedKey = SHARED_FINANCE_KEYS[buId];
+    var data = (sharedKey && sharedFinanceBaseline && sharedFinanceBaseline[sharedKey]) || BU_DATA_MAP[buId] || BU_STRATEGY_DATA;
     // 无效BU ID强制回退到czly，防止data.scores[buId]为undefined导致崩溃
     if (!data.scores[buId]) buId = data.defaultBu || 'czly';
     window.currentData = data;
@@ -1353,6 +727,7 @@ function renderDashboard(buId) {
     // bu-title removed from layout, no DOM element needed
     // update-time removed from layout
     window._curBuId = buId;
+    window.dispatchEvent(new CustomEvent('dashboard-finance-data-ready', { detail:{ buId:buId, data:data } }));
     document.getElementById("lpsd-score-caveat").style.display = buId === "lpsd" ? "" : "none";
     renderCompareSelects(data, buId);
     renderQuarterSelect(data);
@@ -1364,7 +739,7 @@ function renderDashboard(buId) {
     if (window.renderLpsdSupplement) window.renderLpsdSupplement();
     if (window.renderSdmdSupplement) window.renderSdmdSupplement();
     if (window.renderFeltSupplement) window.renderFeltSupplement();
-    if (buId === 'czly' && window.czlyOpenQ3) window.czlyOpenQ3();
+    if (buId === 'czly' && window.czlyOpenQ3 && !data.quarters.some(function(q){return String(q).indexOf('Q3-2026')===0;})) window.czlyOpenQ3();
 }
 
 // ════════════════════════════════════════════════════════
@@ -1385,7 +760,7 @@ function getDashboardEntities(data) {
         { id:'wrxn', name:'万润新能', color:'#7f8c8d' },
         { id:'fljg', name:'富临精工', color:'#e67e22' },
         { id:'dfnm', name:'德方纳米', color:'#f56c6c' },
-        { id:'avg', name:'行业均值', color:'#b0c4de', isAvg:true }
+        { id:'avg', name:'竞品均值', color:'#b0c4de', isAvg:true }
     ];
 }
 
@@ -1439,7 +814,8 @@ function renderGenericRadar(data) {
             return { value:dimKeys.map(function(k){ return data.scores[e.id][k][qIdx]; }), name:e.name,
                 areaStyle:main ? {color:'rgba(30,60,114,0.25)'} : undefined,
                 lineStyle:{color:e.color,width:main?2:1.5,type:e.isAvg?'dotted':(main?'solid':'dashed')}, itemStyle:{color:e.color} };
-        })}]
+        })}],
+        graphic:dimKeys.every(function(k){return entities.every(function(e){return !Number.isFinite(data.scores[e.id][k][qIdx]);});})?[{type:'text',left:'center',top:'middle',style:{text:'当前报告期五维评分待统一计算',fill:'#8da499',font:'13px Microsoft YaHei'}}]:[]
     };
     chart.setOption(option);
     chart.on('click', function(params) {
@@ -1459,7 +835,7 @@ function renderRadar(data) {
     var qIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
     var option = {
         backgroundColor: '#fff',
-        legend: { data: ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米','行业均值'], bottom: 0, textStyle: { fontSize: 12 } },
+        legend: { data: ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米','竞品均值'], bottom: 0, textStyle: { fontSize: 12 } },
         tooltip: {
             trigger: 'item',
             formatter: function(params) {
@@ -1467,7 +843,7 @@ function renderRadar(data) {
                 var dimName = dimNames[dimIdx];
                 var html = '<strong style="font-size:13px">' + dimName + '</strong><br/>';
                 var keys = ['czly','hnyn','wrxn','fljg','dfnm','avg'];
-                var names = ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米','行业均值'];
+                var names = ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米','竞品均值'];
                 keys.forEach(function(k, ki) {
                     var val = data.scores[k][dimKeys[dimIdx]][qIdx];
                     var diffStr = '';
@@ -1502,7 +878,7 @@ function renderRadar(data) {
                   lineStyle: { color: '#e67e22', width: 1.5, type: 'dashed' }, itemStyle: { color: '#e67e22' } },
                 { value: dimKeys.map(function(k){ return data.scores.dfnm[k][qIdx]; }), name: '德方纳米',
                   lineStyle: { color: '#f56c6c', width: 1.5, type: 'dashed' }, itemStyle: { color: '#f56c6c' } },
-                { value: dimKeys.map(function(k){ return data.scores.avg[k][qIdx]; }), name: '行业均值',
+                { value: dimKeys.map(function(k){ return data.scores.avg[k][qIdx]; }), name: '竞品均值',
                   lineStyle: { color: '#b0c4de', width: 1, type: 'dotted' }, itemStyle: { color: '#b0c4de' } }
             ]
         }]
@@ -1526,13 +902,19 @@ function renderTrendMini(data) {
     var quarters = data.quarters;
     var buId = window._curBuId || 'czly';
     var buName = (data.meta && data.meta[buId] && data.meta[buId].name) ? data.meta[buId].name : buId;
+    var latestIndex=quarters.length-1,scoreDims=['scale','profit','cost_eff','finance','growth'];
+    var latestScores=data.scores[buId],latestAverage=data.scores.avg;
+    if(latestScores&&latestAverage&&scoreDims.some(function(k){return !Number.isFinite(latestScores[k][latestIndex])||!Number.isFinite(latestAverage[k][latestIndex]);})){
+        chart.setOption({xAxis:{show:false},yAxis:{show:false},series:[],graphic:[{type:'text',left:'center',top:'middle',style:{text:'Q3五维评分待统一计算，趋势暂不展示',fill:'#8da499',font:'13px Microsoft YaHei'}}]},true);
+        return;
+    }
     // 计算当前BU综合得分（5维度均值）
     var buScores = quarters.map(function(q, i){
         var s = data.scores[buId];
         if (!s) return 0;
         return ((s.scale[i]+s.profit[i]+s.cost_eff[i]+s.finance[i]+s.growth[i])/5).toFixed(1)*1;
     });
-    // 行业均值
+    // 竞品均值
     var avgScores = quarters.map(function(q, i){
         var s = data.scores.avg;
         return ((s.scale[i]+s.profit[i]+s.cost_eff[i]+s.finance[i]+s.growth[i])/5).toFixed(1)*1;
@@ -1586,7 +968,7 @@ function renderTrendMini(data) {
                 html += buName + '：<b>' + v.toFixed(1) + '</b> ' + d + '<br/>';
                 if (params[1]) {
                     html += '<span style="display:inline-block;width:10px;height:10px;background:' + params[1].color + ';border-radius:50%;margin-right:6px;opacity:0.5;"></span>';
-                    html += '行业均值：' + params[1].value.toFixed(1) + '<br/>';
+                    html += '竞品均值：' + params[1].value.toFixed(1) + '<br/>';
                 }
                 return html;
             }
@@ -1648,9 +1030,9 @@ function renderTrendMini(data) {
                     animation: false
                 }
             },
-            // 行业均值参考线
+            // 竞品均值参考线
             {
-                name: '行业均值', type: 'line', data: avgScores, smooth: true,
+                name: '竞品均值', type: 'line', data: avgScores, smooth: true,
                 lineStyle: { color: '#b0c4de', width: 1.5, type: 'dotted' },
                 itemStyle: { color: '#b0c4de' },
                 symbol: 'none',
@@ -1709,18 +1091,19 @@ function renderSignalBoard(data) {
     // 动态修复data.current（原本硬编码为常州锂源，现改为当前BU）
     var _buId = window._curBuId || 'czly';
     ['scale','profit','cost_eff','finance','growth'].forEach(function(_dk) {
+        var _scoreVal=data.scores[_buId][_dk][last],_previousScore=last>0?data.scores[_buId][_dk][last-1]:null;
         data.current[_dk] = {
-            val: data.scores[_buId][_dk][last],
+            val: _scoreVal,
             target: _dk==='growth'?7.0:5.0,
-            mom: last>0 ? data.scores[_buId][_dk][last] - data.scores[_buId][_dk][last-1] : 0
+            mom: Number.isFinite(_scoreVal)&&Number.isFinite(_previousScore) ? Number((_scoreVal - _previousScore).toFixed(2)) : null
         };
-        if (_buId === 'czly') data.current[_dk].mom = Number(data.current[_dk].mom.toFixed(1));
     });
     dims.forEach(function(d) {
         var cur = data.current[d.key];
         if (_buId==='lpsd' && last===2 && (cur.val===null || !Number.isFinite(cur.val))) { html += '<div class="signal-card yellow"><div class="signal-title"><span>'+d.name+'</span><span class="signal-score">待核</span></div><div class="signal-meta">销售费用缺失，暂不计分</div></div>'; return; }
-        var pct = Math.round(cur.val / cur.target * 100);
         var avgVal = data.scores.avg[d.key][last];
+        if (!Number.isFinite(cur.val)||!Number.isFinite(avgVal)) { html += '<div class="signal-card yellow"><div class="signal-title"><span>'+d.name+'</span><span class="signal-score">待评分</span></div><div class="signal-meta">当前报告期评分尚未计算</div></div>'; return; }
+        var pct = Math.round(cur.val / cur.target * 100);
         var diff = cur.val - avgVal;
         var cls = diff >= 0.5 ? 'green' : (diff >= -0.5 ? 'yellow' : 'red');
         var arrow = cur.mom >= 0 ? '↑' : '↓';
@@ -1732,7 +1115,7 @@ function renderSignalBoard(data) {
         html += '<div class="signal-bar-wrap"><div class="signal-bar ' + cls + '" style="width:' + Math.min(pct,100) + '%"></div></div>';
         html += '<div class="signal-meta">';
         html += '<span>目标 ' + cur.target + '</span>';
-        html += '<span>行业均值 ' + avgVal.toFixed(1) + '</span>';
+        html += '<span>竞品均值 ' + avgVal.toFixed(1) + '</span>';
         if (!(_buId==='lpsd' && last===2)) html += '<span style="color:' + (cur.mom>=0?'#27ae60':'#e74c3c') + '">' + arrow + ' ' + Math.abs(cur.mom) + (_buId === 'czly' ? ' 较上期</span>' : ' 较上季</span>');
         html += '</div></div>';
     });
@@ -1742,7 +1125,7 @@ function renderSignalBoard(data) {
 
 function renderQuarterSelect(data) {
     // 更新按钮文字
-    var isLatest = (selectedQuarterIdx === null || selectedQuarterIdx === data.quarters.length - 1) && window._curBuId !== 'czly';
+    var isLatest = selectedQuarterIdx === null || selectedQuarterIdx === data.quarters.length - 1;
     var displayIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
     document.getElementById('quarter-btn-text').textContent = data.quarters[displayIdx] + (isLatest ? '（最新）' : '');
     // 渲染popover选项
@@ -1806,27 +1189,35 @@ function renderGenericDetailTable(data, dim) {
     var targetId = window._curBuId;
     var cfg = data.metrics[dim];
     var qIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
-    if(targetId==='lpsd' && qIdx===2 && window.lpsdQ3Payload){
+    if(targetId==='lpsd' && qIdx===2 && data.q3ExtraValues){
         cfg=JSON.parse(JSON.stringify(cfg));
         if(dim==='scale'){cfg.sub[0].w=100;cfg.sub[1].w=0;}
         if(dim==='cost_eff'){
             var expense=cfg.sub[0];expense.label='期间费用率';expense.unit='%';expense.direction=-1;expense.w=100;
-            var costIds=['lpsd','ganfeng','tianqi','yongxing','yanhu'],costValues=[];
-            costIds.forEach(function(id){var n=window.lpsdQ3Payload.values[id].expense;expense.values[id][qIdx]=Math.round(n*100)/100;costValues.push(n);});
-            expense.values.avg[qIdx]=Math.round(costValues.reduce(function(a,b){return a+b;},0)/costValues.length*100)/100;
+            var costIds=['ganfeng','tianqi','yongxing','yanhu'],costValues=[];
+            costIds.forEach(function(id){var n=data.q3ExtraValues[id]&&data.q3ExtraValues[id].expense;expense.values[id][qIdx]=Number.isFinite(n)?n:null;if(Number.isFinite(n))costValues.push(n);});
+            expense.values.avg[qIdx]=costValues.length===costIds.length?Math.round(costValues.reduce(function(a,b){return a+b;},0)/costValues.length*100)/100:null;
             cfg.sub[1].w=0;
         }
         if(dim==='finance'){
             var ar=cfg.sub[0]; ar.label='应收账款周转天数'; ar.unit='天'; ar.direction=-1;
-            var ids=['lpsd','ganfeng','tianqi','yongxing','yanhu'], values=[];
-            ids.forEach(function(id){var n=Math.round(window.lpsdQ3Payload.values[id].ar_score*100)/100;ar.values[id][qIdx]=n;values.push(n);});
-            ar.values.avg[qIdx]=Math.round(values.reduce(function(a,b){return a+b;},0)/values.length*100)/100;
+            var ids=['ganfeng','tianqi','yongxing','yanhu'], values=[];
+            ids.forEach(function(id){var n=data.q3ExtraValues[id]&&data.q3ExtraValues[id].ar_score;ar.values[id][qIdx]=Number.isFinite(n)?n:null;if(Number.isFinite(n))values.push(n);});
+            ar.values.avg[qIdx]=values.length===ids.length?Math.round(values.reduce(function(a,b){return a+b;},0)/values.length*100)/100:null;
             var debt=cfg.sub[1];debt.label='资产负债率';debt.unit='%';debt.direction=-1;
             ids.concat(['avg']).forEach(function(id){debt.values[id][qIdx]=data.metrics.finance.sub[0].values[id][qIdx];});
         }
     }
     var target = entities.filter(function(e){ return e.id === targetId; })[0];
-    function val(metric, id) { return metric.values[id][qIdx]; }
+    function val(metric, id) {
+        var value=metric.values[id]&&metric.values[id][qIdx];
+        if(id==='avg'&&!hasValue(value)){
+            var listedPeers=peers.filter(function(e){return e.id!==targetId;});
+            var peerValues=listedPeers.map(function(e){return metric.values[e.id]&&metric.values[e.id][qIdx];}).filter(hasValue);
+            if(peerValues.length===listedPeers.length)return peerValues.reduce(function(a,b){return a+b;},0)/peerValues.length;
+        }
+        return value;
+    }
     function hasValue(value) { return typeof value === 'number' && isFinite(value); }
     function displayValue(value) { return hasValue(value) ? value : '—'; }
     function avg(metric) { return val(metric, 'avg'); }
@@ -1869,14 +1260,14 @@ function renderGenericDetailTable(data, dim) {
         var names = rows.map(function(r){return r.name;});
         var values = rows.map(function(r){return r.value;});
         var currentIdx = names.indexOf(target.name);
-        var colors = values.map(function(v,i){ return names[i] === '行业均值' ? '#b0c4de' : (i === currentIdx ? '#1e3c72' : (v < 0 ? '#e74c3c' : '#6a9fd8')); });
+        var colors = values.map(function(v,i){ return names[i] === '竞品均值' ? '#b0c4de' : (i === currentIdx ? '#1e3c72' : (v < 0 ? '#e74c3c' : '#6a9fd8')); });
         return {
             backgroundColor:'#fff', title:{text:title,left:'center',top:4,textStyle:{fontSize:12,fontWeight:'bold',color:'#1e3c72'}},
             tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){return '<strong>'+p[0].name+'</strong><br/>'+p[0].value+unit;}},
             grid:vertical ? {top:38,bottom:40,left:48,right:14,containLabel:true} : {top:38,bottom:28,left:72,right:35},
             xAxis:vertical ? {type:'category',data:names,axisLabel:{fontSize:9,rotate:20},axisTick:{show:false}} : {type:'value',min:0,axisLabel:{fontSize:9},splitLine:{lineStyle:{color:'#f2f2f2',type:'dashed'}}},
             yAxis:vertical ? {type:'value',axisLabel:{fontSize:9},splitLine:{lineStyle:{color:'#f2f2f2',type:'dashed'}}} : {type:'category',data:names,axisLabel:{fontSize:10},axisTick:{show:false}},
-            series:[{type:'bar',barWidth:'55%',data:values.map(function(v,i){return {value:v,itemStyle:{color:colors[i],opacity:names[i]==='行业均值'?0.6:(i===currentIdx?1:0.75)}}; }),
+            series:[{type:'bar',barWidth:'55%',data:values.map(function(v,i){return {value:v,itemStyle:{color:colors[i],opacity:names[i]==='竞品均值'?0.6:(i===currentIdx?1:0.75)}}; }),
                 label:{show:true,position:vertical?'top':'right',fontSize:9,formatter:function(p){return p.value+unit;}},
                 markLine:avgLine == null ? null : {silent:true,symbol:'none',data:[vertical ? {yAxis:avgLine,lineStyle:{color:'#b0c4de',type:'dashed'}} : {xAxis:avgLine,lineStyle:{color:'#b0c4de',type:'dashed'}}]}}
             ]
@@ -1893,10 +1284,10 @@ function renderGenericDetailTable(data, dim) {
         if (metric.label==='资产负债率' && hasValue(targetValue) && targetValue>=0 && targetValue<=100) {
             chart.setOption({color:['#087454','#bfded1'],title:{text:target.name+' · 资产结构',subtext:'负债和权益占总资产比例',left:'center',top:4,textStyle:{fontSize:12,color:'#1e3c72'},subtextStyle:{fontSize:10,color:'#718278'}},tooltip:{trigger:'item',formatter:'{b}: {c}%'},legend:{bottom:18,textStyle:{fontSize:10}},series:[{type:'pie',radius:['42%','65%'],center:['50%','52%'],label:{formatter:'{b}\n{c}%',fontSize:10},data:[{name:'负债',value:targetValue},{name:'权益（按余额推算）',value:Number((100-targetValue).toFixed(2))}]}]});
         } else {
-            if (hasValue(avg(metric))) rows.push({name:'行业均值',value:avg(metric)});
+            if (hasValue(avg(metric))) rows.push({name:'竞品均值',value:avg(metric)});
             var names=rows.map(function(r){return r.name;});
             var vals=rows.map(function(r){return r.value;});
-            chart.setOption({title:{text:metric.label+'（'+(metric.direction===1?'越高越好':'越低越好')+'）',left:'center',top:4,textStyle:{fontSize:12,color:'#1e3c72'}},tooltip:{trigger:'item',formatter:function(p){return p.name+'<br>'+metric.label+'：'+p.value[0]+metric.unit;}},grid:{top:50,bottom:28,left:80,right:58,containLabel:true},xAxis:{type:'value',axisLabel:{fontSize:9,color:'#80928a'},splitLine:{lineStyle:{type:'dashed',color:'#e5ede9'}}},yAxis:{type:'category',inverse:true,data:names,axisLabel:{fontSize:10,color:'#455b51'},axisTick:{show:false},axisLine:{show:false}},series:[{type:'bar',silent:true,barWidth:2,data:vals.map(function(v,i){return {value:v,itemStyle:{color:names[i]===target.name?'#087454':'#a4c6df'}};})},{type:'scatter',symbolSize:10,data:vals.map(function(v,i){return {name:names[i],value:[v,i],itemStyle:{color:names[i]===target.name?'#087454':names[i]==='行业均值'?'#aebac2':'#6a9fd8'}};}),label:{show:true,position:'right',fontSize:9,formatter:function(p){return p.value[0]+metric.unit;}}}]});
+            chart.setOption({title:{text:metric.label+'（'+(metric.direction===1?'越高越好':'越低越好')+'）',left:'center',top:4,textStyle:{fontSize:12,color:'#1e3c72'}},tooltip:{trigger:'item',formatter:function(p){return p.name+'<br>'+metric.label+'：'+p.value[0]+metric.unit;}},grid:{top:50,bottom:28,left:80,right:58,containLabel:true},xAxis:{type:'value',axisLabel:{fontSize:9,color:'#80928a'},splitLine:{lineStyle:{type:'dashed',color:'#e5ede9'}}},yAxis:{type:'category',inverse:true,data:names,axisLabel:{fontSize:10,color:'#455b51'},axisTick:{show:false},axisLine:{show:false}},series:[{type:'bar',silent:true,barWidth:2,data:vals.map(function(v,i){return {value:v,itemStyle:{color:names[i]===target.name?'#087454':'#a4c6df'}};})},{type:'scatter',symbolSize:10,data:vals.map(function(v,i){return {name:names[i],value:[v,i],itemStyle:{color:names[i]===target.name?'#087454':names[i]==='竞品均值'?'#aebac2':'#6a9fd8'}};}),label:{show:true,position:'right',fontSize:9,formatter:function(p){return p.value[0]+metric.unit;}}}]});
         }
     });
 }
@@ -1949,7 +1340,6 @@ function renderDetailTable(data, dim) {
             ]
         }
     };
-    if (window._curBuId === 'czly' && window.czlyHistoricalMetrics) window.czlyHistoricalMetrics(dimMap);
     var qIdx = selectedQuarterIdx !== null ? selectedQuarterIdx : data.quarters.length - 1;
     var metricKeys = ['czly','hnyn','wrxn','fljg','dfnm','avg'];
     Object.keys(dimMap).forEach(function(dimKey) {
@@ -1984,7 +1374,7 @@ function renderDetailTable(data, dim) {
     }
     var html = '<h3 class="table-title">' + cfg.name + ' 维度分析</h3>';
     html += '<div style="display:flex;gap:20px;align-items:flex-start;min-width:0;flex-wrap:nowrap">';
-    html += '<table class="detail-table"><thead><tr><th>子指标</th><th>常州锂源</th><th>湖南裕能</th><th>万润新能</th><th>富临精工</th><th>德方纳米</th><th>行业均值</th><th>权重</th><th>排名</th></tr></thead><tbody>';
+    html += '<table class="detail-table"><thead><tr><th>子指标</th><th>常州锂源</th><th>湖南裕能</th><th>万润新能</th><th>富临精工</th><th>德方纳米</th><th>竞品均值</th><th>权重</th><th>排名</th></tr></thead><tbody>';
     cfg.sub.forEach(function(s) {
         var dir = dirMap[s.label];
         var vals = [s.czly, s.hnyn, s.wrxn, s.fljg, s.dfnm];
@@ -2018,8 +1408,8 @@ function renderDetailTable(data, dim) {
     var C_DEEP  = '#1e3c72';
     var C_LIGHT = '#6a9fd8';
     var buKeys  = ['czly','hnyn','wrxn','fljg','dfnm','avg'];
-    var buNames = ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米','行业均值'];
-    // 计算综合得分排名数据（5家公司降序，排除行业均值）
+    var buNames = ['常州锂源','湖南裕能','万润新能','富临精工','德方纳米','竞品均值'];
+    // 计算综合得分排名数据（5家公司降序，排除竞品均值）
     var scoreRows = buKeys.filter(function(k){ return k !== 'avg'; }).map(function(k) {
         return { n: buNames[buKeys.indexOf(k)], v: scoreVals[k] };
     }).sort(function(a,b){ return b.v - a.v; });
@@ -2064,7 +1454,7 @@ function renderDetailTable(data, dim) {
             series: [{
                 type: 'bar', barWidth: '55%',
                 data: data.map(function(v, i) {
-                    var isAvg = names[i] === '行业均值';
+                    var isAvg = names[i] === '竞品均值';
                     return { value: v, itemStyle: { color: isAvg ? '#b0c4de' : (i === currentIdx ? C_DEEP : C_LIGHT), opacity: isAvg ? 0.6 : (i === currentIdx ? 1 : 0.75) } };
                 }),
                 label: { show: true, position: 'right', fontSize: 10, formatter: function(p) { return p.value + (unit||''); } },
@@ -2076,9 +1466,9 @@ function renderDetailTable(data, dim) {
     function makeVertBarOpt(data, names, title, unit, avgLine, currentIdx, dir, allowNeg, extraMarkLines) {
         var currentName = names[currentIdx];
         var sorted = data.map(function(v,i){ return {v:v,i:i,n:names[i]}; })
-            .filter(function(d){ return d.n !== '行业均值'; })
+            .filter(function(d){ return d.n !== '竞品均值'; })
             .sort(function(a,b){ return dir===1 ? b.v-a.v : a.v-b.v; });
-        var avgEntry = {v: data[names.indexOf('行业均值')], n:'行业均值', i: names.indexOf('行业均值')};
+        var avgEntry = {v: data[names.indexOf('竞品均值')], n:'竞品均值', i: names.indexOf('竞品均值')};
         var ordered = sorted.concat(avgEntry.v != null ? [avgEntry] : []);
         var oData = ordered.map(function(d){ return d.v; });
         var oNames = ordered.map(function(d){ return d.n; });
@@ -2116,7 +1506,7 @@ function renderDetailTable(data, dim) {
                 type: 'bar', barWidth: '55%',
                 data: oData.map(function(v, i) {
                     var name = oNames[i];
-                    var isAvg = name === '行业均值';
+                    var isAvg = name === '竞品均值';
                     var isNeg = v < 0;
                     var baseColor;
                     if (isAvg) {
@@ -2152,7 +1542,7 @@ function renderDetailTable(data, dim) {
 
         var rev = cfg.sub[0];
         var revRows = buKeys.map(function(k,i){ return {v:rev[k], n:buNames[i]}; })
-            .filter(function(d){ return d.n !== '行业均值'; })
+            .filter(function(d){ return d.n !== '竞品均值'; })
             .sort(function(a,b){ return b.v - a.v; });
         var c0 = safeInitChart('dim-chart-0'); if (!c0) return;
         c0.setOption(makeHorBarOpt(
@@ -2165,7 +1555,7 @@ function renderDetailTable(data, dim) {
 
         var ast = cfg.sub[1];
         var astRows = buKeys.map(function(k,i){ return {v:ast[k], n:buNames[i]}; })
-            .filter(function(d){ return d.n !== '行业均值'; })
+            .filter(function(d){ return d.n !== '竞品均值'; })
             .sort(function(a,b){ return b.v - a.v; });
         var c1 = safeInitChart('dim-chart-1'); if (!c1) return;
         c1.setOption(makeHorBarOpt(
@@ -2194,8 +1584,8 @@ function renderDetailTable(data, dim) {
             return { name: buNames[i], gross: grossData[k], net: netData[k] };
         });
         rawRows.sort(function(a, b) {
-            if (a.name === '行业均值') return 1;
-            if (b.name === '行业均值') return -1;
+            if (a.name === '竞品均值') return 1;
+            if (b.name === '竞品均值') return -1;
             return b.gross - a.gross;
         });
         var orderedNames = rawRows.map(function(r){ return r.name; });
@@ -2231,7 +1621,7 @@ function renderDetailTable(data, dim) {
 
         var net = dimMap.profit.sub[1];
         var netRows = buKeys.map(function(k,i){ return {v:net[k], n:buNames[i]}; })
-            .filter(function(d){ return d.n !== '行业均值'; })
+            .filter(function(d){ return d.n !== '竞品均值'; })
             .sort(function(a,b){ return b.v - a.v; });
         var c1 = safeInitChart('dim-chart-1'); if (!c1) return;
         c1.setOption(makeHorBarOpt(
@@ -2511,10 +1901,9 @@ function resetRadarHighlight() {
   });
 })();
 </script>
-    <script src="assets/czly_unified_score.js"></script>
-    <script src="assets/czly_q3_dashboard.js"></script>
+    <script src="assets/czly_unified_score.js?v=20261102-mean-v1"></script>
+    <script src="assets/czly_q3_dashboard.js?v=20261102-mean-v1"></script>
     <script src="assets/lpsd-finance-supplement.js"></script>
-    <script src="assets/lpsd_q3.js"></script>
     <script src="assets/lpsd-radar-q3.js"></script>
     <script src="assets/sdmd-finance-supplement.js"></script>
     <script src="assets/felt-finance-supplement.js"></script>

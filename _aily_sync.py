@@ -20,7 +20,7 @@
     python _aily_sync.py --folder-token <token>
     python _aily_sync.py            # 读 _aily_config.json 中的 token
 """
-import os, sys, json, hashlib, subprocess, argparse, shutil
+import os, sys, json, hashlib, subprocess, argparse, shutil, time, re
 from pathlib import Path
 
 ROOT = Path(r"D:/trae/AI Daily report")
@@ -54,13 +54,61 @@ def load_state():
 def save_state(s):
     STATE.write_text(json.dumps(s, ensure_ascii=False, indent=2), encoding="utf-8")
 
-def lark_drive_upload(filepath: Path, folder_token: str):
-    """调用 lark-cli 上传到云盘文件夹，返回 (ok, msg)。"""
+def lark_list_folder(folder_token: str, name: str = ""):
+    """列出目标文件夹中所有文件；name 空则全量，否则过滤同名。返回 [{name,token,created_time}]。"""
+    lark = shutil.which("lark-cli") or "lark-cli"
+    cmd = [lark, "drive", "files", "list", "--folder-token", folder_token, "--page-all"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=300)
+        if r.returncode != 0:
+            return []
+        raw = r.stdout
+        i = raw.find("{")
+        if i < 0:
+            return []
+        d = json.loads(raw[i:])
+        files = d.get("data", {}).get("files", [])
+        if name:
+            files = [f for f in files if f.get("name") == name]
+        return [{"name": f.get("name"), "token": f.get("token"),
+                 "created_time": f.get("created_time")} for f in files]
+    except Exception:
+        return []
+
+
+def lark_drive_delete(token: str, ftype: str = "file"):
+    """调用 lark-cli 删除云端文件，返回 (ok, msg)。"""
+    lark = shutil.which("lark-cli") or "lark-cli"
+    cmd = [lark, "drive", "+delete", "--file-token", token, "--type", ftype, "--yes"]
+    try:
+        r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        if r.returncode == 0:
+            return True, (r.stdout or "").strip()[:200]
+        return False, (r.stderr or r.stdout or "未知错误").strip()[:300]
+    except Exception as e:
+        return False, str(e)
+
+
+def lark_drive_upload(filepath: Path, folder_token: str, dedupe: bool = True):
+    """调用 lark-cli 上传到云盘文件夹，返回 (ok, msg)。
+    dedupe=True 时：上传前先列出目标文件夹同名文件，存在则先删除旧副本再上传，
+    确保远端永远只有一份最新版（根治「内容修订 → +upload 新建副本」造成的同名重复）。"""
     # Windows 上 lark-cli 实为 lark-cli.cmd，subprocess(shell=False) 不会自动补扩展名，
     # 用 shutil.which 解析真实可执行路径。
     # lark-cli 要求 --file 为「当前目录下的相对路径」，故转成相对 ROOT 的路径。
     lark = shutil.which("lark-cli") or "lark-cli"
     rel = filepath.relative_to(ROOT)
+
+    # —— 上传前去重：删除目标文件夹内同名旧副本 ——
+    if dedupe and folder_token:
+        dups = lark_list_folder(folder_token, name=filepath.name)
+        for d in dups:
+            okd, msgd = lark_drive_delete(d["token"])
+            if okd:
+                print(f"   🧹 已删除同名旧副本 {d['token'][:12]} ({filepath.name})")
+            else:
+                print(f"   ⚠️ 删除同名旧副本失败 {d['token'][:12]}: {msgd}")
+
     cmd = [
         lark, "drive", "+upload",
         "--file", str(rel),
@@ -82,6 +130,12 @@ def main():
     ap.add_argument("--folder-token", default=_env_tok,
                     help="飞书云盘目标文件夹 token（也可设 FEISHU_DRIVE_FOLDER_TOKEN 或 _aily_config.json）")
     ap.add_argument("--dry-run", action="store_true", help="只列出待上传文件，不真实调用")
+    ap.add_argument("--no-dedupe", action="store_true",
+                    help="上传前不查重/不删除同名旧副本（默认会先删同名旧副本再上传，根治重复）")
+    ap.add_argument("--dedupe", dest="dedupe", action="store_true", help=argparse.SUPPRESS)
+    ap.add_argument("--retention-days", type=int, default=0,
+                    help="可选：启用保留窗口，删除目标文件夹中超过 N 天未更新的 .md（0=关闭）。"
+                         "建议配合 --dry-run 先预览将删文件再真实执行。")
     args = ap.parse_args()
 
     if not KB.exists():
@@ -101,6 +155,36 @@ def main():
             continue
         todo.append((m, h))
 
+    # 默认启用上传前去重（除非 --no-dedupe）；dry-run 不触发真实调用
+    dedupe = not getattr(args, "no_dedupe", False) and not args.dry_run
+
+    # —— 可选保留窗口：删除目标文件夹中报告日期早于 N 天前的 .md ——
+    retention_days = getattr(args, "retention_days", 0) or 0
+    if retention_days > 0 and args.folder_token:
+        cut_date = (time.strftime("%Y-%m-%d", time.localtime(time.time() - retention_days * 86400)))
+        remote = lark_list_folder(args.folder_token)
+        to_remove = []
+        for r in remote:
+            if not r["name"].endswith(".md"):
+                continue
+            m = re.match(r"(\d{4}-\d{2}-\d{2})", r["name"])
+            if not m:
+                continue
+            # 按「文件名内嵌的报告日期」判断是否超期（created_time 是上传时间，不可靠）
+            if m.group(1) < cut_date:
+                to_remove.append(r)
+        if to_remove:
+            print(f"🧹 保留窗口 {retention_days} 天（报告日期 < {cut_date}）：检测到 {len(to_remove)} 个超期远端文档"
+                  + ("（DRY-RUN，不真实删除）" if args.dry_run else ""))
+            for r in sorted(to_remove, key=lambda x: x["name"]):
+                print(f"   [ret] {r['name']}")
+            if not args.dry_run:
+                for r in to_remove:
+                    okd, _msgd = lark_drive_delete(r["token"])
+                    print(f"   {'✅' if okd else '❌'} 删除 {r['name']} ({r['token'][:12]})")
+        else:
+            print(f"🧹 保留窗口 {retention_days} 天：无超期文档需清理。")
+
     if not todo:
         print(f"✅ 已是最新，{len(mds)} 个文档均无变更，无需上传。")
         return
@@ -115,7 +199,7 @@ def main():
         if not args.folder_token:
             print("❌ 未提供 folder-token（--folder-token 或 FEISHU_DRIVE_FOLDER_TOKEN），中止。")
             sys.exit(1)
-        ok, msg = lark_drive_upload(m, args.folder_token)
+        ok, msg = lark_drive_upload(m, args.folder_token, dedupe=dedupe)
         if ok:
             state[m.name] = h
             ok_cnt += 1
