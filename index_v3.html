@@ -6214,6 +6214,111 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
 #market-section .page-head{padding:0;}
 
+    /* ========== 宏观/行业要闻卡片（替换原数据库看板） ========== */
+    /* 命名空间 mn- 隔离，避免与页面既有 .card/.drawer/.more 等类名冲突 */
+    #mnMacroCard {
+        display: flex; flex-direction: column;
+        height: 100%; width: 100%;
+        background: #ffffff;
+        border-radius: 8px;
+        overflow: hidden;
+        color: #1c2733;
+    }
+    .mn-head {
+        flex-shrink: 0;
+        height: 50px; padding: 0 18px;
+        display: flex; align-items: center; justify-content: space-between;
+        border-bottom: 1px solid rgba(31,29,26,0.08);
+        background: linear-gradient(to bottom, rgba(248,255,251,0.99), rgba(248,255,251,0.9));
+    }
+    .mn-title { font-size: 16px; font-weight: 600; color: #000000; display: flex; align-items: center; gap: 8px; }
+    .mn-tag {
+        display: inline-block; font-size: 11px; font-weight: 500;
+        color: #ffffff; background: #0f6e56;
+        border-radius: 4px; padding: 1px 7px;
+    }
+    .mn-more { font-size: 12px; color: #3D2914; cursor: pointer; white-space: nowrap; }
+    .mn-more:hover { color: #C4622D; }
+
+    .mn-strip {
+        flex-shrink: 0;
+        margin: 10px 14px 2px; padding: 7px 12px;
+        background: #f3f8f6; border: 1px solid #dcece4; border-radius: 8px;
+        font-size: 11px; color: #3a6a56;
+        display: flex; justify-content: space-between; align-items: center;
+    }
+    .mn-strip .l { color: #0f6e56; font-weight: 600; }
+    .mn-strip .r { color: #6a8a7c; font-size: 10.5px; }
+    .mn-strip .r b { color: #a02f2f; }
+
+    .mn-list-wrap { flex: 1; overflow-y: auto; margin-top: 4px; }
+    .mn-list-wrap::-webkit-scrollbar { width: 5px; }
+    .mn-list-wrap::-webkit-scrollbar-thumb { background: rgba(31,29,26,0.15); border-radius: 3px; }
+    .mn-group-title {
+        font-size: 11px; font-weight: 600; color: #0f6e56;
+        padding: 9px 16px 3px; display: flex; align-items: center; gap: 6px;
+    }
+    .mn-group-title::before { content: ''; width: 3px; height: 11px; background: #0f6e56; border-radius: 2px; }
+    .mn-group-title .gt-note { font-weight: 400; color: #8a96a3; font-size: 10px; }
+
+    .mn-item { padding: 8px 16px; border-bottom: 1px dashed rgba(31,29,26,0.1); cursor: pointer; transition: background .15s; }
+    .mn-item:hover { background: #f7faf8; }
+    .mn-row1 { display: flex; align-items: center; gap: 7px; }
+    .mn-days {
+        font-size: 9.5px; border-radius: 4px; padding: 1px 6px;
+        flex-shrink: 0; font-weight: 600; color: #ffffff;
+    }
+    .mn-days.d0 { background: #a02f2f; }
+    .mn-days.d1 { background: #b9770e; }
+    .mn-days.d2 { background: #185fa5; }
+    .mn-days.dn { background: #8a96a3; }
+    .mn-item-title { font-size: 13px; font-weight: 600; color: #1c2733; min-width: 0; }
+    .mn-urgency { font-size: 10px; padding: 1px 6px; border-radius: 4px; flex-shrink: 0; margin-left: auto; white-space: nowrap; }
+    .mn-urgency.high { background: #fdecec; color: #c0392b; }
+    .mn-urgency.medium { background: #fef3e2; color: #b9770e; }
+    .mn-urgency.low { background: #f0f0f0; color: #777777; }
+    .mn-impact {
+        font-size: 11.5px; color: #5f6b78; margin-top: 4px; line-height: 1.5;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .mn-foot { display: flex; justify-content: space-between; margin-top: 4px; font-size: 10.5px; color: #8a96a3; }
+
+    .mn-live {
+        flex-shrink: 0;
+        padding: 8px 16px; border-top: 1px solid rgba(31,29,26,0.08);
+        font-size: 11px; color: #5f6b78;
+        display: flex; align-items: center; gap: 6px;
+        background: #fbfdfc;
+    }
+    .mn-live .dot { width: 7px; height: 7px; border-radius: 50%; background: #1d9e75; flex-shrink: 0; animation: mnBlink 2s infinite; }
+    @keyframes mnBlink { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+    .mn-live .lr-lab { color: #0f6e56; font-weight: 600; }
+    .mn-hint { font-size: 10.5px; color: #8a96a3; text-align: center; padding: 2px 0 6px; flex-shrink: 0; }
+
+    /* 详情抽屉（宏观要闻专用） */
+    .mn-mask { position: fixed; inset: 0; background: rgba(0,0,0,.35); opacity: 0; pointer-events: none; transition: opacity .25s; z-index: 9998; }
+    .mn-mask.show { opacity: 1; pointer-events: auto; }
+    .mn-drawer {
+        position: fixed; top: 0; right: -440px; width: 420px; height: 100%;
+        background: #fff; box-shadow: -4px 0 20px rgba(0,0,0,.15);
+        transition: right .28s ease; z-index: 9999;
+        display: flex; flex-direction: column;
+    }
+    .mn-drawer.open { right: 0; }
+    .mn-drawer-head { padding: 18px 20px; border-bottom: 1px solid #e2e6ea; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .mn-drawer-head h3 { font-size: 15px; font-weight: 600; color: #1c2733; line-height: 1.4; margin: 0; }
+    .mn-close { font-size: 20px; color: #8a96a3; cursor: pointer; flex-shrink: 0; line-height: 1; }
+    .mn-drawer-band { padding: 5px 20px; font-size: 11px; color: #fff; display: flex; gap: 10px; align-items: center; }
+    .mn-drawer-body { padding: 18px 20px; overflow-y: auto; flex: 1; }
+    .mn-block-title { font-size: 12px; font-weight: 600; color: #0f6e56; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .mn-block-title::before { content: ''; width: 3px; height: 12px; background: #0f6e56; border-radius: 2px; }
+    .mn-block-text { font-size: 12.5px; color: #3a4654; line-height: 1.8; margin-bottom: 18px; }
+    .mn-block-text.danger { background: #fdecec; border-radius: 8px; padding: 10px 12px; color: #7a2a22; }
+    .mn-block-text.success { background: #e1f5ee; border-radius: 8px; padding: 10px 12px; color: #116d52; }
+    .mn-actions { list-style: none; margin: 0 0 18px; padding: 0; }
+    .mn-actions li { font-size: 12.5px; color: #3a4654; line-height: 1.7; padding: 6px 0 6px 22px; position: relative; border-bottom: 1px dashed #eef1f4; }
+    .mn-actions li::before { content: ''; position: absolute; left: 6px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: #0f6e56; }
+
     </style></style>
 
     <!-- 页面加载动画 -->
@@ -6430,7 +6535,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         </div>
     </div>
 
-        <!-- 今日热点资讯 + 数据库看板 -->
+        <!-- 今日热点资讯 + 宏观/行业要闻 -->
 <section class="hero-section">
             <!-- 左列：今日热点资讯（横向轮播） -->
             <div class="hero-left">
@@ -6492,30 +6597,23 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 <div class="news-dots" id="newsDots"></div>
             </div>
 
-            <!-- 右列：数据库图表（轮播） -->
+            <!-- 右列：宏观/行业要闻（原数据库看板已移除，2026-11-04） -->
             <div class="hero-right" id="heroRightCharts">
-                <div class="hero-right-header">
-                    <span class="hero-right-title">数据库看板</span>
-                    <span class="hero-right-more" onclick="navigateTo('./database_hub.html')">更多 →</span>
-                </div>
-                <div class="chart-carousel" id="chartCarousel">
-                    <div class="chart-slide" id="chartSlide0">
-                        <div class="hero-chart-wrap" id="chartItem0"></div>
-                        <div class="chart-slide-info" id="chartInfo0">
-                            <div class="chart-slide-title" id="chartTitle0">--</div>
-                        </div>
-                        <div class="chart-slide-bottom" id="chartBottom0">
-                            <a class="hero-overlay-btn" id="chartLink0" href="#">查看 →</a>
-                        </div>
+                <div id="mnMacroCard">
+                    <div class="mn-head">
+                        <div class="mn-title">宏观·行业要闻 <span class="mn-tag">每周一/四更新</span></div>
+                        <div class="mn-more" id="mnMoreLink">更多 →</div>
                     </div>
-                </div>
-                <button class="chart-arrow prev" onclick="moveChartCarousel(-1)">‹</button>
-                <button class="chart-arrow next" onclick="moveChartCarousel(1)">›</button>
-                <div class="chart-dots" id="chartDots"></div>
-                <div class="chart-summary" id="chartSummary">
-                    <div class="summary-title">📊 数据洞察</div>
-                    <div class="summary-text" id="chartSummaryText">正在加载数据分析...</div>
-                    <div class="summary-date" id="chartDate">--</div>
+                    <div class="mn-strip">
+                        <span class="l">只显示今天往前 7 天内的事件</span>
+                        <span class="r"><b>月频数据已过滤</b> · <span id="mnNextUpdate">下次更新 11-08</span></span>
+                    </div>
+                    <div class="mn-list-wrap">
+                        <div class="mn-group-title">本周新事件 <span class="gt-note">按真实发布日期倒序 · 距今≤7天</span></div>
+                        <div id="mnEventList"><div class="mn-hint">正在加载宏观要闻...</div></div>
+                        <div class="mn-hint" id="mnScrollHint" style="display:none">▼ 更多可滚动</div>
+                    </div>
+                    <div class="mn-live" id="mnLiveRate"><span class="dot"></span><span class="lr-lab">实时参考</span> 人民币汇率 加载中...</div>
                 </div>
             </div>
         </section>
@@ -6845,8 +6943,144 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
         <script src="chart.min.js"></script>
         <script src="inline_02.js"></script>
+
+        <!-- 宏观/行业要闻卡片（替换原数据库看板） -->
+        <script src="macro_data.js?v=20261104_1610"></script>
+        <script>
+        (function(){
+            'use strict';
+            var PES_COLOR = {'政治':'#c0392b','经济':'#185fa5','社会':'#1d9e75','技术':'#7d3fbf','环境':'#0f6e56','法律':'#c97a1d'};
+            function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+            function daysChip(d){
+                if(typeof d==='undefined'||d===null||d<0) return '<span class="mn-days dn">近期</span>';
+                var cls = d===0?'d0' : (d===1?'d1' : (d===2?'d2':'dn'));
+                var txt = d===0?'今天' : (d===1?'1天前' : d+'天前');
+                return '<span class="mn-days '+cls+'">'+txt+'</span>';
+            }
+            function renderItems(items){
+                var el = document.getElementById('mnEventList');
+                if(!el) return;
+                el.innerHTML = '';
+                if(!items.length){
+                    el.innerHTML = '<div class="mn-hint" style="padding:22px 16px">本周暂无经日期核验的新事件<br>（下次更新：周一/周四 14:30）</div>';
+                    return;
+                }
+                items.forEach(function(it){
+                    var row = document.createElement('div');
+                    row.className = 'mn-item';
+                    var titleHtml = it.value
+                        ? '<span class="mn-item-title">'+esc(it.title)+'</span> <span class="mn-val" style="font-size:12.5px;font-weight:700;color:#0f6e56">'+esc(it.value)+'</span>'
+                        : '<span class="mn-item-title">'+esc(it.title)+'</span>';
+                    row.innerHTML =
+                        '<div class="mn-row1">'+daysChip(it.days)+titleHtml+
+                        '<span class="mn-urgency '+esc(it.urgency)+'">'+({high:'高',medium:'中',low:'低'}[it.urgency]||'中')+'影响</span>'+
+                        '</div>'+
+                        '<div class="mn-impact">'+esc(it.impact)+'</div>'+
+                        '<div class="mn-foot"><span>'+esc(it.date)+' · '+esc(it.source)+'</span><span>展开详情 →</span></div>';
+                    row.onclick = function(){ openDetail(it); };
+                    el.appendChild(row);
+                });
+                var hint = document.getElementById('mnScrollHint');
+                if(hint) hint.style.display = (el.scrollHeight > el.clientHeight) ? '' : 'none';
+            }
+            function openDetail(n){
+                var t = document.getElementById('mnDTitle');
+                if(!t) return;
+                t.textContent = n.title + (n.value ? ('  ' + n.value) : '');
+                var band = document.getElementById('mnDBand');
+                band.style.background = PES_COLOR[n.pestel] || '#0f6e56';
+                band.innerHTML = '<span>'+esc(n.pestel)+'</span><span>'+esc(n.date)+' · '+esc(n.source)+'</span>'+
+                                 '<span style="margin-left:auto">'+esc(n.meta||'')+'</span>';
+                var im = document.getElementById('mnDImpact');
+                im.className = 'mn-block-text' + (n.urgency==='high' ? ' danger' : (n.urgency==='low' ? ' success' : ''));
+                im.textContent = n.impact || '—';
+                var al = document.getElementById('mnDActions');
+                al.innerHTML = '';
+                String(n.action||'').split(/[\n；;]+/).forEach(function(a){
+                    a = a.replace(/^\d+[\.、]\s*/,'').trim();
+                    if(!a) return;
+                    var li = document.createElement('li');
+                    li.textContent = a;
+                    al.appendChild(li);
+                });
+                document.getElementById('mnDSrc').textContent = n.source + (n.url ? (' · ' + n.url) : '') + (n.meta ? (' · ' + n.meta) : '');
+                document.getElementById('mnDrawer').classList.add('open');
+                document.getElementById('mnMask').classList.add('show');
+            }
+            function closeDetail(){
+                var d = document.getElementById('mnDrawer'), m = document.getElementById('mnMask');
+                if(d) d.classList.remove('open');
+                if(m) m.classList.remove('show');
+            }
+            window.mnCloseDetail = closeDetail;
+
+            function boot(){
+                var listEl = document.getElementById('mnEventList');
+                if(!listEl) return;
+                // 汇率（官方接口实时值，由管道写入 macro_data.js）
+                try{
+                    var lr = document.getElementById('mnLiveRate');
+                    var rateTxt = (MACRO_UPDATE && MACRO_UPDATE.liveRate) ? MACRO_UPDATE.liveRate : '';
+                    if(lr){
+                        if(rateTxt){
+                            lr.innerHTML = '<span class="dot"></span><span class="lr-lab">实时参考</span> ' + esc(rateTxt) + ' · 官方接口';
+                        } else {
+                            lr.innerHTML = '<span class="dot"></span><span class="lr-lab">实时参考</span> 人民币汇率 暂不可用';
+                        }
+                    }
+                }catch(e){}
+                // 事件列表
+                if(typeof MACRO_ITEMS === 'undefined'){
+                    listEl.innerHTML = '<div class="mn-hint" style="padding:22px 16px">宏观要闻数据未加载</div>';
+                    return;
+                }
+                var win = (MACRO_UPDATE && MACRO_UPDATE.filterWindow) || 7;
+                var items = MACRO_ITEMS.slice().sort(function(a,b){ return b.days - a.days; });
+                items = items.filter(function(i){ return i.days <= win; });
+                renderItems(items);
+                // 更新信息
+                try{
+                    var nu = document.getElementById('mnNextUpdate');
+                    if(nu && MACRO_UPDATE.nextUpdate) nu.textContent = '下次更新 ' + MACRO_UPDATE.nextUpdate;
+                }catch(e){}
+                // 「更多」跳转到战略分析（竞品/宏观分析入口）
+                try{
+                    var ml = document.getElementById('mnMoreLink');
+                    if(ml) ml.onclick = function(){
+                        if(typeof navigateTo === 'function') navigateTo('./strategy_hub.html');
+                        else location.href = './strategy_hub.html';
+                    };
+                }catch(e){}
+                // 滚动提示（内容超出一屏时显示）
+                setTimeout(function(){
+                    var hint = document.getElementById('mnScrollHint');
+                    var el = document.getElementById('mnEventList');
+                    if(hint && el) hint.style.display = (el.scrollHeight > el.clientHeight) ? '' : 'none';
+                }, 60);
+            }
+            if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
+            else boot();
+        })();
+        </script>
     </body>
 </html>
+<!-- 宏观/行业要闻 详情抽屉 -->
+<div class="mn-mask" id="mnMask" onclick="mnCloseDetail()"></div>
+<div class="mn-drawer" id="mnDrawer">
+    <div class="mn-drawer-head">
+        <h3 id="mnDTitle"></h3>
+        <div class="mn-close" onclick="mnCloseDetail()">×</div>
+    </div>
+    <div class="mn-drawer-band" id="mnDBand"></div>
+    <div class="mn-drawer-body">
+        <div class="mn-block-title">宏观背景与影响</div>
+        <div class="mn-block-text" id="mnDImpact"></div>
+        <div class="mn-block-title">应对行动建议</div>
+        <ul class="mn-actions" id="mnDActions"></ul>
+        <div class="mn-block-title">来源</div>
+        <div class="mn-block-text" id="mnDSrc" style="font-size:11.5px;color:#8a96a3;word-break:break-all"></div>
+    </div>
+</div>
 <div id="aiChatDialog">
     <div class="ai-dialog-header">
         <img class="ai-dialog-avatar" src="images/embedded_img_011.png" alt="龙蟠AI">
