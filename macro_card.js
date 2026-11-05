@@ -61,7 +61,7 @@
                         '</div>'+
                         '<div class="mn-item-title">'+esc(it.title)+'</div>'+
                         '<div class="mn-impact">'+esc(it.impact)+'</div>'+
-                        '<div class="mn-foot"><span>'+esc(it.source||'')+(stamp?' · '+esc(stamp):'')+'</span>'+
+                        '<div class="mn-foot"><span>'+esc(stamp)+'</span>'+
                         (topic?'<span class="mn-topic">'+esc(topic)+'</span>':'')+'</div>';
                     row.onclick = function(){ openDetail(it); };
                     el.appendChild(row);
