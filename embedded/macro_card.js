@@ -127,7 +127,7 @@
                 renderItems(items);
                 startAutoScroll();
             }
-            // 自动上下滚动：逐条滚动 + 每条停留可读时间，标题不会被切一半；悬停/点击暂停
+            // 自动上下滚动：逐条滚动 + 每条停留可读时间，停留时条目完整对齐；悬停/点击暂停
             function startAutoScroll(){
                 var wrap = document.getElementById('mnListWrap');
                 var list = document.getElementById('mnEventList');
@@ -137,9 +137,9 @@
                 var targetPos = 0;      // 目标位置（某一条的顶边）
                 var idx = 0;            // 当前条目索引
                 var holdUntil = 0;      // 停留截止时间戳
-                var waiting = false;    // 是否处于停留阶段
-                var HOLD = 2800;        // 每条停留时长(ms)
-                var SPEED = 1.0;        // 每帧像素(≈60px/s)
+                var dwelling = false;   // 是否处于停留阶段
+                var HOLD = 3400;        // 每条停留时长(ms)
+                var SPEED = 3.4;        // 每帧像素(≈204px/s，一条约0.8秒滚完，过渡期一闪而过)
 
                 function canScroll(){
                     return list.scrollHeight > wrap.clientHeight + 4;
@@ -148,26 +148,46 @@
                 function topOf(el){
                     return el.offsetTop - list.offsetTop;
                 }
+                // 遮罩仅在滚动中显示，停留时隐藏（避免边缘文字被渐变"吃掉"）
+                function setScrolling(on){
+                    if(wrap.classList.contains('mn-scrolling') === on) return;
+                    wrap.classList.toggle('mn-scrolling', on);
+                }
                 function step(){
                     if(!paused){
                         var rows = list.querySelectorAll('.mn-item');
                         var max = list.scrollHeight - wrap.clientHeight;
                         if(rows.length && max > 0){
                             var now = Date.now();
-                            if(waiting){
-                                // 停留阶段：不动，等 HOLD 结束
-                                if(now >= holdUntil){ waiting = false; }
+                            if(dwelling){
+                                // 停留阶段：完全不动，等 HOLD 结束
+                                if(now >= holdUntil){
+                                    dwelling = false;
+                                    idx = (idx + 1) % rows.length;          // 下一条
+                                    var next = topOf(rows[idx]);
+                                    if(next > max){
+                                        // 已到末尾：淡出后瞬时回到顶部（换页观感）
+                                        setScrolling(false);
+                                        wrap.scrollTop = 0;
+                                        pos = 0;
+                                        idx = 0;
+                                        targetPos = topOf(rows[0]);
+                                        setTimeout(function(){ setScrolling(true); }, 260);
+                                    }else{
+                                        targetPos = next;
+                                        setScrolling(true);
+                                    }
+                                }
                             }else if(pos < targetPos - 0.5){
                                 pos = Math.min(targetPos, pos + SPEED);   // 平滑推进到目标
                                 wrap.scrollTop = pos;
                             }else{
-                                // 已到位：切到下一条目标并进入停留阶段
-                                idx = (idx + 1) % rows.length;
-                                var next = topOf(rows[idx]);
-                                if(next > max){ idx = 0; next = topOf(rows[0]); }  // 末尾回到顶部
-                                targetPos = Math.min(next, max);
-                                waiting = true;
+                                // 已到位：进入停留阶段，遮罩淡出
+                                pos = targetPos;
+                                wrap.scrollTop = pos;
+                                dwelling = true;
                                 holdUntil = now + HOLD;
+                                setScrolling(false);
                             }
                         }
                     }
@@ -176,7 +196,7 @@
                 if(!canScroll()) return;                     // 内容不满一屏则不滚动
                 var r0 = list.querySelectorAll('.mn-item');
                 targetPos = r0.length ? Math.min(topOf(r0[0]), list.scrollHeight - wrap.clientHeight) : 0;
-                waiting = true;                              // 先让第一条完整停留
+                dwelling = true;                              // 先让第一条完整停留
                 holdUntil = Date.now() + HOLD;
                 raf = requestAnimationFrame(step);
                 wrap.addEventListener('mouseenter', function(){ paused = true; });
