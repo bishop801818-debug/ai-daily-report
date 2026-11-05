@@ -660,9 +660,11 @@ const BU_LOGOS = {
     <script src="assets/ai_fab_inject.js"></script>
 
 <script>
-// 策略Hub BU 门禁过滤 — 白名单命中则显示全部，跳过部门过滤；否则维持原部门过滤（与 radar_hub 一致）
+// 策略Hub BU 门禁过滤 — 仅当「明确白名单放行」(window.STRATEGY_UID_ALLOWED===true)才跳过部门过滤；
+// 否则一律走部门过滤（fail-closed）：无部门身份 → applyBUFilter 隐藏全部 BU 卡片（与 radar_hub/archive_v3 对齐）。
+// 修复 2026-11-05：原守卫 `STRATEGY_UID_DECIDED ? STRATEGY_UID_ALLOWED : true` 中两变量从未赋值，无身份时恒为 true→return→门禁从未生效(fail-open)；改为禁止未授权放行。
 window.addEventListener('load', function() {
-    if (window.STRATEGY_UID_DECIDED ? window.STRATEGY_UID_ALLOWED : true) {
+    if (window.STRATEGY_UID_ALLOWED === true) {
         return;
     }
     window.applyBUFilter && window.applyBUFilter();

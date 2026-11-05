@@ -97,6 +97,7 @@ FILES = [
 # 规则：根级 .html 只要【不匹配以下排除模式】就纳入发布包。
 _EXCLUDE_HTML = [
     r"^_",                    # 临时/备份前缀：_test_cors / _tmp_* / _verify_render
+    r"^tmp",                  # 临时残留页(tmp_bulletin.html 新浪公告模板等)不入生产包：2026-11-05 曾因渲染失败(innerHTML undefined)卡发布
     r"^\.",                    # 点前缀隐藏文件：.qa_diag_*.html / .qa_verify_all*.html 等 QA 诊断页（2026-09-07 修复：此前漏打包导致校验卡 76/80）
     r"backup", r"bak\b", r"corrupted", r"_fixed", r"fixed\d",
     r"_min\b", r"\.min\b",       # 2026-09-18 新增：index_v3.min.html 为无人引用的死页（含语法错 JS，1.5MB），按原 .min 意图排除

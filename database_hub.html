@@ -257,11 +257,11 @@
             if (!document.getElementById('bu-gate-deny-tip')) {
                 var _tip = document.createElement('div');
                 _tip.id = 'bu-gate-deny-tip';
-                _tip.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f0f2f5;z-index:99999;';
+                _tip.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f0f2f5;z-index:99999;visibility:visible;';
                 _tip.innerHTML = '<div style="margin:auto;max-width:520px;padding:28px 32px;text-align:center;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);font-size:15px;color:#374151;line-height:1.8;"><div style="font-size:34px;margin-bottom:8px;">🔒</div><div style="font-weight:600;font-size:17px;margin-bottom:6px;">无权限查看</div><div>您所在的部门尚未开通本页面的访问权限。<br>如需开通，请联系管理员。</div></div>';
                 (document.body || document.documentElement).appendChild(_tip);
             }
-            document.documentElement.style.visibility = 'visible';
+            // 保持 html visibility:hidden —— 业务内容隐藏，仅 deny tip(子元素 visibility:visible) 可见，杜绝越权泄露
         }
         return;
     })();
