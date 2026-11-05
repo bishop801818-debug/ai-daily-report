@@ -224,5 +224,47 @@
     <script src="assets/ai_fab_inject.js"></script>
     <script src="macro_data.js?v=20261104_1817"></script>
     <script src="macro_card.js?v=20261105_0915"></script>
+    <script>
+    // 宏观·行业要闻 整页门禁：与 database_hub/analysis_hub 一致的 fail-closed 权限控制
+    // 面向全集团已识别部门展示；无部门身份/未映射部门一律拒绝（杜绝越权泄露）
+    (function() {
+        // 本地调试环境跳过权限检查
+        if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || window.__BU_GATE_ALLOW_ANON === true) {
+            console.log('[database_hub] 本地调试 跳过权限检查');
+            return;
+        }
+        var gate = window.BU_GATE;
+        if (!gate) return;
+        var deptId = gate.getCurrentDeptId();
+        if (!deptId) {
+            // 2026-11-05 fail-closed：无部门ID（直链/参数丢失/会话异常）一律拒绝
+            showDeny();
+            return;
+        }
+        var userDeptIds = gate.parseDeptIds(deptId);
+        // 识别：hq/all 速记、真实 HQ OD、任一 BU OD
+        function recognized(d) {
+            if (d === 'hq' || d === 'all') return true;
+            if (gate.isAllowed('hq', [d])) return true;
+            return gate.isAllowed('czly', [d]) || gate.isAllowed('lpsd', [d]) || gate.isAllowed('sdmd', [d]) ||
+                   gate.isAllowed('felt', [d]) || gate.isAllowed('sjl', [d]) || gate.isAllowed('dhx', [d]) ||
+                   gate.isAllowed('lhy', [d]) || gate.isAllowed('kls', [d]) || gate.isAllowed('bych', [d]);
+        }
+        if (!userDeptIds.some(recognized)) { showDeny(); return; }
+        // 已识别部门 → 正常放行展示
+        function showDeny() {
+            document.documentElement.style.visibility = 'hidden';
+            if (!document.getElementById('bu-gate-deny-tip')) {
+                var _tip = document.createElement('div');
+                _tip.id = 'bu-gate-deny-tip';
+                _tip.style.cssText = 'position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#f0f2f5;z-index:99999;';
+                _tip.innerHTML = '<div style="margin:auto;max-width:520px;padding:28px 32px;text-align:center;background:#fff;border:1px solid #e5e7eb;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,.06);font-size:15px;color:#374151;line-height:1.8;"><div style="font-size:34px;margin-bottom:8px;">🔒</div><div style="font-weight:600;font-size:17px;margin-bottom:6px;">无权限查看</div><div>您所在的部门尚未开通本页面的访问权限。<br>如需开通，请联系管理员。</div></div>';
+                (document.body || document.documentElement).appendChild(_tip);
+            }
+            document.documentElement.style.visibility = 'visible';
+        }
+        return;
+    })();
+    </script>
 </body>
 </html>
