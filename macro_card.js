@@ -135,11 +135,13 @@
                 var raf = null, paused = false;
                 var pos = 0;            // 当前滚动位置
                 var targetPos = 0;      // 目标位置（某一条的顶边）
+                var fromPos = 0;        // 本次滚动的起点
+                var startAt = 0;        // 本次滚动的起始时间戳
                 var idx = 0;            // 当前条目索引
                 var holdUntil = 0;      // 停留截止时间戳
                 var dwelling = false;   // 是否处于停留阶段
                 var HOLD = 3400;        // 每条停留时长(ms)
-                var SPEED = 3.4;        // 每帧像素(≈204px/s，一条约0.8秒滚完，过渡期一闪而过)
+                var TRANSIT = 800;      // 每条滚动耗时(ms)——固定时长，不论距离，保证节奏一致
 
                 function canScroll(){
                     return list.scrollHeight > wrap.clientHeight + 4;
@@ -152,6 +154,10 @@
                 function setScrolling(on){
                     if(wrap.classList.contains('mn-scrolling') === on) return;
                     wrap.classList.toggle('mn-scrolling', on);
+                }
+                // 缓动：ease-out，尾段柔和停稳
+                function ease(t){
+                    return 1 - Math.pow(1 - t, 3);
                 }
                 function step(){
                     if(!paused){
@@ -174,20 +180,25 @@
                                         targetPos = topOf(rows[0]);
                                         setTimeout(function(){ setScrolling(true); }, 260);
                                     }else{
+                                        fromPos = pos;
                                         targetPos = next;
+                                        startAt = now;
                                         setScrolling(true);
                                     }
                                 }
-                            }else if(pos < targetPos - 0.5){
-                                pos = Math.min(targetPos, pos + SPEED);   // 平滑推进到目标
-                                wrap.scrollTop = pos;
                             }else{
-                                // 已到位：进入停留阶段，遮罩淡出
-                                pos = targetPos;
+                                // 按时间插值推进：固定 TRANSIT 毫秒滚完一条，与条目高度无关
+                                var t = Math.min(1, (now - startAt) / TRANSIT);
+                                pos = fromPos + (targetPos - fromPos) * ease(t);
                                 wrap.scrollTop = pos;
-                                dwelling = true;
-                                holdUntil = now + HOLD;
-                                setScrolling(false);
+                                if(t >= 1){
+                                    // 已到位：进入停留阶段，遮罩淡出
+                                    pos = targetPos;
+                                    wrap.scrollTop = pos;
+                                    dwelling = true;
+                                    holdUntil = now + HOLD;
+                                    setScrolling(false);
+                                }
                             }
                         }
                     }
@@ -196,6 +207,8 @@
                 if(!canScroll()) return;                     // 内容不满一屏则不滚动
                 var r0 = list.querySelectorAll('.mn-item');
                 targetPos = r0.length ? Math.min(topOf(r0[0]), list.scrollHeight - wrap.clientHeight) : 0;
+                fromPos = 0;
+                startAt = Date.now();
                 dwelling = true;                              // 先让第一条完整停留
                 holdUntil = Date.now() + HOLD;
                 raf = requestAnimationFrame(step);

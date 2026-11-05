@@ -69,7 +69,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="preload" href="data/industry_chain.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lithium_ore_price_history.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lepidolite_price_history.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION="20261104_1151"</script>
+<script>window.HTML_VERSION="20261105_001"</script>
 <script src="embedded_data.gz.js?v=20261104_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -5017,7 +5017,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
             position: relative;
             border-right: 1px solid rgba(31,29,26,0.08);
             overflow: hidden;
-            height: 440px;
+            height: 560px;
         }
 
         .hero-left-header {
@@ -5200,7 +5200,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         .hero-right {
             position: relative;
             overflow: hidden;
-            height: 440px;
+            height: 560px;
             padding: 0;
         }
         .chart-dot { cursor: pointer; }
@@ -6280,19 +6280,18 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         transform: translateX(-3px); opacity: .35; transition: opacity .15s, transform .15s;
     }
 
-    /* ② 标题：2 行封顶（固定占位，保证所有条目等高，滚动匀速） */
+    /* ② 标题：最多 2 行，按实际行数占位（不强制撑高，避免与正文间出现大空白） */
     .mn-item-title {
         font-size: 14.5px; font-weight: 600; color: #1c2733; line-height: 1.4;
-        min-height: 41px;
         display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
         transition: color .15s;
     }
-    /* ③ 影响研判：浅底块区分于标题，形成"结论区" */
+    /* ③ 影响研判：浅底块区分于标题，形成"结论区"；放宽到 4 行，超出才省略 */
     .mn-impact {
         font-size: 13px; color: #3f4c58; margin-top: 6px; line-height: 1.55;
         background: #f6faf8; border-radius: 6px; padding: 6px 10px;
-        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
-        max-height: 54px;
+        display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden;
+        max-height: 95px;
     }
     /* ④ 元信息行：时间 + 主题标签（来源名已移除） */
     .mn-foot { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: #8a96a3; }
@@ -6956,7 +6955,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 
         <!-- 宏观/行业要闻卡片（替换原数据库看板） -->
         <script src="macro_data.js?v=20261104_1817"></script>
-        <script src="macro_card.js?v=20261105_0905"></script>
+        <script src="macro_card.js?v=20261105_0915"></script>
     </body>
 </html>
 <!-- 宏观/行业要闻 详情抽屉 -->
