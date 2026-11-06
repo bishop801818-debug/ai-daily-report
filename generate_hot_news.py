@@ -2186,6 +2186,17 @@ def enrich_news_with_urls(selected_items, inheritance_map=None):
                 else:
                     print(f"    [继承] 模糊匹配，使用旧数据的URL: {source} - {url[:60]}...")
 
+        # 【2026-11-06 P0 收口】统一 URL 可达性探活（任何来源最终写入前都必须实测可打开）
+        # 目标：杜绝"能进 JSON 但点开 403/404/超时"——Tavily 主源内部虽已探活，但
+        # Bing/EastMoney/WebFetch/TrustedSites 及继承来源均未做可达性校验。
+        # 此处统一收口，对最终选定的 URL 做一次实测；失败重试 1 次（防瞬时抖动），
+        # 仍不可达则丢弃该 URL（保留 image_url，仅影响"查看详情"跳转，不影响配图展示）。
+        if url:
+            if not (_is_url_reachable(url) or _is_url_reachable(url)):
+                print(f"    [可达性收口] 最终URL打不开(两次探活均失败)，丢弃: {source} - {url[:70]}...")
+                url = None
+                source = None
+
         # 【P2-2】记录本轮已用的 URL（去重用）
         if url:
             used_urls.add(url)
