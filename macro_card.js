@@ -30,10 +30,17 @@
                 return '';
             }
             function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
-            function daysChip(d){
+            // 2026-11-06 需求：时间统一只显示"几月几日"，不含时分、不含"今天"字样
+            function fmtDate(ds){
+                var m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds || '');
+                if(!m) return ds || '';
+                return (+m[2]) + '月' + (+m[3]) + '日';
+            }
+            function daysChip(d, date){
                 if(typeof d==='undefined'||d===null||d<0) return '<span class="mn-days dn">近期</span>';
                 var cls = d===0?'d0' : (d===1?'d1' : (d===2?'d2':'dn'));
-                var txt = d===0?'今天' : (d===1?'1天前' : d+'天前');
+                // 当天直接显示具体日期(几月几日)，不再用"今天"（用户觉得哪天对不上号）
+                var txt = (d===0 ? fmtDate(date) : (d===1?'1天前' : d+'天前'));
                 return '<span class="mn-days '+cls+'">'+txt+'</span>';
             }
             function renderItems(items){
@@ -49,12 +56,12 @@
                     row.className = 'mn-item';
                     var pc = PES_COLOR[it.pestel] || '#0f6e56';
                     var urgTxt = ({high:'高影响',medium:'中影响',low:'低影响'}[it.urgency] || '中影响');
-                    // 元信息：快讯用 HH:MM（秒级时间戳），检索用日期
-                    var stamp = it.hhmm ? it.hhmm : (it.date || '');
+                    // 左下角时间：统一显示日期(几月几日)，快讯不再附带时分
+                    var stamp = fmtDate(it.date);
                     var topic = deriveTopic(it);
                     row.innerHTML =
                         '<div class="mn-bar" style="background:'+pc+'"></div>'+
-                        '<div class="mn-row1">'+daysChip(it.days)+
+                        '<div class="mn-row1">'+daysChip(it.days, it.date)+
                         '<span class="mn-pestel">'+esc(it.pestel||'行业')+'</span>'+
                         '<span class="mn-urgency '+esc(it.urgency)+'">'+urgTxt+'</span>'+
                         '<span class="mn-arrow"></span>'+
@@ -73,8 +80,8 @@
                 t.textContent = n.title + (n.value ? ('  ' + n.value) : '');
                 var band = document.getElementById('mnDBand');
                 band.style.background = PES_COLOR[n.pestel] || '#0f6e56';
-                // 时间描述：快讯用 HH:MM，检索用日期
-                var when = n.hhmm ? (n.date + ' ' + n.hhmm) : (n.date || '');
+                // 时间描述：统一显示日期(几月几日)，不含时分
+                var when = fmtDate(n.date);
                 var topic = deriveTopic(n);
                 band.innerHTML = '<span>'+esc(n.pestel)+'</span><span>'+esc(when)+' · '+esc(n.source)+'</span>'+
                                  '<span style="margin-left:auto">'+esc(topic||'')+'</span>';
