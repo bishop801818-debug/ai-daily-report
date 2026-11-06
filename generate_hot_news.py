@@ -821,6 +821,134 @@ def _is_url_reachable(url, timeout=8):
         return False
 
 
+def _fetch_page_head(url, max_bytes=80000, tries=3):
+    """
+    【2026-11-06 P1 收口加固】拉取页面 HTML 前部（SEO meta 都在 <head> 前段，
+    无需拉全文即可做内容相关性与最新性校验）。内置重试防站点瞬时抖动误杀。
+    失败返回 None（=不可达/坏链）。
+    """
+    import ssl as _ssl
+    import urllib.request as _req
+    import time as _time
+    _ctx = _ssl.create_default_context()
+    _ctx.check_hostname = False
+    _ctx.verify_mode = _ssl.CERT_NONE
+    _ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120 Safari/537.36'
+    for i in range(tries):
+        try:
+            _r = _req.Request(url, headers={'User-Agent': _ua, 'Accept': 'text/html,*/*'})
+            with _req.urlopen(_r, timeout=15, context=_ctx) as resp:
+                if not (200 <= getattr(resp, 'status', 200) < 400):
+                    return None
+                return resp.read(max_bytes).decode('utf-8', 'ignore')
+        except Exception:
+            if i == tries - 1:
+                return None
+            _time.sleep(1)
+    return None
+
+
+def _extract_page_signatures(html):
+    """
+    【2026-11-06 P1 收口加固】从页面提取「自述标题/摘要」与「发布时间」。
+    - 自述标题/摘要: <title> / og:title / meta description / JSON-LD headline|name
+      → 同一新闻的两版标题语义高度相关，用 bigram Dice 判断更稳（避免整页正文被
+        导航/推荐位污染导致相关度失真的问题）。
+    - 发布时间: meta article:published_time / JSON-LD datePublished|publishTime|pubDate
+      → 用于"最新性"校验（URL 形态无日期时 is_old_url 失效的唯一补充手段）。
+    返回 (signatures:list[str], publish_dt:date|None)
+    """
+    import re as _re
+    if not html:
+        return [], None
+    sigs = []
+    _t = _re.search(r'<title[^>]*>(.*?)</title>', html, _re.S)
+    if _t:
+        _s = _re.sub(r'\s+', ' ', _t.group(1)).strip()
+        if _s:
+            sigs.append(_s)
+    for _pat in (r'content=["\']([^"\']{8,120})["\'][^>]*property=["\']og:title["\']',
+                 r'property=["\']og:title["\'][^>]*content=["\']([^"\']{8,120})["\']',
+                 r'name=["\']description["\'][^>]*content=["\']([^"\']{8,200})["\']'):
+        _m = _re.search(_pat, html)
+        if _m:
+            _s = _re.sub(r'\s+', ' ', _m.group(1)).strip()
+            if _s:
+                sigs.append(_s)
+    for _m in _re.findall(r'"?"(?:headline|name)"?\s*:\s*"([^"]{8,120})"', html):
+        _s = _re.sub(r'\s+', ' ', _m).strip()
+        if _s:
+            sigs.append(_s)
+    # 去重保序
+    _seen = set()
+    _out = []
+    for _x in sigs:
+        if _x and _x not in _seen:
+            _seen.add(_x)
+            _out.append(_x)
+    # 发布时间
+    _pub = None
+    _pm = None
+    for _pat in (r'property=["\']article:published_time["\'][^>]*content=["\']([^"\']+)["\']',
+                 r'"(?:datePublished|dateModified|pubDate|publishTime)"\s*:\s*"([^"]+)"'):
+        _pm = _re.search(_pat, html)
+        if _pm:
+            break
+    if _pm:
+        _dm = _re.search(r'(20\d{2})[-/](\d{1,2})[-/](\d{1,2})', _pm.group(1))
+        if _dm:
+            try:
+                import datetime as _dt
+                _pub = _dt.date(int(_dm.group(1)), int(_dm.group(2)), int(_dm.group(3)))
+            except Exception:
+                _pub = None
+    return _out, _pub
+
+
+def _verify_final_url(url, title, max_days=7, sim_threshold=0.30):
+    """
+    【2026-11-06 P1 收口加固】最终 URL 统一四重校验（任何来源写入 JSON 前必须通过）：
+      1. 可达性: 页面能拉到（内置重试3次防抖动）
+      2. 非404软页: 排除"页面不存在/404 Not Found"等结构化 404（不用裸数字 404，
+         避免 ifeng 图片名 65404 被误判）
+      3. 最新性: 优先取页面发布时间校验 ≤max_days；URL 含日期时代替不到由前置
+         is_old_url 兜底
+      4. 内容相关性: 页面自述标题/摘要 与 早报标题 的 bigram Dice ≥ sim_threshold
+    - 任何一项确证失败 → False（丢弃该 URL，宁缺毋滥，不给错链接）
+    - 页面无自述标题且发布日期缺失（信息不足，非确证不相干）→ 放行并打日志，
+      避免误杀无法提取 meta 的正规站点；此时可达性+形态+前置日期已把关。
+    返回 bool
+    """
+    import re as _re
+    if not url or not title:
+        return False
+    _html = _fetch_page_head(url)
+    if _html is None:
+        print(f"    [收口校验] 页面拉取失败(坏链/不可达): {url[:70]}...")
+        return False
+    _low = _html[:15000].lower()
+    if ('404 not found' in _low or '页面不存在' in _low or '无法找到该页面' in _low
+            or '您访问的页面不存在' in _low or '页面找不到了' in _low):
+        print(f"    [收口校验] 404软页: {url[:70]}...")
+        return False
+    _sigs, _pub = _extract_page_signatures(_html)
+    # 最新性
+    if _pub is not None:
+        import datetime as _dt
+        if (_dt.date.today() - _pub).days > max_days:
+            print(f"    [收口校验] 旧闻(发布时间{_pub}): {url[:70]}...")
+            return False
+    # 内容相关性
+    if _sigs:
+        _sim = max((_title_relevance(title, s) for s in _sigs), default=0.0)
+        if _sim < sim_threshold:
+            print(f"    [收口校验] 内容不相干(相关度{_sim:.2f}<{sim_threshold}): {url[:70]}...")
+            return False
+    else:
+        print(f"    [收口校验] ⚠️ 无页面可提取标题(信息不足，按形态/待达放行): {url[:70]}...")
+    return True
+
+
 def _is_article_url(url, domain=''):
     """
     【2026-09-10 P1-A 新增】文章直链强校验。
@@ -2186,14 +2314,17 @@ def enrich_news_with_urls(selected_items, inheritance_map=None):
                 else:
                     print(f"    [继承] 模糊匹配，使用旧数据的URL: {source} - {url[:60]}...")
 
-        # 【2026-11-06 P0 收口】统一 URL 可达性探活（任何来源最终写入前都必须实测可打开）
-        # 目标：杜绝"能进 JSON 但点开 403/404/超时"——Tavily 主源内部虽已探活，但
-        # Bing/EastMoney/WebFetch/TrustedSites 及继承来源均未做可达性校验。
-        # 此处统一收口，对最终选定的 URL 做一次实测；失败重试 1 次（防瞬时抖动），
-        # 仍不可达则丢弃该 URL（保留 image_url，仅影响"查看详情"跳转，不影响配图展示）。
+        # 【2026-11-06 P0→P1 收口】最终 URL 统一四重校验（任何来源写入前必须通过）
+        # P0 只验「可达性(HTTP能打开)」→ 仍可能放行"能打开但内容不相干/旧闻"页
+        #    （内容相关性此前只在 Tavily 主源内部做，兜底源/继承来源无校验。
+        #     实测：Tavily 故障落到 Bing/EastMoney/WebFetch/TrustedSites 时，
+        #     可能写入"点开能开但完全无关"的链接，与 cls.cn 搜索页同病。）
+        # P1 升级为四重：可达性 + 非404软页 + 最新性(发布时间≤7天) + 内容相关性
+        #    （页面自述标题 vs 早报标题 Dice≥0.30）。任何一项确证失败即丢弃，
+        #    杜绝"过渡页/404/旧闻/完全不相干"任何一类错误的 URL 进入 JSON。
         if url:
-            if not (_is_url_reachable(url) or _is_url_reachable(url)):
-                print(f"    [可达性收口] 最终URL打不开(两次探活均失败)，丢弃: {source} - {url[:70]}...")
+            if not _verify_final_url(url, title, max_days=7, sim_threshold=0.30):
+                print(f"    [收口校验] 最终URL未通过四重校验，丢弃: {source} - {url[:70]}...")
                 url = None
                 source = None
 
