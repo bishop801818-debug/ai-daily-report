@@ -109,8 +109,27 @@ _EXCLUDE_HTML = [
     r"^archive\.html$",         # 旧版，包内已有 archive_v3.html
 ]
 _EXCLUDE_RE = [re.compile(p, re.I) for p in _EXCLUDE_HTML]
+
+# 2026-11-08 权限加固：敏感页面【强制排除】发布包（防复活）。
+# 背景：内容 app(app_179kjgvrq6g) 是公开静态 CDN，含内嵌经营/财务/竞品数据的
+#       HTML 页此前匿名可达（radar_detail_*.html 直连即返回净利润/营收等）。
+#       radar_detail/strategy_dashboard 等已被 +file-delete 从远端删除，
+#       此处从构建源头拦截，避免下次 validate_and_publish.sh 整包发布会把它们带回来。
+# 注意：radar_hub.html / strategy_hub.html / *data_v2*.html 等仍被首页 index_v3 作为
+#       导航入口引用，本轮【不排除】（删除会导致首页入口 404），待方案A门户壳接管后再处理。
+_SENSITIVE_HTML = [
+    r"^radar_detail",            # 雷达详情页（内嵌各BU经营数据：净利润/营收/六维评分）
+    r"^strategy_dashboard_expand",  # 竞品 BU 仪表板（内嵌财务对比）
+    r"^strategy_czly_finance\.html$", r"^strategy_lpsd_finance\.html$",
+    r"^strategy_other_bu_finance\.html$", r"^strategy_lpsd_finance_demo\.html$",
+    # ^strategy_dashboard.html 亦敏感但被 portal 壳 database 模块引用，暂保留由方案A处理
+]
+_SENSITIVE_RE = [re.compile(p, re.I) for p in _SENSITIVE_HTML]
+def is_sensitive_html(fname):
+    return fname.endswith(".html") and any(rx.search(fname) for rx in _SENSITIVE_RE)
+
 def is_excluded_html(fname):
-    return fname.endswith(".html") and any(rx.search(fname) for rx in _EXCLUDE_RE)
+    return fname.endswith(".html") and (any(rx.search(fname) for rx in _EXCLUDE_RE) or is_sensitive_html(fname))
 
 # ---------- 发布包 reports/ 保留窗口 ----------
 # 与 data_manifest.json 的 reports_recent_days 保持同口径（2026-09-16 起统一为 30）。
@@ -425,6 +444,8 @@ def main():
 
     # 3. 复制子页面和依赖文件
     for f in FILES[1:]:
+        if is_sensitive_html(f):   # 权限加固：敏感页强制不入发布包（防复活）
+            continue
         src = BASE + "/" + f
         if os.path.exists(src):
             shutil.copy2(src, DST + "/" + f)
