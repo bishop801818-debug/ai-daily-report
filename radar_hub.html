@@ -31,6 +31,17 @@
   // ⚠️ 必须暴露到全局：renderCards() 位于另一个 <script> 块，取不到本 IIFE 的闭包变量
   //   （与 RADAR_GATE_SHADOW 同类问题：跨作用域引用一律走 window）。
   window.currentDeptSignal = currentDeptSignal;
+  // 🔴 公开静态入口判定（跨作用域引用 → 暴露到 window）
+  window.isPublicStandalone = function(){
+    if (window.parent && window.parent !== window) return false;
+    if (window.userInfo || window.userId || (window.__context && window.__context.user)) return false;
+    if (window.__radar_auth_received) return false;
+    if (/uid=|openid=|__user=/i.test((location.hash||'')+(location.search||''))) return false;
+    if (/(?:[#&]dept=|[?&]__dept=|[?&]departmentId=|[?&]tier=)/i.test((location.hash||'')+(location.search||''))) return false;
+    try { if (localStorage.getItem('sso-user-info')||localStorage.getItem('userInfo')) return false; } catch(e){}
+    try { if (sessionStorage.getItem('_dept')||sessionStorage.getItem('__dept')) return false; } catch(e){}
+    return true;
+  };
   window.RADAR_UID_DECIDED=false; window.RADAR_UID_ALLOWED=false;
   function clearDeny(){var el=document.getElementById('radar_deny_overlay'); if(el&&el.parentNode)el.parentNode.removeChild(el);}
   function deny(){var ex=document.getElementById('radar_deny_overlay'); if(ex)return; function render(){var el=document.getElementById('radar_deny_overlay'); if(el)return; var d=document.createElement('div'); d.id='radar_deny_overlay'; d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(245,246,250,.98)'; d.innerHTML='<div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">\uD83D\uDD12</div><div style="font-size:22px;font-weight:700;color:#c0392b">您的账号暂无权限浏览</div><div style="margin-top:8px;color:#888;font-size:14px">请联系管理员申请雷达看板访问权限。</div></div>'; (document.body||document.documentElement).appendChild(d);} if(document.body)render(); else document.addEventListener('DOMContentLoaded',render);}
@@ -676,7 +687,11 @@ function renderCards() {
     //   内容app静态入口无身份源→无部门→bu_gate.js fail-closed 会隐藏全部卡片并插「无权权限查看」
     //   （把管理员与所有人在内容app 全部锁死）。平台 inline_auth.js 对无身份的开放页亦为放行，
     //   此处语义对齐；门户壳注入 #dept= 时仍有信号 → 维持原过滤。
-    if (!window.currentDeptSignal || !window.currentDeptSignal()) { return; }
+    // 🔴 2026-11-08：仅「内容app静态公开入口」跳过部门过滤。
+    //   背景：内容app子页无身份注入源 → bu_gate 无部门时 fail-closed 隐藏全部卡片并插「无权权限查看」，
+    //   把管理员与所有人锁死；平台 auth_policy.js 亦定义 radar_hub.html = { open:true }（全员可见）。
+    //   ⚠️ iframe 内（门户壳）绝不放行：无部门=身份缺失，必须维持原 fail-closed 拒绝。
+    if (window.isPublicStandalone && window.isPublicStandalone()) { return; }
     if (window.applyBUFilter) {
         setTimeout(function() { window.applyBUFilter('#grid-main'); }, 80);
     }

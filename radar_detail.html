@@ -26,6 +26,7 @@
     if (window.userInfo || window.userId || (window.__context && window.__context.user)) return false;
     if (window.__radar_auth_received) return false;
     if (/uid=|openid=|__user=/i.test((location.hash||'')+(location.search||''))) return false;
+    if (/(?:[#&]dept=|[?&]__dept=|[?&]departmentId=|[?&]tier=)/i.test((location.hash||'')+(location.search||''))) return false;
     try { if (localStorage.getItem('sso-user-info')||localStorage.getItem('userInfo')) return false; } catch(e){}
     try { if (sessionStorage.getItem('_dept')||sessionStorage.getItem('__dept')) return false; } catch(e){}
     return true;
