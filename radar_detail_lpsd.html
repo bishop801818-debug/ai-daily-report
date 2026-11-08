@@ -16,6 +16,20 @@
     'od-839a5caffe1fa682e014982a1d28fcb8',
   ];
   function isLocalPreview(){return location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='';}
+
+  // 🔴 2026-11-08 内容app静态入口兼容（与平台 inline_auth.js 路径5 语义对齐）：
+  //   妙搭仅对 app 入口页注入 auth-gate，子页无身份注入源；普通浏览器无 window.tt 无法飞书免登。
+  //   判定「独立顶层 + 无任何身份/部门信号」= 公开静态入口 → 不拦截（开放页同理）；
+  //   iframe 内（门户壳注入 #uid=/#dept=）或存在任一身份信号 → 原门禁完全保留（fail-closed）。
+  function isPublicStandalone(){
+    if (window.parent && window.parent !== window) return false;
+    if (window.userInfo || window.userId || (window.__context && window.__context.user)) return false;
+    if (window.__radar_auth_received) return false;
+    if (/uid=|openid=|__user=/i.test((location.hash||'')+(location.search||''))) return false;
+    try { if (localStorage.getItem('sso-user-info')||localStorage.getItem('userInfo')) return false; } catch(e){}
+    try { if (sessionStorage.getItem('_dept')||sessionStorage.getItem('__dept')) return false; } catch(e){}
+    return true;
+  }
   window.RADAR_UID_DECIDED=false; window.RADAR_UID_ALLOWED=false;
   var AUTH_UID=''; var AUTH_DEPTS=[];
   function getUid(){
@@ -85,9 +99,11 @@
       clearDeny();
       return;
     }
+    if(isPublicStandalone()){ window.RADAR_UID_DECIDED=true; window.RADAR_UID_ALLOWED=true; document.documentElement.style.visibility=''; clearDeny(); return; }
     if(window.RADAR_UID_FINAL) deny();
   }
   document.documentElement.style.visibility='hidden';
+  if(isPublicStandalone()){ document.documentElement.style.visibility=''; }
   evaluate();
   window.addEventListener('message',function(e){
     if(e.data&&e.data.type==='RADAR_AUTH'){

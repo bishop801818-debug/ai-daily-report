@@ -20,6 +20,17 @@
     'od-839a5caffe1fa682e014982a1d28fcb8',
   ];
   function isLocalPreview(){return location.protocol==='file:'||location.hostname==='localhost'||location.hostname==='127.0.0.1'||location.hostname==='';}
+
+  // 🔴 2026-11-08：读取当前部门信号（与 bu_gate.js:BU_GATE.getCurrentDeptId 同源，附降级）。
+  function currentDeptSignal(){
+    try{ if(window.BU_GATE && window.BU_GATE.getCurrentDeptId){ var d=window.BU_GATE.getCurrentDeptId(); if(d) return d; } }catch(e){}
+    var m=location.hash.match(/[#&]dept=([^&]+)/); if(m) return m[1];
+    m=location.search.match(/[?&]__dept=([^&]+)/); if(m) return m[1];
+    try{ return sessionStorage.getItem('_dept')||sessionStorage.getItem('__dept')||''; }catch(e){ return ''; }
+  }
+  // ⚠️ 必须暴露到全局：renderCards() 位于另一个 <script> 块，取不到本 IIFE 的闭包变量
+  //   （与 RADAR_GATE_SHADOW 同类问题：跨作用域引用一律走 window）。
+  window.currentDeptSignal = currentDeptSignal;
   window.RADAR_UID_DECIDED=false; window.RADAR_UID_ALLOWED=false;
   function clearDeny(){var el=document.getElementById('radar_deny_overlay'); if(el&&el.parentNode)el.parentNode.removeChild(el);}
   function deny(){var ex=document.getElementById('radar_deny_overlay'); if(ex)return; function render(){var el=document.getElementById('radar_deny_overlay'); if(el)return; var d=document.createElement('div'); d.id='radar_deny_overlay'; d.style.cssText='position:fixed;inset:0;z-index:2147483647;display:flex;align-items:center;justify-content:center;background:rgba(245,246,250,.98)'; d.innerHTML='<div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">\uD83D\uDD12</div><div style="font-size:22px;font-weight:700;color:#c0392b">您的账号暂无权限浏览</div><div style="margin-top:8px;color:#888;font-size:14px">请联系管理员申请雷达看板访问权限。</div></div>'; (document.body||document.documentElement).appendChild(d);} if(document.body)render(); else document.addEventListener('DOMContentLoaded',render);}
@@ -661,6 +672,11 @@ function renderCards() {
     if (window.RADAR_UID_DECIDED ? window.RADAR_UID_ALLOWED : true) {
         return;
     }
+    // 🔴 2026-11-08：仅有部门信号时才做部门过滤。
+    //   内容app静态入口无身份源→无部门→bu_gate.js fail-closed 会隐藏全部卡片并插「无权权限查看」
+    //   （把管理员与所有人在内容app 全部锁死）。平台 inline_auth.js 对无身份的开放页亦为放行，
+    //   此处语义对齐；门户壳注入 #dept= 时仍有信号 → 维持原过滤。
+    if (!window.currentDeptSignal || !window.currentDeptSignal()) { return; }
     if (window.applyBUFilter) {
         setTimeout(function() { window.applyBUFilter('#grid-main'); }, 80);
     }
