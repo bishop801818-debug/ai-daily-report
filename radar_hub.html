@@ -670,6 +670,13 @@ function buildCard(buId, meta) {
 
 function renderCards() {
     var gridMain = document.getElementById('grid-main');
+    // 🔴 2026-11-08 幂等保护：loadLogos 的 fetch.then 与 fetch.catch 都会调用 renderCards()。
+    //   若渲染过程中抛错（如发布传播窗口内 echarts.min.js 尚未就绪 → renderMiniRadar 抛 ReferenceError），
+    //   .catch 会再次调用本函数 → 卡片重复渲染成 16 张（静默、pageerror=0）。
+    //   这里用标记位保证「只渲染一次」，异常路径下卡片数保持正确（8 张），不重复。
+    if (!gridMain) return;
+    if (gridMain.getAttribute('data-radar-rendered') === '1') return;
+    gridMain.setAttribute('data-radar-rendered', '1');
 
     Object.keys(BU_META).forEach(function(buId) {
         var meta = BU_META[buId];
