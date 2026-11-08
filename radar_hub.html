@@ -84,7 +84,18 @@
   // document.documentElement.style.visibility='hidden';
   var s=(window.userInfo&&(window.userInfo.user_id||window.userInfo.open_id))||window.userId||(window.__context&&window.__context.user&&window.__context.user.open_id)||'';
   if(s)decide(s);
-  window.addEventListener('message',function(e){if(e.data&&e.data.type==='RADAR_AUTH'){decide(e.data.openId, e.data.deptIds);}});
+  window.addEventListener('message',function(e){if(e.data&&e.data.type==='RADAR_AUTH'){
+    // A3-A（2026-11-08）：缓存 deptIds 供 navigateToDetail 走门户壳 /sc/radar 权威门禁使用。
+    // 后续跳转会丢失 postMessage，故必须在此处把部门 id 落盘到 window + sessionStorage。
+    if(Array.isArray(e.data.deptIds)&&e.data.deptIds.length){
+      window.__radarDeptIds=e.data.deptIds;
+      try{
+        if(!sessionStorage.getItem('_dept')) sessionStorage.setItem('_dept',e.data.deptIds[0]);
+        if(!sessionStorage.getItem('__dept')) sessionStorage.setItem('__dept',e.data.deptIds[0]);
+      }catch(_){}
+    }
+    decide(e.data.openId, e.data.deptIds);
+  }});
   try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'RADAR_REQUEST_AUTH'},'*');}catch(_){}
   setTimeout(function(){
     decide('');
@@ -556,27 +567,45 @@ function buildCard(buId, meta) {
         requestAnimationFrame(function(){t.style.opacity='1';});
         setTimeout(function(){t.style.opacity='0';setTimeout(function(){document.body.removeChild(t);},300);},2000);
     }
-    // 雷达看板按 BU 过滤：点击卡片进入对应事业部详情，透传部门 ID（hash 方式）供详情页判定
-    window.navigateToDetail = function(buId) {
-        var file = BU_FILES[buId] || ('radar_detail.html?id=' + buId);
+    // 雷达看板按 BU 过滤：点击卡片进入对应事业部详情。A3-A（2026-11-08）：
+    // 门户壳 iframe 内 → 跳转门户壳权威门禁 /sc/radar/<bu>?departmentId=<dept>（后端 isAllowed 精确校验）；
+    // 本地/独立访问 → 直跳本地相对文件，便于本地调试（不校验身份）。
+    function getDeptIds() {
         var dm = location.hash.match(/[#&]dept=([^&]+)/)
               || location.search.match(/[?&]__dept=([^&]+)/);
-        var deptId = dm ? decodeURIComponent(dm[1]) : '';
-        if (!deptId) { try { deptId = sessionStorage.getItem('__dept') || sessionStorage.getItem('_dept') || ''; } catch(e){} }
+        var single = dm ? decodeURIComponent(dm[1]) : '';
+        if (!single) { try { single = sessionStorage.getItem('__dept') || sessionStorage.getItem('_dept') || ''; } catch(e){} }
+        // 优先用门户壳 postMessage 回传的完整 deptIds 数组（HQ 领导含 4 个 OD，任中其一命中即放行）
+        if (Array.isArray(window.__radarDeptIds) && window.__radarDeptIds.length) {
+            return window.__radarDeptIds.slice();
+        }
+        return single ? [single] : [];
+    }
+    window.navigateToDetail = function(buId) {
+        var isLocal = /localhost|127\.0\.0\.1/i.test(location.hostname);
+        if (isLocal || window === window.top) {
+            var relFile = BU_FILES[buId] || ('radar_detail.html?id=' + buId);
+            location.assign(relFile);
+            return;
+        }
+        var deptIds = getDeptIds();
+        var deptParam = deptIds.map(encodeURIComponent).join(',');
+        if (!deptParam) { showToast('当前账号无权限'); return; }
+        try { sessionStorage.setItem('_dept', deptIds[0] || ''); } catch(e){}
         var km = location.hash.match(/[#&]key=([^&]+)/)
               || location.search.match(/[?&]key=([^&]+)/);
         var um = location.hash.match(/[#&]uid=([^&]+)/)
               || location.search.match(/[?&]uid=([^&]+)/);
         var key = km ? decodeURIComponent(km[1]) : '';
         var uid = um ? decodeURIComponent(um[1]) : '';
+        // 门户壳绝对 base（与 page-assignment RADAR_HUB_BASE / csrf_test 一致）
+        var base = 'https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/sc/radar/' + buId;
+        var query = 'departmentId=' + deptParam + '&__dept=' + encodeURIComponent(deptIds[0] || '');
         var hashParts = [];
-        if (deptId) hashParts.push('dept=' + encodeURIComponent(deptId));
+        if (deptIds.length) hashParts.push('dept=' + encodeURIComponent(deptIds[0]));
         if (key) hashParts.push('key=' + encodeURIComponent(key));
         if (uid) hashParts.push('uid=' + encodeURIComponent(uid));
-        if (hashParts.length) {
-            file = file.split('#')[0] + '#' + hashParts.join('&');
-        }
-        location.assign(file);
+        location.assign(base + '?' + query + (hashParts.length ? '#' + hashParts.join('&') : ''));
     }
 
     return '<div id="card-' + buId + '" class="dept-card ' + meta.category + '" style="border-left-color:' + meta.color + '">' +
