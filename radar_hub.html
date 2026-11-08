@@ -29,7 +29,7 @@
   //       壳是否真的回传尚未在线上验证）——那会把「能用但漏」变成「谁都进不去」。
   // 因此先跑影子模式：判定结果照常计算并写入 window.RADAR_UID_DECIDED / RADAR_UID_ALLOWED，
   //       仅不真正拦截。待线上确认身份链路可用后，把下面这行改为 false 即启用。
-  var RADAR_GATE_SHADOW = true;
+  var RADAR_GATE_SHADOW = true; window.RADAR_GATE_SHADOW = RADAR_GATE_SHADOW;  // 暴露到全局，供 loadLogos 硬门禁跨 IIFE 读取（shadow 开关唯一跨作用域引用点）
   function radarGateDeny(uid, deptIds){
     if(!RADAR_GATE_SHADOW){ deny(); return; }
     try{
@@ -471,7 +471,12 @@ var currentCardMonth = {};
 // 加载 logo
 // ─────────────────────────────────────────────
 (function loadLogos() {
-    if (window.RADAR_UID_DECIDED && !window.RADAR_UID_ALLOWED) {
+    // ⚠️ 2026-11-08 回归修复：此前该硬门禁不认 RADAR_GATE_SHADOW。
+    //   内容 app 直连不注入任何身份 → 1500ms fail-closed decide('') 先置 DECIDED=true，
+    //   外部脚本(bu_gate/scoring/echarts)加载期间定时器触发，loadLogos 一执行即整页硬锁，
+    //   管理员与所有人在内容 app 全部被关门外（违背影子模式「只算不拦」契约）。
+    //   修：shadow 模式下硬门禁不生效（沿用既有影子策略——身份链未线上验证前不真拦截）。
+    if (!window.RADAR_GATE_SHADOW && window.RADAR_UID_DECIDED && !window.RADAR_UID_ALLOWED) {
         (function(){
             var debug = /[#&]debug=1/.test(location.hash);
             var diag = '';
