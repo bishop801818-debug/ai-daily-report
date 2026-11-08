@@ -56,10 +56,22 @@
   }
   var WL = RADAR_UID_WHITELIST.map(String);
   var DWL = RADAR_DEPT_WHITELIST.map(String);
+  function allUidCandidates(){
+    var cand=[];
+    if(window.userInfo){ cand.push(window.userInfo.open_id,window.userInfo.user_id,window.userInfo.employee_id,window.userInfo.union_id,window.userInfo.uid); }
+    if(window.userId) cand.push(window.userId);
+    if(window.__context&&window.__context.user&&window.__context.user.open_id) cand.push(window.__context.user.open_id);
+    if(AUTH_UID) cand.push(AUTH_UID);
+    try{var a=localStorage.getItem('sso-user-info');if(a){var o=JSON.parse(a);if(o)cand.push(o.open_id,o.user_id,o.employee_id);}}catch(e){}
+    try{var b=localStorage.getItem('userInfo');if(b){var p=JSON.parse(b);if(p)cand.push(p.open_id,p.user_id,p.employee_id);}}catch(e){}
+    try{var q=new URLSearchParams(location.search);var u=q.get('uid')||q.get('openid');if(u)cand.push(u);}catch(e){}
+    var h=location.hash.match(/uid=([^&]+)/); if(h&&h[1]) cand.push(decodeURIComponent(h[1]));
+    return cand;
+  }
   function isAllowedNow(){
-    var uid=getUid();
+    var ids=allUidCandidates();
     var depts=getDeptIds();
-    if(WL.indexOf(uid)>=0) return true;
+    for(var i=0;i<ids.length;i++){ var v=ids[i]; if(v!==undefined&&v!==null&&String(v).length>0&&WL.indexOf(String(v))>=0) return true; }
     if(Array.isArray(depts)&&depts.some(function(d){return DWL.indexOf(d)>=0;})) return true;
     if(isLocalPreview()) return true;
     return false;
