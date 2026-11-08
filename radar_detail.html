@@ -47,7 +47,8 @@
       }catch(_){}
     }
     var deptOk = Array.isArray(deptIds) && deptIds.some(function(d){return RADAR_DEPT_WHITELIST.indexOf(d)>=0;});
-    var allowed = (RADAR_UID_WHITELIST.indexOf(String(uid))>=0)||(RADAR_USERID_WHITELIST.indexOf(String(uid))>=0)||deptOk||isLocalPreview()||isPublicStandalone();
+    // ⚠️ 2026-11-08 撤销 isPublicStandalone() 放行（敏感页无公开入口，详见上方注释）
+    var allowed = (RADAR_UID_WHITELIST.indexOf(String(uid))>=0)||(RADAR_USERID_WHITELIST.indexOf(String(uid))>=0)||deptOk||isLocalPreview();
     // 之前若被拒（如首帧部门尚未补齐），本次部门命中则覆盖放行
     if(window.RADAR_UID_DECIDED && !window.RADAR_UID_ALLOWED && allowed){
       window.RADAR_UID_ALLOWED = true;

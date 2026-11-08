@@ -99,11 +99,12 @@
       clearDeny();
       return;
     }
-    if(isPublicStandalone()){ window.RADAR_UID_DECIDED=true; window.RADAR_UID_ALLOWED=true; document.documentElement.style.visibility=''; clearDeny(); return; }
+    // ⚠️ 2026-11-08 撤销：雷达详情页含各BU经营数据(净利润/营收/六维评分)，属敏感页
+    //   （发布链 _SENSITIVE_HTML 已将其排除出内容app发布包），**不存在公开入口**。
+    //   故不再使用 isPublicStandalone() 放行：无身份一律拒绝，仅白名单/白名单部门可进。
     if(window.RADAR_UID_FINAL) deny();
   }
   document.documentElement.style.visibility='hidden';
-  if(isPublicStandalone()){ document.documentElement.style.visibility=''; }
   evaluate();
   window.addEventListener('message',function(e){
     if(e.data&&e.data.type==='RADAR_AUTH'){

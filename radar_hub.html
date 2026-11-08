@@ -694,11 +694,10 @@ function renderCards() {
     //   内容app静态入口无身份源→无部门→bu_gate.js fail-closed 会隐藏全部卡片并插「无权权限查看」
     //   （把管理员与所有人在内容app 全部锁死）。平台 inline_auth.js 对无身份的开放页亦为放行，
     //   此处语义对齐；门户壳注入 #dept= 时仍有信号 → 维持原过滤。
-    // 🔴 2026-11-08：仅「内容app静态公开入口」跳过部门过滤。
-    //   背景：内容app子页无身份注入源 → bu_gate 无部门时 fail-closed 隐藏全部卡片并插「无权权限查看」，
-    //   把管理员与所有人锁死；平台 auth_policy.js 亦定义 radar_hub.html = { open:true }（全员可见）。
-    //   ⚠️ iframe 内（门户壳）绝不放行：无部门=身份缺失，必须维持原 fail-closed 拒绝。
-    if (window.isPublicStandalone && window.isPublicStandalone()) { return; }
+    // ⚠️ 2026-11-08 撤销 isPublicStandalone() 放行：雷达看板按白名单保护（L1 门户页列表
+    //   is_public=false + assigned_users 白名单 + 集团总部 4 个 OD，见壳 DB page_assignment）。
+    //   内容app直链无身份 → 无部门信号 → bu_gate.js fail-closed 隐藏全部卡片并提示无权限。
+    //   门户壳 iframe 内注入 #uid=/#dept= → 白名单/部门判定照旧生效。
     if (window.applyBUFilter) {
         setTimeout(function() { window.applyBUFilter('#grid-main'); }, 80);
     }
