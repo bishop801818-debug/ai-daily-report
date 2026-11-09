@@ -5,6 +5,21 @@
   <script src="./auth_policy.js?v=20261020_002"></script>
   <script src="./inline_auth.js?v=20261020_002"></script>
   <script>
+function openRadarHub() {
+  // 🔴 2026-11-09 修复：此前硬编码跳线上壳（window.top.location.href=app_179wsjrn4fj），
+  //   导致本地开发环境（localhost:8888）点「雷达看板」也被一刀切弹到线上壳。
+  //   本地 radar_hub.html 的 decide() 有 isLocalPreview() 放行 + RADAR_GATE_SHADOW=true 影子模式，
+  //   匿名即可正常显示，无需跳壳。故按 host 区分：本地直接进本页 radar_hub.html；
+  //   线上内容 app 无身份注入源，才需跳壳注入 #uid=/#dept= 过白名单门禁。
+  try {
+    var h = (location.hostname || '').toLowerCase();
+    var isLocal = (h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0'
+      || h.indexOf('192.168.') === 0 || h.indexOf('10.') === 0 || h.indexOf('172.16.') === 0
+      || h.indexOf('172.17.') === 0 || h.indexOf('172.31.') === 0);
+    if (isLocal) { navigateTo('./radar_hub.html'); return; }
+  } catch(e) {}
+  window.top.location.href = 'https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/';
+}
 function navigateTo(path) {
   /* __FIN_20260926__ */
   var dept = '';
@@ -69,7 +84,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="preload" href="data/industry_chain.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lithium_ore_price_history.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lepidolite_price_history.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION="20261109_0951"</script>
+<script>window.HTML_VERSION="20261109_1154"</script>
 <script src="embedded_data.gz.js?v=20261109_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -6445,8 +6460,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
             </div>
             <!-- 🔴 2026-11-08：雷达看板改为跳门户壳。内容app是公开静态CDN、无身份注入源，
                  直链 radar_hub.html 会被白名单门禁拒绝（8卡隐藏+无权提示）。
-                 门户壳会向 iframe 注入 #uid=/#dept=，白名单/部门判定才能生效。 -->
-            <div class="main-nav-item" onclick="window.top.location.href='https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/'">
+                 门户壳会向 iframe 注入 #uid=/#dept=，白名单/部门判定才能生效。
+                 ⚠️ 2026-11-09 修复：改为 openRadarHub() 按 host 分流——本地(localhost/内网)直接进
+                 ./radar_hub.html（isLocalPreview 放行，不再被弹到线上）；线上内容app才跳壳注入身份。 -->
+            <div class="main-nav-item" onclick="openRadarHub()">
                 <span class="nav-icon">🕸️</span>
                 <span>雷达看板</span>
             </div>
