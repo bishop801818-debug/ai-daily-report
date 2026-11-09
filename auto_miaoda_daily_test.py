@@ -116,14 +116,18 @@ _EXCLUDE_RE = [re.compile(p, re.I) for p in _EXCLUDE_HTML]
 #       radar_detail/strategy_dashboard 等已被 +file-delete 从远端删除，
 #       此处从构建源头拦截，避免下次 validate_and_publish.sh 整包发布会把它们带回来。
 # 注意：radar_hub.html / strategy_hub.html / *data_v2*.html 等仍被首页 index_v3 作为
-#       导航入口引用，本轮【不排除】（删除会导致首页入口 404），待方案A门户壳接管后再处理。
-# 🔴 2026-11-09 用户决策「方案A」：radar_detail_*.html 从本排除列表移出（不再拦截），
-#   放回内容 app 发布包，使雷达看板点 BU 卡片能同 app 内直达详情页（此前被本排除挡住
-#   → 内容 app 内 404 → 兜回首页）。安全由每个详情页内置 RADAR_UID_WHITELIST(112人)
-#   fail-closed 门禁保证：匿名/非白名单只看到「无权限」遮罩，不再误拦。保留其敏感判定
-#   记录于注释（内嵌净利润/营收/六维评分），供后续审计。
+#       导航入口引用，本轮【不排除】（删除会导致首页入口 404）。
+# 🔴 2026-11-09 用户决策（修订）：radar_detail_*.html【重新排除】出内容 app 发布包。
+#   背景：方案A（放回内容app）实测失败——内容 app 域(aiforce.cloud)是【公开静态CDN】，
+#   无飞书登录态、不注入任何身份(__user/__user_ou/__dept 全空)、平台亦无当前用户API，
+#   导致详情页内置的 RADAR_UID_WHITELIST fail-closed 门禁永远判"无身份"→ 全员被拒
+#   （用户实测报"您的账号暂无权限浏览"）。根因是【身份源缺失】，非门禁逻辑问题。
+#   现按用户决策「保留硬锁 + 改走门户壳」：详情页只由门户壳后端 /sc/radar/<bu> 提供
+#   （app_179wsjrn4fj，走飞书 OAuth 登录态，网关注入 userContext.userId →
+#   HQ_USER_WHITELIST(112人) 放行 → 后端本地读文件返回 HTML，数据全程不出登录域）。
+#   ⚠️ 内容 app 域公开可达，若详情页留在包内=敏感数据裸奔在公开 CDN（11-08 排除的初衷）。
 _SENSITIVE_HTML = [
-    # ^radar_detail 已于 2026-11-09 移出（用户方案A：放回内容app，靠内置白名单门禁）
+    r"^radar_detail",            # 雷达详情页（内嵌各BU经营数据：净利润/营收/六维评分）→ 只由门户壳 /sc/radar/<bu> 提供
     r"^strategy_dashboard_expand",  # 竞品 BU 仪表板（内嵌财务对比）
     r"^strategy_czly_finance\.html$", r"^strategy_lpsd_finance\.html$",
     r"^strategy_other_bu_finance\.html$", r"^strategy_lpsd_finance_demo\.html$",

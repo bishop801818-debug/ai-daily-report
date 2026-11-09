@@ -629,39 +629,45 @@ function buildCard(buId, meta) {
     window.navigateToDetail = function(buId) {
         var isLocal = /localhost|127\.0\.0\.1/i.test(location.hostname);
         var relFile = BU_FILES[buId] || ('radar_detail.html?id=' + buId);
-        // 🔴 2026-11-09 修复（用户方案A）：radar_detail_*.html 已随本次决策放回内容 app
-        //   发布包并与 radar_hub 同源。顶层整页（本地调试 / 内容 app 顶层）→ 相对直达详情页，
-        //   并把当前 URL 的身份参数(query/hash: dept/uid/__user/__user_ou)原样带给详情页，
-        //   由详情页内置 RADAR_UID_WHITELIST fail-closed 门禁判定（非白名单只看到无权限遮罩）。
-        //   此前的顶层分支 `location.assign(relFile)` 因详情页被 _SENSITIVE_HTML 排除出包
-        //   → 内容 app 内 404 → 平台兜回首页；且丢身份参。现一并修复，空 dept 也不再阻断
-        //   （是否放行交详情页门禁判定，不再依赖跳转侧有无部门信号）。
-        if (isLocal || window === window.top) {
-            var carry = '';
-            if (location.search && location.search.length > 1) carry += location.search;
-            if (location.hash && location.hash.length > 1) carry += location.hash;
-            location.assign(relFile + carry);
+        // 🔴 2026-11-09 修订（用户决策：保留硬锁 + 改走门户壳）：
+        //   radar_detail_*.html 已【重新排除】出内容 app 发布包（auto_miaoda_daily_test.py
+        //   的 _SENSITIVE_HTML），敏感数据不再躺在公开 CDN。
+        //   根因回顾：内容 app 域(aiforce.cloud)是公开静态CDN，无飞书登录态、
+        //   不注入 __user/__user_ou/__dept、平台也无当前用户 API ⇒ 详情页内置的
+        //   RADAR_UID_WHITELIST fail-closed 门禁永远判「无身份」⇒ 全员被拒。
+        //   唯一有身份与权威鉴权的通道是门户壳(app_179wsjrn4fj)：飞书 OAuth 登录 →
+        //   妙搭网关注入 userContext.userId → 后端 isAllowed() 校验 HQ_USER_WHITELIST
+        //   (112人) → 后端本地读文件返回详情 HTML（数据全程不出登录域）。
+        //   故此处统一：顶层(内容app/本地) 与 iframe(壳内) 都跳门户壳 /sc/radar/<bu>，
+        //   并把当前 URL 上已知的身份参数(__user/__user_ou/__dept/uid)一并带过去。
+        if (isLocal) {
+            // 本地调试：直跳本地相对文件（不校验身份，便于开发）
+            location.assign(relFile);
             return;
         }
-        // iframe 内（门户壳注入 #uid=/#dept=）→ 走门户壳权威门禁 /sc/radar/<bu>
+        // 门户壳权威门禁 base（与 page-assignment RADAR_HUB_BASE / csrf_test 一致）
+        var base = 'https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/sc/radar/' + buId;
         var deptIds = getDeptIds();
         var deptParam = deptIds.map(encodeURIComponent).join(',');
-        if (!deptParam) { showToast('当前账号无权限'); return; }
-        try { sessionStorage.setItem('_dept', deptIds[0] || ''); } catch(e){}
-        var km = location.hash.match(/[#&]key=([^&]+)/)
-              || location.search.match(/[?&]key=([^&]+)/);
-        var um = location.hash.match(/[#&]uid=([^&]+)/)
-              || location.search.match(/[?&]uid=([^&]+)/);
-        var key = km ? decodeURIComponent(km[1]) : '';
-        var uid = um ? decodeURIComponent(um[1]) : '';
-        // 门户壳绝对 base（与 page-assignment RADAR_HUB_BASE / csrf_test 一致）
-        var base = 'https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/sc/radar/' + buId;
-        var query = 'departmentId=' + deptParam + '&__dept=' + encodeURIComponent(deptIds[0] || '');
+        var query = [];
+        if (deptParam) {
+            query.push('departmentId=' + deptParam);
+            query.push('__dept=' + encodeURIComponent(deptIds[0] || ''));
+        }
+        // 身份透传：白名单为「数字 userId」与「飞书 open_id」双形态，任一命中即可放行
+        var uid = '';
+        var um = location.hash.match(/[#&](?:__user|uid)=([^&]+)/) || location.search.match(/[?&](?:__user|uid)=([^&]+)/);
+        if (um && um[1]) uid = decodeURIComponent(um[1]);
+        var ou = '';
+        var om = location.hash.match(/[#&]__user_ou=([^&]+)/) || location.search.match(/[?&]__user_ou=([^&]+)/);
+        if (om && om[1]) ou = decodeURIComponent(om[1]);
+        if (uid) query.push('__user=' + encodeURIComponent(uid));
+        if (ou) query.push('__user_ou=' + encodeURIComponent(ou));
         var hashParts = [];
         if (deptIds.length) hashParts.push('dept=' + encodeURIComponent(deptIds[0]));
-        if (key) hashParts.push('key=' + encodeURIComponent(key));
-        if (uid) hashParts.push('uid=' + encodeURIComponent(uid));
-        location.assign(base + '?' + query + (hashParts.length ? '#' + hashParts.join('&') : ''));
+        if (uid) hashParts.push('__user=' + encodeURIComponent(uid));
+        if (ou) hashParts.push('__user_ou=' + encodeURIComponent(ou));
+        location.assign(base + (query.length ? '?' + query.join('&') : '') + (hashParts.length ? '#' + hashParts.join('&') : ''));
     }
 
     return '<div id="card-' + buId + '" class="dept-card ' + meta.category + '" style="border-left-color:' + meta.color + '">' +

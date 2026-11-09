@@ -48,6 +48,7 @@
     try{var q2=new URLSearchParams(location.search);var uo=q2.get('__user_ou')||q2.get('__user');if(uo)cand.push(uo);}catch(e){}
     var hh=location.hash.match(/[#&]__user_ou=([^&]+)/); if(hh&&hh[1]) cand.push(decodeURIComponent(hh[1]));
     var hhu=location.hash.match(/[#&]__user=([^&]+)/); if(hhu&&hhu[1]) cand.push(decodeURIComponent(hhu[1]));
+    try{var sc=window.__SC_USER__;if(sc)cand.push(sc);}catch(e){}
     for(var i=0;i<cand.length;i++){ if(cand[i]!==undefined&&cand[i]!==null&&String(cand[i]).length>0) return String(cand[i]); }
     return '';
   }
@@ -55,6 +56,7 @@
     var out=[];
     var h=location.hash.match(/dept=([^&]+)/); if(h&&h[1]) out.push(decodeURIComponent(h[1]));
     try{var q=new URLSearchParams(location.search);var d=q.get('__dept')||q.get('departmentId')||q.get('dept');if(d)out.push(d);}catch(e){}
+    try{var scd=window.__DEPT__;if(scd)out.push(scd);}catch(e){}
     if(window.userInfo){ if(window.userInfo.department) out.push(window.userInfo.department); if(Array.isArray(window.userInfo.department_ids)) out=out.concat(window.userInfo.department_ids); if(window.userInfo.dept_id) out.push(window.userInfo.dept_id); }
     try{var s=sessionStorage.getItem('__dept');if(s)out.push(s);}catch(e){}
     if(AUTH_DEPTS&&AUTH_DEPTS.length) out=out.concat(AUTH_DEPTS);
@@ -95,6 +97,7 @@
     try{var q2=new URLSearchParams(location.search);var uo=q2.get('__user_ou')||q2.get('__user');if(uo)cand.push(uo);}catch(e){}
     var hh=location.hash.match(/[#&]__user_ou=([^&]+)/); if(hh&&hh[1]) cand.push(decodeURIComponent(hh[1]));
     var hhu=location.hash.match(/[#&]__user=([^&]+)/); if(hhu&&hhu[1]) cand.push(decodeURIComponent(hhu[1]));
+    try{var sc=window.__SC_USER__;if(sc)cand.push(sc);}catch(e){}
     return cand;
   }
   function isAllowedNow(){
@@ -103,6 +106,9 @@
     for(var i=0;i<ids.length;i++){ var v=ids[i]; if(v!==undefined&&v!==null&&String(v).length>0&&WL.indexOf(String(v))>=0) return true; }
     if(Array.isArray(depts)&&depts.some(function(d){return DWL.indexOf(d)>=0;})) return true;
     if(isLocalPreview()) return true;
+    // 门户壳后端 /sc/radar/<bu> 已在服务端完成 isAllowed 鉴权（HQ_USER_WHITELIST/部门），
+    // 并注入 __RADAR_AUTHZ__ 标记 ⇒ 此处直接放行（避免页面二次门禁因读不到身份而误拒）。
+    if(window.__RADAR_AUTHZ__===1||window.__RADAR_AUTHZ__==='1') return true;
     return false;
   }
   function evaluate(){
