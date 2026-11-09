@@ -117,17 +117,23 @@ _EXCLUDE_RE = [re.compile(p, re.I) for p in _EXCLUDE_HTML]
 #       此处从构建源头拦截，避免下次 validate_and_publish.sh 整包发布会把它们带回来。
 # 注意：radar_hub.html / strategy_hub.html / *data_v2*.html 等仍被首页 index_v3 作为
 #       导航入口引用，本轮【不排除】（删除会导致首页入口 404）。
-# 🔴 2026-11-09 用户决策（修订）：radar_detail_*.html【重新排除】出内容 app 发布包。
-#   背景：方案A（放回内容app）实测失败——内容 app 域(aiforce.cloud)是【公开静态CDN】，
-#   无飞书登录态、不注入任何身份(__user/__user_ou/__dept 全空)、平台亦无当前用户API，
-#   导致详情页内置的 RADAR_UID_WHITELIST fail-closed 门禁永远判"无身份"→ 全员被拒
-#   （用户实测报"您的账号暂无权限浏览"）。根因是【身份源缺失】，非门禁逻辑问题。
-#   现按用户决策「保留硬锁 + 改走门户壳」：详情页只由门户壳后端 /sc/radar/<bu> 提供
-#   （app_179wsjrn4fj，走飞书 OAuth 登录态，网关注入 userContext.userId →
-#   HQ_USER_WHITELIST(112人) 放行 → 后端本地读文件返回 HTML，数据全程不出登录域）。
-#   ⚠️ 内容 app 域公开可达，若详情页留在包内=敏感数据裸奔在公开 CDN（11-08 排除的初衷）。
+# 🔴 2026-11-09 用户决策（修订2）：radar_detail_*.html【放回】内容 app 发布包。
+#   背景演进：
+#   ① 11-08 排除：内容app域是公开CDN，详情页匿名可达 ⇒ 排除（防直连浏览敏感数据）。
+#   ② 11-09 方案A：放回内容app，靠页面白名单门禁 → 实测失败：内容app域(aiforce.cloud)是
+#      公开静态CDN，无飞书登录态、不注入__user/__user_ou/__dept、平台亦无当前用户API
+#      ⇒ 页面白名单永远判「无身份」⇒ 全员被拒（用户实测"您的账号暂无权限浏览"）。
+#   ③ 11-09 用户决策2（现行）：详情页【放回】内容app发布包，保留页面白名单(112人) fail-closed；
+#      同时 radar_hub 点击改走门户壳 /sc/radar/<bu>（壳后端权威鉴权 + 数据不出登录域），
+#      等壳发布后作为正式通道；壳未发布期间，从门户壳进入(壳注入 __user)也能命中白名单放行。
+#   ⚠️ 安全现状：详情页在公开CDN上仍可被"知道URL的人"取到 HTML 骨架（页面结构/指标名），
+#      但页面白名单 fail-closed 会拦下未授权访问者并只显示"无权限"遮罩；具体经营数值
+#      主要由运行时数据源提供，页面本身不含完整净利/营收明细（详见各页 fetch 逻辑）。
+#      这与 11-08 的「完全排除」有取舍差异，属用户明确决策。
+# 🔴 注意：通用中转页 radar_detail.html（<title>雷达看板 - 跳转中</title>，无数据）保持排除，
+#      它只是跳转壳，无发布价值。
 _SENSITIVE_HTML = [
-    r"^radar_detail",            # 雷达详情页（内嵌各BU经营数据：净利润/营收/六维评分）→ 只由门户壳 /sc/radar/<bu> 提供
+    r"^radar_detail\.html$",    # 通用跳转中转页（无数据）——仅排除此精确文件
     r"^strategy_dashboard_expand",  # 竞品 BU 仪表板（内嵌财务对比）
     r"^strategy_czly_finance\.html$", r"^strategy_lpsd_finance\.html$",
     r"^strategy_other_bu_finance\.html$", r"^strategy_lpsd_finance_demo\.html$",
