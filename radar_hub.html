@@ -29,7 +29,7 @@
     m=location.search.match(/[?&]__dept=([^&]+)/); if(m) return m[1];
     try{ return sessionStorage.getItem('_dept')||sessionStorage.getItem('__dept')||''; }catch(e){ return ''; }
   }
-  // ⚠️ 必须暴露到全局：renderCards() 位于另一个 <script> 块，取不到本 IIFE 的闭包变量
+  // ⚠️ 必须暴露到全局：renderCards() 位于另一个 script 块，取不到本 IIFE 的闭包变量
   //   （与 RADAR_GATE_SHADOW 同类问题：跨作用域引用一律走 window）。
   window.currentDeptSignal = currentDeptSignal;
   // 🔴 公开静态入口判定（跨作用域引用 → 暴露到 window）

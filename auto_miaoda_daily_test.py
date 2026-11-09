@@ -213,6 +213,16 @@ def copy_referenced_resources():
             refs.add(path.lstrip('/'))
     copied = miss = 0
     for ref in sorted(refs):
+        # 🔴 2026-11-09 修复（11-08 遗留缺陷）：引用资源补齐必须复用 is_excluded_html()。
+        #   背景：radar_hub.html 用 <a href="radar_detail_czly.html"> 等静态链接指向
+        #   各 BU 详情页，这些页被 _SENSITIVE_HTML 强制排除出发布包（内嵌净利润/营收/
+        #   六维评分，匿名可达即泄露）；但本函数原先【无条件拷贝】，把它们当作
+        #   "页面资源依赖"整批带回 dist ⇒ 11-08 的排除在引用路径上失效，
+        #   实测 7 个 radar_detail_*.html 仍进包（radar_detail.html 等未被引用的已正确排除）。
+        #   现在统一按构建排除规则过滤，杜绝"源码排除 + 引用引入"两条路径口径不一致。
+        if is_excluded_html(ref):
+            log(f"🔒 跳过被排除的敏感页引用: {ref}")
+            continue
         for cand in [os.path.join(BASE, ref),
                      os.path.join(BASE, "embedded", ref),
                      os.path.join(BASE, "dist-miaoda", ref)]:

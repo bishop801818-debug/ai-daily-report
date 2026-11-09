@@ -191,17 +191,49 @@ def find_in_pkg(pkg, name):
     return None
 
 
+def _load_build_excludes():
+    """加载「构建包排除名单」——直接复用 auto_miaoda_daily_test.py 的 is_excluded_html()。
+
+    🔴 2026-11-09 修复（11-08 遗留缺陷）：baseline 刷新时把
+       _SENSITIVE_HTML 强制排除的页面（radar_detail_*、strategy_dashboard_expand*、
+       strategy_*_finance.html 等，含净利润/营收/六维评分的敏感页）也登记进
+       gated_baseline.json，而构建包按设计【不包含】它们 ⇒ 门禁校验必然报
+       「漏打包」并中止发布（本次实测 61/79，18 页缺失）。
+
+    修法：把硬编码的 _BUILD_EXCLUDES={'archive.html'} 换成动态复用构建脚本的
+       唯一事实源，避免两处排除规则再次漂移（11-08 加 _SENSITIVE_HTML 时就漏改了这里，
+       此前 archive.html 已踩过完全相同的坑）。
+
+    若无法 import（构建脚本重构/改名），退化为旧硬编码名单，保证门禁仍可运行。
+    """
+    try:
+        import importlib.util
+        _spec = importlib.util.spec_from_file_location(
+            '_auto_miaoda_daily_test_for_gating', os.path.join(BASE, 'auto_miaoda_daily_test.py'))
+        _m = importlib.util.module_from_spec(_spec)
+        _spec.loader.exec_module(_m)
+        _fn = getattr(_m, 'is_excluded_html', None)
+        if callable(_fn):
+            return _fn
+        print("⚠️ auto_miaoda_daily_test.py 无 is_excluded_html()，退化为硬编码排除名单")
+    except Exception as e:
+        print(f"⚠️ 无法加载 auto_miaoda_daily_test.py 排除规则（{e}），退化为硬编码排除名单")
+    return lambda fname: fname in {'archive.html'}
+
+
 def gather_baseline_from_dir(baseline_dir):
     """扫描目录下「自身实现门禁」的 html 页（仅 .html，排除 bu_gate.js 等库文件）。
 
     2026-10-19 P0-C：跳过 SCAN_EXCLUDE_DIRS 中的目录（如 _archive/、dist-miaoda*/、
     embedded/、_bak_*/等），避免历史归档里的旧快照被吸进来污染 baseline。
     不应用 GATING_SCAN_EXCLUDES（那是反向扫描的告警白名单，debug_permission.html
-    虽然被白名单但确实是带门禁的页面，应在 baseline 中）。但 archive.html 例外
-    —— 它被 auto_miaoda_daily_test.py:_EXCLUDE_HTML 显式排除出构建包，登记进
-    baseline 会导致门禁校验 71/72 漏打包失败。
+    虽然被白名单但确实是带门禁的页面，应在 baseline 中）。
+
+    🔴 2026-11-09：同时跳过「构建包排除页」（_EXCLUDE_HTML + _SENSITIVE_HTML）。
+       这些页被 auto_miaoda_daily_test.py 强制排除出发布包，若登记进 baseline
+       会导致门禁校验报「漏打包」并阻断发布（11-08 加 _SENSITIVE_HTML 时漏改此处）。
     """
-    _BUILD_EXCLUDES = {'archive.html'}  # 与 auto_miaoda_daily_test.py:_EXCLUDE_HTML 对齐
+    _is_build_excluded = _load_build_excludes()
     out = []
     for root, dirs, files in os.walk(baseline_dir):
         # 原地修改 dirs 以阻止 os.walk 进入被排除的子目录
@@ -209,7 +241,7 @@ def gather_baseline_from_dir(baseline_dir):
         for f in files:
             if not f.endswith('.html'):
                 continue
-            if f in _BUILD_EXCLUDES:
+            if _is_build_excluded(f):
                 continue
             fp = os.path.join(root, f)
             if page_has_gating(fp):

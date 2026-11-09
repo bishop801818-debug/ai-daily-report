@@ -253,6 +253,14 @@ def check_competitor_data():
     for page in _COMPETITOR_PAGES:
         full = os.path.join(DST, page)
         if not os.path.isfile(full):
+            # 🔴 2026-11-09 修复（11-08 遗留缺陷，第三处）：strategy_dashboard_expand* 等
+            #    竞品 BU 仪表板在 11-08 被 _SENSITIVE_HTML 强制排除出公开 CDN 发布包
+            #    （内嵌财务对比，防匿名可达）。但本闸门（2026-09-17 早于该排除）仍以
+            #    「必须进包」为准 → 与 check_publish_gating / check_bu_scope 一起报错阻断发布。
+            #    正确口径：被构建排除的敏感页本就不该进包 → 跳过进包检查（不报 P0）。
+            #    若该页未被排除却未进包，才判「未进入构建包」。
+            if _buildmod.is_excluded_html(page):
+                continue
             problems.append(f"{page} 未进入构建包")
             continue
         with open(full, "r", encoding="utf-8") as f:
@@ -385,11 +393,23 @@ def check_page(browser, path):
         ):
             if _is_external(u):
                 ext_fail.append(f"EXT {st} {u}")
-            else:
-                bad_res.append(f"{st} {u}")
-                # 站内图片 404 单独再收集一份，便于在报告里高亮
-                if any(u.lower().endswith(ext) for ext in (".webp", ".png", ".jpg", ".jpeg", ".svg")):
-                    local_img_404.append(f"{st} {u}")
+                return
+            # 2026-11-09：站内 html 404 若命中「构建故意排除的敏感页」（_SENSITIVE_HTML，
+            # 见 auto_miaoda_daily_test.py），视为预期缺失，不计为 critical。
+            # 背景：strategy_dashboard.html 等载体页 iframe 引用 strategy_dashboard_expand_*.html，
+            #       后者因含竞品财务数据被 11-08 权限加固排除出公开 CDN，属安全设计而非意外缺失。
+            #       真实竞品台入口在壳侧(sc/static/strategy_dashboard，含登录门禁)。
+            if u.endswith(".html"):
+                try:
+                    fname = u.split("?")[0].split("#")[0].rstrip("/").split("/")[-1]
+                    if _buildmod.is_excluded_html(fname):
+                        return
+                except Exception:
+                    pass
+            bad_res.append(f"{st} {u}")
+            # 站内图片 404 单独再收集一份，便于在报告里高亮
+            if any(u.lower().endswith(ext) for ext in (".webp", ".png", ".jpg", ".jpeg", ".svg")):
+                local_img_404.append(f"{st} {u}")
     def on_reqfail(r):
         u = r.url
         if (
