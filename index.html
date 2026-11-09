@@ -6,17 +6,10 @@
   <script src="./inline_auth.js?v=20261020_002"></script>
   <script>
 function openRadarHub() {
-  // 🔴 2026-11-09 修复：此前硬编码跳线上壳，导致本地开发环境点「雷达看板」也被弹到线上。
-  //   本地 radar_hub.html 的 decide() 有 isLocalPreview() 放行 + RADAR_GATE_SHADOW=true 影子模式，
-  //   匿名即可正常显示，无需跳壳。按 host 分流：本地直接进本页 radar_hub.html；线上才跳壳注入身份。
-  try {
-    var h = (location.hostname || '').toLowerCase();
-    var isLocal = (h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0'
-      || h.indexOf('192.168.') === 0 || h.indexOf('10.') === 0 || h.indexOf('172.16.') === 0
-      || h.indexOf('172.17.') === 0 || h.indexOf('172.31.') === 0);
-    if (isLocal) { navigateTo('./radar_hub.html'); return; }
-  } catch(e) {}
-  window.top.location.href = 'https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/#page=radar_hub';
+  // 🔴 2026-11-15 修复：radar_hub.html 为 RADAR_GATE_SHADOW=true 影子模式，匿名即可全开放访问。
+  //   此前的线上分支跳壳（app_179wsjrn4fj/#page=radar_hub）实测被妙搭兜回内容 index_v3（绕回起点），
+  //   且壳线上并未跑 React，深链不生效。统一直接在本站内打开雷达主页，一步直达。
+  navigateTo('./radar_hub.html');
 }
 function navigateTo(path) {
   var dept = '';
@@ -69,7 +62,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- 资源预加载（仅保留首屏关键资源，大文件延迟加载） -->
     <script defer src="assets/echarts.min.js"></script>
-    <script defer src="electrolyte_data.js?v=20261106"></script>
+    <script defer src="electrolyte_data.js?v=20261109"></script>
     <script defer src="recycling_data_v3.js?v=20261020_002"></script>
     <script defer src="chemical_data.js?v=20261020_002"></script>
     <script src="_radar_scoring_config.js?v=20261020_002"></script>

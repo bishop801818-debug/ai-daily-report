@@ -6,19 +6,11 @@
   <script src="./inline_auth.js?v=20261020_002"></script>
   <script>
 function openRadarHub() {
-  // 🔴 2026-11-09 修复：此前硬编码跳线上壳（window.top.location.href=app_179wsjrn4fj），
-  //   导致本地开发环境（localhost:8888）点「雷达看板」也被一刀切弹到线上壳。
-  //   本地 radar_hub.html 的 decide() 有 isLocalPreview() 放行 + RADAR_GATE_SHADOW=true 影子模式，
-  //   匿名即可正常显示，无需跳壳。故按 host 区分：本地直接进本页 radar_hub.html；
-  //   线上内容 app 无身份注入源，才需跳壳注入 #uid=/#dept= 过白名单门禁。
-  try {
-    var h = (location.hostname || '').toLowerCase();
-    var isLocal = (h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0'
-      || h.indexOf('192.168.') === 0 || h.indexOf('10.') === 0 || h.indexOf('172.16.') === 0
-      || h.indexOf('172.17.') === 0 || h.indexOf('172.31.') === 0);
-    if (isLocal) { navigateTo('./radar_hub.html'); return; }
-  } catch(e) {}
-  window.top.location.href = 'https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/#page=radar_hub';
+  // 🔴 2026-11-15 修复：radar_hub.html 为 RADAR_GATE_SHADOW=true 影子模式，匿名即可全开放访问，
+  //   本地与线上都不需要身份、更不需要绕壳。此前的线上分支 `window.top.location.href=app_179wsjrn4fj`
+  //   实测跳转后妙搭又把页面兜回内容 index_v3（绕回起点），且壳线上并未跑 React，深链不生效。
+  //   故统一直接在本站内打开雷达主页，一步直达。
+  navigateTo('./radar_hub.html');
 }
 function navigateTo(path) {
   /* __FIN_20260926__ */
@@ -84,7 +76,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="preload" href="data/industry_chain.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lithium_ore_price_history.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lepidolite_price_history.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION="20261109_1154"</script>
+<script>window.HTML_VERSION="20261109_1541"</script>
 <script src="embedded_data.gz.js?v=20261109_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -94,7 +86,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- 资源预加载（仅保留首屏关键资源，大文件延迟加载） -->
     <script defer src="assets/echarts.min.js"></script>
-    <script defer src="electrolyte_data.js?v=20261106"></script>
+    <script defer src="electrolyte_data.js?v=20261109"></script>
     <script defer src="recycling_data_v3.js?v=20261020_002"></script>
     <script defer src="chemical_data.js?v=20261020_002"></script>
     <script src="_radar_scoring_config.js?v=20261020_002"></script>
