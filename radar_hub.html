@@ -134,6 +134,16 @@
         if(!sessionStorage.getItem('__dept')) sessionStorage.setItem('__dept',e.data.deptIds[0]);
       }catch(_){}
     }
+    // 🔴 2026-11-09 待发布补丁（根因修复）：身份必须转发给详情页，否则点击后详情页拿不到
+    //    __user → 白名单命不中 → 白名单用户也报"无权限浏览"。
+    //    壳 postMessage 回传 openId(ou_...) + user(user_id 数字)。这里一并落盘到 sessionStorage
+    //    供 navigateToDetail 读取并转发；数字 user_id 优先(白名单主键)，open_id 兜底(ou_ 双写)。
+    try{
+      var _uid=(e.data.user&&(e.data.user.user_id||e.data.user.lark_user_id||e.data.user.userId))||'';
+      var _ou=e.data.openId||'';
+      if(_uid) sessionStorage.setItem('__user',_uid);
+      if(_ou) sessionStorage.setItem('__user_ou',_ou);
+    }catch(_){}
     decide(e.data.openId, e.data.deptIds);
   }});
   try{if(window.parent&&window.parent!==window)window.parent.postMessage({type:'RADAR_REQUEST_AUTH'},'*');}catch(_){}
@@ -663,16 +673,20 @@ function buildCard(buId, meta) {
 
         if (hasIdentity) {
             // ① 同 app 内直达 + 转发身份（query + hash 双写，详情页优先读 hash）
-            var carry = '';
-            if (location.search && location.search.length > 1) carry += location.search;
-            if (location.hash && location.hash.length > 1) carry += location.hash;
-            if (!carry) {
-                var q = [];
-                if (uid) q.push('__user=' + encodeURIComponent(uid));
-                if (ou) q.push('__user_ou=' + encodeURIComponent(ou));
-                if (deptIds.length) q.push('__dept=' + encodeURIComponent(deptIds[0]));
-                carry = q.length ? '?' + q.join('&') : '';
-            }
+            // 🔴 2026-11-09 根因修复：原逻辑直接拼 location.search+hash，即使身份已从 postMessage
+            //    落盘到 sessionStorage 也不会补进 URL → 详情页拿不到 __user → 白名单命不中 → 无权限。
+            //    现改为【总是显式构造】query 与 hash，把 uid(数字优先)/ou(open_id兜底)/dept 一起带过去，
+            //    保证详情页一定能读到身份。详情页 allUidCandidates 从 hash(#__user)、query(?__user)、
+            //    window.__SC_USER__ 三处读，此处 hash+query 双写任一命中即可。
+            var carryUid = uid || ou;   // 白名单数字 userId 优先，无则用 open_id
+            var q = [];
+            if (uid) q.push('__user=' + encodeURIComponent(uid));
+            if (ou) q.push('__user_ou=' + encodeURIComponent(ou));
+            if (deptIds.length) q.push('__dept=' + encodeURIComponent(deptIds[0]));
+            var h = [];
+            if (carryUid) h.push('__user=' + encodeURIComponent(carryUid));
+            if (deptIds.length) h.push('dept=' + encodeURIComponent(deptIds[0]));
+            var carry = (q.length ? '?' + q.join('&') : '') + (h.length ? '#' + h.join('&') : '');
             location.assign(relFile + carry);
             return;
         }
