@@ -46,8 +46,8 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="preload" href="data/industry_chain.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lithium_ore_price_history.json" as="fetch" crossorigin>
     <link rel="preload" href="data/lepidolite_price_history.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION = "20261106_001"</script>
-<script src="embedded_data.gz.js?v=20261106_001"></script>
+<script>window.HTML_VERSION = "20261109_001"</script>
+<script src="embedded_data.gz.js?v=20261109_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -56,7 +56,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- 资源预加载（仅保留首屏关键资源，大文件延迟加载） -->
     <script defer src="assets/echarts.min.js"></script>
-    <script defer src="electrolyte_data.js?v=20261105"></script>
+    <script defer src="electrolyte_data.js?v=20261106"></script>
     <script defer src="recycling_data_v3.js?v=20261020_002"></script>
     <script defer src="chemical_data.js?v=20261020_002"></script>
     <script src="_radar_scoring_config.js?v=20261020_002"></script>
@@ -6270,7 +6270,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 <span class="nav-icon">🔭</span>
                 <span>竞品比对</span>
             </div>
-            <div class="main-nav-item" onclick="navigateTo('./radar_hub.html')">
+            <!-- 🔴 2026-11-08：雷达看板改为跳门户壳（内容app入口页 index.html 是用户实际访问的首页）。
+                 内容app是公开静态CDN、无身份注入源，直链 radar_hub.html 会被白名单门禁拒绝
+                 （8卡隐藏+「无权权限查看」）。门户壳会向 iframe 注入 #uid=/#dept=，白名单与部门过滤方可生效。 -->
+            <div class="main-nav-item" onclick="window.top.location.href='https://lopal603906.feishuapp.com/app/app_179wsjrn4fj/'">
                 <span class="nav-icon">🕸️</span>
                 <span>雷达看板</span>
             </div>
