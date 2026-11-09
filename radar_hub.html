@@ -628,11 +628,22 @@ function buildCard(buId, meta) {
     }
     window.navigateToDetail = function(buId) {
         var isLocal = /localhost|127\.0\.0\.1/i.test(location.hostname);
+        var relFile = BU_FILES[buId] || ('radar_detail.html?id=' + buId);
+        // 🔴 2026-11-09 修复（用户方案A）：radar_detail_*.html 已随本次决策放回内容 app
+        //   发布包并与 radar_hub 同源。顶层整页（本地调试 / 内容 app 顶层）→ 相对直达详情页，
+        //   并把当前 URL 的身份参数(query/hash: dept/uid/__user/__user_ou)原样带给详情页，
+        //   由详情页内置 RADAR_UID_WHITELIST fail-closed 门禁判定（非白名单只看到无权限遮罩）。
+        //   此前的顶层分支 `location.assign(relFile)` 因详情页被 _SENSITIVE_HTML 排除出包
+        //   → 内容 app 内 404 → 平台兜回首页；且丢身份参。现一并修复，空 dept 也不再阻断
+        //   （是否放行交详情页门禁判定，不再依赖跳转侧有无部门信号）。
         if (isLocal || window === window.top) {
-            var relFile = BU_FILES[buId] || ('radar_detail.html?id=' + buId);
-            location.assign(relFile);
+            var carry = '';
+            if (location.search && location.search.length > 1) carry += location.search;
+            if (location.hash && location.hash.length > 1) carry += location.hash;
+            location.assign(relFile + carry);
             return;
         }
+        // iframe 内（门户壳注入 #uid=/#dept=）→ 走门户壳权威门禁 /sc/radar/<bu>
         var deptIds = getDeptIds();
         var deptParam = deptIds.map(encodeURIComponent).join(',');
         if (!deptParam) { showToast('当前账号无权限'); return; }

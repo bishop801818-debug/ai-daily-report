@@ -117,8 +117,13 @@ _EXCLUDE_RE = [re.compile(p, re.I) for p in _EXCLUDE_HTML]
 #       此处从构建源头拦截，避免下次 validate_and_publish.sh 整包发布会把它们带回来。
 # 注意：radar_hub.html / strategy_hub.html / *data_v2*.html 等仍被首页 index_v3 作为
 #       导航入口引用，本轮【不排除】（删除会导致首页入口 404），待方案A门户壳接管后再处理。
+# 🔴 2026-11-09 用户决策「方案A」：radar_detail_*.html 从本排除列表移出（不再拦截），
+#   放回内容 app 发布包，使雷达看板点 BU 卡片能同 app 内直达详情页（此前被本排除挡住
+#   → 内容 app 内 404 → 兜回首页）。安全由每个详情页内置 RADAR_UID_WHITELIST(112人)
+#   fail-closed 门禁保证：匿名/非白名单只看到「无权限」遮罩，不再误拦。保留其敏感判定
+#   记录于注释（内嵌净利润/营收/六维评分），供后续审计。
 _SENSITIVE_HTML = [
-    r"^radar_detail",            # 雷达详情页（内嵌各BU经营数据：净利润/营收/六维评分）
+    # ^radar_detail 已于 2026-11-09 移出（用户方案A：放回内容app，靠内置白名单门禁）
     r"^strategy_dashboard_expand",  # 竞品 BU 仪表板（内嵌财务对比）
     r"^strategy_czly_finance\.html$", r"^strategy_lpsd_finance\.html$",
     r"^strategy_other_bu_finance\.html$", r"^strategy_lpsd_finance_demo\.html$",
