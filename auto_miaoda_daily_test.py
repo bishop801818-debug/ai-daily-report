@@ -140,8 +140,16 @@ _SENSITIVE_HTML = [
     #   iframe 显示首页，用户点 BU 卡片"回到首页"。expand 子页自带 tab04 财务对标门禁
     #   (__CZLY_TAB4_GUARD__ fail-closed，无身份拒财务、其余竞品 tab 开放)，与用户
     #   11-09 radar_detail 决策一致(详情页放回内容app、靠页面门禁拦截而非整体排除)。
-    r"^strategy_czly_finance\.html$", r"^strategy_lpsd_finance\.html$",
-    r"^strategy_other_bu_finance\.html$", r"^strategy_lpsd_finance_demo\.html$",
+    # 2026-11-10 修复（第二次）：strategy_dashboard_expand*.html 已放回后，用户点 tab04 财务对标
+    #   仍显示"AI战略信息中台"首页 —— 因为 expand 的 financeFrame → strategy_dashboard#<bu>&_fin=1
+    #   → strategy_dashboard.html L1900 再套一层 iframe 加载 strategy_<bu>_finance.html，
+    #   而这 3~4 个纯财务页仍被本列表排除 → 线上该路径不存在 → 平台 fallback 成 index 首页。
+    #   （与 expand 缺失同一类根因：被引用页未发布 ⇒ 平台兜底首页。）
+    #   安全依据：这 4 个财务页自带 fail-closed 门禁（__CZLY_TAB4_GUARD__ 体系）：
+    #   无身份 → 整页替换"⛔ 财务对标·无权限访问"；集团领导白名单(2人)穿透；
+    #   本 BU/hq/all → 放行；其他 BU → 拒绝。且财务数据 assets(lpsd_finance_formal.js 等)
+    #   早已在发布包内，排除 HTML 并不构成实质防护（仅形式遮蔽）。
+    #   决策对齐用户既定原则："总览开放 + 详情可见 + 仅财务对标锁"，靠页面门禁拦截而非整体排除。
     # ^strategy_dashboard.html 亦敏感但被 portal 壳 database 模块引用，暂保留由方案A处理
 ]
 _SENSITIVE_RE = [re.compile(p, re.I) for p in _SENSITIVE_HTML]
