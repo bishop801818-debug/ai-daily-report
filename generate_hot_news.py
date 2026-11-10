@@ -119,8 +119,11 @@ OUTPUT_FILE = "D:/trae/AI Daily report/hot_news_data.json"
 #   阈值 1 是在主源全面失效（Bing 反爬 / EastMoney SSL 失败 / Tavily 未加载）
 #   时期的妥协值，代价是 5 条新闻里 4 条 URL 为空或指向搜索页（跳转不对）。
 #   Tavily 主源恢复后，实测单轮可命中 5/5 真实文章直链，故提高门槛。
-#   阈值 4 兼顾「URL 覆盖率」与「不要因个别无匹配新闻而整批作废」。
-P0_THRESHOLD = 4
+# 【2026-11-10 P0 修复】阈值 4 → 5：
+#   tools/_validate_hot_news.py 的硬性校验要求 URL 5/5，而脚本门槛是 4/5
+#   ⇒「脚本达标」≠「校验通行」，脚本会写出注定校验失败的 JSON。
+#   两者对齐后，脚本只在能产出 5/5 时才落盘，否则保留上一版（宁留旧版，不发半成品）。
+P0_THRESHOLD = 5
 P0_MAX_REDRAW_ATTEMPTS = 5  # 方案 A：最多重抽 5 次，避免无意义消耗兜底链 API
 
 # Unsplash API配置（用于预绑定图片）
@@ -983,6 +986,16 @@ def _is_article_url(url, domain=''):
         # 避免外部调用 _is_article_url(url) 时 domain='' 导致 TRUSTED 豁免失效
         if not domain:
             domain = parsed.netloc.lower().replace('www.', '')
+
+        # 【2026-11-10 P1 修复】静态文档 ≠ 文章直链
+        # PDF/Office/压缩包 是论文、研报、附件，点开不是新闻正文。
+        # 实测 sciopen 的 2023 年期刊论文 PDF（.../10.13700/j.bh.1001-5965.2023.0210.pdf）
+        # 曾被当作「电子机械制动新国标」新闻的链接放行 —— 语义与时效双错，
+        # 且 .pdf 无法提取 meta 标题会走「信息不足放行」分支，绕过内容相关性校验。
+        if _re.search(r'\.(pdf|docx?|xlsx?|pptx?|zip|rar|7z|txt|csv)(\?|#|$)',
+                      parsed.path, _re.I):
+            return False
+
         path = parsed.path.strip('/')
         path_segments = [p for p in path.split('/') if p]
         query = parsed.query.lower()
@@ -2172,6 +2185,62 @@ def fuzzy_match_title(new_title, inheritance_map, min_prefix=15):
     
     return None
 
+def _select_final_five(candidates, target_count=5, similarity_threshold=0.45):
+    """
+    【2026-11-10 P0 新增】从累积成功池中选出最终 5 条。
+
+    累积池里的条目来自多轮抽签，因此需要做两件在单轮场景下由
+    select_news_evenly / deduplicate_news 负责的事：
+
+      1. 跨轮次标题去重：两轮可能抽到同一事件的相似标题（相似度 > 0.45）。
+         校验器要求「标题两两相似度 < 0.45」，跨轮次不检查会直接校验失败。
+      2. 事业部多样性：优先每条来自不同事业部，保持早报「9 大事业部轮播」的观感。
+
+    策略：先按事业部轮转取（同 BU 内取相似度最低的），不足 5 条再放宽 BU 限制补齐，
+    最后做一次全局两两相似度校验，确保任何一对都 < threshold。
+    """
+    import difflib
+
+    if not candidates:
+        return []
+
+    def sim(a, b):
+        return difflib.SequenceMatcher(None, a, b).ratio()
+
+    # 1) 事业部分组，保持累积顺序
+    by_bu = {}
+    for it in candidates:
+        by_bu.setdefault(it.get('bu', ''), []).append(it)
+
+    picked = []
+
+    def try_pick(item):
+        """若与已选标题不相似则加入"""
+        for p in picked:
+            if sim(item['title'], p['title']) > similarity_threshold:
+                return False
+        picked.append(item)
+        return True
+
+    # 2) 第一轮：每事业部取 1 条（BU 多样性优先）
+    for bu in list(by_bu.keys()):
+        if len(picked) >= target_count:
+            break
+        for item in by_bu[bu]:
+            if try_pick(item):
+                break
+
+    # 3) 第二轮：不足 5 条则放宽 BU 限制补齐
+    if len(picked) < target_count:
+        for item in candidates:
+            if len(picked) >= target_count:
+                break
+            if item not in picked:
+                try_pick(item)
+
+    return picked[:target_count]
+
+
 def deduplicate_news(selected_items, all_items, target_count=5, similarity_threshold=0.45):
     """
     对已选择的新闻去重（基于标题相似度）。
@@ -2249,7 +2318,7 @@ def deduplicate_news(selected_items, all_items, target_count=5, similarity_thres
     return result
 
 
-def enrich_news_with_urls(selected_items, inheritance_map=None):
+def enrich_news_with_urls(selected_items, inheritance_map=None, used_urls=None):
     """
     为每条新闻搜索URL，返回带url、url_source、image_url字段的新列表
     如果搜索失败，尝试从继承映射（inheritance_map）中继承相似标题的URL
@@ -2259,9 +2328,15 @@ def enrich_news_with_urls(selected_items, inheritance_map=None):
     【2026-09-15 P2-2】新增：URL 去重（防止 5 条新闻共用同一 URL）
         - 维护 used_urls 集合，本轮已分配的 URL 不再分配给后续新闻
         - 若 search_news_url 返回的 URL 已被占用，丢弃并尝试继承路径
+    【2026-11-10 P0 修复】新增 used_urls 入参：
+        原实现中 used_urls 是函数内局部变量，重抽多轮之间互不可见
+        ⇒ 同一篇文章链接可能被不同轮次的不同新闻重复占用。
+        传入外部共享集合即可实现跨轮次 URL 去重。
     """
     enriched = []
-    used_urls = set()  # 【P2-2】本轮已分配的 URL，去重
+    # 【P2-2】本轮已分配的 URL，去重（可由调用方传入共享集合实现跨轮次去重）
+    if used_urls is None:
+        used_urls = set()
     for item in selected_items:
         title = item['title']
         bu_name = item.get('bu', '')
@@ -2814,11 +2889,40 @@ def main():
     remaining_pool = list(non_market_items)  # 候选池（重抽时移除已选标题）
     last_attempt_trusted = 0  # 最后一次尝试的 URL 可信数
 
+    # 【2026-11-10 P0 修复】累积式重抽（原「整批丢弃式」重抽是本次失败主因）
+    #
+    # 原逻辑缺陷（两条，叠加导致 5 次重抽只拿到 3/5）：
+    #   a) 每次未达标时，把【本轮全部 5 条】从候选池剔除 —— 包括那些已经成功
+    #      拿到可信 URL 的条目。真正能命中直链的标题反而被优先消耗掉，
+    #      而它们成功的 URL 也随整批结果一起被丢弃（下一轮从头重选）。
+    #      实测：今日候选池 19 个唯一标题中 11 个可解析出合格直链，
+    #      但整批丢弃让好标题与好结果一起被浪费，5 轮后池子耗尽只剩 3/5。
+    #   b) URL 可信数只在「本轮 5 条」内统计，跨轮的累计成果完全不参与判定。
+    #
+    # 修复后：成功条目跨轮累积保留，只把失败条目移出候选池；
+    #         每轮只对「缺口」补采，最终按累积量判定是否达标。
+    accumulated = {}       # title -> 已带可信 URL 的 enriched 条目（跨轮累积）
+    accumulated_order = []  # 保持首次出现顺序
+    failed_titles = set()   # 已确认拿不到 URL 的标题，不再重复消耗 Tavily 配额
+    shared_used_urls = set()  # 跨轮次 URL 去重
+
     for attempt in range(1, P0_MAX_REDRAW_ATTEMPTS + 1):
-        print(f"\n[抽签+URL] 第 {attempt}/{P0_MAX_REDRAW_ATTEMPTS} 次...")
-        selected = select_news_evenly(remaining_pool, target_count=5)
+        # 本轮还需要多少条才够 P0_THRESHOLD
+        need = P0_THRESHOLD - len(accumulated)
+        if need <= 0:
+            print(f"\n[抽签+URL] 已累积 {len(accumulated)} 条可信 URL，无需继续")
+            break
+        print(f"\n[抽签+URL] 第 {attempt}/{P0_MAX_REDRAW_ATTEMPTS} 次...（还缺 {need} 条）")
+        # 只从「未失败过」的候选中抽，且本轮只抽缺口数量
+        avail_pool = [it for it in remaining_pool
+                      if it['title'] not in failed_titles
+                      and it['title'] not in accumulated]
+        if not avail_pool:
+            print("  [抽签] 候选池已耗尽（可用标题全部用完）")
+            break
+        selected = select_news_evenly(avail_pool, target_count=need)
         # 【去重】防止不同事业部选中同一事件的新闻
-        selected = deduplicate_news(selected, remaining_pool, target_count=5)
+        selected = deduplicate_news(selected, avail_pool, target_count=need)
         if not selected:
             print(f"  [抽签] 候选池耗尽，无法继续抽签")
             break
@@ -2841,31 +2945,45 @@ def main():
                     break
 
         # 为这次抽签搜索 URL
-        print(f"  [URL搜索] 本次 5 条...")
-        attempt_enriched = enrich_news_with_urls(selected, inheritance_map)
+        print(f"  [URL搜索] 本次 {len(selected)} 条...")
+        attempt_enriched = enrich_news_with_urls(selected, inheritance_map,
+                                                  used_urls=shared_used_urls)
         attempt_trusted = sum(1 for it in attempt_enriched if it.get('url'))
         last_attempt_trusted = attempt_trusted
 
-        if attempt_trusted >= P0_THRESHOLD:
-            # ✅ 本次命中阈值，使用这次结果
-            selected_items = selected
-            enriched_items = attempt_enriched
-            inherit_count = local_inherit
-            print(f"  ✅ 第 {attempt} 次达标: {attempt_trusted}/5 URL 可信 ≥ {P0_THRESHOLD}")
+        # 【2026-11-10 P0 修复】成功条目跨轮累积保留；失败条目才移出候选池
+        for it in attempt_enriched:
+            if it.get('url'):
+                if it['title'] not in accumulated:
+                    accumulated[it['title']] = it
+                    accumulated_order.append(it['title'])
+            else:
+                failed_titles.add(it['title'])
+
+        print(f"  [累积] 本轮 {attempt_trusted}/{len(selected)} 条可信 URL，"
+              f"累计 {len(accumulated)}/{P0_THRESHOLD}")
+
+        if len(accumulated) >= P0_THRESHOLD:
+            print(f"  ✅ 第 {attempt} 次达标: 累计 {len(accumulated)} 条可信 URL ≥ {P0_THRESHOLD}")
             break
-        else:
-            print(f"  ⚠️ 第 {attempt} 次未达标: {attempt_trusted}/5 URL 可信 < {P0_THRESHOLD}")
-            # 从候选池移除已选标题，下次不再选
-            selected_titles = set(it['title'] for it in selected)
-            remaining_pool = [it for it in remaining_pool if it['title'] not in selected_titles]
-            # 保存本次结果作为兜底（最后一次尝试的结果用于 P0-2 触发时显示）
-            if not selected_items:
-                selected_items = selected
-                enriched_items = attempt_enriched
-                inherit_count = local_inherit
-            if not remaining_pool:
-                print(f"  [抽签] 候选池已耗尽（{len(non_market_items)} 条全用完）")
-                break
+
+        # 只移除本轮【失败】的标题，成功的不再消耗配额；本轮已抽过的也不重复抽
+        selected_titles = set(it['title'] for it in selected)
+        remaining_pool = [it for it in remaining_pool
+                          if it['title'] not in failed_titles
+                          and it['title'] not in accumulated
+                          and it['title'] not in selected_titles]
+
+    # 【2026-11-10 P0 修复】用累积池作为最终结果（原来只保留最后一轮的结果）
+    if accumulated:
+        ordered = [accumulated[t] for t in accumulated_order]
+        # 累积池可能超过 P0_THRESHOLD 条，按原顺序取前 P0_THRESHOLD 条
+        selected_items = _select_final_five(ordered)
+        enriched_items = selected_items
+        print(f"\n[累积池] 最终采用 {len(enriched_items)} 条带可信 URL 的新闻"
+              f"（{len(accumulated)} 条候选中择优）")
+    else:
+        print("[警告] 累积池为空（所有候选均未取得可信 URL）")
 
     if not selected_items:
         print("[错误] 没有找到任何今日关注新闻，使用默认数据")
