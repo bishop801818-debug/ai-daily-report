@@ -1,6 +1,6 @@
 window.__EMBEDDED__ = {
-  "today": "2026-11-09",
-  "date": "2026-11-09",
+  "today": "2026-11-10",
+  "date": "2026-11-10",
   "report": {
     "departments": {
       "bych": {
@@ -11,228 +11,28 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
-                "title": "佛山将出台氢能产业高质量发展若干措施",
-                "content": "第四届仙湖科技大会透露，佛山近期即将出台《佛山市促进氢能产业高质量发展若干措施》，围绕技术攻关、场景开放、基建布局、金融赋能打出政策组合拳；全市集聚氢能相关企业及机构超200家，建成覆盖制储运加用及燃料电池八大核心零部件的完整产业链。",
+                "title": "北京发布氢能产业新政：2030年氢能产业链规模力争突破400亿元",
+                "content": "北京《实施方案》提出到2030年氢能产业链规模力争突破400亿元，带动京津冀突破1000亿元，重点培育高温膜燃料电池等前沿赛道，鼓励氢燃料电池在数据中心、热电联供等场景试点示范，推动氢能从交通向多元化能源利用拓展。",
                 "priority": "P0",
-                "source": "佛山市人民政府门户网站",
+                "source": "能源圈",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "丰田49t氢能重卡及300kW燃料电池系统亮相进博会",
-                "content": "丰田在进博会展出49t氢燃料电池牵引车，系统功率300kW；华丰燃料电池TL Power 150系统耐久3万小时，分布式氢燃料电池发电机单模块110kW，综合能源利用率超90%。\n[时效提示：素材为4天前]",
+                "title": "Bloom Energy三笔SOFC合作密集落地，SOFC向AI基础设施主电源加速跃迁",
+                "content": "2026年11月初，Bloom Energy连续落地三笔合作：与加州CRC签署1GW SOFC+CCS谅解备忘录，探索近零排放基荷电源；绑定超大规模AI负载；全球化平台复制，确认SOFC在数据中心供电体系定位实质性上移。",
                 "priority": "P0",
-                "source": "新华财经",
+                "source": "国金证券",
                 "url": "",
-                "date": "2026-11-05"
-              }
-            ]
-          },
-          {
-            "dim": "market",
-            "title": "市场/价格",
-            "items": [
-              {
-                "title": "铂金现货价格",
-                "content": "价格：伦敦铂金现货自1389美元/盎司低点回升至1536美元/盎司附近\n涨跌：周涨幅7.14%\n来源：国泰君安期货，2026-11-08",
-                "priority": "P0",
-                "source": "国泰君安期货",
-                "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "钯金现货价格",
-                "content": "价格：伦敦钯金现货自924美元/盎司低点反弹并收复1000关口\n涨跌：周涨幅4.87%\n来源：国泰君安期货，2026-11-08",
-                "priority": "P0",
-                "source": "国泰君安期货",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "国内铂金现货均价",
-                "content": "价格：372.5元/克（Pt99.95%）\n涨跌：较上一工作日上涨33.5元/克\n来源：方正中期期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "方正中期期货",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "国内钯金现货均价",
-                "content": "价格：242元/克（Pd99.95%）\n涨跌：较上一工作日上涨26元/克\n来源：方正中期期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "方正中期期货",
-                "url": "",
-                "date": "2026-11-06"
-              }
-            ]
-          },
-          {
-            "dim": "policy",
-            "title": "政策/行业",
-            "items": [
-              {
-                "title": "近三年66项氢能国标持续补位",
-                "content": "据势银统计，近三年我国发布66项氢能相关国家标准，其中42项现行、24项即将执行，覆盖制氢、储运、加氢、燃料电池等全产业链环节；即将实施的24项重点补齐液氢储运、氢气管道安全评估、可再生能源制氢等细分领域。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "氢能促进会",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "前三季度我国氢能产业投资287亿元同比翻番",
-                "content": "国家能源局数据显示，今年前三季度我国氢能产业总投资287亿元，同比增长108%；可再生能源制氢新开工项目10余个，新增投运产能10万吨，累计建成投运年产能超35万吨，占全球比重超50%。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "21世纪经济报道",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "全球氢能装备产业转向规模化落地与制造端整合",
-                "content": "东吴证券指出，2025年全球已投运水电解装机超4GW，中国贡献近四分之三新增装机；全球电解槽年制造能力达61GW，中国在碱性电解槽规模制造优势突出，装备需求向储运、加注及终端应用全链条延伸。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "上海证券报",
-                "url": "",
-                "date": "2026-11-06"
-              }
-            ]
-          },
-          {
-            "dim": "enterprise",
-            "title": "企业动态",
-            "items": [
-              {
-                "title": "仙湖系企业发布新产线建设与投产消息",
-                "content": "第四届仙湖科技大会期间，广东轻量金属科技、广东环华氢能两家仙湖系孵化企业发布新产线建设与投产消息，标志着仙湖实验室“1331”科技成果转化工程进入实质性落地阶段。",
+                "title": "东方电气2000Nm³/h碱性电解水制氢装备自贡下线交付",
+                "content": "东方电气旗下东方氢能自主研制的2000Nm³/h碱性电解水制氢装备在四川自贡下线交付，直流电耗低至4.2kWh/Nm³H₂，支持25%-125%宽负荷运行，年能耗衰减低于1.5%，已建成500MW碱性电解槽生产线，具备批量交付能力。",
                 "priority": "P1",
-                "source": "佛山市人民政府门户网站",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "丰田分布式氢燃料电池发电机实现热电联供",
-                "content": "丰田展出分布式氢燃料电池发电机，单模块额定发电功率110kW，可实现热电联供，综合能源利用率达90%以上，适用于工商业园区，助力分布式能源与零碳供能。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "新华财经",
-                "url": "",
-                "date": "2026-11-05"
-              }
-            ]
-          },
-          {
-            "dim": "tech",
-            "title": "技术/产品",
-            "items": [
-              {
-                "title": "RuIr凹面纳米笼重构界面氢键网络提升碱性燃料电池HOR活性22倍",
-                "content": "研究通过曲率工程调控界面氢键网络驱动质子耦合电子转移，实现碱性燃料电池中氢氧化反应活性飙升22倍，为高效非铂催化剂设计提供新思路。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS-SFC2YKwMFXS2cG--zz0dl9OaxtLfWXoFqXa8Fplpd90Loh1ls6EBuS7blE_JQt0w-Uy1QqmRoVvlkIqx95lpI-CMjwoo8CSywMpZjbmfmwdamttJ0GEhXDJiF0vcIAJSBlcMA7dRf07V5d5BtMFi8NIhJCXuiaz58U24MzEecc2rC27r5eP9z0CwjxW8JZi53pG2Amj67XnZvLgsNVLi9535pjGOOjYg..&type=2&query=%E7%87%83%E6%96%99%E7%94%B5%E6%B1%A0&token=116A318FE2E5A5865A5C06CB0979D7795A427DA76AED299B",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "FLUENT 固体氧化物燃料电池SOFC多物理场仿真",
-                "content": "文章介绍固体氧化物燃料电池（SOFC）与低温质子交换膜燃料电池（PEM）的区别，并展示SOFC多物理场仿真方法，为燃料电池设计与优化提供参考。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS-SFC2YKwMFXS2cG--zz0dl9OaxtLfWXoFqXa8Fplpd9U5rQ3ztoZc_jHZg1390HDkeu_MuAVPxYxkQ4ABJP_8iBs1WPDfXOw8WV3toFTSpYto4QW8NepG2vYXuSs4RrQyx0NWXMHzC0L63RhZtAOsCbbyEiFxFO-SHWjDcAw8P_VZWzBEHG4Gio7vlZECMVZamO0zN6CohI7gxbxJFDHDI6Ebq8fk9diw..&type=2&query=%E7%87%83%E6%96%99%E7%94%B5%E6%B1%A0&token=116A318FE2E5A5865A5C06CB0979D7795A427DA76AED299B",
-                "date": "2026-11-06"
-              }
-            ]
-          },
-          {
-            "dim": "project",
-            "title": "项目/招标",
-            "items": [
-              {
-                "title": "全国首个5兆瓦AEM电解水制氢系统在佛山投产",
-                "content": "第四届仙湖科技大会透露，全国首个5兆瓦AEM电解水制氢系统、国内最大功率400千瓦燃料电池电堆、全球首条陶瓷工业氨氢零碳燃烧示范量产线、大湾区首条钙钛矿中试线陆续投产，标志佛山氢能产业成果加速落地。",
-                "priority": "P0",
-                "source": "佛山市人民政府门户网站",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "仙湖实验室高端制造与装备产业园、新材料产业园揭牌",
-                "content": "第四届仙湖科技大会期间，高端制造与装备产业园、新材料产业园完成揭牌，广东轻量金属科技、广东环华氢能两家仙湖系孵化企业发布新产线建设与投产消息，标志仙湖实验室“1331”科技成果转化工程进入实质性落地阶段。",
-                "priority": "P1",
-                "source": "佛山市人民政府门户网站",
-                "url": "",
-                "date": "2026-11-08"
-              }
-            ]
-          },
-          {
-            "dim": "tips",
-            "title": "专属提示",
-            "items": [
-              {
-                "title": "💰 机会",
-                "content": "氢能产业投资翻番、丰田氢能重卡亮相，铂钯价格周内大幅反弹，佛山氢能政策组合拳即将出台，催化剂需求有望受益于氢能全产业链发展。",
-                "priority": "P0",
-                "source": "基于今日报告",
+                "source": "国盛证券",
                 "url": "",
                 "date": "2026-11-09"
-              },
-              {
-                "title": "⚠️ 风险",
-                "content": "铂钯价格快速修复后，供需格局尚未全面转强，后续需资金、需求及库存变化配合；国际油价高位盘整，地缘政治风险仍存，可能影响贵金属价格波动。",
-                "priority": "P0",
-                "source": "基于今日报告",
-                "url": "",
-                "date": "2026-11-09"
-              },
-              {
-                "title": "📋 行动建议",
-                "content": "关注铂钯价格反弹持续性，把握氢能产业政策红利，跟踪佛山氢能措施落地，布局催化剂相关技术研发与产能合作。",
-                "priority": "P0",
-                "source": "基于今日报告",
-                "url": "",
-                "date": "2026-11-09"
-              },
-              {
-                "title": "👁️ 重点关注",
-                "content": "聚焦四线：其一，铂钯价格能否延续反弹；其二，氢能产业投资与政策落地节奏；其三，丰田等头部企业氢能重卡商业化进展；其四，佛山氢能产业园建设与仙湖系企业产线投产进度。",
-                "priority": "P0",
-                "source": "基于今日报告",
-                "url": "",
-                "date": "2026-11-09"
-              }
-            ]
-          }
-        ],
-        "updated_at": "2026-11-09"
-      },
-      "czly": {
-        "bu_name": "常州锂源事业部",
-        "sections": [
-          {
-            "dim": "topnews",
-            "title": "今日关注",
-            "items": [
-              {
-                "title": "启源锂业年产15万吨电池级磷酸二氢锂项目签约落户长沙望城经开区",
-                "content": "湖南启源锂业年产15万吨电池级磷酸二氢锂项目签约落户望城经开区铜官片区，全面投产后总产值预计达100亿元，一期6万吨计划2027年四季度建成投产，将创长沙园区项目亩均产值新纪录。\n[时效提示：素材为4天前]",
-                "priority": "P0",
-                "source": "湖南省政府门户网站",
-                "url": "http://www.hunan.gov.cn",
-                "date": "2026-11-05"
-              },
-              {
-                "title": "高端磷酸铁锂供应偏紧，上市公司扩产转向第四代高压实路线",
-                "content": "隆众资讯分析师称高端磷酸铁锂需求缺口预计30-40万吨，上市公司新产线按第四代及以上标准建设，部分预留第五代兼容能力；国轩高科年产20万吨正极材料项目全线投产，采用第四代磷酸铁锂技术并兼容第五代。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "证券日报",
-                "url": "",
-                "date": "2026-11-05"
-              },
-              {
-                "title": "高纯磷酸二氢锂成为新一代高压实磷酸铁锂核心前驱体",
-                "content": "高纯磷酸二氢锂是新一代高压实密度磷酸铁锂不可或缺的前置基础原料，支撑800V超快充、高续航动力电池与高端储能电芯；目前国内有效产能约25万吨，预测2027年需求量将达80万吨，缺口扩大。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "湖南省政府门户网站",
-                "url": "",
-                "date": "2026-11-05"
               }
             ]
           },
@@ -242,43 +42,35 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "碳酸锂电池级现货",
-                "content": "价格：94500.0 元/吨\n涨跌：无\n来源：金投价格网(cngold)，2026-11-06\n[时效提示：素材为3天前]",
+                "content": "价格：92500.0 元/吨\n涨跌：暂无\n来源：金投价格网(cngold)",
                 "priority": "P2",
-                "source": "金投价格网(cngold)",
-                "url": "https://jiage.cngold.org/c/2026-11-06/c10864726.html",
-                "date": "2026-11-06"
+                "source": "金投价格网",
+                "url": "",
+                "date": "2026-11-09"
               },
               {
                 "title": "碳酸锂工业级现货",
-                "content": "价格：89000.0 元/吨\n涨跌：无\n来源：金投价格网(cngold)，2026-11-06\n[时效提示：素材为3天前]",
+                "content": "价格：89000.0 元/吨\n涨跌：暂无\n来源：金投价格网(cngold)",
                 "priority": "P2",
-                "source": "金投价格网(cngold)",
-                "url": "https://jiage.cngold.org/c/2026-11-06/c10864750.html",
-                "date": "2026-11-06"
+                "source": "金投价格网",
+                "url": "",
+                "date": "2026-11-09"
               },
               {
-                "title": "磷酸铁锂周均价",
-                "content": "价格：4.20-4.25万元/吨\n涨跌：较前周下降2.46%\n来源：东方证券，2026-11-08",
+                "title": "WTI原油期货",
+                "content": "价格：85.625美元/桶\n涨跌：-5.73%\n来源：财联社",
                 "priority": "P1",
-                "source": "东方证券",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "磷酸铁锂动力型（华安证券）",
-                "content": "价格：4.11-4.21万元/吨\n涨跌：暂稳\n来源：华安证券，2026-11-08",
-                "priority": "P2",
-                "source": "华安证券",
+                "title": "布伦特原油期货",
+                "content": "价格：91.325美元/桶\n涨跌：-7.11%\n来源：财联社",
+                "priority": "P1",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "磷酸铁锂储能型（华安证券）",
-                "content": "价格：4.12万元/吨（起）\n涨跌：暂稳\n来源：华安证券，2026-11-08",
-                "priority": "P2",
-                "source": "华安证券",
-                "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -287,28 +79,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "陕西优化分时电价释放储能收益空间",
-                "content": "西部证券周报指出，陕西优化分时电价政策，有望释放储能收益空间，利好储能电池需求。",
-                "priority": "P2",
-                "source": "西部证券",
+                "title": "北京氢能产业新政发布，高温膜燃料电池与热电联供迎来新机遇",
+                "content": "北京《实施方案》提出到2030年氢能产业链规模力争突破400亿元，带动京津冀突破1000亿元，重点培育高温膜燃料电池等前沿赛道，鼓励氢燃料电池在数据中心、热电联供等场景试点示范，优化氢能供应体系，鼓励就近布局分布式制氢项目。",
+                "priority": "P0",
+                "source": "能源圈",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "第九届进博会：LG新能源首展即首签，深耕中国新能源市场",
-                "content": "LG新能源在进博会携全系列量产电芯产品亮相，并与江苏林洋能源、南京市城建集团签署战略合作协议，以首展促首签，深度参与中国新能源产业建设。",
-                "priority": "P2",
-                "source": "中国经济网",
+                "title": "工信部酝酿燃料电池核心部件补贴新政",
+                "content": "工信部联合其他部委研究针对燃料电池的新补贴政策，补贴思路转向生产核心部件的厂家，拥有核心技术的企业将获得更有力度的政策支持，推动氢能产业从整车补贴向核心部件补贴转变。",
+                "priority": "P0",
+                "source": "点掌投资者教育基地",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "葡萄牙并网新规：强制要求电池储能系统具备构网能力",
-                "content": "葡萄牙出台新的电网接入规则，对特定并网电池储能系统(BESS)提出构网(grid-forming)能力和合成惯量(synthetic inertia)要求，推动储能系统技术升级。\n[时效提示：素材为4天前]",
+                "title": "中国氢能产业进入5年关键培育期，从35万吨到200万吨",
+                "content": "国家能源局表示推动建立健全氢能全产业链监管体系，优先制修订电解槽、燃料电池、高压储氢等关键标准；工信部等三部门开展氢能综合应用试点，目标到2030年终端用氢平均价格降至25元/千克以下，燃料电池汽车保有量达10万辆。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS4T3V7gUeopmP9WEqrQJEmBnfUbQrSbHbVqXa8Fplpd9FYWmNt5lB6KM6k01XEacioSJUPiB96abjYqbzxm-HzpakPFZphaKEuumUht-GrVWoYtJYQVB_d3bBjP4ZUqFfkiFXlX5JLZo7jwYBd8cGADtE0V7JuPo8gSSbRfkVsBmK4zq0CvJe9A_7YKAuffUtcRDhzubyr8OeSI1mTXYIs8Cn9lOoZLP2Q..&type=2&query=%E5%82%A8%E8%83%BD%E7%94%B5%E6%B1%A0&token=05998B18D7D393B06C6A3310BE50766B6CA6FF986AEBD1CF",
-                "date": "2026-11-05"
+                "source": "第一财经",
+                "url": "",
+                "date": "2026-11-07"
               }
             ]
           },
@@ -317,36 +109,44 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "宁德时代 磷酸铁锂 供货商 发生火灾!",
-                "content": "(磷酸铁锂要在700~800&deg;C的辊道窑(截面狭长的隧道式窑炉)里烧成),密度比水低,会浮在水面上,消防员用水加泡沫的形式灭火...（来源公众号：不懂汽车的胖子 · 搜狗微信检索）",
+                "title": "工信部第413批氢燃料电池车辆公告一览:6 款全是卡车,配套商只有 5 家",
+                "content": "燃料电池型号:长城新能源商用车有限公司-TZ230XSIFHD01-230KW.2、乘龙牌,燃料电池半挂牵引车,LZ4259H7DZFCEV13,总...（来源公众号：氢行笔记 · 搜狗微信检索）",
                 "priority": "P2",
                 "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS3GU9-78ySnfVN0gHtgiu9q4nwYuNwsdWFqXa8Fplpd9Nd8_wcR8W5qvckzRxMZNlyoKi1ijTLxIYyLMNAKajXf2e_sciCg3DkU9HPDpFtmJuKBBeyf83n-bB7NfLDuarX4EPpjBt5WwZrsRcHSLXvnxrt8z-kxQnA-G-CDQdG0mwOpmJfPOO_L7Q50Zhg8Bdbf6YR5gYksdWZTo8Aewwv0tPujwwRB2Pw..&type=2&query=%E7%A3%B7%E9%85%B8%E9%93%81%E9%94%82&token=3417A9F8888CCBE833326BFE54052F7B34A036B26AF1194B",
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3ruaJeh6-pRKwFbKrrjhDkOFqXa8Fplpd9LMa4NXvOzh4a5RcoMz7Ezt1x_TAZL7Q0qRQGTuATa_cb_i1TIB5GlkDDrwPCHMjXMJKcb1e5D3IAGkR24Pttrw1xuk7eb1ZHFrtQ1SF2m0cLbGcsIt6mGD4fWMW3gTv3rwgTczj3r3wOuiR0jcgdAyebkU2f0uIOsv2x6JsSJTEtPujwwRB2Pw..&type=2&query=%E7%87%83%E6%96%99%E7%94%B5%E6%B1%A0&token=3FEBE8F605004063BFB9E15FC2248BD7BF377CAD6AF26AB3",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "保定市氢能、加氢站、燃料电池市场发展与投资前景预测调研分析报告(2026版)",
+                "content": "订购报告联系:136-997-996-97(微信)保定是京津冀燃料电池汽车示范城市群核心城市,定位为京津冀绿氢供应基地、燃料电池创新...（来源公众号：得算多产业研究 · 搜狗微信检索）",
+                "priority": "P2",
+                "source": "微信公众号",
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3ruaJeh6-pRKwFbKrrjhDkOFqXa8Fplpd9WUDEu5E5My7PPfwH2sWckukJZvd4Cua0UredmL2WJI0BcTylfU84KZ9wSLb6kYrE827Fzl3kLbGy2U2JO6IVpyhMFSqIW9g6g9YOsuxKvUsr0-5emcjEk5_PSnu6U16kgt6jq2OtCXOVXdR_4hmTsWF3Vw_76DXIp1uf2_VEEYvuL0unUdKkuw..&type=2&query=%E7%87%83%E6%96%99%E7%94%B5%E6%B1%A0&token=3FEBE8F605004063BFB9E15FC2248BD7BF377CAD6AF26AB3",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "东方电气2000Nm³/h碱性电解水制氢装备下线交付",
+                "content": "东方电气旗下东方氢能自主研制的2000Nm³/h碱性电解水制氢装备在四川自贡下线交付，直流电耗低至4.2kWh/Nm³H₂，支持25%-125%宽负荷运行，年能耗衰减低于1.5%，已建成500MW碱性电解槽生产线，具备批量交付能力。",
+                "priority": "P1",
+                "source": "国盛证券",
+                "url": "",
                 "date": "2026-11-09"
               },
               {
-                "title": "从供应链安全看,磷酸铁锂为什么更适合中国",
-                "content": "磷酸铁锂正极用锂、铁、磷,不含钴、镍.它无法消除锂的进口依赖,却把「钴、镍、锂」三个受外部影响的变量收敛成「锂」一个;...（来源公众号：礼乐齐鸣 · 搜狗微信检索）",
-                "priority": "P2",
-                "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS3GU9-78ySnfVN0gHtgiu9q4nwYuNwsdWFqXa8Fplpd9qnOGfT4mWpT2-hvhEpnUVOP-DGOKl5DwxVptpkJ7ViielHQdHY8UdWFW_bTYoW-yUscM9RJ0tRB0pZ8L3Lggva9MBcdr75k7mOnAEs9rIHQO5rRLnFUxF-Th5yWFcIpCNKTMCXcKplWpYSt0g71zrd9i7G2rrkNFIrBFfMYIEYzRtmyIGw2VAg..&type=2&query=%E7%A3%B7%E9%85%B8%E9%93%81%E9%94%82&token=3417A9F8888CCBE833326BFE54052F7B34A036B26AF1194B",
+                "title": "Bloom Energy三笔SOFC合作密集落地",
+                "content": "Bloom Energy连续落地三笔合作：与加州CRC签署1GW SOFC+CCS谅解备忘录，探索近零排放基荷电源；绑定超大规模AI负载；全球化平台复制，确认SOFC在数据中心供电体系定位实质性上移。",
+                "priority": "P0",
+                "source": "国金证券",
+                "url": "",
                 "date": "2026-11-09"
               },
               {
-                "title": "宁德时代澳大利亚首发TENER+储能系统及钠电储能",
-                "content": "宁德时代在All Energy Australia 2026展会上全球首发新一代超高容量储能系统TENER+，并首次展出钠离子电池储能系统TENER Sodium，与日立能源等签署合作备忘录。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "今日头条",
+                "title": "美锦能源拟1.8亿元增资国鸿氢能获9.09%股权",
+                "content": "美锦能源拟以1.8亿元增资国鸿氢能，获得9.09%股权，国鸿氢能经营范围包括氢燃料电池、系统控制设备及相关核心零部件的技术研发、生产、销售和技术服务。",
+                "priority": "P1",
+                "source": "点掌投资者教育基地",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "宜昌邦普：全国每5块废旧动力电池就有1块在宜昌重生",
-                "content": "宜昌邦普锂回收率达96.5%，磷、铁回收率达90%以上；2025年全国首条10万吨级磷酸铁锂电池循环利用产线量产，年回收废旧动力电池15万吨；去年12月总投资56亿元的邦普时代年产45万吨新一代磷酸铁锂项目投产。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "支点财经",
-                "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -355,20 +155,20 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "海辰储能∞Cell 1175Ah千安时电芯量产下线",
-                "content": "海辰储能山东菏泽基地正式量产下线全球首款∞Cell 1175Ah千安时长时储能专用电芯，技术指标领先，推动长时储能发展。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
+                "title": "东方电气2000Nm³/h碱性电解槽技术突破",
+                "content": "东方氢能自主研制的2000Nm³/h碱性电解水制氢装备直流电耗低至4.2kWh/Nm³H₂，支持25%-125%宽负荷稳定运行，年能耗衰减低于1.5%，兼具低能耗、高安全性和运行灵活性，可应用于大型风光基地制氢及化工绿氢替代等场景。",
+                "priority": "P1",
+                "source": "国盛证券",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "博思发储能电池释气测试：Off-gas传感器提前捕捉异常信号",
-                "content": "博思发科技进行储能电池热失控诱发试验，通过布置6只Off-gas气体传感器，比H₂达到爆炸极限提前5-10分钟捕捉异常信号，提升储能安全监测能力。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS4T3V7gUeopmP9WEqrQJEmBnfUbQrSbHbVqXa8Fplpd9XnUxodrrxidJGHWjwUn_vx1U-d9fwmo-I00418amlu7PAeXciTylM5L3BqTA-3l4tWoHLWH8NDOtYu3nkB-YwU4AYc77q_4OcmPqRNdAbevRGYwFWSE9CVJIuQNOnrtFRa8pAb_NVqKwC06hhoeaMGHHyAzYbv8AeACj799IhiAtPujwwRB2Pw..&type=2&query=%E5%82%A8%E8%83%BD%E7%94%B5%E6%B1%A0&token=05998B18D7D393B06C6A3310BE50766B6CA6FF986AEBD1CF",
-                "date": "2026-11-05"
+                "title": "SOFC+CCS组合打开近零排放基荷电源政策适配空间",
+                "content": "Bloom Energy与加州CRC签署1GW SOFC+CCS谅解备忘录，SOFC的非燃烧电化学路径本身已具备较低的局部污染物排放，叠加CCS后若能在加州政策框架下获得认可，意味着在传统电网受限、环保审批严苛的市场中获得制度性准入突破口。",
+                "priority": "P1",
+                "source": "国金证券",
+                "url": "",
+                "date": "2026-11-09"
               }
             ]
           },
@@ -377,18 +177,274 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
+                "title": "东方电气500MW碱性电解槽生产线建成",
+                "content": "东方电气已建成500MW碱性电解槽生产线，并布局PEM电解槽产线，具备大标方制氢装备批量交付能力，2000Nm³/h碱性电解水制氢装备已下线交付。",
+                "priority": "P1",
+                "source": "国盛证券",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "京津冀、大湾区等5个城市群氢能试点工作方案获批",
+                "content": "京津冀、大湾区、东北（含蒙东）—长三角、新疆—成渝地区双城经济圈、黄河几字弯—中原等5个城市群试点工作方案获批，试点为期4年，其中京津冀、大湾区以燃料电池汽车为主要场景，其余三个城市群以工业领域为主要场景。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "第一财经",
+                "url": "",
+                "date": "2026-11-07"
+              }
+            ]
+          },
+          {
+            "dim": "tips",
+            "title": "专属提示",
+            "items": [
+              {
+                "title": "💰 机会",
+                "content": "氢能政策密集出台，北京氢能新政重点培育高温膜燃料电池等前沿赛道，工信部酝酿核心部件补贴新政，利好具备催化剂、膜电极等核心技术的企业；Bloom Energy SOFC合作落地，SOFC向AI基础设施主电源加速，打开贵金属催化剂需求空间。",
+                "priority": "P0",
+                "source": "基于今日报告",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "⚠️ 风险",
+                "content": "国际油价短线大跌，WTI跌破86美元/桶，布伦特跌超7%，可能影响能源化工产业链成本与需求预期；尿素期货高库存压制，企业库存创历史同期新高，需关注下游需求疲软风险。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "priority": "P0",
+                "source": "基于今日报告",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "📋 行动建议",
+                "content": "关注工信部燃料电池核心部件补贴新政细则，提前布局核心部件产能；跟踪北京氢能新政落地，把握高温膜燃料电池、热电联供等场景试点机会；关注Bloom Energy SOFC合作进展，评估对贵金属催化剂的需求拉动。",
+                "priority": "P0",
+                "source": "基于今日报告",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "👁️ 重点关注",
+                "content": "重点关注：1）工信部燃料电池核心部件补贴政策落地节奏；2）北京氢能新政下高温膜燃料电池、热电联供试点项目；3）Bloom Energy SOFC合作对贵金属催化剂需求影响；4）国际油价波动对能源化工产业链的传导。",
+                "priority": "P0",
+                "source": "基于今日报告",
+                "url": "",
+                "date": "2026-11-10"
+              }
+            ]
+          }
+        ],
+        "updated_at": "2026-11-10"
+      },
+      "czly": {
+        "bu_name": "常州锂源事业部",
+        "sections": [
+          {
+            "dim": "topnews",
+            "title": "今日关注",
+            "items": [
+              {
+                "title": "国轩高科20万吨磷酸铁锂正极材料项目全线投产",
+                "content": "国轩高科旗下合肥国轩闰辉新能源年产20万吨正极材料项目在庐江高新区实现全线投产，从开工到投产仅历时九个月，采用第四代磷酸铁锂生产线技术，达产后自供比例有望进一步抬升，降低外购依赖。",
+                "priority": "P0",
+                "source": "东证期货",
+                "url": "",
+                "date": "2026-11-08"
+              },
+              {
                 "title": "太仆寺旗年产2.5万吨磷酸铁锂项目正式投运",
-                "content": "太仆寺旗年产2.5万吨磷酸铁锂正极材料项目正式投运，总投资6.9亿元，一期建设年产2.5万吨生产线，达产后年销售收入可达17亿元，年均创税约1.36亿元。",
+                "content": "太仆寺旗年产2.5万吨磷酸铁锂正极材料项目正式投运，总投资6.9亿元，达产后年销售收入可达17亿元，年均创税约1.36亿元，为锡林郭勒盟风光氢储产业集群补上正极材料制造重要一环。",
+                "priority": "P0",
+                "source": "东证期货",
+                "url": "",
+                "date": "2026-11-08"
+              },
+              {
+                "title": "15万吨磷酸铁锂前驱项目落地湖南",
+                "content": "湖南启源锂业有限公司专注高纯电池级磷酸二氢锂等新一代高压实密度磷酸铁锂核心前驱体研发生产，作为800V超快充、高续航动力电池与高端储能电芯的关键材料，高压实密度磷酸铁锂产能正持续扩张。",
+                "priority": "P1",
+                "source": "中国电子材料行业协会电池材料分会",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "碳酸锂现货电池级报9.25万元/吨",
+                "content": "11月9日碳酸锂电池级现货价格报92500元/吨，工业级报89000元/吨，宏观情绪修复下碳酸锂触底反弹，周度报告显示行业供需与价格走势受关注。\n[时效提示：行情为T-1]",
+                "priority": "P2",
+                "source": "金投价格网",
+                "url": "https://jiage.cngold.org/c/2026-11-09/c10868685.html",
+                "date": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "dim": "market",
+            "title": "市场/价格",
+            "items": [
+              {
+                "title": "碳酸锂工业级现货",
+                "content": "价格：89000元/吨\n涨跌：-（较前日持平）\n来源：金投价格网",
+                "priority": "P1",
+                "source": "金投价格网",
+                "url": "https://jiage.cngold.org/c/2026-11-09/c10868710.html",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "磷酸铁锂储能型",
+                "content": "价格：41300元/吨（数据日2026-11-06，陈旧4天，仅作参考）\n涨跌：-0.84%\n来源：我的钢铁网\n[时效提示：素材为4天前]",
+                "priority": "P2",
+                "source": "我的钢铁网",
+                "url": "",
+                "date": "2026-11-06"
+              },
+              {
+                "title": "磷酸铁(无水)",
+                "content": "价格：16200元/吨（数据日2026-11-03，陈旧7天，仅作参考）\n涨跌：0.0%\n来源：铁锂行业数据库\n[时效提示：素材为7天前]",
+                "priority": "P2",
+                "source": "铁锂行业数据库",
+                "url": "",
+                "date": "2026-11-03"
+              }
+            ]
+          },
+          {
+            "dim": "policy",
+            "title": "政策/行业",
+            "items": [
+              {
+                "title": "国务院关税税则委员会：继续暂停实施24%对美加征关税税率",
+                "content": "自11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率，有利于稳定外贸预期，对锂电材料出口企业构成利好。",
+                "priority": "P1",
+                "source": "南方财经网",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "2026年国际新型储能创新暨产业链场景融合发展大会在广州举办",
+                "content": "大会于11月10日在广州举办，聚焦新型储能技术创新与产业链场景融合，储能产业与AIDC赛道融合趋势受关注，为磷酸铁锂储能电芯需求提供新增长点。",
+                "priority": "P2",
+                "source": "财联社",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "储能企业加速入局AIDC赛道",
+                "content": "海博思创、宁德时代、阳光电源等储能企业以不同路径切入AIDC赛道，储算一体化模式为固态变压器、构网储能、高压直流供电等技术提供规模化验证场景，加速技术成熟与成本下探。",
+                "priority": "P1",
+                "source": "中国证券报",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "陕西优化分时电价释放储能收益空间",
+                "content": "西部证券周报指出，陕西优化分时电价政策，有望提升储能项目收益空间，利好磷酸铁锂储能电芯需求。",
+                "priority": "P2",
+                "source": "西部证券",
+                "url": "",
+                "date": "2026-11-08"
+              }
+            ]
+          },
+          {
+            "dim": "enterprise",
+            "title": "企业动态",
+            "items": [
+              {
+                "title": "三元锂和磷酸铁锂,冬天选哪个",
+                "content": "三、寿命和花销磷酸铁锂充放电次数多,一般能到3000次以上,放着不开自然衰减也慢,用个8到10年问题不大.三元锂充放电次数少...（来源公众号：老司机白话 · 搜狗微信检索）",
+                "priority": "P2",
+                "source": "微信公众号",
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3reeaT3Q0uxH4FbKrrjhDkOFqXa8Fplpd9tcAAC3t3GDLR_51ieRO6rl7PppobO4ENUNu8cGmxisArCwd269yXKKhrEK5GxGDdulvrl6et-zUukS-xewYJHpcf-EzfA7NZXmkm-Hr0om0UN_NeQKu05QHcBgOpiNhgjWMAH0NlSDuET7HNhestX3JKa0WdWtNesqVyX_zKj4k89kyxDwoXvg..&type=2&query=%E7%A3%B7%E9%85%B8%E9%93%81%E9%94%82&token=3FCCA152D820B08C51570EB31D72732A523D219A6AF26785",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "储能电池的高压控制箱都有什么作用?",
+                "content": "推荐:储能技术 光伏发电 家庭储能做户储现场久了,经常碰到安装商、业主拿方案对比时卡在这里:同样是堆叠电池,低压机型没有...（来源公众号：储能峰汇 · 搜狗微信检索）",
+                "priority": "P2",
+                "source": "微信公众号",
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3rMaQvRtjf6hAFbKrrjhDkOFqXa8Fplpd9t3IwfK5CRZ-ozvQOi4dDWtYGXA14ryTWvZKV3wTRIiEl016Vs87lsxHvq1BuaUEQdQRA7GJLuu2DC4VaW5NuCwJV0lupxTbdsq6EdhWpgCaM_fijalIVNz2SoM7ZRpfBvnjhnRpk3psSdRtU9IijjpbWlERM45bMivavoGBh6TuTJmCU1UgHwQ..&type=2&query=%E5%82%A8%E8%83%BD%E7%94%B5%E6%B1%A0&token=3FCCD63249B0221CC0C79F218D42FE31C1D154036AF2678C",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "万润新能高压密磷酸铁锂项目稳步推进",
+                "content": "万润新能旗下鲁北万润“12万吨/年高压密磷酸铁锂项目”、宏迈高科“7万吨/年高压实密度磷酸铁锂项目”均按计划推进，海外美国5万吨/年产能项目一期先行建设0.9万吨/年。",
+                "priority": "P1",
+                "source": "上海证券报",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "富临精工在建项目发生局部火情",
+                "content": "西部证券周报披露，富临精工在建项目发生局部火情，预计不影响项目建设及产能规划，行业安全生产需持续关注。",
+                "priority": "P2",
+                "source": "西部证券",
+                "url": "",
+                "date": "2026-11-08"
+              },
+              {
+                "title": "宁德时代磷酸铁锂供应商发生火灾",
+                "content": "宁德时代磷酸铁锂供应商发生火灾，消防采用水加泡沫方式灭火，具体影响待评估，或对短期供应产生扰动。",
+                "priority": "P1",
+                "source": "微信公众号",
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS3GU9-78ySnfVN0gHtgiu9q4nwYuNwsdWFqXa8Fplpd9Nd8_wcR8W5qvckzRxMZNlyoKi1ijTLxIYyLMNAKajXf2e_sciCg3DkU9HPDpFtmJuKBBeyf83n-bB7NfLDuarX4EPpjBt5WwZrsRcHSLXvnxrt8z-kxQnA-G-CDQdG0mwOpmJfPOO_L7Q50Zhg8Bdbf6YR5gYksdWZTo8Aewwv0tPujwwRB2Pw..&type=2&query=%E7%A3%B7%E9%85%B8%E9%93%81%E9%94%82&token=3417A9F8888CCBE833326BFE54052F7B34A036B26AF1194B",
+                "date": "2026-11-09"
+              }
+            ]
+          },
+          {
+            "dim": "tech",
+            "title": "技术/产品",
+            "items": [
+              {
+                "title": "高压实密度磷酸铁锂成新一代核心材料",
+                "content": "高纯磷酸二氢锂作为新一代高压实密度磷酸铁锂不可或缺的前置基础原料，在草酸亚铁法、氧化铁红法工艺中充当锂源和磷源，支撑800V超快充、高续航动力电池与高端储能电芯。",
+                "priority": "P1",
+                "source": "中国电子材料行业协会电池材料分会",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "国轩第四代磷酸铁锂生产线技术投产",
+                "content": "国轩高科闰辉项目采用第四代磷酸铁锂生产线技术，基于数字化、信息化体系构建智能工厂，产线向上兼容新一代正极材料产品，可直接支撑国轩第五代磷酸铁锂电池的量产交付。",
                 "priority": "P1",
                 "source": "东证期货",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
-                "title": "龙源电力储能系统框架采购中标候选人公示",
-                "content": "龙源电力储能系统框架采购预估规模600MW/1200MWh，分三个标段，电池舱采用314Ah及以上磷酸铁锂电芯，宁德时代、昆宇电源、智光储能、海博思创入围，报价区间0.6402-0.6764元/Wh。",
+                "title": "固态与钠电技术加速落地",
+                "content": "格林美固态电池用高镍、超高镍及富锂锰基正极材料实现十吨级以上出货；亿纬锂能发布“龙泉三号2.0”全固态电池；蜂巢能源首批100kWh混合固液电池包量产下线，钠电池成本降至0.35-0.40元/Wh，与磷酸铁锂价差缩小。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "华安证券",
+                "source": "未来智库",
+                "url": "",
+                "date": "2026-11-07"
+              }
+            ]
+          },
+          {
+            "dim": "project",
+            "title": "项目/招标",
+            "items": [
+              {
+                "title": "雅安厦钨新能拟新建四期年产4万吨磷酸铁（锰）锂产线",
+                "content": "雅安厦钨新能拟投资新建四期年产40000吨磷酸铁（锰）锂产线项目，进一步扩大高压实密度磷酸铁锂产能布局。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "深圳市得算多咨询有限责任公司",
+                "url": "",
+                "date": "2026-11-07"
+              },
+              {
+                "title": "太仆寺旗年产2.5万吨磷酸铁锂项目投运",
+                "content": "太仆寺旗年产2.5万吨磷酸铁锂正极材料项目正式投运，总投资6.9亿元，达产后年销售收入可达17亿元，年均创税约1.36亿元。",
+                "priority": "P1",
+                "source": "东证期货",
+                "url": "",
+                "date": "2026-11-08"
+              },
+              {
+                "title": "国轩高科20万吨正极材料项目全线投产",
+                "content": "国轩高科旗下合肥国轩闰辉新能源年产20万吨正极材料项目在庐江高新区实现全线投产，从开工到投产仅历时九个月，已转入规模化生产运营。",
+                "priority": "P1",
+                "source": "东证期货",
                 "url": "",
                 "date": "2026-11-08"
               }
@@ -400,40 +456,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "高端磷酸铁锂需求缺口预计30-40万吨，行业扩产转向第四代高压实路线，磷酸铁价格年内涨幅超50%，高端前驱体溢价扩大，利好具备高压实产品能力的企业。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "高压实密度磷酸铁锂成扩产主线，雅安厦钨新能、万润新能等加码布局，800V超快充与高端储能需求旺盛，建议关注具备高压实产品量产能力的企业。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "碳酸锂价格进入底部区间但上方压力仍存，磷酸铁锂周均价环比下降2.46%，原材料价格波动及高端产能释放较慢可能影响盈利；需关注供需紧平衡下的价格下行风险。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "宁德时代磷酸铁锂供应商发生火灾，短期供应或受扰动；国际油价短线大跌，或影响能源化工品成本联动；碳酸锂价格波动仍需关注。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "关注高端高压实磷酸铁锂产能布局，把握磷酸铁自供比例提升带来的成本优势；跟踪碳酸锂价格走势，适时锁定原材料成本；积极对接储能项目招标，扩大高端产品市场份额。",
+                "content": "跟踪高压实密度磷酸铁锂项目投产进度与客户验证情况，把握储能系统招标（如龙源电力600MW/1200MWh）带来的订单机会，同时关注碳酸锂价格触底反弹对成本的影响。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "重点关注：1）龙蟠科技山东锂源LP-15项目进展；2）启源锂业磷酸二氢锂项目投产进度；3）高端磷酸铁锂供需缺口变化；4）碳酸锂价格底部区间信号；5）储能系统构网新规对电池技术的要求。",
+                "content": "重点关注：1）国轩高科、太仆寺旗等项目投产后的产能释放与市场供应格局；2）高压实密度磷酸铁锂技术迭代与下游应用进展；3）碳酸锂现货价格走势；4）储能系统招标动态。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "dkhx": {
         "bu_name": "迪克化学事业部",
@@ -443,20 +499,28 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
-                "title": "电子机械制动加速上车，EMB新国标发布保障安全",
-                "content": "2025年国标《GB21670-2025》发布，明确EMB系统失效、降级运行等功能安全要求及制动性能测试方法，为EMB上车提供法规依据，制动系统向电子化演进，制动液等传统液压制动介质需求面临结构性变化。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "第一财经",
+                "title": "电子机械制动加速上车，国标新规明确功能安全要求",
+                "content": "电子机械制动（EMB）加速上车，但安全性仍是首要挑战；2025年发布的国标《GB21670-2025》新增制动系统新规，明确对系统失效、降级运行等功能安全要求及EMB制动性能测试方法，确保电子系统故障时刹车依然安全可靠。",
+                "priority": "P0",
+                "source": "中国青年网",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "2026年汽车以旧换新政策延续，补贴按新车售价比例计算",
-                "content": "国家发改委、财政部印发通知，2026年汽车以旧换新政策延续实施，补贴由定额调整为按新车售价比例计算并设最高补贴额，10月以来东莞、武汉等地追加购新补贴和消费券，有望支持旺季乘用车终端需求修复，带动汽车化学品售后需求。",
-                "priority": "P1",
-                "source": "国联民生",
+                "title": "尿素产业累库VS印标预期，价格宽幅震荡",
+                "content": "当前尿素主力UR2701在1720-1759元/吨区间窄幅波动，企业库存184.14万吨创历史同期新高，产量增速预估8.16%高于需求增速2.75%，上行驱动不足；印度IPL招标170万吨但实际确认采购仅约41万吨，FOB中国回升至349.5美元附近，国际价格反弹。\n[时效提示：行情为T-1]",
+                "priority": "P2",
+                "source": "浙商期货",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "乙二醇现货90天上涨13.34%，聚酯产业链成本下移",
+                "content": "11月9日乙二醇最新价格5708.33元/吨，90天上涨13.34%；但PTA主力合约收跌0.07%至6050元/吨，乙二醇主力合约收跌0.73%至4888元/吨，成本端原油价格下跌，聚酯产业链整体小跌。\n[时效提示：行情为T-1]",
+                "priority": "P2",
+                "source": "生意社",
+                "url": "",
+                "date": "2026-11-09"
               }
             ]
           },
@@ -465,36 +529,92 @@ window.__EMBEDDED__ = {
             "title": "市场/价格",
             "items": [
               {
-                "title": "乙二醇（EG）期货主力合约",
-                "content": "价格：4894元/吨\n涨跌：-312元/吨（-5.99%）\n来源：五矿期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "五矿期货",
+                "title": "乙二醇现货价格",
+                "content": "价格：5708.33元/吨\n涨跌：90天上涨13.34%\n来源：生意社，2026-11-09",
+                "priority": "P1",
+                "source": "生意社",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "乙二醇现货日均价",
-                "content": "价格：5505元/吨（11月6日）\n涨跌：较前期下跌\n来源：南华期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "南华期货",
+                "title": "乙二醇华东现货",
+                "content": "价格：5450-5475元/吨\n涨跌：较上周-333元/吨\n来源：中金在线，2026-11-09",
+                "priority": "P1",
+                "source": "中金在线",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "丙二醇（99.8%医用级）",
-                "content": "价格：8500元/吨\n涨跌：较上一报价日持平\n来源：报告网，2026-11-06\n[时效提示：素材为3天前]",
+                "title": "环氧乙烷华东现货",
+                "content": "价格：9700元/吨\n涨跌：持平\n来源：中金在线，2026-11-09",
                 "priority": "P2",
-                "source": "报告网",
+                "source": "中金在线",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "乙二醇港口库存",
-                "content": "库存：16.5万吨（环比+1.6万吨）\n来源：南华期货，2026-11-06\n[时效提示：素材为3天前]",
+                "title": "环氧丙烷山东现货",
+                "content": "价格：11400-11500元/吨\n涨跌：+50元/吨\n来源：中金在线，2026-11-09",
                 "priority": "P2",
-                "source": "南华期货",
+                "source": "中金在线",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "一乙醇胺华东现货",
+                "content": "价格：8800-9000元/吨\n涨跌：-100元/吨\n来源：中金在线，2026-11-09",
+                "priority": "P2",
+                "source": "中金在线",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "二乙醇胺华东现货",
+                "content": "价格：8900-9000元/吨\n涨跌：-100元/吨\n来源：中金在线，2026-11-09",
+                "priority": "P2",
+                "source": "中金在线",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "三乙醇胺华东现货",
+                "content": "价格：7700-7800元/吨\n涨跌：持平\n来源：中金在线，2026-11-09",
+                "priority": "P2",
+                "source": "中金在线",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "聚乙二醇400华东现货",
+                "content": "价格：11500-12000元/吨\n涨跌：持平\n来源：中金在线，2026-11-09",
+                "priority": "P2",
+                "source": "中金在线",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "乙二醇华东主港自提价",
+                "content": "价格：5555元/吨\n涨跌：-65元/吨\n来源：中财期货，2026-11-10",
+                "priority": "P2",
+                "source": "中财期货",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "乙二醇张家港现货",
+                "content": "价格：5684-5724元/吨\n涨跌：较上工作日+241.5元/吨\n来源：国贸期货，2026-11-09",
+                "priority": "P2",
+                "source": "国贸期货",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "乙二醇CFR中国",
+                "content": "价格：665美元/吨\n涨跌：-15美元/吨\n来源：中财期货，2026-11-10",
+                "priority": "P2",
+                "source": "中财期货",
+                "url": "",
+                "date": "2026-11-10"
               }
             ]
           },
@@ -503,28 +623,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "2026年汽车以旧换新政策延续实施",
-                "content": "国家发改委、财政部印发通知，2026年汽车以旧换新政策延续，补贴由定额调整为按新车售价比例计算并设最高补贴额，10月以来地方接续推出购新补贴和消费券，支持旺季乘用车终端需求修复。",
+                "title": "国标《GB21670-2025》发布，EMB上车有法可依",
+                "content": "2025年发布的国标《GB21670-2025:乘用车制动系统技术要求及试验方法》添加制动系统相关新规，明确对系统失效、降级运行等功能安全要求及EMB制动性能测试方法，确保刹车在电子系统故障时依然安全可靠，为电子机械制动上车提供法理依据。",
+                "priority": "P0",
+                "source": "中国青年网",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "2026年汽车以旧换新政策延续实施，补贴方式调整",
+                "content": "2026年汽车以旧换新政策延续实施，补贴上限总体延续，补贴方式由定额调整为按新车售价比例计算并设置最高补贴额；10月以来地方接续推出购新补贴和消费券，东莞追加2000万元、武汉联动发放1亿元汽车消费券，支持旺季乘用车终端需求修复。",
                 "priority": "P1",
                 "source": "国联民生",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
-                "title": "商务部等9部门培育壮大汽车后市场消费",
-                "content": "商务部等9部门印发《关于培育壮大汽车后市场消费若干措施的通知》，围绕汽车改装、房车露营、维修和保险服务等6大领域提出17项举措，改革方向从“购买管理”转向“使用管理”，利好汽车化学品售后市场。",
+                "title": "商务部等9部门发文培育壮大汽车后市场消费",
+                "content": "商务部等9部门印发《关于培育壮大汽车后市场消费若干措施的通知》，围绕汽车改装、房车露营、传统经典车、维修和保险服务、汽车赛事、汽车租赁6大领域提出17项举措，同步公布40个汽车流通消费改革试点城市，改革方向从“购买管理”转向“使用管理”。",
                 "priority": "P1",
                 "source": "国联民生",
                 "url": "",
                 "date": "2026-11-08"
-              },
-              {
-                "title": "EMB新国标发布，制动系统安全要求升级",
-                "content": "国标《GB21670-2025》发布，添加制动系统相关新规，明确EMB系统失效、降级运行等功能安全要求及制动性能测试方法，确保电子系统故障时刹车依然安全可靠。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "第一财经",
-                "url": "",
-                "date": "2026-11-06"
               }
             ]
           },
@@ -533,28 +653,20 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "统一股份牵手宁德时代布局冷却液",
-                "content": "统一石化与宁德时代签约，冷却液产品切入动力电池及储能热管理供应链，此前已与宁德时代旗下“宁家服务”联合发布新能源后市场零碳流体解决方案，覆盖电池冷却液、制动液等场景。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "长江商报",
+                "title": "山东一套90万吨乙二醇装置预计停车两周",
+                "content": "山东一套90万吨乙二醇装置预计停车两周左右，国内乙二醇综合开工率降至60.26%，较前期下降2.79%，其中非煤制开工率降至56.84%，煤制开工率降至66.30%，供应端收缩较为明显。",
+                "priority": "P1",
+                "source": "中财期货",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "统一股份前三季度营收超2025全年",
-                "content": "统一股份2025年实现营业收入24.11亿元，同比增长4.20%，2026年前三季度营收已超2025全年，公司聚焦润滑油脂、新能源产业链润滑油液研发生产，研发费同比增长48%。\n[时效提示：素材为3天前]",
+                "title": "山东临沂复合肥企业尿素采购量环比增40.74%",
+                "content": "据隆众资讯，近期山东临沂复合肥样本生产企业尿素需求量760吨，较前期增加220吨，环比涨40.74%；样本复合肥企业开工陆续提升，阶段性按需适量持续采购，逐步提高库存水平。\n[时效提示：行情为T-1]",
                 "priority": "P2",
-                "source": "长江商报",
+                "source": "金投网",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "统一石化布局浸没式液冷方案",
-                "content": "统一石化此前已布局浸没式液冷方案，以“智冷”模式面向数据中心算力场景提供冷却液产品，通过将服务器浸泡在冷却液中提升热交换效率。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "长江商报",
-                "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -563,28 +675,12 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "液冷数据中心冷却液技术路线解析",
-                "content": "液冷技术分为非接触式冷板式和接触式浸没式/喷淋式，浸没式液冷采用矿物油、氟化液等不导电、非腐蚀性液体，与发热源直接接触，散热效率更高，冷却液需求有望增长。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "东北证券",
+                "title": "电子机械制动（EMB）技术加速上车",
+                "content": "电子机械制动系统加速上车，但安全性仍是首要挑战；EMB取消机械或液压备份后，需保证任何工况下发挥作用，底盘应用工况复杂，在振动、污染、电磁干扰、规模化稳定量产及产品一致性等方面仍存在挑战和待跨过的门槛。",
+                "priority": "P1",
+                "source": "中国青年网",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "电车电池冷却液更换成本高企",
-                "content": "电车保养中电池冷却液更换费用高达1800元，需使用低电导率专用液（国标GB），与油车防冻液不同，三电系统高压环境对冷却液性能要求更高，专用冷却液市场价值凸显。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "腾讯网",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "电子机械制动（EMB）加速上车",
-                "content": "EMB取消机械/液压备份，对系统安全性提出更高要求，新国标明确功能安全要求，EMB技术正加速上车，制动系统向电子化演进。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "第一财经",
-                "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -593,20 +689,12 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
-                "title": "统一石化与宁德时代签约冷却液合作项目",
-                "content": "统一石化与宁德时代签约，冷却液产品切入动力电池及储能热管理供应链，此前已与宁德时代旗下“宁家服务”联合发布新能源后市场零碳流体解决方案，覆盖电池冷却液、制动液等场景。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "长江商报",
+                "title": "印度IPL招标170万吨尿素，实际确认采购约41万吨",
+                "content": "印度IPL 10月7日招标170万吨尿素，因中国货源FOB净回倒挂，最终印度仅确认采购约41万吨；FOB中国回升至349.5美元附近，国际价格反弹，市场预期印度即将发布新一轮招标，量价结果预计11月中旬明朗。",
+                "priority": "P1",
+                "source": "大越期货",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "逸盛大连375万吨PTA装置预计11月中旬重启",
-                "content": "逸盛大连一套375万吨PTA装置预计11月中旬重启，或带动后续开工上行，对乙二醇等原料需求形成支撑。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "五矿期货",
-                "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -616,40 +704,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "统一股份牵手宁德时代布局冷却液，切入动力电池及储能热管理供应链，新能源后市场零碳流体解决方案覆盖电池冷却液、制动液等场景，迪克化学可关注与头部电池厂商合作机会。",
+                "content": "乙二醇现货90天上涨13.34%，聚酯产业链成本下移，山东90万吨装置停车两周供应收缩，短期乙二醇价格有支撑；汽车后市场政策加码，EMB等新技术加速上车，制动液、冷却液等汽车化学品需求有望受益。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "乙二醇价格高位震荡偏弱，EG主力合约跌5.99%至4894元/吨，原料成本波动加大；EMB加速上车可能对传统制动液需求形成长期替代风险。",
+                "content": "尿素企业库存184.1万吨创历史同期新高，高供应格局延续，价格上行驱动不足；乙二醇港口库存回升至16.5万吨，11月外轮到货偏多，上半月库存仍可适度回升；原油价格下跌，成本端支撑边际减弱。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "关注乙二醇、丙二醇等原料价格走势，适时锁定采购成本；积极布局新能源冷却液、制动液等高端产品线，把握汽车后市场政策红利。",
+                "content": "关注乙二醇装置检修及港口库存变化，把握短期供应收缩带来的价格支撑；尿素市场建议观望，等待印标结果明朗；汽车化学品业务可关注EMB技术上车带来的制动液、冷却液等产品需求增量。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "重点关注：1）统一股份与宁德时代合作进展；2）EMB新国标实施对制动液市场的影响；3）乙二醇、丙二醇价格走势；4）汽车以旧换新政策对售后市场的拉动效应。",
+                "content": "聚焦四线：其一，印度新一轮尿素招标量价结果；其二，乙二醇装置检修及港口库存变化；其三，EMB技术上车进展及国标新规执行情况；其四，汽车后市场政策落地对汽车化学品需求的拉动。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "felt": {
         "bu_name": "法恩莱特事业部",
@@ -659,26 +747,26 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
+                "title": "天赐材料累计签下约385.5万吨电解液长协，头部锁单趋势明显",
+                "content": "天赐材料自去年下半年至今累计签下约385.5万吨电解液长协，覆盖楚能新能源、中创新航、国轩高科、瑞浦兰钧及亿纬锂能等客户；新宙邦、永太科技分别获宁德时代30万吨、47万吨电解液订单，头部企业锁单成为集体选择。",
+                "priority": "P0",
+                "source": "智能制造网",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "瑞泰新材超募资金项目结项，节余及超募资金6.45亿元永久补流",
+                "content": "瑞泰新材对“自贡华荣年产30万吨锂离子电池电解液项目和回收2000吨溶剂项目”结项，将节余募集资金1.45亿元及部分超募资金5亿元永久补充流动资金，用于日常经营及业务发展。",
+                "priority": "P0",
+                "source": "中信证券",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
                 "title": "天赐材料宜昌15万吨电解液项目环评公示，总投资6.7亿元",
-                "content": "天赐材料（宜昌）新能源年产30万吨电解液项目一期（15万吨）环评报告征求意见稿公示，项目位于湖北枝江姚家港化工园，总投资6.7亿元，二期作为规划预留，本次仅评价一期15万吨产能。",
+                "content": "天赐材料（宜昌）年产30万吨电解液项目一期（15万吨）环评报告征求意见稿公示，项目位于湖北枝江姚家港化工园，总投资6.7亿元，二期作为规划预留，本次仅评价一期15万吨产能。\n[时效提示：素材为2天前]",
                 "priority": "P0",
                 "source": "海融网",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "华盛锂电6万吨VC新项目预计2026年底投产",
-                "content": "华盛锂电6万吨VC新项目预计2026年底正式投产，当前VC等添加剂紧平衡边际缓和，个别添加剂仍有所短缺，电解液市场出货量正常、6F需求平稳但价格下跌。",
-                "priority": "P1",
-                "source": "华安证券",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "六氟磷酸锂价格周跌4.76%至10万元/吨，电解液成本支撑弱化",
-                "content": "本周国产六氟磷酸锂报价均价10.00万元/吨，周环比下跌4.76%；出口六氟磷酸锂报价11.00万元/吨，周环比下跌4.35%。电解液价格同步下行，三元常规动力型电解液均价3.28万元/吨，周环比下跌2.09%。\n[时效提示：行情为T-1]",
-                "priority": "P2",
-                "source": "西部证券",
                 "url": "",
                 "date": "2026-11-08"
               }
@@ -690,107 +778,115 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "六氟磷酸锂（国产）",
-                "content": "价格：10.00万元/吨\n涨跌：-0.50万元/吨（-4.76%）\n来源：西部证券，2026-11-08",
-                "priority": "P1",
+                "content": "价格：10.00万元/吨\n涨跌：周环比-4.76%\n来源：西部证券",
+                "priority": "P0",
                 "source": "西部证券",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
                 "title": "六氟磷酸锂（出口）",
-                "content": "价格：11.00万元/吨\n涨跌：-0.50万元/吨（-4.35%）\n来源：西部证券，2026-11-08",
+                "content": "价格：11.00万元/吨\n涨跌：周环比-4.35%\n来源：西部证券",
                 "priority": "P1",
                 "source": "西部证券",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
-                "title": "六氟磷酸锂（电池级）",
-                "content": "价格：9.80万元/吨\n涨跌：-0.10万元/吨（-1.01%）\n来源：生意社，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "生意社",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "六氟磷酸锂（市场均价）",
-                "content": "价格：9.85万元/吨\n涨跌：-1250元/吨\n来源：中国储能网，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国储能网",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
                 "title": "六氟磷酸锂电解液（国产）",
-                "content": "价格：9.7-10.3万元/吨\n涨跌：价格下跌\n来源：华安证券，2026-11-08",
+                "content": "价格：9.7-10.3万元/吨\n涨跌：本周小幅下跌\n来源：国金证券",
                 "priority": "P1",
-                "source": "华安证券",
+                "source": "国金证券",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
                 "title": "动力三元电解液",
-                "content": "价格：3.15-3.4万元/吨\n涨跌：周环比-2.09%（三元常规动力型均价3.28万元/吨）\n来源：华安证券，2026-11-08",
+                "content": "价格：3.15-3.4万元/吨\n涨跌：本周小幅下跌\n来源：国金证券",
                 "priority": "P1",
-                "source": "华安证券",
+                "source": "国金证券",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
                 "title": "动力磷酸铁锂电解液",
-                "content": "价格：2.85-3.3万元/吨\n涨跌：周环比-2.76%（磷酸铁锂用电解液均价3.18万元/吨）\n来源：华安证券，2026-11-08",
+                "content": "价格：2.85-3.3万元/吨\n涨跌：本周小幅下跌\n来源：国金证券",
                 "priority": "P1",
-                "source": "华安证券",
+                "source": "国金证券",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
                 "title": "储能磷酸铁锂电解液",
-                "content": "价格：2.75-3.2万元/吨\n涨跌：价格维稳\n来源：华安证券，2026-11-08",
+                "content": "价格：2.75-3.2万元/吨\n涨跌：本周小幅下跌\n来源：国金证券",
                 "priority": "P1",
-                "source": "华安证券",
+                "source": "国金证券",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "三元圆柱电解液（2600mAh）",
+                "content": "价格：3.00万元/吨\n涨跌：周环比-0.99%\n来源：西部证券",
+                "priority": "P2",
+                "source": "西部证券",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
-                "title": "磷酸铁锂电池电解液",
-                "content": "价格：31750元/吨\n涨跌：与上周持平\n来源：光大证券，2026-11-08",
-                "priority": "P2",
-                "source": "光大证券",
+                "title": "电解液（磷酸铁锂用）",
+                "content": "价格：3.18万元/吨\n涨跌：周环比-2.76%\n来源：西部证券",
+                "priority": "P1",
+                "source": "西部证券",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
-                "title": "锂电池电解液",
-                "content": "价格：30250元/吨\n涨跌：持平\n来源：中金公司，2026-11-08",
-                "priority": "P2",
-                "source": "中金公司",
+                "title": "VC添加剂",
+                "content": "价格：21.00万元/吨\n涨跌：周环比-1.87%\n来源：长城证券",
+                "priority": "P1",
+                "source": "长城证券",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "FEC添加剂",
+                "content": "价格：7.75万元/吨\n涨跌：周环比-2.52%\n来源：长城证券",
+                "priority": "P1",
+                "source": "长城证券",
+                "url": "",
+                "date": "2026-11-09"
               },
               {
                 "title": "DMC溶剂",
-                "content": "价格：5700元/吨\n涨跌：-1.72%\n来源：中金公司，2026-11-08",
+                "content": "价格：5,700元/吨\n涨跌：周环比-1.72%\n来源：中金公司",
                 "priority": "P2",
                 "source": "中金公司",
                 "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "EC溶剂",
-                "content": "价格：7050元/吨\n涨跌：-2.08%\n来源：中金公司，2026-11-08",
-                "priority": "P2",
-                "source": "中金公司",
-                "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
                 "title": "DEC溶剂",
-                "content": "价格：8750元/吨\n涨跌：持平\n来源：中金公司，2026-11-08",
+                "content": "价格：8,750元/吨\n涨跌：持平\n来源：中金公司",
                 "priority": "P2",
                 "source": "中金公司",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "EC溶剂",
+                "content": "价格：7,050元/吨\n涨跌：周环比-2.08%\n来源：中金公司",
+                "priority": "P2",
+                "source": "中金公司",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "锂电池电解液",
+                "content": "价格：30,250元/吨\n涨跌：持平\n来源：中金公司",
+                "priority": "P2",
+                "source": "中金公司",
+                "url": "",
+                "date": "2026-11-09"
               }
             ]
           },
@@ -799,36 +895,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "陕西优化分时电价释放储能收益空间",
-                "content": "陕西优化分时电价政策，拉大峰谷价差，为储能电站提供更优的套利空间，有望带动储能电芯及电解液需求增长。",
+                "title": "GB38031-2025强制实施，倒逼电解液配方升级",
+                "content": "GB38031-2025《电动汽车用动力蓄电池安全要求》已于2026年7月1日强制实施，标准对动力电池电解液安全体系提出硬性要求，电解液需采用含LiFSI的阻燃体系，LiBOB、LiDFOB等新型添加剂可作为选配组分，从法规端为LiFSI等新型添加剂带来确定性需求增量。",
+                "priority": "P0",
+                "source": "搜狐",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "国务院关税税则委员会：继续暂停实施24%对美加征关税税率",
+                "content": "国务院关税税则委员会公告，自11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率，有助于稳定外贸预期。",
                 "priority": "P1",
-                "source": "西部证券",
+                "source": "南方财经网",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "国家能源局公示“人工智能+”能源试点项目清单",
-                "content": "国家能源局公示“人工智能+”能源试点项目清单，涉及宁德时代、阳光电源、华为、远景、天合等企业，推动AI技术在能源领域的应用，利好储能及锂电产业链智能化升级。\n[时效提示：素材为3天前]",
+                "title": "2026年国际新型储能创新暨产业链场景融合发展大会在广州举办",
+                "content": "2026年国际新型储能创新暨产业链场景融合发展大会于11月10日在广州举办，聚焦储能技术创新与产业链协同，为电解液等上游材料企业提供场景对接与市场拓展平台。",
                 "priority": "P2",
-                "source": "中国储能网",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "10月新能源车零售114.8万辆，渗透率67.8%",
-                "content": "10月1-31日乘用车零售169.3万辆，同比-25%，环比+5%；新能源车零售114.8万辆，同比-10%，环比+6%，月度新能源车渗透率67.8%，终端需求保持韧性。",
-                "priority": "P2",
-                "source": "东吴证券",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "11月电芯排产环比微增，储能电芯12月底抢出口",
-                "content": "11月电芯排产环比仍有微增，头部企业产量保持增长，不少储能电芯在12月底抢出口，带动电解液等材料需求。",
-                "priority": "P2",
-                "source": "华安证券",
-                "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -837,28 +925,28 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "LG新能源进博会首展首签，与林洋能源、南京城建签署战略合作",
-                "content": "LG新能源在第九届进博会汽车及智慧出行展区完成“首秀”，携全系列量产电芯产品亮相，并与江苏林洋能源、南京市城市建设投资控股集团签署战略合作协议，深度参与中国新能源产业建设。",
-                "priority": "P1",
-                "source": "中国经济网",
+                "title": "瑞泰新材超募资金项目结项，6.45亿元永久补流",
+                "content": "瑞泰新材对“自贡华荣年产30万吨锂离子电池电解液项目和回收2000吨溶剂项目”结项，将节余募集资金14,500万元及部分超募资金50,000万元永久补充流动资金，用于日常经营及业务发展。",
+                "priority": "P0",
+                "source": "中信证券",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "LG新能源三季度营业利润同比增长25.7%，储能订单积压160GWh",
-                "content": "LG新能源第三季度营业利润同比增长25.7%，储能订单积压约160GWh，储能业务强劲增长，有望带动上游电解液需求。",
-                "priority": "P1",
-                "source": "华安证券",
+                "title": "天赐材料累计签下约385.5万吨电解液长协",
+                "content": "天赐材料自去年下半年至今累计签下约385.5万吨电解液长协，覆盖楚能新能源、中创新航、国轩高科、瑞浦兰钧及亿纬锂能等客户，头部企业锁单趋势明显。",
+                "priority": "P0",
+                "source": "智能制造网",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "海辰储能∞Cell 1175Ah千安时电芯量产下线",
-                "content": "海辰储能山东菏泽基地量产下线全球首款∞Cell 1175Ah千安时长时储能专用电芯，技术指标领先，推动储能电芯大型化发展。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
+                "title": "多氟多LiFSI一期3000吨产能具备投产条件",
+                "content": "多氟多新建LiFSI项目一期3000吨产能已具备投产条件，后续将根据下游电池市场需求节奏分阶段推进剩余产能建设，LiFSI产业化提速。",
+                "priority": "P1",
+                "source": "搜狐",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -867,20 +955,20 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "海辰储能∞Cell 1175Ah千安时电芯技术解析",
-                "content": "海辰储能∞Cell 1175Ah千安时电芯已量产下线，从技术指标到交付进展全面解析，该电芯为长时储能专用，能量密度和循环寿命行业领先。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
+                "title": "LiFSI产业化提速，高压快充配方添加比例可达4%以上",
+                "content": "截至2026年上半年，LiFSI在常规动力电池电解液中平均添加比例约1.5%-2%；在800V高端快充电池配方中，添加比例可达4%以上。随着高压快充车型规模化落地，行业预期LiFSI平均添加比例有望提升至3%-4%。",
+                "priority": "P0",
+                "source": "搜狐",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "新型电池技术加速落地：固态、钠电商业化推进",
-                "content": "10月格林美固态电池高镍、超高镍及富锂锰基正极材料实现十吨级以上出货；亿纬锂能无负极全固态电池下线，体积能量密度达1045Wh/L；蜂巢能源首批100kWh混合固液电池包量产下线，新型电池技术商业化进程加快。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "国金证券",
+                "title": "天赐材料围绕LiFSI开展专利布局，推动添加比例上行",
+                "content": "天赐材料围绕LiFSI配套新型添加剂开展专利布局，通过配方协同开发，有望持续推动LiFSI在电解液体系中添加比例上行。",
+                "priority": "P1",
+                "source": "搜狐",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -891,7 +979,15 @@ window.__EMBEDDED__ = {
               {
                 "title": "江西金晖锂电3万吨六氟磷酸钠及10万吨钠电电解液项目签约四川内江",
                 "content": "四川内江威远县签约江西金晖锂电六氟磷酸钠及电解液项目，将建设年产3万吨六氟磷酸钠、10万吨钠离子电池电解液生产线，为内江钠电产业规模化发展提供关键材料保障。",
-                "priority": "P1",
+                "priority": "P0",
+                "source": "海融网",
+                "url": "",
+                "date": "2026-11-08"
+              },
+              {
+                "title": "天赐材料宜昌15万吨电解液项目环评公示",
+                "content": "天赐材料（宜昌）年产30万吨电解液项目一期（15万吨）环评报告征求意见稿公示，项目位于湖北枝江姚家港化工园，总投资6.7亿元，二期作为规划预留。",
+                "priority": "P0",
                 "source": "海融网",
                 "url": "",
                 "date": "2026-11-08"
@@ -899,7 +995,7 @@ window.__EMBEDDED__ = {
               {
                 "title": "永晗材料科技电池级复合磷酸铁钠项目签约四川内江",
                 "content": "永晗材料科技（嘉兴）在四川内江威远县签约高性能电池级复合磷酸铁钠生产线项目，系继30万吨锂电池回收再利用项目后时隔三个月与威远县的第二次合作。",
-                "priority": "P2",
+                "priority": "P1",
                 "source": "海融网",
                 "url": "",
                 "date": "2026-11-08"
@@ -912,40 +1008,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "电解液产业链产能扩张加速：天赐材料再签45万吨大单、湖北枝江15万吨项目环评公示，江西金晖10万吨钠电电解液项目落地，行业需求前景明确，头部企业订单饱满。",
+                "content": "LiFSI产业化提速，GB38031-2025强制实施倒逼电解液配方升级，LiFSI添加比例有望从1.5%-2%提升至3%-4%，为新型添加剂带来确定性需求增量。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "六氟磷酸锂价格周跌4.76%至10万元/吨，电解液成本支撑弱化，市场下行趋势延续；上游原料价格接连走跌，下游电池厂压价意愿强，盈利空间收窄，需警惕价格持续回落风险。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "六氟磷酸锂价格周跌4.76%至10万元/吨，电解液成本支撑弱化，价格同步下行；VC等添加剂紧平衡边际缓和，个别添加剂仍短缺，需关注价格波动对盈利的影响。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "关注六氟磷酸锂价格企稳信号及电解液加工费变化，利用成本下行窗口优化采购；跟踪天赐材料等头部企业大单执行情况，把握产能扩张带来的配套机会，同时加强成本管控应对价格下行压力。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "关注头部企业长协锁单趋势，加强与下游电池厂的长协合作；跟踪LiFSI产能投产节奏，布局高压快充配方升级带来的增量需求。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "重点关注：1）六氟磷酸锂价格能否止跌；2）电解液行业开工率及库存变化；3）天赐材料等头部企业新项目投产进度；4）钠电电解液等新技术路线对传统电解液市场的潜在影响。",
+                "content": "关注六氟磷酸锂价格走势及电解液成本传导；跟踪华盛锂电6万吨VC项目投产进度；关注多氟多LiFSI一期产能释放节奏；关注天赐材料等头部企业长协执行情况。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "kelan": {
         "bu_name": "可兰素事业部",
@@ -955,28 +1051,36 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
-                "title": "大庆石化车用尿素18项指标优于行业标准，液体产品提前落地",
-                "content": "大庆石化利用70年代老装置攻关车用尿素，2020年5月固体车用尿素包装出厂，18项指标均优于行业标准；2021年5月液体车用尿素出厂，比国六标准落地早一个多月，为老装置开辟新出路。",
+                "title": "尿素企业库存184.1万吨创历史同期新高，高供应压制价格",
+                "content": "截至11月9日，尿素企业库存续增至184.1万吨，处于近五年100%分位，港口库存82.1万吨高位；日产21.3万吨、开工率87.9%，高供应格局延续，现货价格在1720-1760元/吨区间运行。\n[时效提示：行情为T-1]",
                 "priority": "P0",
-                "source": "百家号",
+                "source": "大越期货",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "尿素周度行情：产业累库与印标预期交织，价格或宽幅调整",
-                "content": "海证期货周报显示，尿素主力01合约收报1741元/吨，重心小幅上移；现货回暖但高价货源接受度下降，产业库存持续攀升压制价格，印标及出口预期部分提振情绪，短期或宽幅调整。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "海证期货",
+                "title": "印标预期与淡储情绪托底，尿素期货窄幅震荡",
+                "content": "上轮印标170万吨招标因中国货源FOB净回倒挂，印度仅确认采购约41万吨；市场预期印度新一轮招标量超170万吨，集港提速与成本支撑限制跌幅，UR2701在1720-1759元/吨区间横盘，等待新印标结果。",
+                "priority": "P1",
+                "source": "招商期货",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "印标预期托底，尿素价格反弹高度有限",
-                "content": "本周山东、河北等地尿素价格上涨20-40元/吨，山东临沂涨至1760元/吨；但高供应（日产21.5-21.8万吨）和库存累积（184.14万吨）限制上涨空间，分析师认为反弹高度有限，经销商不宜盲目追高。\n[时效提示：行情为T-1]",
-                "priority": "P2",
-                "source": "新浪财经",
+                "title": "国际油价短线跳水，WTI跌5.73%报85.625美元/桶",
+                "content": "11月10日国际油价短线走低，WTI原油期货跌5.73%报85.625美元/桶，布伦特原油期货跌7.11%报91.325美元/桶，市场受短期供需调整及情绪影响，两大主力合约同步承压。",
+                "priority": "P1",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
+              },
+              {
+                "title": "全球首款176吨纯电刚性矿卡在十堰下线",
+                "content": "11月9日，驰田公司全球首发176吨纯电无人驾驶刚性矿卡CT176RE，搭载2400度超级快充电池，20分钟补能，节能60%以上，零部件100%国产化，填补150-200吨载重区间空白，将亮相上海工程机械展。",
+                "priority": "P1",
+                "source": "十堰市人民政府门户网站",
+                "url": "",
+                "date": "2026-11-10"
               }
             ]
           },
@@ -985,76 +1089,76 @@ window.__EMBEDDED__ = {
             "title": "市场/价格",
             "items": [
               {
-                "title": "尿素期货主力UR2701合约",
-                "content": "价格：1741元/吨\n涨跌：+3元/吨（+0.17%）\n基差：+19（山东）\n来源：海证期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "海证期货",
+                "title": "尿素期货主力UR2701",
+                "content": "价格：1736元/吨\n涨跌：周涨0%，区间1720-1759\n来源：大越期货，2026-11-09",
+                "priority": "P0",
+                "source": "大越期货",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "国内尿素市场均价",
-                "content": "价格：1770元/吨\n涨跌：+11元/吨（+0.63%）\n来源：开源证券，2026-11-08",
+                "title": "山东中小颗粒尿素出厂价",
+                "content": "价格：1740-1780元/吨\n涨跌：较上周五+20元/吨\n来源：农资与市场官网，2026-11-09",
                 "priority": "P1",
-                "source": "开源证券",
+                "source": "农资与市场官网",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
-                "title": "山东小颗粒尿素出厂价",
-                "content": "价格：1730-1740元/吨\n涨跌：大稳小动\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "银河期货",
+                "title": "河南中小颗粒尿素出厂价",
+                "content": "价格：1730-1770元/吨\n涨跌：较上周+10-20元/吨\n来源：网易，2026-11-10",
+                "priority": "P1",
+                "source": "网易",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "河北小颗粒尿素出厂价",
-                "content": "价格：1750-1790元/吨\n涨跌：大稳小动\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "银河期货",
+                "title": "山西小颗粒尿素出厂价",
+                "content": "价格：1650-1680元/吨\n涨跌：持平\n来源：网易，2026-11-10",
+                "priority": "P1",
+                "source": "网易",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "河南小颗粒尿素出厂价",
-                "content": "价格：1710-1720元/吨\n涨跌：大稳小动\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "银河期货",
+                "title": "内蒙古小颗粒尿素出厂价",
+                "content": "价格：1610-1640元/吨\n涨跌：持平\n来源：网易，2026-11-10",
+                "priority": "P1",
+                "source": "网易",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "山西中小颗粒尿素出厂价",
-                "content": "价格：1650-1750元/吨\n涨跌：大稳小动\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "银河期货",
+                "title": "港口尿素集港价",
+                "content": "价格：1770-1800元/吨\n涨跌：集港节奏小幅加快\n来源：网易，2026-11-10",
+                "priority": "P1",
+                "source": "网易",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "安徽小颗粒尿素出厂价",
-                "content": "价格：1720-1740元/吨\n涨跌：大稳小动\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
+                "title": "新疆准东心连心尿素出厂价",
+                "content": "价格：1240元/吨\n涨跌：货源稳定，冬储订单陆续接单\n来源：网易，2026-11-10",
                 "priority": "P2",
-                "source": "银河期货",
+                "source": "网易",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "内蒙小颗粒尿素出厂价",
-                "content": "价格：1530-1540元/吨\n涨跌：大稳小动\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
+                "title": "河北文安尿素接货价",
+                "content": "价格：1770-1800元/吨\n涨跌：较上一工作日下调10元/吨\n来源：化肥价格资讯，2026-11-09",
                 "priority": "P2",
-                "source": "银河期货",
+                "source": "化肥价格资讯",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "尿素日产量",
-                "content": "产量：21.76万吨\n涨跌：持平\n开工率：89.67%\n来源：银河期货，2026-11-06\n[时效提示：素材为3天前]",
+                "title": "山东临沂尿素贸易商出货价",
+                "content": "价格：1760-1770元/吨\n涨跌：较上一工作日下调10元/吨\n来源：金投网，2026-11-09",
                 "priority": "P2",
-                "source": "银河期货",
+                "source": "金投网",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -1063,28 +1167,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "GB 29518国标强制规定车用尿素技术要求",
-                "content": "GB 29518《柴油发动机氮氧化物还原剂尿素水溶液》为强制性国标，规定尿素含量31.8%-33.2%、缩二脲≤0.3%、不溶物≤20mg/kg，并严格控制钙镁铜锌铬镍等金属离子含量，不符合标准的产品不得销售使用。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "宝商在线",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "江苏禁止新建扩建不符合产业政策的尿素新增产能",
-                "content": "苏州高新区公示文件明确，禁止新建、扩建不符合国家和省产业政策的尿素、磷铵、电石、烧碱等行业新增产能项目，本项目不属于此类项目，符合产业政策要求。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "苏州高新区管委会",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "重型柴油车国六排放标准实施，车用尿素需求刚性",
-                "content": "2018年6月发布的重型柴油车国六排放标准自2021年7月1日起全国实施，规定柴油车必须使用车用尿素溶液还原氮氧化物，排放尺子持续收紧，车用尿素成为柴油车刚需。",
+                "title": "国务院关税税则委员会：继续暂停24%对美加征关税税率",
+                "content": "11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率，有利于降低进口成本，稳定国内化工原料供应。",
                 "priority": "P1",
-                "source": "百家号",
+                "source": "南方财经网",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
+              },
+              {
+                "title": "国家能源局：十五五电能占比提升至35%，推动绿色燃料规模化",
+                "content": "国家发改委召开奋进“十五五”系列发布会，明确到2030年终端能源消费中电能占比提升至35%左右，系统推动氢能和绿色甲醇、绿氨等绿色燃料产业规模化发展，加强煤制油气产能储备。",
+                "priority": "P1",
+                "source": "中信建投",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "现代汽车HTWO广州与液空中国签署氢能交通合作备忘录",
+                "content": "11月9日，现代汽车氢燃料电池系统（广州）有限公司与液化空气（中国）投资有限公司签署备忘录，共同探索氢能卡车物流生态系统、燃料电池汽车示范推广及氢气制备与供应等合作方向。",
+                "priority": "P2",
+                "source": "财联社",
+                "url": "",
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1093,20 +1197,20 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "大庆石化老装置成功转产车用尿素",
-                "content": "大庆石化利用70年代引进的农用尿素装置，通过技术攻关解决低负荷缩二脲等难题，2020年5月固体车用尿素出厂，18项指标优于行业标准；2021年5月液体车用尿素出厂，比国六标准落地早一个多月。",
-                "priority": "P0",
-                "source": "百家号",
+                "title": "驰田公司全球首发176吨纯电无人驾驶刚性矿卡",
+                "content": "11月9日，驰田汽车集中下线六款矿山装备产品，包括1款柴油车和5款新能源矿卡，核心产品CT176RE额定载荷176吨，搭载1400kW电驱动系统，20分钟补能，节能60%以上，零部件100%国产化。",
+                "priority": "P1",
+                "source": "秦楚网",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "安徽鸿途行环保科技供应车用尿素产品",
-                "content": "安徽鸿途行环保科技供应上海耐烧车用尿素10KG装，产品符合GB 29518强制性国标，强调防堵塞性能，能有效减少尾气氮氧化物排放，适用于柴油发动机SCR后处理系统。\n[时效提示：素材为3天前]",
+                "title": "富临精工在建项目发生局部火情，预计不影响产能规划",
+                "content": "西部证券周报披露，富临精工在建项目发生局部火情，公司预计不影响项目建设及产能规划，具体影响待进一步评估。",
                 "priority": "P2",
-                "source": "宝商在线",
+                "source": "西部证券",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-08"
               }
             ]
           },
@@ -1115,20 +1219,12 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "车用尿素18项指标检测技术突破",
-                "content": "大庆石化技术攻关组通过反复调整温度、压力，成功解决低负荷下缩二脲超标难题，使车用尿素18项指标（缩二脲、亚甲基二脲、磷酸盐等）均优于行业标准，为老装置转产提供技术路径。",
+                "title": "克拉通CT176RE纯电矿卡技术突破",
+                "content": "驰田公司自研的CT176RE采用全栈自研线控底盘与整控技术，配备2400度超级快充电池系统，20分钟补能，1400千瓦电驱动系统，整车零部件100%国产化，适配无人驾驶，打破国际垄断。",
                 "priority": "P1",
-                "source": "百家号",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "车用尿素溶液储存与使用规范",
-                "content": "车用尿素应存放于阴凉通风处，避免阳光直射；使用符合GB 29518标准的车用尿素能有效减少尾气氮氧化物排放，防止堵塞SCR系统，保障柴油车排放达标。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "宝商在线",
-                "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1137,12 +1233,12 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
-                "title": "大庆石化液体车用尿素项目提前投产",
-                "content": "在固体车用尿素站稳市场后，大庆石化于2021年5月29日实现液体车用尿素第一车出厂，比国六标准落地早一个多月，标志老装置成功拓展车用尿素新业务。",
+                "title": "驰田公司六款矿山装备集中下线，将亮相上海工程机械展",
+                "content": "11月9日，驰田公司集中下线六款矿山装备产品，吨位覆盖160吨至270吨，包括1款柴油车和5款新能源矿卡，将于11月24-27日亮相上海工程机械展，展示国产矿山装备最新技术。",
                 "priority": "P1",
-                "source": "百家号",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1152,40 +1248,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "印标预期托底尿素价格，山东、河北等地价格周涨20-40元/吨，出口集港提速（港口库存85.5万吨），车用尿素需求随国六标准实施刚性增长，可关注出口窗口与车用尿素差异化产品布局。",
+                "content": "尿素现货价格坚挺，山东、河南等主产区报价上调，印标预期和淡储启动支撑需求，可关注车用尿素原料成本稳定带来的利润空间。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "尿素企业库存184.14万吨创历史新高，日产21.5-21.8万吨高位运行，供应宽松压制价格；印标结果未落地，出口实质利好未兑现，高价货源接受度下降，警惕预期落空后价格回调风险。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "尿素企业库存184.1万吨创历史同期新高，高供应格局延续，价格上行驱动不足；国际油价大幅下跌，可能影响运输成本，需关注成本端变化。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "短期关注印标结果（预计11月中旬明朗）与淡储进度，合理安排采购节奏，避免盲目追高；车用尿素企业应严控产品质量符合GB 29518国标，抓住国六排放标准带来的增量需求。",
+                "content": "短期关注印标结果和冬储启动节奏，尿素期货区间震荡，建议观望为主；现货采购可逢低分批锁货，避免追高。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "聚焦四线：其一，印标结果及出口配额发放；其二，尿素企业库存变化（当前184.14万吨）；其三，车用尿素国标执行与市场监管动态；其四，柴油车国六标准实施后车用尿素需求放量节奏。",
+                "content": "重点关注印度新一轮尿素招标量价结果（预计11月中旬明朗）、尿素企业库存变化、复合肥开工率及冬储进展，以及国际油价波动对成本的影响。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "lpsd": {
         "bu_name": "龙蟠时代事业部",
@@ -1195,28 +1291,36 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
-                "title": "LG新能源进博会首展即首签，携全系电芯深耕中国市场",
-                "content": "11月5日第九届进博会开幕，LG新能源首次参展，携全系列量产电芯产品亮相，并现场与江苏林洋能源、南京市城建集团签署战略合作协议，以首发技术深度参与中国新能源产业建设。",
+                "title": "证监会同意广期所氢氧化锂期货和期权注册",
+                "content": "证监会同意广期所氢氧化锂期货和期权注册，将与碳酸锂期货期权形成协同，为高镍三元材料行业提供公开透明定价基准，丰富锂产业风险管理工具。",
+                "priority": "P0",
+                "source": "中国期货业协会",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "碳酸锂期货反弹后再度回落，主力合约报87480元/吨",
+                "content": "11月9日碳酸锂主力合约跌近5%报87480元/吨，市场再度交易宽松预期，SMM数据显示周度库存去化扩大至2994吨，但供给增量放缓，短期预计宽幅震荡。",
+                "priority": "P0",
+                "source": "新华财经",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "全球首款176吨纯电刚性矿卡在十堰下线",
+                "content": "驰田公司智慧工厂下线全球首款176吨纯电刚性矿卡CT176RE，搭载2400度超级快充电池系统，20分钟补能，节能60%以上，零部件100%国产化，适配无人驾驶。",
+                "priority": "P0",
+                "source": "十堰市人民政府门户网站",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "10月新能源乘用车出口58.2万辆，同比增144.7%",
+                "content": "乘联会数据显示10月新能源乘用车出口58.2万辆，同比增长144.7%，比亚迪、奇瑞、吉利合计出口约32.9万辆，占总量超一半，头部自主品牌加速出海。",
                 "priority": "P1",
-                "source": "中国经济网",
+                "source": "中国证券报",
                 "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "碳酸锂期货触底反弹，主力合约周涨4.93%至9.29万元/吨",
-                "content": "广期所碳酸锂2701合约周度上涨4.93%至9.29万元/吨，受美国中期选举后新能源板块大涨带动，期货空头减仓上行，但基本面边际走弱，短期预计在8-9.6万元/吨区间震荡。\n[时效提示：行情为T-1]",
-                "priority": "P2",
-                "source": "东证期货",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "海辰储能全球首款1175Ah千安时电芯山东菏泽基地量产下线",
-                "content": "海辰储能∞Cell 1175Ah千安时长时储能专用电芯于2026年8月在山东菏泽基地正式量产下线，为全球首款千安时级别储能电芯，技术指标与交付进展引发行业关注。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
-                "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1226,67 +1330,51 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "碳酸锂电池级现货",
-                "content": "价格：94500.0元/吨\n涨跌：持平\n来源：金投价格网，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "金投价格网",
-                "url": "",
-                "date": "2026-11-06"
+                "content": "价格：92500.0 元/吨\n涨跌：无\n来源：金投价格网(cngold)",
+                "priority": "P0",
+                "source": "金投价格网(cngold)",
+                "url": "https://jiage.cngold.org/c/2026-11-09/c10868685.html",
+                "date": "2026-11-09"
               },
               {
                 "title": "碳酸锂工业级现货",
-                "content": "价格：89000.0元/吨\n涨跌：持平\n来源：金投价格网，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "金投价格网",
-                "url": "",
-                "date": "2026-11-06"
+                "content": "价格：89000.0 元/吨\n涨跌：无\n来源：金投价格网(cngold)",
+                "priority": "P0",
+                "source": "金投价格网(cngold)",
+                "url": "https://jiage.cngold.org/c/2026-11-09/c10868710.html",
+                "date": "2026-11-09"
               },
               {
-                "title": "工业级碳酸锂现货（SMM）",
-                "content": "价格：88400元/吨（区间86100-90700）\n涨跌：-1150元/吨\n来源：正大国际，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "正大国际",
+                "title": "碳酸锂期货主力合约",
+                "content": "价格：87480元/吨\n涨跌：-5%\n来源：新华财经",
+                "priority": "P0",
+                "source": "新华财经",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "锂辉石精矿（6%，CIF中国）",
-                "content": "价格：1240美元/吨\n涨跌：-50美元/吨（周环比）\n来源：东方证券，2026-11-08",
+                "title": "碳酸锂期货周度走势",
+                "content": "价格：9.29万元/吨\n涨跌：+4.93%\n来源：东证期货",
                 "priority": "P1",
-                "source": "东方证券",
+                "source": "东证期货",
                 "url": "",
                 "date": "2026-11-08"
               },
               {
-                "title": "锂精矿（上海有色网）",
-                "content": "价格：1240美元/吨\n涨跌：-50美元/吨（周环比）\n来源：东方证券，2026-11-08",
-                "priority": "P2",
-                "source": "东方证券",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "碳酸锂期货主力合约（广期所）",
-                "content": "价格：9.29万元/吨\n涨跌：+4.93%（周度）\n来源：东方证券，2026-11-08",
+                "title": "碳酸锂周度库存",
+                "content": "价格：12.54万吨\n涨跌：-2994吨\n来源：华宝期货",
                 "priority": "P1",
-                "source": "东方证券",
+                "source": "华宝期货",
                 "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "碳酸锂期货LC2701（无锡盘）",
-                "content": "价格：9.18万元/吨\n涨跌：+6.37%（周度）\n来源：东方证券，2026-11-08",
-                "priority": "P2",
-                "source": "东方证券",
-                "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-09"
               },
               {
                 "title": "碳酸锂周度产量",
-                "content": "周度产量：28200吨\n涨跌：+379吨（环比）\n来源：正大国际，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "正大国际",
+                "content": "价格：28200吨\n涨跌：+379吨\n来源：新华财经",
+                "priority": "P1",
+                "source": "新华财经",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1295,28 +1383,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "陕西拟优化分时电价政策，系统运行费纳入浮动范围",
-                "content": "陕西省研究起草《关于优化分时电价政策有关事项的通知（征求意见稿）》，将系统运行费纳入工商业用户分时电价浮动计算范围，高峰时段上浮70%、尖峰时段上浮90%、低谷时段下浮70%，旨在解决储能经济性下降问题。",
+                "title": "七部门发布《新型电池产业发展“十五五”规划》",
+                "content": "七部门《新型电池产业发展“十五五”规划》明确2030年发展目标，长期需求空间获政策背书，短期强调防止盲目扩产，储能端峰谷价差收窄、容量电价政策尚未完全落地。",
                 "priority": "P1",
-                "source": "东证期货",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "美国中期选举民主党大胜，新能源板块获政策支撑",
-                "content": "特朗普中期选举大败，民主党普遍支持新能源，带动新能源板块大涨，碳酸锂期货亦出现空头减仓上行，宏观情绪修复对锂电产业链形成短期提振。",
-                "priority": "P1",
-                "source": "东证期货",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "9月锂辉石进口创新高，进口结构向精矿倾斜",
-                "content": "据中国海关数据，9月中国锂辉石进口量97.01万实物吨，环比+7.01%，同比+36.07%；自澳大利亚进口44.62万吨仍为第一大来源，自尼日利亚进口18.98万吨升至第二，自津巴布韦进口13.65万吨环比+83.0%。\n[时效提示：素材为3天前]",
-                "priority": "P2",
                 "source": "华宝期货",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "国务院关税税则委员会：暂停实施24%对美加征关税税率",
+                "content": "国务院关税税则委员会公告，11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率。",
+                "priority": "P1",
+                "source": "南方财经网",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "2026年国际新型储能创新暨产业链场景融合发展大会在广州举办",
+                "content": "2026年国际新型储能创新暨产业链场景融合发展大会于11月10日在广州举办，聚焦储能技术创新与产业链场景融合。",
+                "priority": "P2",
+                "source": "南方财经网",
+                "url": "",
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1325,28 +1413,36 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "周一7:30 |新能源汽车动力电池将配&ldquo;身份证&rdquo;;蔚来川西大环线换电路线正式贯通;阿维塔回应新车偷工减料",
-                "content": "一周热点:动力电池将配&ldquo;数字身份证&rdquo;,工信部公开征求意见;换电通川藏!蔚来川西大环线换电路线正式贯通;天猫养车AI轮胎辅...（来源公众号：只懂车 · 搜狗微信检索）",
+                "title": "工信部给动力电池的&ldquo;紧箍咒&rdquo;",
+                "content": "11月5日,工信部公开征求对《新能源汽车动力电池数字身份证管理暂行规定(征求意见稿)》的意见.面对这一动作,很多人的第一...（来源公众号：全国汽车维修案例大赛 · 搜狗微信检索）",
                 "priority": "P2",
                 "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS3GU9-78ySnfa8ZW9Qaj9aC4nwYuNwsdWFqXa8Fplpd9tHX8Y5CBHYJsiNoT-eYDpScz6yOxcTqF6KeLOnst0LxJrQ7RSkGxqTSgsoOqFOWIE6ItehP1hahzJHGu65q0DbcqaAFFkB6ysQK33Dmk2h-aKvSWxe7qveYUuU58PwYkZU9_0y_nVopmutz6r5hvmW3ahDSLRJIOYfySLFCnV2HwdVqCwyPdzA..&type=2&query=%E5%8A%A8%E5%8A%9B%E7%94%B5%E6%B1%A0&token=342638077F7B3A18C4C29A09B00866ECC5C222F66AF11AB5",
-                "date": "2026-11-09"
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3rgMZu-3t5gnYFbKrrjhDkOFqXa8Fplpd9CjJwOm4P8oUDZjmQKtLfKzOmszmYooWIuYu7uT91lJWal3Ul53wxAKWiFhqGKoeKhR0jCgAAtMOiATwNPvI3fFhcHAt775pOQRVVeh4EXPl0qwoG5PzHSpnj7nwzHlaU1GfhHS01WD5ApMkhsiS3MggQ4SkjD5D8FoGeg1fp8Hny08OLTBhW0A..&type=2&query=%E5%8A%A8%E5%8A%9B%E7%94%B5%E6%B1%A0&token=3FCF6437966EFDC21E1941FE4FB836E61F8FF5F66AF267D1",
+                "date": "2026-11-10"
               },
               {
-                "title": "【印尼行业合规&middot;新能源车】印尼动力电池项目的重资产落地:电力、土地、环评与园区四道关",
-                "content": "动力电池及其上游材料项目,和一般加工厂不同.它是典型的重资产、高耗能、高环境敏感形态:前驱体与正极的湿法与烧结工序耗电...（来源公众号：经济学人精选精读 · 搜狗微信检索）",
+                "title": "云 BMS 差 100 天:动力电池缺的不是数据是签字",
+                "content": "和数据能被外部审,是两件事.一位在动力电池上游干了 6 年的ESG 研究员跟我描述过他们那边的日常.他们公司的碳管理平台要收...（来源公众号：AI最强牛马 · 搜狗微信检索）",
                 "priority": "P2",
                 "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS3GU9-78ySnfa8ZW9Qaj9aC4nwYuNwsdWFqXa8Fplpd9axF_DTDL1zeU09853-Ix3JMQDGv5nP2naZd1hckqqBoHDV5EQ51paaQFByVWYpfmPP6-iO-gs5N2OvMgwUV3vyz7xJwmC0aIfRXGdyuy0LHQJJ_qzak76QB-_pJcK7tYbJVCWTD8iZFLmfJrqIShSu2v_OffFQ0nZwdhR8V8Jebm0CtGSSkZQQ..&type=2&query=%E5%8A%A8%E5%8A%9B%E7%94%B5%E6%B1%A0&token=342638077F7B3A18C4C29A09B00866ECC5C222F66AF11AB5",
-                "date": "2026-11-09"
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3rgMZu-3t5gnYFbKrrjhDkOFqXa8Fplpd94c4w4O8de0mN8Fv1zUrStCFcyIC-3IoF-57uzIJBTjc5rp7kBQXkxHWbgxhIwx6SuKEJg8bcH5g9SOfjI4KlkzltrqrX-JfmIr3EwzPZGDz1_Y-CW_vdj-CsnIPgoO4eo-hu4VEYugJmQDKtbPruZYYVay6fd28-Q6t2pAqIhCTYl_Q5RRZQjg..&type=2&query=%E5%8A%A8%E5%8A%9B%E7%94%B5%E6%B1%A0&token=3FCF6437966EFDC21E1941FE4FB836E61F8FF5F66AF267D1",
+                "date": "2026-11-10"
               },
               {
-                "title": "宁德时代澳大利亚能源展首发TENER+储能系统",
-                "content": "宁德时代在All Energy Australia 2026展会上全球首发新一代超高容量储能系统TENER+，并首次展出钠离子电池储能系统TENER Sodium，与日立能源、EPEC Group及悉尼新南威尔士大学签署合作备忘录。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "今日头条",
+                "title": "储能企业加速入局AIDC赛道",
+                "content": "海博思创、宁德时代、阳光电源、双登股份等多家储能企业以不同路径切入AIDC赛道，储算一体化模式为固态变压器、构网储能等技术提供规模化验证场景。",
+                "priority": "P1",
+                "source": "中国证券报",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
+              },
+              {
+                "title": "龙源电力10月发电量同比增22.64%",
+                "content": "龙源电力公告2026年10月完成发电量687.42万兆瓦时，同比增长22.64%，其中风电发电量同比增长15.17%，太阳能发电量同比增长57.19%。",
+                "priority": "P2",
+                "source": "每日经济新闻",
+                "url": "",
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1355,20 +1451,20 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "海辰储能∞Cell 1175Ah千安时电芯量产",
-                "content": "海辰储能全球首款∞Cell 1175Ah千安时长时储能专用电芯在山东菏泽基地量产下线，技术指标领先，推动储能电芯向大容量、长时方向迭代。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
+                "title": "全球首款176吨纯电刚性矿卡下线",
+                "content": "驰田公司下线全球首款176吨纯电刚性矿卡CT176RE，搭载2400度超级快充电池系统，20分钟补能，配备1400千瓦电驱动系统，节能60%以上，零部件100%国产化。",
+                "priority": "P0",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "动力电池析锂后死锂复活技术探讨",
-                "content": "行业对动力电池析锂与死锂问题提出新应对思路，聚焦低温快充、过充及老化末期的副反应治理，死锂复活技术有望提升电池全生命周期管理效率。\n[时效提示：素材为4天前]",
+                "title": "固态电池与钠电加速商业化落地",
+                "content": "格林美固态电池用高镍、超高镍及富锂锰基正极材料实现十吨级以上出货；亿纬锂能发布“龙泉三号2.0”全固态电池；蜂巢能源首批100kWh混合固液电池包量产下线。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "微信公众号",
+                "source": "未来智库",
                 "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-07"
               }
             ]
           },
@@ -1377,20 +1473,20 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
-                "title": "LG新能源进博会现场签署两项战略合作",
-                "content": "LG新能源在进博会现场与江苏林洋能源、南京市城建投资控股集团签署战略合作协议，以首发技术带动首用，深度参与中国新能源产业建设。",
-                "priority": "P2",
-                "source": "中国经济网",
+                "title": "驰田公司集中下线六款矿山装备产品",
+                "content": "驰田公司智慧工厂集中下线六款矿山装备产品，包括1款柴油车、5款新能源矿卡，吨位覆盖160吨至270吨，核心产品CT176RE为国产自研电动轮刚性矿卡。",
+                "priority": "P0",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "蜂巢能源取消两座德国工厂，出海策略转向技术进场",
-                "content": "蜂巢能源宣布取消在德国萨尔州建设的两座电池工厂，从重资产建厂转向技术进场模式，反映中国动力电池企业出海策略调整，降低海外投资风险。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "微信公众号",
+                "title": "Manono锂矿与麻米错盐湖项目进展良好",
+                "content": "Manono锂矿7月完成浮选系统投料试车，冶炼工程计划2026年底投产；麻米错盐湖一期5万吨/年项目8月投料试车，已实现达产达标，累计碳酸锂产量1.05万吨。",
+                "priority": "P1",
+                "source": "五矿证券",
                 "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -1400,40 +1496,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "碳酸锂期货触底反弹，主力合约周涨4.93%至9.29万元/吨，现货电池级报9.45万元/吨；陕西优化分时电价政策释放储能收益空间，利好锂电产业链需求预期。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "氢氧化锂期货和期权注册获批，锂产业风险管理工具进一步丰富，建议关注套保机会；碳酸锂现货电池级报9.25万元/吨，价格低位震荡，可关注成本支撑下的反弹机会。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "碳酸锂基本面边际走弱，11月下游排产偏弱，供给端远期宽松格局未见改善，预计12月从去库转为累库；锂价短期反弹或受制于需求回归，警惕冲高回落风险。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "碳酸锂宽松预期难改，供应增量明确、需求排产边际转弱，短期价格承压；美国中期选举后政策不确定性增加，海外贸易壁垒及汇率波动对锂电产业链构成风险。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "短期关注碳酸锂期货8-9.6万元/吨区间震荡，逢高锁定锂盐采购成本；跟踪陕西分时电价政策落地及各省铺开情况，把握储能需求释放节奏，合理安排库存。",
+                "content": "短期关注碳酸锂期货8-9.6万元/吨区间震荡，逢低布局；跟踪枧下窝矿复产节奏及锂矿到港量，把握供应端变化；利用氢氧化锂期货期权工具对冲价格波动风险。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "重点关注：碳酸锂现货去库节奏及12月累库拐点；锂辉石进口到港量变化；美国中期选举后新能源政策动向；蜂巢能源等企业出海模式转变对行业格局影响。",
+                "content": "关注碳酸锂期货主力合约在8.7万元/吨附近支撑，以及枧下窝矿复产、国轩水南矿区环评进展；跟踪10月新能源车出口数据对锂需求的拉动，以及储能招标放量情况。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "lubricant": {
         "bu_name": "润滑油事业部",
@@ -1443,28 +1539,28 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
-                "title": "中国石化润滑油与阿曼OTE集团签署战略合作协议",
-                "content": "中国石化润滑油有限公司与阿曼OTE集团在马斯喀特举行战略合作签约仪式暨SINOPEC润滑油产品发布会，SINOPEC品牌润滑油正式进入阿曼市场，OTE集团成为授权经销商，以重负荷车用油和工业润滑油为重点产品。\n[时效提示：素材为3天前]",
+                "title": "新能源乘用车渗透率破60%，汽机油新增配套需求近枯竭",
+                "content": "同花顺财经分析指出，新能源乘用车渗透率已突破60%，燃油新车持续收缩，汽机油新增配套需求近乎枯竭；存量燃油车维保周期拉长，市场从增量补货转向存量消耗，低端矿物油加速退出。\n[时效提示：素材为3天前]",
                 "priority": "P0",
-                "source": "唐普资讯",
+                "source": "同花顺财经",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-07"
               },
               {
-                "title": "博汇股份Ⅲ类润滑油基础油订单储备充足，已实现规模化出口",
-                "content": "博汇股份接待26家机构调研，公司于今年9月实现Ⅱ类向Ⅲ类润滑油基础油产品升级，打通供产销全链条，国际业务已规模化出口至欧洲、美洲、中东、非洲、东南亚，订单储备较为充足。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "金融界",
+                "title": "国际油价短线跳水：WTI跌5.73%报85.625美元/桶",
+                "content": "11月10日国际油价短线走低，WTI原油期货跌5.73%报85.625美元/桶，布伦特原油期货跌7.11%报91.325美元/桶，市场受短期供需调整及情绪影响，两大主力合约同步承压。",
+                "priority": "P1",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "昆仑润滑率先实现新国标液压油系列产品落地",
-                "content": "昆仑润滑发布“润泽山河·行者无疆”液压油系列新品，并启动“一城一策”全国推广活动，走进全国22座重点产业城市，输出定制化润滑方案，助力主营业务全线产品销量同比增长18%。\n[时效提示：素材为4天前]",
-                "priority": "P0",
-                "source": "中国石油报",
+                "title": "Ⅲ类基础油供需缺口延续，高端原料渠道成竞争关键",
+                "content": "深交所互动易问答显示，公司Ⅲ类润滑油基础油具备持续稳定输出能力，订单储备充足，未来将稳步提升高端特种油品供给能力；基础油涨的是通品，但决定油品档次的三类基础油和高端添加剂国内仍存缺口，进口依赖度高。",
+                "priority": "P1",
+                "source": "深交所互动易",
                 "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-09"
               }
             ]
           },
@@ -1474,27 +1570,59 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "WTI原油期货",
-                "content": "价格：91.30美元/桶\n涨跌：+0.11%\n来源：金投网\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "金投网",
+                "content": "价格：85.625美元/桶\n涨跌：-5.73%\n来源：财联社",
+                "priority": "P0",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
                 "title": "布伦特原油期货",
-                "content": "价格：99.45美元/桶\n涨跌：+0.15%\n来源：金投网\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "金投网",
+                "content": "价格：91.325美元/桶\n涨跌：-7.11%\n来源：财联社",
+                "priority": "P0",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "Ⅲ类润滑油基础油市场",
-                "content": "价格：受国际地缘局势影响，高端润滑油基础油供给整体偏紧，Ⅲ类基础油作为高端润滑油核心原料，进口依赖度高，价格存在上行压力。\n来源：金融界\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "金融界",
+                "title": "WTI原油（生意社基准价）",
+                "content": "价格：90.83美元/桶\n涨跌：+0.34%\n一年位置：中高位\n来源：生意社",
+                "priority": "P1",
+                "source": "生意社",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
+              },
+              {
+                "title": "WTI原油（本地监测）",
+                "content": "价格：91.2美元/桶\n涨跌：日环比None%\n来源：AkShare-NYMEX",
+                "priority": "P2",
+                "source": "AkShare-NYMEX",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "布伦特原油（11月9日）",
+                "content": "价格：97.69美元/桶\n涨跌：-0.64%\n来源：澎湃新闻",
+                "priority": "P2",
+                "source": "澎湃新闻",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "WTI原油（11月9日）",
+                "content": "价格：90.50美元/桶\n涨跌：-0.36%\n来源：澎湃新闻",
+                "priority": "P2",
+                "source": "澎湃新闻",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "成品油调价预期",
+                "content": "新一轮成品油调价统计周期已过7个工作日，预计汽、柴油价下调370元/吨，折合每升下调0.30~0.32元/升，调价窗口为11月12日24时。\n来源：澎湃新闻",
+                "priority": "P1",
+                "source": "澎湃新闻",
+                "url": "",
+                "date": "2026-11-09"
               }
             ]
           },
@@ -1503,28 +1631,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "废矿物油再生油品免征消费税政策延续",
-                "content": "根据财政部税务总局公告2013年第105号，对以回收的废矿物油为原料生产的润滑油基础油免征消费税，促进资源综合利用和环境保护，山西九洲再生能源等企业享受该政策。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "山西省国有资本运营有限公司审计报告",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "新能源乘用车渗透率突破60%，汽机油新增配套需求近乎枯竭",
-                "content": "同花顺财经分析指出，新能源乘用车渗透率已突破60%，燃油新车持续收缩，汽机油新增配套需求近乎枯竭；存量燃油车维保周期拉长，市场从增量补货转向存量消耗，低端矿物油加速退出。",
+                "title": "国务院：继续暂停实施24%对美加征关税税率",
+                "content": "国务院关税税则委员会宣布，自11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率，有利于降低进口基础油、添加剂等原材料成本。",
                 "priority": "P1",
-                "source": "搜狐",
+                "source": "南方财经网",
                 "url": "",
-                "date": "2026-11-07"
+                "date": "2026-11-10"
               },
               {
-                "title": "山东润滑油产业“四化”提质升级",
-                "content": "山东润滑油产业通过“四化”（智能化、品牌化、绿色化、高端化）提质升级，济南赛邦、青岛康普顿、济南佳进、潍坊奥润德等企业形成可复制经验，行业专家解读“十五五”绿色制造趋势，明确低粘度、长寿命、低碳排放升级主线。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "新华财经",
+                "title": "“十五五”能源展望：电能替代、氢能和绿色燃料替代",
+                "content": "国家能源局在“十五五”能源展望中提出，到2030年终端能源消费中电能占比提升至35%左右，系统推动氢能和绿色甲醇、绿氨、绿色航空燃料等绿色燃料产业规模化发展，煤制油气替代加强产能储备。",
+                "priority": "P1",
+                "source": "中信建投",
                 "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-10"
+              },
+              {
+                "title": "晋江生态环境局拟批准含润滑油危废处置项目环评",
+                "content": "泉州市晋江生态环境局拟作出环评审批意见，项目设置危废贮存间，废润滑油、含油抹布、润滑油空桶分类收集后暂存，定期委托有资质单位转运处置，公众调查普遍支持项目建设。",
+                "priority": "P2",
+                "source": "晋江市人民政府",
+                "url": "",
+                "date": "2026-11-09"
               }
             ]
           },
@@ -1533,28 +1661,20 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "博汇股份Ⅲ类润滑油基础油实现规模化出口",
-                "content": "博汇股份依托加氢工艺和研发积累，于今年9月实现Ⅱ类向Ⅲ类润滑油基础油产品升级，打通供产销全链条，国际业务已规模化出口至欧洲、美洲、中东、非洲、东南亚，并与国际头部品牌商、贸易商合作，订单储备充足。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "金融界",
+                "title": "新亚制程签署投资意向协议，涉润滑油加工业务",
+                "content": "新亚制程公告与深圳市唯特偶新材料股份有限公司签署投资意向协议，唯特偶主营业务含润滑油加工、制造（不含危险化学品），本次交易不构成关联交易及重大资产重组，具体方案待尽职调查后协商确定。",
+                "priority": "P1",
+                "source": "新亚制程公告",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "中国石化润滑油与阿曼OTE集团签约",
-                "content": "中国石化润滑油有限公司与阿曼OTE集团在马斯喀特签署战略合作协议，SINOPEC品牌润滑油正式进入阿曼市场，OTE集团成为授权经销商，以重负荷车用油和工业润滑油为重点产品，逐步引入全系列润滑产品。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "唐普资讯",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "昆仑润滑“一城一策”全国推广活动走进22城",
-                "content": "昆仑润滑“润泽山河·行者无疆”液压油系列新品发布暨“一城一策”全国推广活动走进全国22座重点产业城市，面向核心客群精准布局，推动技术、服务、品牌资源直达产业一线，助力主营业务全线产品销量同比增长18%。\n[时效提示：素材为4天前]",
+                "title": "现代汽车HTWO广州与液空中国合作探索氢能交通",
+                "content": "现代汽车氢燃料电池系统（广州）有限公司与液化空气（中国）投资有限公司签署合作备忘录，共同探索氢能交通协同发展模式，重点关注氢能卡车物流生态系统建设、燃料电池汽车示范推广及氢气制备与供应。",
                 "priority": "P2",
-                "source": "中国石油报",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1563,28 +1683,12 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "昆仑润滑新国标液压油系列产品落地",
-                "content": "昆仑润滑率先实现新国标液压油系列产品落地，通过“一城一策”活动输出定制化润滑方案，覆盖22座重点产业城市，夯实面向产业终端的综合服务能力。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "中国石油报",
+                "title": "全球首款176吨纯电无人驾驶刚性矿卡下线",
+                "content": "驰田汽车全球首发176吨纯电无人驾驶刚性矿卡CT176RE，搭载2400度超级快充电池、1400kW电驱动系统，20分钟补能，较传统燃油矿卡节能60%以上，零部件100%国产化，填补全球150-200吨载重区间空白。",
+                "priority": "P1",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-05"
-              },
-              {
-                "title": "济南佳进聚焦新能源商用车电驱桥油研发",
-                "content": "济南佳进新材料聚焦新能源商用车电驱桥油研发，突破绝缘、散热、耐磨等关键技术指标，抢占新能源润滑细分赛道先机。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "新华财经",
-                "url": "",
-                "date": "2026-11-05"
-              },
-              {
-                "title": "潍坊奥润德攻坚高端润滑材料",
-                "content": "潍坊奥润德联动国际研发资源攻坚高端润滑材料，在高端工业润滑领域形成差异化竞争优势。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "新华财经",
-                "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1593,20 +1697,12 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
-                "title": "中国石化润滑油阿曼市场布局落地",
-                "content": "中国石化润滑油与阿曼OTE集团签署战略合作协议，SINOPEC品牌润滑油正式进入阿曼市场，OTE集团成为授权经销商，依托其覆盖阿曼全境的销售及服务网络开展市场推广和技术服务。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "唐普资讯",
+                "title": "驰田公司集中下线六款矿山装备产品",
+                "content": "驰田汽车智慧工厂集中下线六款矿山装备产品，包括1款柴油车、5款新能源矿卡，吨位覆盖160吨至270吨，核心产品CT176RE为国产自研电动轮刚性矿卡，将亮相11月24-27日上海工程机械展。",
+                "priority": "P1",
+                "source": "秦楚网",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "昆仑润滑液压油系列新品发布暨全国推广启动",
-                "content": "昆仑润滑“润泽山河·行者无疆”液压油系列新品发布暨“一城一策”全国推广活动启动，走进全国22座重点产业城市，面向核心客群精准布局，推动技术、服务、品牌资源直达产业一线。\n[时效提示：素材为4天前]",
-                "priority": "P2",
-                "source": "中国石油报",
-                "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1616,40 +1712,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "Ⅲ类基础油供给偏紧、进口依赖度高，具备高端原料渠道和已验证配方的企业在本轮涨价中更从容，可关注高端润滑油国产替代与出口机遇。",
+                "content": "昆仑润滑全系上调5%以上，行业涨价窗口开启；Ⅲ类基础油供需缺口延续，订单储备充足，高端原料渠道和已验证配方成为竞争关键，建议关注高端基础油及添加剂布局机会。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "原油、基础油、添加剂等上游原材料价格上行，叠加包装、物流、仓储费用走高，成本压力持续传导至成品端，昆仑润滑已上调5%以上，需警惕成本进一步攀升。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "国际油价短线跳水（WTI跌5.73%），成本端波动加大；新能源渗透率破60%致汽机油新增需求近枯竭，存量维保周期拉长，低端矿物油加速退出，传统汽机油业务承压。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "关注昆仑润滑、中国石化润滑油等头部企业调价动态与新品推广节奏，把握Ⅲ类基础油升级与出口窗口期，优化高端原料采购渠道，提升配方验证能力。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "短期关注成品油调价窗口（11月12日24时）对润滑油价格联动影响；中期把握柴机油和工业油托底需求，优化产品结构，向高端特种油品和高附加值产品倾斜，降低低端矿物油依赖。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "聚焦四线：其一，Ⅲ类基础油供需及价格走势；其二，昆仑润滑、中国石化润滑油海外市场拓展进展；其三，新能源渗透率提升对汽机油需求的替代效应；其四，废矿物油再生油品税收优惠政策落地情况。",
+                "content": "聚焦四线：其一，国际油价走势及对基础油成本传导；其二，昆仑润滑等头部调价落地情况；其三，Ⅲ类基础油及高端添加剂供需缺口变化；其四，新能源渗透率提升对汽机油需求的持续影响。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "sdmd": {
         "bu_name": "山东美多事业部",
@@ -1657,7 +1753,40 @@ window.__EMBEDDED__ = {
           {
             "dim": "topnews",
             "title": "今日关注",
-            "items": []
+            "items": [
+              {
+                "title": "锂电回收市场平稳，废料端与碳酸锂同向联动",
+                "content": "11月9日锂电再生回收价格评估显示，废三元锂电池指数持平，三元18650-523型议价区间维持20000-21700元/吨，废铁锂铝壳未注液电芯价格12700-18000元/吨；碳酸锂上涨1650元/吨，铁锂黑粉锂点微涨，与碳酸锂形成同向联动，市场观望情绪仍浓。",
+                "priority": "P1",
+                "source": "金融界",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "全球首款176吨纯电刚性矿卡在十堰下线",
+                "content": "驰田公司智慧工厂11月9日下线全球首款176吨级纯电刚性矿卡克拉通CT176RE，搭载2400度超级快充电池系统，20分钟补能，1400千瓦电驱动，节能60%以上，零部件100%国产化，适配无人驾驶，将亮相上海工程机械展。",
+                "priority": "P1",
+                "source": "十堰市人民政府门户网站",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "10月新能源乘用车出口58.2万辆，同比增144.7%",
+                "content": "乘联会数据显示，10月新能源乘用车出口58.2万辆，同比增长144.7%，占乘用车出口总量62.8%；比亚迪、奇瑞、吉利合计出口约32.9万辆，超总量一半，头部自主品牌加速“链”上出海。",
+                "priority": "P1",
+                "source": "中国证券报",
+                "url": "",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "国际油价短线大跌，WTI跌5.73%报85.625美元/桶",
+                "content": "11月10日国际油价短线走低，WTI原油期货跌5.73%报85.625美元/桶，布伦特原油期货跌7.11%报91.325美元/桶，市场受短期供需调整及情绪影响，两大主力合约同步承压。",
+                "priority": "P1",
+                "source": "财联社",
+                "url": "",
+                "date": "2026-11-10"
+              }
+            ]
           },
           {
             "dim": "market",
@@ -1665,59 +1794,83 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "碳酸锂电池级现货价格",
-                "content": "价格：94500元/吨\n涨跌：较前日持平\n来源：金投价格网\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "金投价格网",
+                "content": "价格：92500.0 元/吨\n涨跌：持平\n来源：金投价格网(cngold)，2026-11-09",
+                "priority": "P1",
+                "source": "金投价格网(cngold)",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
                 "title": "碳酸锂工业级现货价格",
-                "content": "价格：89000元/吨\n涨跌：较前日持平\n来源：金投价格网\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "金投价格网",
+                "content": "价格：89000.0 元/吨\n涨跌：持平\n来源：金投价格网(cngold)，2026-11-09",
+                "priority": "P1",
+                "source": "金投价格网(cngold)",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "废三元锂电池指数",
+                "content": "价格：持平\n涨跌：持平\n三元18650-523型议价区间20000-21700元/吨\n来源：金融界，2026-11-09",
+                "priority": "P1",
+                "source": "金融界",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "废磷酸铁锂电池指数",
+                "content": "价格：持平\n涨跌：持平\n废铁锂铝壳未注液电芯价格12700-18000元/吨\n来源：金融界，2026-11-09",
+                "priority": "P1",
+                "source": "金融界",
+                "url": "",
+                "date": "2026-11-09"
               },
               {
                 "title": "锂电池废料：磷酸铁锂正极片",
-                "content": "价格：2.35万元/吨\n涨跌：随锂价跟跌\n来源：Mysteel\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：2.35 万元/吨\n涨跌：持平\n来源：Mysteel，2026-11-09",
+                "priority": "P1",
                 "source": "Mysteel",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
                 "title": "锂电池废料：三元正极片",
-                "content": "价格：5.01万元/吨\n涨跌：随锂价跟跌\n来源：Mysteel\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：5.01 万元/吨\n涨跌：持平\n来源：Mysteel，2026-11-09",
+                "priority": "P1",
                 "source": "Mysteel",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
                 "title": "废旧磷酸铁锂正极片",
-                "content": "价格：2.4455万元/吨\n涨跌：随锂价跟跌\n来源：Mysteel\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：2.4455 万元/吨\n涨跌：持平\n来源：Mysteel，2026-11-09",
+                "priority": "P1",
                 "source": "Mysteel",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
                 "title": "钴价",
-                "content": "价格：23.66万元/吨\n涨跌：持稳\n来源：100ppi\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：25.32 万元/吨\n涨跌：持平\n来源：100ppi，2026-11-09",
+                "priority": "P1",
                 "source": "100ppi",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
                 "title": "镍价",
-                "content": "价格：12.4183万元/吨\n涨跌：持稳\n来源：100ppi\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：12.4617 万元/吨\n涨跌：持平\n来源：100ppi，2026-11-09",
+                "priority": "P1",
                 "source": "100ppi",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
+              },
+              {
+                "title": "三元正极材料：动力多晶型：5系",
+                "content": "价格：12.21 万元/吨\n涨跌：持平\n来源：Mysteel，2026-11-09",
+                "priority": "P2",
+                "source": "Mysteel",
+                "url": "",
+                "date": "2026-11-09"
               }
             ]
           },
@@ -1726,36 +1879,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "工信部就动力电池数字身份证管理征求意见",
-                "content": "工信部11月5日就《新能源汽车动力电池数字身份证管理暂行规定（征求意见稿）》公开征求意见，将关联生产、装车、报废、回收、综合利用等环节信息，实现全生命周期流向监控与追溯，回收监管趋严推动行业规范化。\n[时效提示：素材为3天前]",
-                "priority": "P0",
-                "source": "东方财富研究中心",
+                "title": "工信部修订废旧动力电池综合利用行业规范条件",
+                "content": "工信部于2024年修订《新能源汽车废旧动力电池综合利用行业规范条件(2024年本)》，优化技术指标体系，明确行业准入门槛；2025年2月国务院常务会议审议通过《健全新能源汽车动力电池回收利用体系行动方案》，从全链条管理、数字化追溯、法治监管三个维度系统性规范行业。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "深圳市得算多咨询有限责任公司",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-07"
               },
               {
-                "title": "欧盟2031年起动力电池须含再生钴16%、锂6%、镍6%",
-                "content": "欧盟规定2031年起动力电池必须含再生钴16%、锂6%、镍6%，退役电池主通道正向“高标准再生”集中，推动回收行业技术升级与规范化。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "微信公众号",
+                "title": "国务院关税税则委员会：继续暂停实施24%对美加征关税",
+                "content": "自11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率，为外贸企业提供稳定预期。",
+                "priority": "P1",
+                "source": "南方财经网",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "湖北动力电池回收产业格局形成",
-                "content": "湖北已形成以宜昌、荆门、襄阳为核心，武汉为研发和梯次利用节点的动力电池回收产业格局，邦普循环远期规划扩至50万吨，格林美年消纳全国约10%退役锂电池。\n[时效提示：素材为3天前]",
+                "title": "储能企业加速入局AIDC赛道",
+                "content": "海博思创、宁德时代、阳光电源、双登股份等多家储能企业以不同路径切入AIDC（人工智能数据中心）赛道，储算一体化模式实现储能与算力深度耦合，为固态变压器、构网储能等技术提供规模化验证场景。",
                 "priority": "P2",
-                "source": "第一财经",
+                "source": "中国证券报",
                 "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "长沙废旧锂电池回收利用产业集群入选国家级特色集群",
-                "content": "宁乡经开区先进储能材料产业2025年产值突破683亿元，约占全省一半，废旧锂电池回收利用产业集群入选国家级中小企业特色产业集群，邦普循环“定向循环”技术镍钴锰回收率99.6%、锂回收率96.5%。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "人民政协网",
-                "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1764,11 +1909,43 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "在印尼砸下40亿美元:&ldquo;电池回收大王&rdquo;格林美的出海棋局",
-                "content": "&ldquo;电池回收大王&rdquo;格林美,走的就是这样一条路.它把出海第一站选在了印尼&mdash;&mdash;全球最大的镍资源国,累计投入约40亿美元,建产业...（来源公众号：洞见学堂 · 搜狗微信检索）",
+                "title": "电池回收是怎么回事?旧电池去哪了",
+                "content": "很多车友好奇,电车电池衰减退役之后,到底去哪了?是不是直接扔掉?今天用大白话讲清楚电池回收的整套流程. 车子电池容量降到...（来源公众号：wjh888CC · 搜狗微信检索）",
                 "priority": "P2",
                 "source": "微信公众号",
-                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS3GU9-78ySnfxszOcJM2wA64nwYuNwsdWFqXa8Fplpd9DcHAsX2HtIaaymjTeu3nViud9FKB-_cZPBzEuL-IK2i64qB_t5JhTJ5nJNPm6PJTetEDTGHawsDNgMCyHKyrd32Oy9uSPZnAZCnyPDmjlDyvVEna3J1g6-VJs8q7pHWOVPfn1iNUs6ELHAXSFPlm7MwoDbQmaGXjVry11zBB8wLvzHZXxeLdyg..&type=2&query=%E7%94%B5%E6%B1%A0%E5%9B%9E%E6%94%B6&token=343D5F130A0E4F6CB1B6EE7C28A6DFE9B15ECB6F6AF11CF4",
+                "url": "https://weixin.sogou.com/link?url=dn9a_-gY295K0Rci_xozVXfdMkSQTLW6cwJThYulHEtVjXrGTiVgS7TGgy0mOK3rotKa8KfMgekFbKrrjhDkOFqXa8Fplpd96-hoNAmBdJ0g8AvOx_dwA-dhMgIpbJSvb3rXm_q4nrbqVobQAJNBv3f-6nXG58jqYzIQWoQH9ajwijFdOTwV6GsQKJK1Pkcwc3VYKOL9U4dyjfyYYTokEiPqCFjUk_vXF01weKm4MFa_LcNQlzjTSl8qSWXlzZOmMq_w9h39Uyfs46dn8Efgxg..&type=2&query=%E7%94%B5%E6%B1%A0%E5%9B%9E%E6%94%B6&token=3FE80B3D3A3D7D5E8184DE63F72F31298223756B6AF26A4F",
+                "date": "2026-11-10"
+              },
+              {
+                "title": "骆驼股份拟投50亿建动力电池梯次利用及再生产业园",
+                "content": "骆驼股份与谷城县政府签署框架协议，拟投建动力电池梯次利用及再生产业园项目，预计总投资50亿元，达产后将形成年回收处理约30万吨废旧动力电池的能力及相应正极材料生产能力。",
+                "priority": "P1",
+                "source": "点掌投资者教育基地",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "雄韬股份赤壁电池回收项目按计划推进",
+                "content": "雄韬股份接受机构调研时表示，赤壁电池回收项目按计划推进中，项目投资总额约10亿元，主要回收铅酸蓄电池及锂电池，其中铅酸回收投资约6亿元、锂电池回收投资约4亿元。",
+                "priority": "P1",
+                "source": "点掌投资者教育基地",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "南都电源依托华铂科技打造锂电回收产业链",
+                "content": "南都电源依托全资子公司华铂科技在全球铅回收领域龙头地位，打造锂电回收产业链，预计2018年废旧动力电池回收市场可达50亿元规模，2020年市场总需求量或达244GWh，中国市场全球份额有望超65%。",
+                "priority": "P2",
+                "source": "点掌投资者教育基地",
+                "url": "",
+                "date": "2026-11-09"
+              },
+              {
+                "title": "富春环保参与设立投资基金布局新能源",
+                "content": "富春环保拟与多方共同投资杭州万石成长投资合伙企业，基金总规模1.296亿元，其中富春江集团认缴5832万元、富春环保认缴部分资金，布局新能源相关领域。",
+                "priority": "P2",
+                "source": "点掌投资者教育基地",
+                "url": "",
                 "date": "2026-11-09"
               }
             ]
@@ -1778,20 +1955,28 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "襄阳碧拓液相一步法合成磷酸铁锂前驱体技术",
-                "content": "襄阳碧拓采用液相一步法合成磷酸铁锂前驱体，填补国内该领域规模化回收利用空白，年处理2万吨废旧磷酸铁锂电池，实现资源高效循环利用。\n[时效提示：素材为3天前]",
+                "title": "格林美固态电池正极材料实现十吨级以上出货",
+                "content": "格林美披露其固态电池用高镍、超高镍及富锂锰基正极材料均已实现十吨级以上出货，并联合科研团队开发适配硫化物、卤化物电解质体系的正极材料，推动固态电池产业化。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "第一财经",
+                "source": "未来智库",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-07"
               },
               {
-                "title": "动力电池数字身份证技术实现全生命周期追溯",
-                "content": "工信部拟推行的动力电池数字身份证将关联生产、装车、报废、回收、综合利用等环节信息，实现全生命周期流向监控与追溯，提升回收利用能力。\n[时效提示：素材为3天前]",
+                "title": "亿纬锂能发布全固态电池“龙泉三号2.0”",
+                "content": "亿纬锂能在成都基地发布并下线“龙泉三号2.0”全固态电池，采用无负极技术，体积能量密度达1045Wh/L，较传统液态电池提升40%，主要面向植入式医疗设备，已与医疗机构达成合作。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "东方财富研究中心",
+                "source": "未来智库",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-07"
+              },
+              {
+                "title": "蜂巢能源首批混合固液电池包量产下线",
+                "content": "蜂巢能源首批100kWh混合固液电池包量产下线，支持900V高压平台与6C超充，循环寿命超3000次，已获多家车企客户定点，推动混合固液技术向规模化装车迈进。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "未来智库",
+                "url": "",
+                "date": "2026-11-07"
               }
             ]
           },
@@ -1800,20 +1985,28 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
-                "title": "赣州新锂界拟投2亿元建废旧锂电池回收拆解及PACK产线",
-                "content": "赣州新锂界科技有限公司拟投资20000万元，在龙南经开区新建废旧锂离子电池回收拆解及PACK生产线项目，预计达产后形成年处理10000吨废旧锂离子电池、年产车用电池包5万台的规模。",
-                "priority": "P0",
-                "source": "起点锂电",
+                "title": "沪美科技河南废旧动力电池循环利用中心项目环评报告",
+                "content": "沪美科技（河南）有限公司废旧动力电池循环利用中心项目生态环境影响报告书编制完成，项目旨在减少矿产进口、实现二次资源自给，将废旧电池中有价值物质重新利用，避免环境污染。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "深圳市得算多咨询有限责任公司",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-07"
               },
               {
-                "title": "比亚迪电池循环经济产业园落地辽宁营口",
-                "content": "比亚迪电池循环经济产业园项目暨辽宁中润汇新材料科技产业园（一期）项目签约仪式在营口鲅鱼圈区举行，签订电池维修及循环利用授权协议、PACK电池线项目投资协议。",
+                "title": "驰田公司集中下线六款矿山装备产品",
+                "content": "驰田公司智慧工厂集中下线六款矿山装备产品，包括1款柴油车、5款新能源矿卡，吨位覆盖160吨至270吨，核心产品克拉通CT176RE为国产自研电动轮刚性矿卡，额定载荷176吨。",
                 "priority": "P1",
-                "source": "起点锂电",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
+              },
+              {
+                "title": "大洋电驱动重庆基地规划年产100万套动力总成系统",
+                "content": "大洋电驱动科技（重庆）生产基地已建成8条生产线，覆盖定转子、总装、电控等环节，总投资逾亿元，规划年产100万套动力总成系统，2025年销售额达1.16亿元，满负荷为长安、小鹏、现代等车企配套供货。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "铸造头条",
+                "url": "",
+                "date": "2026-11-07"
               }
             ]
           },
@@ -1823,40 +2016,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "动力电池退役潮加速，机构预测今年国内理论退役量突破百万吨，2030年市场规模迈向千亿元。邦普循环、格林美等头部企业产能扩张，回收技术领先，行业景气度持续提升。",
+                "content": "锂电回收市场平稳，碳酸锂上涨带动铁锂黑粉锂点微涨，废料端与碳酸锂同向联动，回收企业可关注锂点计价上调带来的利润空间；骆驼股份50亿回收产业园、雄韬10亿回收项目推进，行业产能扩张提速。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "碳酸锂价格走弱，废电池、极片及卷芯报价整体跟跌，黑粉价格同步下调，湿法厂系数暂稳但市场观望情绪浓，实际成交有限，回收企业利润空间可能收窄。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
+                "content": "碳酸锂现货电池级报9.25万元/吨，较前期高点回落，回收企业面临原料跌价减值风险；国际油价短线大跌，WTI跌5.73%至85.6美元/桶，或拖累再生材料成本支撑；市场观望情绪浓，实际成交有限。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "关注工信部动力电池数字身份证政策动向，提前布局全生命周期追溯体系；跟踪碳酸锂价格走势，灵活调整废电池采购策略；加强与头部回收企业合作，把握退役电池增量机遇。",
+                "content": "短期关注碳酸锂价格走势及废料锂点联动，逢高锁定回收订单；跟踪工信部规范条件及国务院行动方案落地，提前布局全链条数字化追溯体系；关注印标及冬储消息对尿素等关联品影响，灵活调整库存策略。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "重点关注：1）工信部数字身份证征求意见反馈；2）邦普循环50万吨扩产进度；3）格林美全年回收量目标；4）碳酸锂及废电池价格走势；5）欧盟再生材料比例政策对出口影响。",
+                "content": "聚焦四线：其一，碳酸锂现货9.25万元/吨关口攻防及废料价格联动；其二，骆驼、雄韬等回收项目投产进度；其三，工信部规范条件及回收体系行动方案细则落地；其四，国际油价大跌对再生材料成本及回收经济性的影响。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       },
       "sjl": {
         "bu_name": "三金锂电事业部",
@@ -1866,28 +2059,28 @@ window.__EMBEDDED__ = {
             "title": "今日关注",
             "items": [
               {
-                "title": "广期所氢氧化锂期货和期权注册获批",
-                "content": "证监会同意广期所氢氧化锂期货和期权注册，将与碳酸锂期货形成协同，为高镍三元材料行业提供公开透明的定价基准和精准套保路径，有望逐步成为国际贸易定价基准。\n[时效提示：素材为3天前]",
+                "title": "证监会同意广期所氢氧化锂期货和期权注册",
+                "content": "中国证监会同意广期所氢氧化锂期货和期权注册，广期所同步发布合约及相关规则。2025年我国氢氧化锂产量30.6万吨占全球82%，该品种将与碳酸锂期货形成协同，为高镍三元材料行业提供定价基准和套保路径。",
                 "priority": "P0",
-                "source": "中国新闻网",
+                "source": "中国证券报",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "海辰储能全球首款1175Ah千安时电芯量产下线",
-                "content": "海辰储能山东菏泽基地8月正式量产下线全球首款∞Cell 1175Ah千安时长时储能专用电芯，技术指标与交付进展引发行业关注，标志储能电芯进入千安时时代。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
+                "title": "全球首款176吨纯电刚性矿卡在十堰下线",
+                "content": "驰田公司智慧工厂下线全球首款176吨级纯电刚性矿卡CT176RE，搭载2400度超级快充电池系统、20分钟补能，1400千瓦电驱动系统，节能60%以上，零部件及控制系统100%国产化，适配无人驾驶。",
+                "priority": "P0",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "LG新能源进博会首展即首签，携全系电芯深耕中国市场",
-                "content": "LG新能源在第九届进博会汽车及智慧出行展区完成首秀，携全系列量产电芯产品亮相，并现场与江苏林洋能源、南京城建投控签署战略合作协议，以首发技术深度参与中国新能源产业建设。",
+                "title": "10月新能源乘用车出口58.2万辆，同比增144.7%",
+                "content": "乘联会数据显示，10月新能源乘用车出口58.2万辆，同比增长144.7%，占乘用车出口总量62.8%；比亚迪、奇瑞、吉利合计出口约32.9万辆，超总量一半，头部自主品牌加速“链”上出海。",
                 "priority": "P1",
-                "source": "中国经济网",
+                "source": "中国证券报",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1897,83 +2090,35 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "碳酸锂电池级现货",
-                "content": "价格：94500元/吨\n涨跌：持平\n来源：金投价格网，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：92500元/吨\n涨跌：无\n来源：金投价格网",
+                "priority": "P1",
                 "source": "金投价格网",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
                 "title": "碳酸锂工业级现货",
-                "content": "价格：89000元/吨\n涨跌：持平\n来源：金投价格网，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
+                "content": "价格：89000元/吨\n涨跌：无\n来源：金投价格网",
+                "priority": "P1",
                 "source": "金投价格网",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "氢氧化锂现货",
-                "content": "价格：84250元/吨\n涨跌：+0.60%\n来源：华源证券，2026-11-08",
+                "title": "WTI原油期货",
+                "content": "价格：85.625美元/桶\n涨跌：-5.73%\n来源：财联社",
                 "priority": "P1",
-                "source": "华源证券",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "锂辉石价格",
-                "content": "价格：1240美元/吨\n涨跌：-3.88%\n来源：华源证券，2026-11-08",
+                "title": "布伦特原油期货",
+                "content": "价格：91.325美元/桶\n涨跌：-7.11%\n来源：财联社",
                 "priority": "P1",
-                "source": "华源证券",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "硫酸钴价格",
-                "content": "价格：4.42万元/吨\n涨跌：+2.67%\n来源：华源证券，2026-11-08",
-                "priority": "P1",
-                "source": "华源证券",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "电钴价格",
-                "content": "价格：24.40万元/吨\n涨跌：+17.31%\n来源：华源证券，2026-11-08",
-                "priority": "P1",
-                "source": "华源证券",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "四钴价格",
-                "content": "价格：18.00万元/吨\n涨跌：持平\n来源：华源证券，2026-11-08",
-                "priority": "P2",
-                "source": "华源证券",
-                "url": "",
-                "date": "2026-11-08"
-              },
-              {
-                "title": "电池级硫酸镍价格",
-                "content": "价格：27450元/吨\n涨跌：持平\n来源：南华期货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "南华期货",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "1#镍现货均价",
-                "content": "价格：124300元/吨\n涨跌：+1650元/吨\n来源：长江有色现货，2026-11-06\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "长江有色现货",
-                "url": "",
-                "date": "2026-11-06"
-              },
-              {
-                "title": "LME镍价",
-                "content": "价格：1.64万美元/吨\n涨跌：+4.5%\n来源：国金证券，2026-11-08",
-                "priority": "P2",
-                "source": "国金证券",
-                "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -1982,28 +2127,28 @@ window.__EMBEDDED__ = {
             "title": "政策/行业",
             "items": [
               {
-                "title": "证监会同意广期所氢氧化锂期货和期权注册",
-                "content": "广期所氢氧化锂期货和期权注册获批，将与碳酸锂期货形成协同，为高镍三元材料行业提供公开透明的定价基准和精准套保路径，有望逐步成为国际贸易定价基准。\n[时效提示：素材为3天前]",
+                "title": "证监会同意氢氧化锂期货和期权注册",
+                "content": "证监会同意广期所氢氧化锂期货和期权注册，广期所发布合约及相关规则，上市时间另行通知。该品种有望为高镍三元材料行业提供公开透明的定价基准，与碳酸锂期货形成协同，丰富锂产业风险管理工具。",
                 "priority": "P0",
-                "source": "期货日报",
+                "source": "中国期货业协会",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-09"
               },
               {
-                "title": "陕西优化分时电价释放储能收益空间",
-                "content": "陕西优化分时电价政策，有望提升储能项目收益空间，利好储能产业链，进而带动锂电材料需求。",
-                "priority": "P2",
-                "source": "西部证券",
+                "title": "国务院关税税则委员会：继续暂停实施24%对美加征关税",
+                "content": "国务院关税税则委员会公告，自11月10日13时01分起，在2个月内继续暂停实施24%的对美加征关税税率，保留10%的对美加征关税税率，为期2个月。",
+                "priority": "P1",
+                "source": "南方财经网",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "美国中期选举落地，风险偏好迎来修复",
-                "content": "美国中期选举结果落地，宏观情绪回暖，镍等有色金属价格获得情绪面修复，但镍成本支撑不足、供需宽松，反弹空间需谨慎看待。\n[时效提示：素材为4天前]",
+                "title": "2026年国际新型储能创新暨产业链场景融合发展大会在广州举办",
+                "content": "2026年国际新型储能创新暨产业链场景融合发展大会于11月10日在广州举办，聚焦储能产业创新与场景融合，推动产业链协同发展。",
                 "priority": "P2",
-                "source": "正信期货研究院",
+                "source": "财联社",
                 "url": "",
-                "date": "2026-11-05"
+                "date": "2026-11-10"
               }
             ]
           },
@@ -2012,20 +2157,28 @@ window.__EMBEDDED__ = {
             "title": "企业动态",
             "items": [
               {
-                "title": "贝特瑞正极材料聚焦高镍三元，形成三元+钠电产品矩阵",
-                "content": "贝特瑞正极材料业务形成覆盖三元、钠电两大技术路线的完整产品矩阵，三元产品线包含高镍NCA、高镍NCM、中镍高电压NCM单晶三大系列，适配电动工具、高端消费电池、低空飞行器、EV等多元场景。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "国泰海通",
+                "title": "LG新能源进博会首展首签，携全系电芯深耕中国市场",
+                "content": "LG新能源在第九届进博会完成首秀，携全系列量产电芯产品亮相，并与江苏林洋能源、南京城建投控签署战略合作协议，以首发技术深度参与中国新能源产业建设。",
+                "priority": "P1",
+                "source": "中国经济网",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-08"
               },
               {
-                "title": "五矿资源收购英美资源巴西镍业务获欧盟审查延期",
-                "content": "五矿资源收购英美资源巴西镍业务其余先决条件已满足，但欧盟委员会将审查延长至第二阶段，须于2026年12月21日前完成；完成条件最终截止日顺延至2026年12月31日，标的拥有约520万吨金属量资源。\n[时效提示：素材为3天前]",
+                "title": "华友钴业控股股东部分股份质押公告",
+                "content": "华友钴业发布关于控股股东部分股份质押的公告，具体质押比例及用途详见公告原文。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "银河期货",
-                "url": "",
-                "date": "2026-11-06"
+                "source": "cninfo",
+                "url": "http://static.cninfo.com.cn/finalpage/2026-11-07/1225661423.PDF",
+                "date": "2026-11-07"
+              },
+              {
+                "title": "广东芳源新材料2026年三季度亏损，中证鹏元关注",
+                "content": "中证鹏元发布关于关注广东芳源新材料集团股份有限公司2026年三季度亏损事项的公告，提示相关信用风险。\n[时效提示：素材为3天前]",
+                "priority": "P2",
+                "source": "cninfo",
+                "url": "http://static.cninfo.com.cn/finalpage/2026-11-07/1225661251.PDF",
+                "date": "2026-11-07"
               }
             ]
           },
@@ -2034,20 +2187,20 @@ window.__EMBEDDED__ = {
             "title": "技术/产品",
             "items": [
               {
-                "title": "海辰储能∞Cell 1175Ah千安时电芯量产下线",
-                "content": "海辰储能山东菏泽基地正式量产下线全球首款∞Cell 1175Ah千安时长时储能专用电芯，技术指标与交付进展引发行业关注，标志储能电芯进入千安时时代。\n[时效提示：素材为3天前]",
-                "priority": "P2",
-                "source": "中国能源网",
+                "title": "氢氧化锂合约解读：低门槛设计利于中小企业参与",
+                "content": "国投期货解读氢氧化锂合约，交易单位、报价单位、最小变动价位基本沿用碳酸锂期货低门槛设置，交易单位显著低于多数工业品期货，可降低中小型企业和贸易商套保参与门槛，有利于市场吸纳闲散资金。",
+                "priority": "P1",
+                "source": "国投期货",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-10"
               },
               {
-                "title": "格林美固态电池高镍正极材料实现十吨级以上出货",
-                "content": "10月格林美固态电池高镍、超高镍及富锂锰基正极材料实现十吨级以上出货，亿纬锂能无负极全固态电池下线，蜂巢能源首批100kWh混合固液电池包量产下线，新型电池技术加速落地。\n[时效提示：素材为3天前]",
+                "title": "固态与钠电加速落地：格林美高镍正极十吨级出货",
+                "content": "格林美披露其固态电池用高镍、超高镍及富锂锰基正极材料均已实现十吨级以上出货，并联合开发适配硫化物、卤化物电解质体系的正极材料；亿纬锂能发布全固态电池，蜂巢能源混合固液电池包量产下线。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "国金证券",
+                "source": "未来智库",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-07"
               }
             ]
           },
@@ -2056,20 +2209,20 @@ window.__EMBEDDED__ = {
             "title": "项目/招标",
             "items": [
               {
-                "title": "LG新能源与江苏林洋能源、南京城建投控签署战略合作协议",
-                "content": "LG新能源在进博会现场分别与江苏林洋能源股份有限公司、南京市城市建设投资控股（集团）有限责任公司签署战略合作协议，以“首展”促“首签”、以“首发”带“首用”，深度参与中国新能源产业建设。",
+                "title": "驰田公司集中下线六款矿山装备，含5款新能源矿卡",
+                "content": "驰田公司智慧工厂集中下线六款矿山装备产品，包括1款柴油车、5款新能源矿卡，吨位覆盖160吨至270吨，核心产品CT176RE为国产自研电动轮刚性矿卡，额定载荷176吨，将亮相上海工程机械展。",
                 "priority": "P1",
-                "source": "中国经济网",
+                "source": "十堰市人民政府门户网站",
                 "url": "",
-                "date": "2026-11-08"
+                "date": "2026-11-10"
               },
               {
-                "title": "巴基斯坦卓越金属恢复铬精粉生产",
-                "content": "巴基斯坦卓越金属（ExcelMetal）将恢复铬精粉生产，此前于2026年8月停产，本次为停产约两个半月后的复产安排，对铬矿—铬铁原料供应面构成边际增量。\n[时效提示：素材为3天前]",
+                "title": "大洋电驱动重庆基地满负荷为长安、小鹏等配套",
+                "content": "大洋电驱动科技（重庆）有限公司生产基地，全球首发的（U+X）PIN扁线定转子产品持续稳定量产，基地满负荷为长安、小鹏、现代等车企配套供货，已建成8条生产线，规划年产100万套动力总成系统。\n[时效提示：素材为3天前]",
                 "priority": "P2",
-                "source": "银河期货",
+                "source": "铸造头条",
                 "url": "",
-                "date": "2026-11-06"
+                "date": "2026-11-07"
               }
             ]
           },
@@ -2079,40 +2232,40 @@ window.__EMBEDDED__ = {
             "items": [
               {
                 "title": "💰 机会",
-                "content": "氢氧化锂期货和期权注册获批，为高镍三元材料行业提供精准套保工具，建议关注氢氧化锂价格波动带来的套保机会。",
+                "content": "氢氧化锂期货和期权获批注册，为高镍三元材料企业提供套保工具，建议关注相关品种上市时间及合约细则，提前布局风险管理策略。",
                 "priority": "P0",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "⚠️ 风险",
-                "content": "镍供需宽松、成本支撑不足，硫酸镍价格继续下跌，三元材料需求受磷酸铁锂挤兑，需警惕镍价反弹持续性不足的风险。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
-                "priority": "P0",
+                "content": "国际油价短线大幅下挫，WTI跌超5%至85美元附近，或影响大宗商品市场情绪，需关注对锂电产业链成本端及下游需求的传导。",
+                "priority": "P1",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "📋 行动建议",
-                "content": "关注氢氧化锂期货上市进展，利用期货工具管理锂盐价格波动风险；同时跟踪印尼镍矿配额政策及欧盟对五矿资源收购的审查进展。",
-                "priority": "P0",
+                "content": "密切关注氢氧化锂期货上市进展，评估对正极材料定价的影响；同时跟踪国际油价波动，适时调整原材料采购策略。",
+                "priority": "P1",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               },
               {
                 "title": "👁️ 重点关注",
-                "content": "重点关注氢氧化锂期货上市时间表、高镍三元材料需求恢复节奏、镍矿供应端变化以及钴价反弹的持续性。\n⚠️时效提示：相关行情数据可能为较旧数据，请以最新价格为准",
-                "priority": "P0",
+                "content": "重点关注氢氧化锂期货上市时间及首日交易情况、国际油价后续走势、新能源矿卡等下游需求变化，以及头部正极材料企业三季报业绩。",
+                "priority": "P1",
                 "source": "基于今日报告",
                 "url": "",
-                "date": "2026-11-09"
+                "date": "2026-11-10"
               }
             ]
           }
         ],
-        "updated_at": "2026-11-09"
+        "updated_at": "2026-11-10"
       }
     }
   }
