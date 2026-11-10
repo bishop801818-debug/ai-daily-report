@@ -101,17 +101,13 @@
   // 与 auth_policy.js 已有 ?__simulate_bu=xxx 同款思路，仅自验用；
   // 真实集团领导识别仍依赖妙搭壳注入 __user（待办）。
   function isDebugLeader(){
-    try {
-      if (new URLSearchParams(location.search).get('__leader') === '1') return true;
-      if (new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0] || '').get('__leader') === '1') return true;
-    } catch(e){}
+    // 2026-11-10 C方案:关闭 ?__leader=1 调试后门,恒为 false(不再以 URL 参数视为集团领导)
     return false;
   }
   // guard 函数**始终定义**；本地放行时直接返回 true（不进鉴权）；线上返回实际判 BU 结果
   window.__CZLY_TAB4_GUARD__ = function(){
     if (window.__BU_GATE_ALLOW_ANON) return true;
-    // 创作者调试：URL 加 ?__leader=1 直接放行
-    if (isDebugLeader()) return true;
+    // 2026-11-10 C方案:已移除 ?__leader=1 调试后门放行
     // 集团领导白名单穿透（独立于部门判断）
     if (isGroupLeader()) return true;
     if (typeof window.isAllowed !== 'function') { denyFinance('no_allowed'); return false; }
@@ -535,12 +531,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
     try { u = new URLSearchParams(location.search).get('__user') || ''; } catch(e){}
     if (!u) { try { u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user') || ''; } catch(e){} }
     if (u) qs += '&__user=' + encodeURIComponent(u.trim());
-    try {
-      if (new URLSearchParams(location.search).get('__leader') === '1' ||
-          new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__leader') === '1') {
-        qs += '&__leader=1';
-      }
-    } catch(e){}
+    // 2026-11-10 C方案:已移除 __leader=1 向财务 iframe 的透传
     return qs;
   })();
   document.getElementById('buTitle').textContent=cfg.name;document.getElementById('formalLink').href='strategy_dashboard.html#'+key+'&_fin=1'+finDeptQS+finExtraQS;document.title=cfg.name+' · 竞品监测中心';

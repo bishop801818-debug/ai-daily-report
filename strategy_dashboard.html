@@ -106,10 +106,7 @@ body{font-family:-apple-system,'Microsoft YaHei',sans-serif;background:#f4f6fa;c
       }
       // 创作者调试入口：URL 加 ?__leader=1 直接放行（与 auth_policy.js 的 ?__simulate_bu 同款思路）
       function isDebugLeader(){
-        try {
-          if (new URLSearchParams(location.search).get('__leader') === '1') return true;
-          if (new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__leader') === '1') return true;
-        } catch(e){}
+        // 2026-11-10 C方案补漏:关闭 ?__leader=1 调试后门,恒为 false
         return false;
       }
       window.addEventListener('load', function() {
@@ -127,8 +124,7 @@ body{font-family:-apple-system,'Microsoft YaHei',sans-serif;background:#f4f6fa;c
         if (window.__BU_GATE_ALLOW_ANON) return;
         // 集团领导白名单穿透（独立于部门判断）
         if (isGroupLeader()) return;
-        // 创作者调试入口（?__leader=1）
-        if (isDebugLeader()) return;
+        // 2026-11-10 C方案补漏:已移除 ?__leader=1 调试后门放行
         var rawBu = buMatch[1];
         var map = { lubricant:'lhy', kelan:'kls', dkhx:'dhx', sjld:'sjl' };
         var buId = map[rawBu] || rawBu;

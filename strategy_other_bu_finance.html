@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事业部 · 财务对标</title>
+<script>
+(function(){var a=(location.hash||'').replace(/^#/,'').split('&');if(['felt','dhx','sjl','sdmd','lhy','kls','bych'].indexOf(a[0])<0||a.indexOf('_fin=1')<0)location.replace('strategy_hub.html');})();
+</script>
+    <script src="bu_gate.js"></script>
+    <script>
+    (function(){
+      // 集团领导白名单（与 D:/_pub_wsjrn4fj 后端 groupLeaderUsers 同步；
+      //   妙搭壳侧应在 iframe URL 注入 ?__user=<userId>，本单边先加读分支）
+      window.__GROUP_LEADER_IDS__ = window.__GROUP_LEADER_IDS__ || ['7595021657568185305', '1854251564037223'];
+      function isGroupLeader(){
+        // 既读 query 也读 hash（与 __dept 一致口径）
+        var u=''; try{ u = new URLSearchParams(location.search).get('__user')||''; }catch(e){}
+        if (!u) { try{ u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user')||''; }catch(e){} }
+        return u && (window.__GROUP_LEADER_IDS__||[]).indexOf(u.trim()) >= 0;
+      }
+      // 创作者调试入口：URL 加 ?__leader=1 直接放行（与 auth_policy.js 的 ?__simulate_bu 同款思路）
+      function isDebugLeader(){
+        // 2026-11-10 C方案:关闭 ?__leader=1 调试后门,恒为 false
+        return false;
+      }
+      window.addEventListener('load', function() {
+        var buMatch = location.hash.match(/#([a-z]+)/);
+        if (!buMatch) return;
+        // ⚠️ 2026-09-17 13:05 收紧：仅「财务对标」（#xxx&_fin=1）路径触发拦截；
+        // 其他事业部入口（#lpsd/#sdmd/...）继续开放，零影响。
+        if (location.hash.indexOf('_fin=1') < 0) return;
+        // 2026-09-17 15:00 修：本拦截器此前未读本地预览开关。
+        // bu_gate.js 在 localhost/127.0.0.1/file: 下会置 __BU_GATE_ALLOW_ANON=true，
+        // expand 页 guard 读了它（本地放行），本文件没读 → 本地打开同样 403，
+        // 造成「本地预览被拦、线上却因别的原因表现不同」的错位。现与 guard 对齐。
+        if (window.__BU_GATE_ALLOW_ANON) return;
+        // 集团领导白名单穿透（独立于部门判断）
+        if (isGroupLeader()) return;
+        // 2026-11-10 C方案:已移除 ?__leader=1 调试后门放行
+        var rawBu = buMatch[1];
+        var map = { lubricant:'lhy', kelan:'kls', dkhx:'dhx', sjld:'sjl' };
+        var buId = map[rawBu] || rawBu;
+        // 2026-09-18 修（czly 口径残留）：拒绝文案原写死「常州锂源事业部」，
+        // 导致 lpsd/felt 同事被拒时看到别的事业部名。改为按当前 BU 取名。
+        var GATE_BU_NAME = {
+          czly:'常州锂源事业部', lpsd:'龙蟠时代事业部', sdmd:'山东美多事业部',
+          sjld:'三金锂电事业部', felt:'法恩莱特事业部', dhx:'迪克化学事业部',
+          lhy:'润滑油事业部', kls:'可兰素事业部', bych:'铂源催化事业部'
+        };
+        var buName = GATE_BU_NAME[buId] || '本事业部';
+        // 2026-09-17 15:00 修（主因）：原实现只读 location.search（'?' 段），
+        // 而 expand 页注入 iframe 时把 __dept 拼在 hash 里（'#czly&_fin=1&__dept=xxx'）
+        // → 线上恒取不到身份 → 落 !deptId 分支 403 → 常州锂源本部门同事也被挡。
+        // 现改为 query + hash 双读；hash 按 '#' 切段，兼容 '#__user=x#czly&_fin=1&__dept=y'。
+        var deptId = (function(){
+          function pick(src){
+            var m = src.match(/[?&]__dept=([^&]+)/);
+            if(m) return decodeURIComponent(m[1]);
+            m = src.match(/[?&]departmentId=([^&]+)/);
+            if(m) return decodeURIComponent(m[1]);
+            return '';
+          }
+          var v = pick(location.search);
+          if (v) return v;
+          var segs = location.hash.split(/\#/).filter(Boolean);
+          for (var i = 0; i < segs.length; i++) {
+            v = pick('?' + segs[i]);
+            if (v) return v;
+          }
+          // 2026-09-17 15:20 兜底：URL 完全不带身份时（expand 页「打开正式财务页」同标签跳转、
+          // 用户手敲地址、刷新后参数丢失），复用 bu_gate.js 的完整解析 ——
+          // 含 hash #dept=、?tier=<BU 代码>、以及 sessionStorage（妙搭壳注入身份时已写入）。
+          try {
+            if (typeof window.getCurrentDeptId === 'function') {
+              v = window.getCurrentDeptId();
+              if (v) return v;
+            }
+          } catch(e){}
+          return '';
+        })();
+        if (!deptId) {
+          // 无身份：iframe 内嵌场景下也视为拒绝（仅本路径生效）
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f5f6fa"><div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">⛔</div><div style="font-size:22px;font-weight:700;color:#c0392b">财务对标 · 无权限访问</div><div style="margin-top:8px;color:#888;font-size:14px">本模块仅向' + buName + ' + 集团领导开放，请通过妙搭首页进入。</div></div></div>';
+          return;
+        }
+        var ids = (deptId||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+        // 2026-09-28 收紧：bu_gate.isAllowed(bu, []) 按「故障安全」设计恒 true（注释：杜绝白屏）——
+        // 这导致 iframe 嵌入场景（expand 页 L531 拼接的 URL 往往不带 __dept）下，
+        // 「无身份」走到 isAllowed 时反而全放行，让全公司人看到财务对标（09-28 复现漏洞）。
+        // 与 L170 `if (!deptId)` 兜底保持对称：无身份 = 直接拒绝，不让 isAllowed 兜底生效。
+        if (!ids.length) {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f5f6fa"><div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">⛔</div><div style="font-size:22px;font-weight:700;color:#c0392b">财务对标 · 无权限访问</div><div style="margin-top:8px;color:#888;font-size:14px">未识别到您的部门身份，请通过妙搭首页进入（首页会自动带入部门信息）。</div></div></div>';
+          return;
+        }
+        // 2026-09-17 15:00 修：bu_gate.isAllowed(bu, ids) 期望的是 od-* 部门 ID，
+        // 而妙搭壳 / expand 页注入的往往是 'czly' 这类 BU 速记令牌 →
+        // 'czly' 不在 BU_DEPT['czly'] 的 od 数组里 → isAllowed 恒 false → 403。
+        // 与 expand 页 guard 对齐：命中 本 BU 代号 / hq / all 直接放行
+        // （本 BU 代号用 buId 动态判定，不写死某一个 BU）。
+        // 2026-09-18 修（czly 口径残留）：删掉硬编码 'czly' ——
+        // 原写法使 'czly' 令牌成为跨 BU 万能钥匙：`#felt&_fin=1&__dept=czly`
+        // 会绕过下方 isAllowed('felt', ids) 直接放行（越权口子）。
+        // 本 BU 速记令牌已由 ids.indexOf(buId) 覆盖，无需额外写死。
+        if (ids.indexOf(buId) >= 0 || ids.indexOf('hq') >= 0 || ids.indexOf('all') >= 0) return;
+        if (!isAllowed || !isAllowed(buId, ids)) {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f5f6fa"><div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">⛔</div><div style="font-size:22px;font-weight:700;color:#c0392b">财务对标 · 无权限访问</div><div style="margin-top:8px;color:#888;font-size:14px">您所在的部门无权查看该内容，请联系管理员。</div></div></div>';
+        }
+      });
+    })();
+    </script>
+<script src="echarts.min.js"></script>
+<link rel="stylesheet" href="assets/lpsd_finance_formal.css?v=20261104-bulk-download-v1">
+</head>
+<body>
+<header class="top"><a class="brand" href="index_v3.html"><span class="brand-mark">▥</span> 战略洞察</a><div class="top-divider"></div><a href="strategy_hub.html" target="_top">事业部导航</a><span class="crumb">/</span><strong id="bu-title">事业部 · 财务对标</strong><button class="download-excel" id="download-finance-excel" type="button" title="下载当前事业部全部报告期财务对标数据">⇩ 下载Excel</button><a class="original" id="legacy-link" href="strategy_hub.html">查看原版财务页 ↗</a></header>
+<main class="wrap">
+<section class="hero">
+
+ <div class="filters"><label>报告期间<select id="period" aria-label="报告期间"></select></label><label>重点对标<select id="peer" aria-label="重点对标公司"></select></label></div>
+</section>
+<div class="context" hidden><span id="context">读取数据中</span></div>
+<section class="overview"><div class="sectionhead"><div><div class="kicker">01 / EXECUTIVE VIEW</div><h2>总体表现</h2><p>点击指标卡，展开对应的经营分析。</p></div><span class="muted"><span id="average-label"></span></span></div><div id="cards" class="cards"></div><div class="radar-panel"><div class="radar-copy"><div class="kicker">COMPETITIVE PROFILE / 维度概览</div><h3>五维竞争力</h3><p>以雷达图观察事业部与竞品的维度评分。点击图例，可选择显示的企业。</p><div class="radar-legend-note">0—10分制 · 点击图例可筛选企业</div></div><div id="radar" class="radar" role="img" aria-label="五维竞争力雷达图"></div></div></section>
+<section class="analysis" id="analysis"><div class="sectionhead"><div><div class="kicker">02 / PERFORMANCE DRIVERS</div><h2>经营分析</h2><p>选择主题与指标，同步查看全部公司和重点竞品的差距。</p></div></div><div class="analysis-shell"><aside><div class="aside-head">分析主题 <span>ANALYSIS</span></div><nav id="nav" aria-label="分析主题"></nav><div class="aside-note"><b>阅读提示</b><p>指标的高低方向、报告口径及缺失情况随选择同步展示。</p></div></aside>
+ <div class="workbench"><div class="work-head"><div><div class="small" id="module-no"></div><h3 id="module-title"></h3><p id="module-desc"></p></div><label class="metric-select">分析指标<select id="metric" aria-label="分析指标"></select></label></div>
+ <div class="metric-strip" id="metric-strip"></div><div class="chart-grid"><article class="chart-card"><div class="chart-head"><div><h4>全部公司对比</h4><p>绿色为本事业部，深蓝色为重点对标企业</p></div><span id="chart-unit" class="unit"></span></div><div id="rank-chart" class="chart" role="img"></div><p id="benchmark-value" class="source-links"></p><p id="chart-note" class="chart-note"></p></article><article class="peer-card"><div class="chart-head"><div><h4>竞争位置诊断</h4><p id="peer-sub"></p></div><span class="peer-badge">PEER</span></div><div id="peer-gap"></div><div id="pair-chart" class="peer-diagnostic"></div><div id="pair-note" class="pair-note" hidden></div></article></div><section id="drivers" class="drivers" hidden><div id="drivers-content"></div></section>
+ <details id="sources"><summary>查看全部指标数据与来源 <span>＋</span></summary><div id="detail-table" class="table-scroll"></div><p class="source-links" id="metric-explanation"></p><p class="source-links" id="q3-scoring-note" hidden></p><p class="source-links" id="q3-method-note" hidden></p><p class="source-links"><span id="benchmark-note"></span> 指标、评分及缺失数据沿用原财务页面口径。</p><div id="source-links" class="source-links"></div></details></div></div></section>
+<footer><span>事业部财务对标</span><span>按报告期和来源展示已有数据</span></footer>
+</main>
+
+<script src="assets/finance_excel_export.js?v=20261104-static-xlsx-v3"></script>
+<script src="assets/other_bu_finance_formal.js?v=20261103-sdmd-all-peers-v1"></script>
+</body></html>
