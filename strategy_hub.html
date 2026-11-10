@@ -660,15 +660,8 @@ const BU_LOGOS = {
     <script src="assets/ai_fab_inject.js"></script>
 
 <script>
-// 策略Hub BU 门禁过滤 — 仅当「明确白名单放行」(window.STRATEGY_UID_ALLOWED===true)才跳过部门过滤；
-// 否则一律走部门过滤（fail-closed）：无部门身份 → applyBUFilter 隐藏全部 BU 卡片（与 radar_hub/archive_v3 对齐）。
-// 修复 2026-11-05：原守卫 `STRATEGY_UID_DECIDED ? STRATEGY_UID_ALLOWED : true` 中两变量从未赋值，无身份时恒为 true→return→门禁从未生效(fail-open)；改为禁止未授权放行。
-window.addEventListener('load', function() {
-    if (window.STRATEGY_UID_ALLOWED === true) {
-        return;
-    }
-    window.applyBUFilter && window.applyBUFilter();
-});
+// 策略Hub 总览页 2026-11-10：恢复全员开放（回到 09-28 决策）。总览页不设门禁，9 张 BU 卡片人人可见；
+// 财务对标门禁仅保留在明细页 strategy_dashboard.html 的 tab4（#_fin=1 触发），本页不再做任何 BU 过滤。
 </script>
 
 

@@ -137,9 +137,16 @@ SCAN_EXCLUDE_DIRS = {
     'dist-miaoda',       # 线上发布包（dist-miaoda-test 单独保留）
     'dist-miaoda*',      # 含 dist-miaoda-test.bak_*/dist-miaoda-test.<ts>.good/等
     'dist-pub',          # 历史 dist-pub 包
+    'dist-pub.bak',      # dist-pub 历史备份
+    'dist-pub.workingbak',   # dist-pub 历史工作备份（subpages/strategy_hub 旧门禁副本勿进基线）
     'dist-pubfix*',      # 历史 dist-pubfix-* 修复包
+    'dist-sub-news',     # 历史子页包（内部含带门禁的旧 strategy_hub 副本，勿进基线）
+    'dist-subpages',     # 历史子页包
     'dist-app*',         # 历史多应用部署包（dist-app-dhx/、dist-app-felt-*/等）
     'dist-multi*',       # 历史多基线部署包
+    'backups',           # 历史备份目录（navigation-top-target-* 等，含带门禁旧副本）
+    'temp_app_init',     # app 初始化临时副本
+    'portal_wsjrn4fj',   # 壳仓源码副本（含旧 strategy_hub，勿进内容仓门禁基线）
     'embedded*',         # embedded/ + embedded_backup_*/等
     'miaoda_replica*',   # 妙搭复制包（miaoda_replica_package/ 等）
     'publish_logs',      # 发布日志目录（含 QA 测试 artifact _radar_detail_gating.html 等）
