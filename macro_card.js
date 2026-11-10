@@ -2,6 +2,7 @@
         (function(){
             'use strict';
             var PES_COLOR = {'政治':'#c0392b','经济':'#185fa5','社会':'#1d9e75','技术':'#7d3fbf','环境':'#0f6e56','法律':'#c97a1d'};
+            var _mnRaf = null;   // 自动滚动帧句柄（模块级，防 tab 切换叠加）
             // 主题标签词表（按优先级匹配标题/摘要，命中即用，未命中则不显示）
             var MN_TOPICS = [
                 ['固态电池',['固态电池','全固态','半固态','固电池']],
@@ -108,9 +109,117 @@
             }
             window.mnCloseDetail = closeDetail;
 
+            // ========== 上游环评 tab（2026-11-10 新增） ==========
+            // 数据源：mining_eia_data.js 的 MINING_ITEMS，锂矿/锂盐上游环评与监管事件
+            var MN_TAB = null;   // 'macro' | 'mining'
+            function ensureTabBar(){
+                var head = document.querySelector('#mnMacroCard .mn-head');
+                if(!head) return;
+                var hasMining = (typeof MINING_ITEMS !== 'undefined' && MINING_ITEMS.length > 0);
+                if(!hasMining) return;   // 无上游环评数据则不显示 tab
+                // 标题行已含 mn-title，追加 tab 容器
+                var tb = document.getElementById('mnTabBar');
+                if(tb) return;
+                tb = document.createElement('div');
+                tb.id = 'mnTabBar';
+                tb.style.cssText = 'display:flex;gap:4px;margin-left:auto;flex-wrap:nowrap;';
+                var mk = function(lbl, key){
+                    var b = document.createElement('span');
+                    b.textContent = lbl;
+                    b.style.cssText = 'font-size:11px;padding:2px 8px;border-radius:10px;cursor:pointer;'+
+                        'color:#8a96a3;border:1px solid #dfe5e9;white-space:nowrap;';
+                    b.onclick = function(){ switchMnTab(key); };
+                    tb.appendChild(b);
+                    return b;
+                };
+                var tMacro = mk('宏观', 'macro');
+                var tMining = mk('⛏ 环评', 'mining');
+                head.appendChild(tb);
+                tb._tMacro = tMacro; tb._tMining = tMining;
+                // 默认宏观
+                MN_TAB = 'macro';
+                paintTab();
+            }
+            function paintTab(){
+                var tb = document.getElementById('mnTabBar');
+                if(!tb) return;
+                var on = 'background:#0f6e56;color:#fff;border-color:#0f6e56;';
+                var off = 'background:#fff;color:#8a96a3;border:1px solid #dfe5e9;';
+                var tm = tb._tMacro, tn = tb._tMining;
+                if(tm) tm.style.cssText = 'font-size:11px;padding:2px 8px;border-radius:10px;cursor:pointer;white-space:nowrap;' + (MN_TAB==='macro'?on:off);
+                if(tn) tn.style.cssText = 'font-size:11px;padding:2px 8px;border-radius:10px;cursor:pointer;white-space:nowrap;' + (MN_TAB==='mining'?on:off);
+            }
+            function switchMnTab(k){
+                MN_TAB = k;
+                paintTab();
+                var listEl = document.getElementById('mnEventList');
+                if(!listEl) return;
+                if(k === 'macro'){
+                    if(typeof MACRO_ITEMS !== 'undefined'){
+                        var win = (MACRO_UPDATE && MACRO_UPDATE.filterWindow) || 7;
+                        var items = MACRO_ITEMS.slice().sort(function(a,b){ return b.days - a.days; });
+                        items = items.filter(function(i){ return i.days <= win; });
+                        renderItems(items);
+                        startAutoScroll();
+                    }
+                } else {
+                    if(_mnRaf) cancelAnimationFrame(_mnRaf);
+                    renderMining();
+                }
+            }
+            function renderMining(){
+                var el = document.getElementById('mnEventList');
+                if(!el) return;
+                el.innerHTML = '';
+                if(typeof MINING_ITEMS === 'undefined' || !MINING_ITEMS.length){
+                    el.innerHTML = '<div class="mn-hint" style="padding:22px 16px">暂无上游环评事件</div>';
+                    return;
+                }
+                var items = MINING_ITEMS.slice().sort(function(a,b){ return (b.pubdate||'').localeCompare(a.pubdate||''); });
+                var sigma = { '产能':'c0392b', '风险':'b9770e', '一般':'185fa5' };
+                items.forEach(function(it){
+                    var row = document.createElement('div');
+                    row.className = 'mn-item';
+                    var sig = it.signal || '一般';
+                    var pc = sigma[sig] || '#185fa5';
+                    var stageTxt = it.stage || '';
+                    var when = (it.pubdate||'').replace(/-/g,'.');
+                    row.innerHTML =
+                        '<div class="mn-bar" style="background:'+pc+'"></div>'+
+                        '<div class="mn-row1">'+
+                        '<span class="mn-pestel" style="background:#fff3e6;color:#b9770e">'+esc(sig)+'</span>'+
+                        '<span class="mn-pestel" style="background:#eaf4ef;color:#0f6e56">'+esc(it.region)+'</span>'+
+                        '<span class="mn-pestel" style="background:#eef2f6;color:#4a5560">'+esc(stageTxt)+'</span>'+
+                        '<span class="mn-arrow"></span></div>'+
+                        '<div class="mn-item-title">'+esc(it.title)+'</div>'+
+                        '<div class="mn-impact">'+esc((it.keywords||[]).join('、'))+'</div>'+
+                        '<div class="mn-foot"><span>'+esc(when)+'</span>'+
+                        '<span class="mn-topic">⛏ 上游环评</span></div>';
+                    row.onclick = function(){ openMiningDetail(it); };
+                    el.appendChild(row);
+                });
+                el.style.overflow = 'auto';
+            }
+            function openMiningDetail(n){
+                var t = document.getElementById('mnDTitle');
+                if(t) t.textContent = n.title;
+                var band = document.getElementById('mnDBand');
+                if(band){ band.style.background = '#0f6e56'; band.innerHTML = '<span>上游环评</span><span>'+esc(n.region+' · '+n.stage)+'</span><span style="margin-left:auto">'+esc(n.signal||'')+'</span>'; }
+                var im = document.getElementById('mnDImpact');
+                if(im){ im.className = 'mn-block-text'; im.textContent = '关键词：' + (n.keywords||[]).join('、') + (n.contentSource ? '　来源：' + n.contentSource : ''); }
+                var al = document.getElementById('mnDActions');
+                if(al){ al.innerHTML = ''; }
+                var src = document.getElementById('mnDSrc');
+                if(src){ src.textContent = (n.url || '') + (n.contentSource ? ' · '+n.contentSource : ''); src.style.wordBreak='break-all'; }
+                var d = document.getElementById('mnDrawer'), m = document.getElementById('mnMask');
+                if(d) d.classList.add('open');
+                if(m) m.classList.add('show');
+            }
+
             function boot(){
                 var listEl = document.getElementById('mnEventList');
                 if(!listEl) return;
+                ensureTabBar();
                 // 汇率（官方接口实时值，由管道写入 macro_data.js）
                 try{
                     var lr = document.getElementById('mnLiveRate');
@@ -123,7 +232,12 @@
                         }
                     }
                 }catch(e){}
-                // 事件列表
+                // 事件列表：若默认切到环评 tab 则渲染环评，否则渲染宏观
+                if(MN_TAB === 'mining'){
+                    renderMining();
+                    startAutoScroll();
+                    return;
+                }
                 if(typeof MACRO_ITEMS === 'undefined'){
                     listEl.innerHTML = '<div class="mn-hint" style="padding:22px 16px">宏观要闻数据未加载</div>';
                     return;
@@ -136,10 +250,11 @@
             }
             // 自动上下滚动：逐条滚动 + 每条停留可读时间，停留时条目完整对齐；悬停/点击暂停
             function startAutoScroll(){
+                if(_mnRaf) cancelAnimationFrame(_mnRaf);   // 防 tab 切换叠加滚动
                 var wrap = document.getElementById('mnListWrap');
                 var list = document.getElementById('mnEventList');
                 if(!wrap || !list) return;
-                var raf = null, paused = false;
+                var paused = false;
                 var pos = 0;            // 当前滚动位置
                 var targetPos = 0;      // 目标位置（某一条的顶边）
                 var fromPos = 0;        // 本次滚动的起点
@@ -209,7 +324,7 @@
                             }
                         }
                     }
-                    raf = requestAnimationFrame(step);
+                    _mnRaf = requestAnimationFrame(step);
                 }
                 if(!canScroll()) return;                     // 内容不满一屏则不滚动
                 var r0 = list.querySelectorAll('.mn-item');
@@ -218,7 +333,7 @@
                 startAt = Date.now();
                 dwelling = true;                              // 先让第一条完整停留
                 holdUntil = Date.now() + HOLD;
-                raf = requestAnimationFrame(step);
+                _mnRaf = requestAnimationFrame(step);
                 wrap.addEventListener('mouseenter', function(){ paused = true; });
                 wrap.addEventListener('mouseleave', function(){ paused = false; });
                 wrap.addEventListener('click', function(){
