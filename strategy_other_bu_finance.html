@@ -7,15 +7,19 @@
 (function(){var a=(location.hash||'').replace(/^#/,'').split('&');if(['felt','dhx','sjl','sdmd','lhy','kls','bych'].indexOf(a[0])<0||a.indexOf('_fin=1')<0)location.replace('strategy_hub.html');})();
 </script>
     <script src="bu_gate.js"></script>
+    <script src="_fin_whitelist.js"></script>
     <script>
     (function(){
       // 集团领导白名单（与 D:/_pub_wsjrn4fj 后端 groupLeaderUsers 同步；
       //   妙搭壳侧应在 iframe URL 注入 ?__user=<userId>，本单边先加读分支）
-      window.__GROUP_LEADER_IDS__ = window.__GROUP_LEADER_IDS__ || ['7595021657568185305', '1854251564037223'];
+      window.__GROUP_LEADER_IDS__ = (window.__AUTH_UID_WHITELIST__ || []).slice();
+      // 112参会∪2领导：白名单由 _fin_whitelist.js 驱动（数字+ou_双写）
       function isGroupLeader(){
-        // 既读 query 也读 hash（与 __dept 一致口径）
+        // 身份双读：?__user=/#__user= 数字 userId，兜底 ?__user_ou=/#__user_ou=（ou_ open_id）
         var u=''; try{ u = new URLSearchParams(location.search).get('__user')||''; }catch(e){}
         if (!u) { try{ u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user')||''; }catch(e){} }
+        if (!u) { try{ u = new URLSearchParams(location.search).get('__user_ou')||''; }catch(e){} }
+        if (!u) { try{ u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; }catch(e){} }
         return u && (window.__GROUP_LEADER_IDS__||[]).indexOf(u.trim()) >= 0;
       }
       // 创作者调试入口：URL 加 ?__leader=1 直接放行（与 auth_policy.js 的 ?__simulate_bu 同款思路）

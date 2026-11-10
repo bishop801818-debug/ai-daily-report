@@ -45,7 +45,9 @@ APP = "app_179kjgvrq6g"  # 新应用（Serving 模式）
 FILES = [
     "index_v3.html",
     # 权限闸门脚本（组织架构鉴权：auth_policy.js 须在 inline_auth.js 之前）
-    "auth_policy.js", "inline_auth.js", "feishu-jsapi.js",
+    "auth_policy.js", "inline_auth.js", "feishu-jsapi.js", "bu_gate.js",
+    # 财务对标/雷达 权威白名单（112 参会 ∪ 2 领导 ∪ 4 总部OD）——expand/finance 页引用
+    "_fin_whitelist.js",
     # 核心子页面
     "archive_v3.html", "dept-archive.html", "industry_news_embedded.html", "policy_center_v4.html", "help.html",
     "analysis_hub.html", "strategy_hub.html", "strategy_dashboard.html", "radar_hub.html", "database_hub.html",
@@ -533,6 +535,7 @@ def main():
     # 3.1.1 权限/闸门类脚本（子页面鉴权必需，缺失会导致子页面 404/空白）
     copy_js_to_root("inline_auth.js", "权限")
     copy_js_to_root("bu_gate.js", "权限")
+    copy_js_to_root("_fin_whitelist.js", "权限/白名单")
 
     # 3.1.2 引用资源动态补齐（与 assemble_publish.sh 等价，防止 FILES 列表遗漏）
     # 扫描 index_v3.html 及全部根级子页面引用的本地资源，按 根>embedded>dist-miaoda 优先级复制。

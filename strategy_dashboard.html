@@ -93,15 +93,23 @@ body{font-family:-apple-system,'Microsoft YaHei',sans-serif;background:#f4f6fa;c
 
     <script src="inline_01.js"></script>
     <script src="bu_gate.js"></script>
+    <script src="_fin_whitelist.js"></script>
     <script>
     (function(){
       // 集团领导白名单（与 D:/_pub_wsjrn4fj 后端 groupLeaderUsers 同步；
       //   妙搭壳侧应在 iframe URL 注入 ?__user=<userId>，本单边先加读分支）
-      window.__GROUP_LEADER_IDS__ = window.__GROUP_LEADER_IDS__ || ['7595021657568185305', '1854251564037223'];
+      // 2026-11-10 112∪2领导：优先读 _fin_whitelist.js 的 __AUTH_UID_WHITELIST__（数字+ou_双写），
+      //   无则回退旧硬编码 2 领导（保持向后兼容）。
+      window.__GROUP_LEADER_IDS__ =
+        (window.__AUTH_UID_WHITELIST__ && window.__AUTH_UID_WHITELIST__.length)
+          ? window.__AUTH_UID_WHITELIST__.slice()
+          : (window.__GROUP_LEADER_IDS__ || ['7595021657568185305', '1854251564037223']);
       function isGroupLeader(){
-        // 既读 query 也读 hash（与 __dept 一致口径）
+        // 身份双读：优先 ?__user=/#__user=（数字 userId），兜底 ?__user_ou=/#__user_ou=（ou_ open_id）
         var u=''; try{ u = new URLSearchParams(location.search).get('__user')||''; }catch(e){}
         if (!u) { try{ u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user')||''; }catch(e){} }
+        if (!u) { try{ u = new URLSearchParams(location.search).get('__user_ou')||''; }catch(e){} }
+        if (!u) { try{ u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; }catch(e){} }
         return u && (window.__GROUP_LEADER_IDS__||[]).indexOf(u.trim()) >= 0;
       }
       // 创作者调试入口：URL 加 ?__leader=1 直接放行（与 auth_policy.js 的 ?__simulate_bu 同款思路）
@@ -1934,6 +1942,7 @@ function resetRadarHighlight() {
   /* __FIN_20260926__ */
 var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand.html' + hash;
 })();
 
@@ -1961,6 +1970,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#lpsd&__dept=' + encodeURIComponent(dept)) : '#lpsd';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_lpsd.html' + hash;
 })();
 
@@ -1988,6 +1998,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#felt&__dept=' + encodeURIComponent(dept)) : '#felt';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_felt.html' + hash;
 })();
 
@@ -2015,6 +2026,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#sjl&__dept=' + encodeURIComponent(dept)) : '#sjl';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_sjl.html' + hash;
 })();
 
@@ -2042,6 +2054,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#kls&__dept=' + encodeURIComponent(dept)) : '#kls';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_kls.html' + hash;
 })();
 
@@ -2069,6 +2082,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#sdmd&__dept=' + encodeURIComponent(dept)) : '#sdmd';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_sdmd.html' + hash;
 })();
 
@@ -2096,6 +2110,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#lhy&__dept=' + encodeURIComponent(dept)) : '#lhy';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_lhy.html' + hash;
 })();
 
@@ -2123,6 +2138,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#dhx&__dept=' + encodeURIComponent(dept)) : '#dhx';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_dhx.html' + hash;
 })();
 
@@ -2150,6 +2166,7 @@ var hash = dept ? ('#czly&__dept=' + encodeURIComponent(dept)) : '#czly';
   if(!usr){ try{ var _segs=location.hash.split(/\#/).filter(Boolean); for(var _i=0;_i<_segs.length;_i++){ usr=(new URLSearchParams('?'+_segs[_i]).get('__user')||'').trim(); if(usr) break; } }catch(e){} }
   var hash = dept ? ('#bych&__dept=' + encodeURIComponent(dept)) : '#bych';
   if(usr) hash += '&__user=' + encodeURIComponent(usr);
+  try { var _uo=new URLSearchParams(location.search).get('__user_ou')||''; if(!_uo){ try{ var _hq=new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou')||''; _uo=_hq;}catch(e){} } if(_uo) hash += '&__user_ou=' + encodeURIComponent(_uo); } catch(e){}
   f.src='strategy_dashboard_expand_bych.html' + hash;
 })();
 </script>

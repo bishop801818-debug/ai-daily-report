@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>迪克化学竞品监测 · 汽车化学品</title>
 <script src="bu_gate.js"></script>
+<script src="_fin_whitelist.js"></script>
 <script>
 /* tab 04「财务对标」专属门禁（2026-09-17 13:05 + 13:57 集团领导白名单）：
  * 1. 其他 6 个 tab（动态/技术/项目/档案/雷达/价格）——全员可见，不拦截。
@@ -17,7 +18,8 @@
 (function(){
   // 集团领导白名单——与 D:/_pub_wsjrn4fj/server/modules/iframe-config/page-assignment.seed.ts:75 同步
   // 等同后端 groupLeaderUsers 默认值；如后端调整需同步本数组。
-  window.__GROUP_LEADER_IDS__ = window.__GROUP_LEADER_IDS__ || ['7595021657568185305', '1854251564037223'];
+  window.__GROUP_LEADER_IDS__ = (window.__AUTH_UID_WHITELIST__ || []).slice();
+  // 112参会∪2领导：白名单由 _fin_whitelist.js 的 __AUTH_UID_WHITELIST__ 驱动（数字+ou_双写）
 
   function getIds(){
     var raw = '';
@@ -28,11 +30,13 @@
     return raw.split(',').map(function(s){return s.trim();}).filter(Boolean);
   }
   function getCurrentUserId(){
-    // 妙搭壳注入的 userId（?__user= 或 #__user=）；未注入返回空字符串
+    // 身份双读：优先 ?__user=/#__user=（数字 userId），兜底 ?__user_ou=/#__user_ou=（ou_ open_id）
     var u = '';
     try { u = new URLSearchParams(location.search).get('__user') || ''; } catch(e){}
+    if (!u) { try { u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user') || ''; } catch(e){} }
     if (!u) {
-      try { u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user') || ''; } catch(e){}
+      try { u = new URLSearchParams(location.search).get('__user_ou') || ''; } catch(e){}
+      if (!u) { try { u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou') || ''; } catch(e){} }
     }
     return u.trim();
   }
@@ -465,6 +469,9 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
     try { u = new URLSearchParams(location.search).get('__user') || ''; } catch(e){}
     if (!u) { try { u = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user') || ''; } catch(e){} }
     if (u) qs += '&__user=' + encodeURIComponent(u.trim());
+    try { var ou = new URLSearchParams(location.search).get('__user_ou') || ''; } catch(e){}
+    if (!ou) { try { ou = new URLSearchParams(location.hash.split(/\#/).filter(Boolean)[0]).get('__user_ou') || ''; } catch(e){} }
+    if (ou) qs += '&__user_ou=' + encodeURIComponent(ou.trim());
     // 2026-11-10 C方案:已移除 __leader=1 向财务 iframe 的透传
     return qs;
   })();
