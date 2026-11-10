@@ -7,7 +7,7 @@
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
-    <meta name="html-version" content="20261104_171519">
+    <meta name="html-version" content="20261109_171735">
 <style>
         /* 滚动条样式 */
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -571,6 +571,9 @@
     (function(){
       var ALLOWED_BU = ['czly'];
       window.addEventListener('load', function() {
+
+        // 2026-11-10 方案A：壳后端已鉴权放行者(__SC_AUTHZ__=1)全境通行，跳过页内门禁
+        if (window.__SC_AUTHZ__ === '1' || window.__SC_AUTHZ__ === 1) return;
         var deptId = (function(){
           var m = location.search.match(/[?&]__dept=([^&]+)/);
           if(m) return decodeURIComponent(m[1]);

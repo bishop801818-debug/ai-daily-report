@@ -113,6 +113,8 @@ body{font-family:-apple-system,'Microsoft YaHei',sans-serif;background:#f4f6fa;c
         return false;
       }
       window.addEventListener('load', function() {
+        // 2026-11-10 方案A：壳后端已鉴权放行者（__SC_AUTHZ__=1）全境通行，跳过页内二次门禁
+        if (window.__SC_AUTHZ__ === '1' || window.__SC_AUTHZ__ === 1) return;
         var buMatch = location.hash.match(/#([a-z]+)/);
         if (!buMatch) return;
         // ⚠️ 2026-09-17 13:05 收紧：仅「财务对标」（#xxx&_fin=1）路径触发拦截；

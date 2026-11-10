@@ -427,16 +427,19 @@ async function initPage() {
   }
   // 权限校验：非管理员访问其他 BU → 退回引导页
   // 直连 GitHub Pages（不在 iframe 中）跳过校验
-  if (window !== window.top) {
-    var gate = window.BU_GATE;
-    if (gate) {
-      var deptId = gate.getCurrentDeptId();
-      var userDeptIds = deptId ? gate.parseDeptIds(deptId) : [];
-      if (!gate.isAllowed(buId, userDeptIds)) {
-        location.hash = '';
-        renderGuidePage();
-        window.applyBUFilter && setTimeout(function() { window.applyBUFilter(); }, 50);
-        return;
+  // 2026-11-10 方案A：壳后端已鉴权放行者（__SC_AUTHZ__=1）全境通行，跳过页内二次门禁
+  if (window.__SC_AUTHZ__ !== '1' && window.__SC_AUTHZ__ !== 1) {
+    if (window !== window.top) {
+      var gate = window.BU_GATE;
+      if (gate) {
+        var deptId = gate.getCurrentDeptId();
+        var userDeptIds = deptId ? gate.parseDeptIds(deptId) : [];
+        if (!gate.isAllowed(buId, userDeptIds)) {
+          location.hash = '';
+          renderGuidePage();
+          window.applyBUFilter && setTimeout(function() { window.applyBUFilter(); }, 50);
+          return;
+        }
       }
     }
   }

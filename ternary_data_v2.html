@@ -219,6 +219,9 @@
     (function(){
       var ALLOWED_BU = ['sjl'];
       window.addEventListener('load', function() {
+
+        // 2026-11-10 方案A：壳后端已鉴权放行者(__SC_AUTHZ__=1)全境通行，跳过页内门禁
+        if (window.__SC_AUTHZ__ === '1' || window.__SC_AUTHZ__ === 1) return;
         var deptId = (function(){
           var m = location.search.match(/[?&]__dept=([^&]+)/);
           if(m) return decodeURIComponent(m[1]);
