@@ -121,6 +121,19 @@ SOURCES = [
             {"code": "c103941", "stage": "批准公告", "url": "/sthjt/c103941/list_level2.shtml"},
         ],
     },
+    {
+        "region": "青海", "province": "青海省",
+        "kind": "qh_get", "base": "https://sthjt.qinghai.gov.cn",
+        "site": "青海省生态环境厅",
+        # 两级抓取：<stage>/list.html(+list_N.html 翻页) → 批次公告详情页 → 表格提取项目名→锂词过滤
+        # 青海为盐湖锂核心区(察尔汗等)，但省厅建设项目环评多为批次公告(标题含日期不含项目名)，
+        # 盐湖项目常有地市审批；省级锂命中低频但通道当保留常驻。已实测 shouli/shenpi 两栏静态列表。
+        "list_root": "/zwgk/xxgkml/xzsp_262/jsxmhjyxpjsp/",
+        "channels": [
+            {"code": "shouli", "stage": "受理公示", "pages": 3},
+            {"code": "shenpi", "stage": "审批公示", "pages": 3},
+        ],
+    },
 ]
 
 # ── 抓取器 ────────────────────────────────────────────────────────
@@ -223,6 +236,81 @@ def grab_sc(src, ch, max_batches=8):
         seen.add(r["title"]); uniq.append(r)
     return uniq
 
+# ── 青海省级：批次聚合公告(列表含日期不含项目名) → 详情页表格提取锂项目 ──
+# 价值：青海为盐湖锂核心区(察尔汗/西台吉乃尔等)，省厅"建设项目环评"受理(shouli)/
+#       审批(shenpi)两栏是省级监控通道。列表为静态 <li><a href="./YYYYMM/tXXX.html">，
+#       list.html → list_N.html 翻页；批次标题不含项目名，须进详情表格提取。
+#       实测近期批次多为电力/铝等(锂命中低频) → 做有界两级抓取(每栏翻 pages 页、
+#       每批 max_batches 详情)，通道保持常驻。
+def grab_qh(src, ch, max_batches=12):
+    rows = []
+    ch_code = ch["code"]
+    # 列表页 1..N 收集批次详情链接（list.html、list_1.html ... list_{N-1}.html）
+    seen_b, batches = set(), []
+    for pg in range(1, ch.get("pages", 3) + 1):
+        page_url = src["base"] + src["list_root"] + ch_code + "/list.html"
+        if pg > 1:
+            page_url = src["base"] + src["list_root"] + ch_code + "/list_%d.html" % (pg - 1)
+        rc, html = http_get(page_url)
+        if rc != "200":
+            break
+        for m in re.finditer(r'<li>.*?<a href="([^"]+)"[^>]*title="([^"]*)"[^>]*>(.*?)</a>', html, re.S):
+            rel = m.group(1)
+            u = rel
+            if rel.startswith("./"):
+                u = src["base"] + src["list_root"] + ch_code + "/" + rel[2:]
+            elif rel.startswith("/"):
+                u = src["base"] + rel
+            elif rel.startswith("20"):
+                u = src["base"] + src["list_root"] + ch_code + "/" + rel
+            if u not in seen_b:
+                seen_b.add(u); batches.append(u)
+    # 进详情提取项目名
+    for u in batches[:max_batches]:
+        rc2, dh = http_get(u)
+        if rc2 != "200":
+            continue
+        # 详情标题（批次公告）+ 发布日期
+        ht = ""
+        mt = re.search(r"<title>(.*?)</title>", dh, re.S)
+        if mt:
+            ht = re.sub(r"<[^>]+>", "", mt.group(1))
+        pubdate = ""
+        dm = re.search(r"(\d{4})[年-](\d{1,2})[月-](\d{1,2})日?", dh)
+        if dm:
+            pubdate = "%s-%s-%s" % (dm.group(1), dm.group(2).zfill(2), dm.group(3).zfill(2))
+        # 表格项目名（m-table-fixed th/td，兼取 td 切片）
+        tds = re.findall(r"<td[^>]*>(.*?)</td>", dh, re.S)
+        texts = [re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", t)).strip() for t in tds]
+        texts = [t for t in texts if t and len(t) >= 4]
+        HEAD_NOISE = ("项目名称", "建设地点", "建设单位", "环境影响评价机构", "环评机构",
+                      "受理日期", "公示本", "公众参与说明", "评价机构", "脱密全本", "概况",
+                      "序号", "项目代码", "建设性质", "行业类别", "批复文号")
+        seen_n = set()
+        for t in texts:
+            if t in HEAD_NOISE or t in seen_n:
+                continue
+            if t.endswith(("有限公司", "研究院", "事务所", "中心", "设计院", "大队", "公司")) and \
+               not any(w in t for w in ("项目", "工程", "矿", "生产线", "技改", "选矿", "回收", "盐湖")):
+                continue
+            if ("项目" in t or "工程" in t or "矿" in t or "生产线" in t or "技改" in t or "盐湖" in t) \
+               and 5 <= len(t) <= 80 and re.search(r"[\u4e00-\u9fa5]", t) and not re.match(r"^[（(]", t):
+                seen_n.add(t)
+                rows.append({
+                    "stage": "详情·" + ch["stage"],
+                    "title": t,
+                    "pubdate": pubdate,
+                    "url": u,
+                    "contentSource": src["site"],
+                })
+    # 同批去重
+    seen, uniq = set(), []
+    for r in rows:
+        if r["title"] in seen:
+            continue
+        seen.add(r["title"]); uniq.append(r)
+    return uniq
+
 def grab_yc(src, ch, pages=3):
     """宜春市级：POST /queryList，分页拉取 source.title/pubDate/urls.pc"""
     rows = []
@@ -281,6 +369,8 @@ def main():
                 rows = grab_jx(src, ch)
             elif src["kind"] == "sc_two":
                 rows = grab_sc(src, ch)
+            elif src["kind"] == "qh_get":
+                rows = grab_qh(src, ch)
             else:
                 rows = grab_yc(src, ch)
             for r in rows:
