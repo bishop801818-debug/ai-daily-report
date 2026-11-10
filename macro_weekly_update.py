@@ -337,6 +337,7 @@ USER_TEMPLATE = (
     "【事件内容】{content}\n\n"
     "请输出严格 JSON，字段唯一：\n"
     "{{\n"
+    '  "title": "本事件的简明中文标题(12-30字)；只允许使用【事件内容】中已出现的实体与数字，不得添加原文没有的事实；若原标题无信息量(如「蔚来：11月10日」)，请据内容重写",\n'
     '  "pestel": "P/E/S/T/N/L 之一",\n'
     '  "impact": "对锂电/正极行业的影响(60-140字，紧扣事件，讲清对成本/需求/出口/合规/技术哪个层面)",\n'
     '  "action": "2-3条应对建议，用分号;分隔，每条针对该事件给出可执行动作",\n'
@@ -501,6 +502,8 @@ def fetch_flash_news(hours=24, pages=None, verbose=True):
             continue
         if not _flash_hit(t):
             continue
+        if is_flash_digest(t):
+            continue
         kept.append(ev)
 
     # 同源同内容去重（快讯常在多源重复推送）
@@ -664,6 +667,7 @@ def analyze_event(ev):
         return {
             "pestel": {"P": "政治", "E": "经济", "S": "社会",
                        "T": "技术", "N": "环境", "L": "法律"}[pestel],
+            "title": (doc.get("title") or "").strip(),
             "impact": doc.get("impact", ""), "action": doc.get("action", ""),
             "urgency": doc.get("urgency", "medium") if doc.get("urgency") in ("high", "medium", "low") else "medium",
         }
@@ -795,6 +799,170 @@ def resolve_date(ev, window=7):
 # Playwright 渲染兜底配额：全局可渲染条数上限（控制耗时）。渲染用于救回反爬壳页，
 # 但多数本周新闻用 urllib 的 meta/中文日期已可解析，配额足够覆盖剩余重点即可。
 resolve_date.render_quota = 10
+
+
+
+# ────────────── 快讯流标题质量治理（2026-11-10 新增） ──────────────
+# 背景（根因）：
+#   快讯流标题 = 源站整段快讯文本，经 clean_title「按第一个逗号截断」后，
+#   常只剩「主体：日期」这类零信息量引导语 —— 例如
+#     原文「蔚来：11月10日，NIO Power 7站上线。截至今日…累计换电超1.3亿次。」
+#     → 按第一个逗号切 → 标题只剩「蔚来：11月10日」，正文实质被整段丢弃。
+#   且快讯通道从未经过 is_quality_news 标题质检（该质检仅对 Tavily 检索通道生效）。
+#
+# 本组函数为**快讯流专用**，检索通道行为不变（零回归）：
+#   ① is_flash_digest  → 目录/栏目型快讯（如《新闻联播》主要内容、报纸编号目录）整条丢弃
+#   ② clean_flash_title → 剥离「主体：日期，」「主语+空谓语，」引导语后取实质首句
+#   ③ is_low_value_title → 判定标题信息量不足，触发 LLM 兜底
+#   ④ validate_ai_title  → 校验 LLM 标题忠于原文（数字须出现 + 2-gram 重合率）
+
+# 主体 + 日期前缀（如「蔚来：11月10日，NIO Power 7站上线。…」）
+_FLASH_LEAD_DATE_RE = re.compile(
+    r"^(?P<subj>[^：:，。！？]{2,12})[:：]\s*\d{1,2}月\d{1,2}日\s*[，,]\s*(?P<body>.+)$")
+# 主语 + 空谓语引导（如「加拿大财政部长表示，加拿大正对部分…」）
+_FLASH_LEAD_VERB_RE = re.compile(
+    r"^(?P<subj>[^，,。！？]{2,15}?)(?P<verb>表示|称|指出|认为|强调|宣布|回应|介绍|透露)"
+    r"\s*[，,]\s*(?P<body>.+)$")
+
+
+def _first_sentence(t, limit=60):
+    """取首个完整句子（按句读边界切，**保留逗号** —— 中文标题常含逗号）。
+
+    ⚠️ 与 clean_title 的差异：clean_title 按「。；，,！!？?」切（即逗号也切），
+    这正是「蔚来：11月10日」坏标题的直接根因；此处只按句号/分号/叹号切。
+    """
+    t = (t or "").strip()
+    if not t:
+        return ""
+    head = re.split(r"[。！？!?；;]", t)[0].strip()
+    if len(head) >= 6:
+        return head if len(head) <= limit else head[:limit].rstrip("，,、 ") + "…"
+    return t[:limit].rstrip("，,、 ") + ("…" if len(t) > limit else "")
+
+
+def _has_entity(sent, subj):
+    """主体核心词是否已出现在正文中（避免标题重复「主体：」前缀）。"""
+    for i in range(len(subj) - 1):
+        if subj[i:i + 2] in sent:
+            return True
+    return False
+
+
+def is_flash_digest(t):
+    """目录/栏目型快讯 —— 整条不是新闻事件，直接丢弃。
+
+    覆盖体裁：
+      · 报纸财经目录「除了头版内容，今天《人民日报》…主要内容还包括：1、…2、…」
+      · 新闻联播栏目「11月9日《新闻联播》主要内容」
+      · 纯编号列表（以「1、」开头）
+    """
+    if not t:
+        return True
+    if re.search(r"主要内容(还)?包括", t):
+        return True
+    if re.search(r"主要内容$", t):
+        return True
+    if re.match(r"^\s*\d+[、.]", t):
+        return True
+    if re.search(r"《[^》]{2,12}》\s*主要(内容|新闻)", t):
+        return True
+    return False
+
+
+def is_low_value_title(t):
+    """标题信息量不足 —— 需 LLM 兜底重写（**不是丢弃**，是判定标题不合格）。"""
+    if not t:
+        return True
+    t = t.strip()
+    if len(t) < 8:
+        return True
+    # 仍是「主体：日期」或「主语+空谓语」的裸引导语
+    if re.fullmatch(r".{2,12}[:：]\s*\d{1,2}月\d{1,2}日", t):
+        return True
+    if re.fullmatch(r".{2,15}(表示|称|指出|认为|强调|宣布|回应|介绍|透露)", t):
+        return True
+    return False
+
+
+def clean_flash_title(t):
+    """快讯流专用标题清洗（2026-11-10）。
+
+    与通用 clean_title 的差异：
+      ① 先剥离「主体：日期，」「主语+空谓语，」引导语 —— 坏标题的直接根因；
+      ② 超长时按句读边界（句号/分号）截断，**不再按逗号切**。
+    检索通道仍走原 clean_title，行为不变。
+    """
+    if not t:
+        return t
+    t = t.strip()
+    # ① 【】体裁：取【】内真实标题（正文铺垫已由 LLM 研判覆盖）
+    m = re.match(r"^\s*【\s*(.+?)\s*】", t)
+    if m:
+        inner = m.group(1).strip()
+        if 4 <= len(inner) <= 60:
+            return inner
+        if len(inner) > 60:
+            return inner[:58].rstrip("，,、 ") + "…"
+    # ② 剥离引导语（日期型）
+    m = _FLASH_LEAD_DATE_RE.match(t)
+    if m:
+        subj = m.group("subj").strip()
+        sent = _first_sentence(m.group("body").strip())
+        if len(sent) >= 6:
+            return "%s：%s" % (subj, sent)
+    # ③ 剥离引导语（空谓语型）
+    m = _FLASH_LEAD_VERB_RE.match(t)
+    if m:
+        subj = m.group("subj").strip()
+        sent = _first_sentence(m.group("body").strip())
+        if len(sent) >= 6:
+            if _has_entity(sent, subj):
+                return sent
+            return "%s：%s" % (subj, sent)
+    # ④ 超长：按句读边界截断（不按逗号）
+    if len(t) > 60:
+        return _first_sentence(t, limit=60)
+    return t
+
+
+def validate_ai_title(t, content):
+    """校验 LLM 生成的标题是否忠于原文（防编造）。任一项不过 → 返回 None。
+
+    校验项：
+      ① 长度 8-40
+      ② 标题中出现的数字必须全部在原文中出现
+      ③ 标题 2-gram 与原文的重合率 ≥ 0.55（防止引入原文没有的实体）
+      ④ 不得残留「XX表示」这类空谓语引导语
+    """
+    if not t:
+        return None
+    t = re.sub(r"\s+", "", str(t).strip().strip("「」\"'"))
+    if not (8 <= len(t) <= 40):
+        return None
+    content = (content or "")
+    if not content.strip():
+        return None
+
+    # ② 数字一致性：比对前统一去掉千分位逗号，避免「9,833」vs「9833」误杀
+    cnums = set(re.findall(r"\d+(?:\.\d+)?", content.replace(",", "")))
+    for num in re.findall(r"\d+(?:\.\d+)?", t.replace(",", "")):
+        if num not in cnums:
+            return None
+
+    # ③ 2-gram 重合率：比对前只保留中文/字母/数字，去掉标点与空格差异
+    def _grams(s):
+        s2 = re.sub(r"[^0-9A-Za-z\u4e00-\u9fff]", "", s)
+        return [s2[i:i + 2] for i in range(len(s2) - 1)]
+
+    grams = _grams(t)
+    if not grams:
+        return None
+    cg = set(_grams(content))
+    if sum(1 for g in grams if g in cg) / len(grams) < 0.55:
+        return None
+    if re.match(r"^.{2,15}(表示|称|指出|认为|强调|宣布|回应|介绍|透露)[，,]", t):
+        return None
+    return t
 
 
 def clean_title(t):
@@ -1022,10 +1190,17 @@ def main():
                 print("    ✗ 剔除(无近%d天日期):" % args.window, ev.get("title", "")[:36])
                 continue
             ddate, d = rd
+        # 标题：快讯流走专用清洗（剥引导语）；检索通道仍走原 clean_title（零回归）
+        rule_t = clean_flash_title(ev["title"]) if ev.get("_flash") else clean_title(ev["title"])
+        title_t = rule_t
+        if is_low_value_title(rule_t):
+            # 规则修不好的标题 → LLM 兜底改写（须通过原文一致性校验，否则回退规则版）
+            ai_t = validate_ai_title(ana.get("title") or "", ev.get("content") or "")
+            title_t = ai_t if ai_t else (rule_t or (ana.get("title") or "")[:40])
         items.append({
             "id": len(items) + 1, "type": "event", "pestel": ana["pestel"],
             "date": ddate, "days": d,
-            "title": clean_title(ev["title"]), "url": ev.get("url", ""),
+            "title": title_t, "url": ev.get("url", ""),
             "source": clean_source(ev.get("domain") or "行业检索"),
             "impact": ana["impact"], "action": ana["action"],
             "urgency": ana["urgency"],
