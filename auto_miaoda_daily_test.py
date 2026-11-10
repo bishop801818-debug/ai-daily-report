@@ -134,7 +134,12 @@ _EXCLUDE_RE = [re.compile(p, re.I) for p in _EXCLUDE_HTML]
 #      它只是跳转壳，无发布价值。
 _SENSITIVE_HTML = [
     r"^radar_detail\.html$",    # 通用跳转中转页（无数据）——仅排除此精确文件
-    r"^strategy_dashboard_expand",  # 竞品 BU 仪表板（内嵌财务对比）
+    # 2026-11-10 修复：strategy_dashboard_expand*.html 放回内容 app 发布包。
+    #   背景：strategy_dashboard.html 用全屏 iframe 加载 BU 竞品详情页(expand_*.html)，
+    #   但本排除导致这些子页不发布 → 线上该路径被平台 fallback 成 index 首页 → 全屏
+    #   iframe 显示首页，用户点 BU 卡片"回到首页"。expand 子页自带 tab04 财务对标门禁
+    #   (__CZLY_TAB4_GUARD__ fail-closed，无身份拒财务、其余竞品 tab 开放)，与用户
+    #   11-09 radar_detail 决策一致(详情页放回内容app、靠页面门禁拦截而非整体排除)。
     r"^strategy_czly_finance\.html$", r"^strategy_lpsd_finance\.html$",
     r"^strategy_other_bu_finance\.html$", r"^strategy_lpsd_finance_demo\.html$",
     # ^strategy_dashboard.html 亦敏感但被 portal 壳 database 模块引用，暂保留由方案A处理
