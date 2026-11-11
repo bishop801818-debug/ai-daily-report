@@ -72,10 +72,6 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 <link rel="preload" href="inline_03.min.js?v=20261020_002" as="script">
 <link rel="preload" href="latest_data.js" as="script">
     <link rel="preload" href="bu_logos.json" as="fetch" crossorigin>
-    <link rel="preload" href="hot_news_data.json" as="fetch" crossorigin>
-    <link rel="preload" href="data/industry_chain.json" as="fetch" crossorigin>
-    <link rel="preload" href="data/lithium_ore_price_history.json" as="fetch" crossorigin>
-    <link rel="preload" href="data/lepidolite_price_history.json" as="fetch" crossorigin>
 <script>window.HTML_VERSION="20261111_0926"</script>
 <script src="embedded_data.gz.js?v=20261111_001"></script>
     <meta charset="UTF-8">
@@ -99,6 +95,9 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         outline: 0px !important; outline-width: 0px !important; box-shadow: none !important;
     }
     </style>
+    <!-- fetch 去重：必须在 portal-bundle.js / inline_03.min.js 之前同步加载，
+         包装 window.fetch 缓存本地 .json/.js 数据，消除两套 bundle 重复下载 -->
+    <script src="_fetch_dedup.js?v=20261111_001"></script>
     <script defer src="portal-bundle.js?v=20261020_002"></script>
     <!-- bu_gate.js 必须在 portal-bundle.js 之后加载，以覆盖旧版 getCurrentDeptId 函数 -->
     <script src="bu_gate.js?v=20261020_002"></script>
@@ -328,7 +327,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
             /* G 方案：字身由「提亮后的 hero 底图」裁切填充，字带画面纹理，融入背景 */
             background-image:
                 linear-gradient(rgba(244,255,251,0.84), rgba(244,255,251,0.84)),
-                url("assets/hero-banner.webp");
+                url("assets/hero-banner.webp?v=20261020_002");
             background-size: 1369px 300px, 1369px 300px;
             background-position: center center, center center;
             background-repeat: no-repeat, no-repeat;
