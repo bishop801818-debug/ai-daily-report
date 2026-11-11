@@ -48,6 +48,9 @@ FILES = [
     "auth_policy.js", "inline_auth.js", "feishu-jsapi.js", "bu_gate.js",
     # 财务对标/雷达 权威白名单（112 参会 ∪ 2 领导 ∪ 4 总部OD）——expand/finance 页引用
     "_fin_whitelist.js",
+    # 周度总结数据（strategy_dashboard_expand.html 引用；该页为自动纳入根页，不在 FILES 白名单，
+    # copy_referenced_resources 只扫 index_v3+FILES 页故收集不到，须显式进包，否则线上 404）
+    "weekly_summary_czly.js",
     # 核心子页面
     "archive_v3.html", "dept-archive.html", "industry_news_embedded.html", "policy_center_v4.html", "help.html",
     "analysis_hub.html", "strategy_hub.html", "strategy_dashboard.html", "radar_hub.html", "database_hub.html",
