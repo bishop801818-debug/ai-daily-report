@@ -816,6 +816,32 @@ def main():
 
     # 5. 复制最新 N 天报告 + index.json（N = PACKAGE_REPORT_DAYS）
     os.makedirs(DST + "/reports", exist_ok=True)
+    # 5.0 预压缩：为首页 fetch 的大 JSON 生成 .gz 变体（路径 A 传输压缩）
+    #     这些文件由 _fetch_dedup.js 拉 .json.gz 并用 DecompressionStream('gzip') 解压。
+    #     必须在每次发布时以 ROOT 源为准重新生成（防止 ROOT 更新后 .gz 过期），
+    #     且同时写入 ROOT reports/ 与 dist reports/（本地 Serving/QA 也走 gz）。
+    _gz_targets = [
+        "reports/lfp_all_data.json", "reports/wti_history.json",
+        "reports/i_futures_history.json", "reports/eg_futures_history.json",
+        "reports/ur_history.json",
+    ]
+    for _gt in _gz_targets:
+        _gtsrc = BASE + "/" + _gt
+        if not os.path.exists(_gtsrc):
+            log(f"⚠️ 预压缩跳过（ROOT 无源）: {_gt}")
+            continue
+        try:
+            with open(_gtsrc, "rb") as _fp:
+                _raw = _fp.read()
+            _gz = gzip.compress(_raw, compresslevel=9)
+            with open(_gtsrc + ".gz", "wb") as _fp:
+                _fp.write(_gz)
+            os.makedirs(os.path.dirname(DST + "/" + _gt), exist_ok=True)
+            with open(DST + "/" + _gt + ".gz", "wb") as _fp:
+                _fp.write(_gz)
+            log(f"✅ 预压缩 {_gt} : {len(_raw)/1e6:.2f}M -> {len(_gz)/1e6:.2f}M")
+        except Exception as _e:
+            log(f"⚠️ 预压缩失败(非阻断): {_gt} -> {str(_e)[:120]}")
     # 5.1 复制 reports/index.json（报告索引文件；最终由 5.3 按包内实际残留重写）
     idx_src = BASE + "/reports/index.json"
     if os.path.exists(idx_src):
@@ -839,18 +865,20 @@ def main():
     import re
     date_pattern = re.compile(r'^\d{4}-\d{2}-\d{2}\.json$')
     bu_pattern = re.compile(r'^\d{4}-\d{2}-\d{2}-.+\.json$')
+    gz_pattern = re.compile(r'\.json\.gz$')  # 预压缩变体(reports/<x>.json.gz)：路径 A 大 JSON 传输压缩
     extra_count = 0
     for fname in sorted(os.listdir(BASE + "/reports")):
-        if not fname.endswith('.json') or fname == 'index.json':
+        is_gz = bool(gz_pattern.search(fname))
+        if not (fname.endswith('.json') or is_gz) or fname == 'index.json':
             continue
-        if date_pattern.match(fname) or bu_pattern.match(fname):
+        if not is_gz and (date_pattern.match(fname) or bu_pattern.match(fname)):
             continue  # A 类由 5.1 控制；B 类不进包
         src = BASE + "/reports/" + fname
         dst_path = DST + "/reports/" + fname
         # 根治(2026-11-11): *_history.json 是每日可变的看板历史数据（电解液/回收/期货等）。
         # 此前 `exists` 即跳过会导致 dist 中已存在的旧版永不覆盖，ROOT 已更新而发布包/线上
         # 停留在最早缓存（实测电解液 history 停留 11-02）。历史文件必须始终以 ROOT 为准覆盖。
-        if not os.path.exists(dst_path) or fname.endswith("_history.json"):
+        if not os.path.exists(dst_path) or fname.endswith("_history.json") or is_gz:
             shutil.copy2(src, dst_path)
             extra_count += 1
     if extra_count > 0:
