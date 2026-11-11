@@ -844,7 +844,10 @@ def main():
             continue  # A 类由 5.1 控制；B 类不进包
         src = BASE + "/reports/" + fname
         dst_path = DST + "/reports/" + fname
-        if not os.path.exists(dst_path):  # 避免重复复制
+        # 根治(2026-11-11): *_history.json 是每日可变的看板历史数据（电解液/回收/期货等）。
+        # 此前 `exists` 即跳过会导致 dist 中已存在的旧版永不覆盖，ROOT 已更新而发布包/线上
+        # 停留在最早缓存（实测电解液 history 停留 11-02）。历史文件必须始终以 ROOT 为准覆盖。
+        if not os.path.exists(dst_path) or fname.endswith("_history.json"):
             shutil.copy2(src, dst_path)
             extra_count += 1
     if extra_count > 0:
