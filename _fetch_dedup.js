@@ -16,13 +16,17 @@
   var origFetch = window.fetch.bind(window);
   var cache = new Map(); // 文件路径 -> Promise<母 Response>
 
-  // 有 .gz 预压缩变体的大 JSON（相对路径，不含 query）。压缩率约 94%（6.6M -> 0.4M）
+  // 有 .gz 预压缩变体的大文件（相对路径，不含 query）。
+  // JSON 覆盖首页 fetch 的大数据；recycling/automotive 是「const EMBEDDED_DATA={...}」数据脚本，
+  // 消费方用 indexOf('=') 掐头解析，gz 解压返回完整文本后兼容。压缩率约 94%（合计约 13.7M -> 1M）
   var GZ_FILES = {
     'reports/lfp_all_data.json': 1,
     'reports/wti_history.json': 1,
     'reports/i_futures_history.json': 1,
     'reports/eg_futures_history.json': 1,
-    'reports/ur_history.json': 1
+    'reports/ur_history.json': 1,
+    'recycling_embedded_data.js': 1,
+    'automotive_embedded_data.js': 1
   };
   var supportGzip = (typeof DecompressionStream !== 'undefined');
 

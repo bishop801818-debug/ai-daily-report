@@ -816,14 +816,16 @@ def main():
 
     # 5. 复制最新 N 天报告 + index.json（N = PACKAGE_REPORT_DAYS）
     os.makedirs(DST + "/reports", exist_ok=True)
-    # 5.0 预压缩：为首页 fetch 的大 JSON 生成 .gz 变体（路径 A 传输压缩）
-    #     这些文件由 _fetch_dedup.js 拉 .json.gz 并用 DecompressionStream('gzip') 解压。
+    # 5.0 预压缩：为首页 fetch 的大 JSON/数据脚本生成 .gz 变体（路径 A 传输压缩）
+    #     这些文件由 _fetch_dedup.js 拉 .json.gz / .js.gz 并用 DecompressionStream('gzip') 解压。
     #     必须在每次发布时以 ROOT 源为准重新生成（防止 ROOT 更新后 .gz 过期），
-    #     且同时写入 ROOT reports/ 与 dist reports/（本地 Serving/QA 也走 gz）。
+    #     且同时写入 ROOT 与 dist（本地 Serving/QA 也走 gz）。
+    #     ⚠️ .gz 文件不 git 跟踪，由本节每次发布再生成，避免过期。
     _gz_targets = [
         "reports/lfp_all_data.json", "reports/wti_history.json",
         "reports/i_futures_history.json", "reports/eg_futures_history.json",
         "reports/ur_history.json",
+        "recycling_embedded_data.js", "automotive_embedded_data.js",
     ]
     for _gt in _gz_targets:
         _gtsrc = BASE + "/" + _gt
