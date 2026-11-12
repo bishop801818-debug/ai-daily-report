@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const { validate } = require('../data_provider.js');
+const real = JSON.parse(fs.readFileSync(__dirname+'/../data/public.json','utf8'));
+const demo = JSON.parse(fs.readFileSync(__dirname+'/../data/demo.json','utf8'));
+assert.deepEqual(validate(real), []);
+assert.deepEqual(validate(demo), []);
+const clone = () => JSON.parse(JSON.stringify(real));
+let x=clone(); x.events[0].companyIds=['missing']; assert(validate(x).some(e=>e.includes('事件企业不存在')));
+x=clone(); x.events[0].publishedAt='2026-02-30'; assert(validate(x).some(e=>e.includes('事件日期无效')));
+x=clone(); x.events[0].evidenceStatus='verified'; x.events[0].sourceIds=[]; assert(validate(x).some(e=>e.includes('已核验事件必须关联来源')));
+x=clone(); x.projects.push({id:'p',companyId:x.companies[0].id,status:'planned',capacityValue:3,sourceIds:[]}); assert(validate(x).some(e=>e.includes('项目产能单位')));
+x=clone(); x.sources[0].url='javascript:alert(1)'; assert(validate(x).some(e=>e.includes('链接必须')));
+x=clone(); x.projects.push({id:'p1',companyId:x.companies[0].id,projectName:'工厂',status:'planned',sourceIds:[]},{id:'p2',companyId:x.companies[0].id,projectName:'工厂',status:'construction',sourceIds:[]});assert(validate(x).some(e=>e.includes('疑似重复项目')));
+x=clone(); x.events[0].evidenceStatus='verified'; x.events[0].lastReviewedAt=null; assert(validate(x).some(e=>e.includes('核验时间')));
+console.log('数据校验：9 项检查通过');
