@@ -1104,7 +1104,21 @@ def search_news_url(title, max_results=5, bu_name=''):
                 # 仅该标题无结果 → 不写缓存，继续尝试其他源（避免整批退化）
                 print(f"    [Tavily] 该标题无结果，不写失败缓存（继续尝试其他源）")
 
-    # 方法2：Bing搜索（修复后能解码真实 URL，但搜索结果质量差）
+    # 方法2.5：【2026-11-12 P0 新增】东方财富站内搜索 —— 提到 Bing 之前
+    # 原因：Tavily 配额耗尽(432)时，EastMoney 是实测唯一稳定产出真实财经
+    # 文章直链的通道（财经类命中率远高于 Bing 中文索引，后者长尾查询常 0 结果）。
+    # 【2026-11-12 P0 修复】原实现 param 简化 + 键名错 + 无重试，已修正。
+    em_result = search_with_eastmoney(title, max_results)
+    if em_result and em_result[0]:
+        # 【2026-09-10 P1-A】东方财富结果也需过文章直链校验
+        from urllib.parse import urlparse
+        domain = urlparse(em_result[0]).netloc.lower()
+        if _is_article_url(em_result[0], domain):
+            return em_result
+        else:
+            print(f"    [EastMoney] 结果非文章直链，跳过: {domain}")
+
+    # 方法3：Bing搜索（修复后能解码真实 URL，但搜索结果质量差）
     bing_result = search_with_bing(title, max_results)
     if bing_result and bing_result[0]:
         # 只接受 score >= 50 的结果（白名单 +100 或 标题关键词 +50），低分视为不可信
@@ -1119,17 +1133,6 @@ def search_news_url(title, max_results=5, bu_name=''):
                 print(f"    [Bing] 结果是搜索聚合页，跳过: {domain}")
         else:
             print(f"    [Bing] 结果在黑名单，跳过: {domain}")
-
-    # 方法3：东方财富站内搜索（已废弃，保留兼容）
-    em_result = search_with_eastmoney(title, max_results)
-    if em_result and em_result[0]:
-        # 【2026-09-10 P1-A】东方财富结果也需过文章直链校验
-        from urllib.parse import urlparse
-        domain = urlparse(em_result[0]).netloc.lower()
-        if _is_article_url(em_result[0], domain):
-            return em_result
-        else:
-            print(f"    [EastMoney] 结果非文章直链，跳过: {domain}")
 
     # 方法3.5：【2026-09-10 P1-C 新增】WebFetch Bing 兜底
     # 优先级在 EastMoney 之后、trusted_sites 之前
@@ -1376,54 +1379,115 @@ def search_with_eastmoney(title, max_results=5):
     【2026-09-09 P1-3】使用东方财富站内搜索作为备用源
     优势：返回真实财经新闻，质量远高于 Bing
     URL 模板：https://search-api-web.eastmoney.com/search/jsonp
+
+    【2026-11-12 P0 修复】原实现三处失效：
+      1. param 用了简化结构（缺 type/client/clientVersion/嵌套 param）
+         → 接口返回空壳，正则 `jQuery({...})` 匹配不到，报"响应格式不符"。
+      2. 结果键名写死 `cmsArticle`/`data`，实际返回 `cmsArticleWebOld`。
+      3. 无重试。该域名对当前出口 IP 存在间歇性 TLS 握手超时
+         （_ssl.c:1015 handshake operation timed out），单次失败即放弃。
+    现改为：完整 param + 正确键名 + 最多 3 次重试（指数退避）。
     """
-    try:
-        import urllib.parse
-        # 直接对 keyword 用 url 编码，URL 里用 % 转义避免 ASCII codec 错误
-        keyword_enc = urllib.parse.quote(title)
-        api = (
-            f"https://search-api-web.eastmoney.com/search/jsonp?cb=jQuery"
-            f"&param=%7B%22keyword%22%3A%22{keyword_enc}%22%2C%22pageIndex%22%3A1%2C%22pageSize%22%3A{max_results}%7D"
-        )
+    import json as _json
+    import time as _time
 
-        req = urllib.request.Request(
-            api,
-            headers={
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-                'Referer': 'https://so.eastmoney.com/',
+    param_obj = {
+        'uid': '',
+        'keyword': title,
+        'type': ['cmsArticleWebOld'],
+        'client': 'web',
+        'clientVersion': 'curr',
+        'param': {
+            'cmsArticleWebOld': {
+                'searchScope': 'default',
+                'sort': 'default',
+                'pageIndex': 1,
+                'pageSize': max_results,
             }
-        )
+        },
+    }
+    api = (
+        'https://search-api-web.eastmoney.com/search/jsonp?cb=jQuery&param='
+        + urllib.parse.quote(_json.dumps(param_obj, ensure_ascii=False))
+    )
 
-        with urllib.request.urlopen(req, timeout=10) as resp:
-            raw = resp.read().decode('utf-8', errors='ignore')
+    req = urllib.request.Request(
+        api,
+        headers={
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+            'Referer': 'https://so.eastmoney.com/',
+            'Accept-Language': 'zh-CN,zh;q=0.9',
+        }
+    )
 
-        # 去掉 jsonp 包裹（jQuery(...)
-        m = re.search(r'jQuery\((\{.*\})\)', raw, re.DOTALL)
-        if not m:
-            print(f"    [EastMoney] 响应格式不符: {raw[:80]}...")
-            return None, None, None
+    raw = None
+    last_err = None
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read().decode('utf-8', errors='ignore')
+            break
+        except Exception as e:
+            last_err = e
+            if attempt < 2:
+                _time.sleep(1.5 * (attempt + 1))
 
-        import json as _json
-        data = _json.loads(m.group(1))
-        items = data.get('result', {}).get('cmsArticle', []) or data.get('result', {}).get('data', [])
-        if not items:
-            print(f"    [EastMoney] 无结果: {title[:30]}...")
-            return None, None, None
-
-        # 取第一条
-        first = items[0] if isinstance(items, list) else None
-        if not first:
-            return None, None, None
-        url = first.get('url', '')
-        title_em = first.get('title', '').replace('<em>', '').replace('</em>', '') if isinstance(first.get('title'), str) else title
-        if not url:
-            return None, None, None
-        print(f"    [EastMoney] 找到链接: eastmoney.com - {url[:60]}...")
-        return url, 'eastmoney.com', None
-
-    except Exception as e:
-        print(f"    [EastMoney] 搜索失败: {e}")
+    if raw is None:
+        print(f"    [EastMoney] 搜索失败(重试3次): {last_err}")
         return None, None, None
+
+    # 去掉 jsonp 包裹（jQuery(...)
+    m = re.search(r'jQuery\((\{.*\})\)', raw, re.DOTALL)
+    if not m:
+        print(f"    [EastMoney] 响应格式不符: {raw[:80]}...")
+        return None, None, None
+
+    data = _json.loads(m.group(1))
+    result = data.get('result', {}) or {}
+    items = (
+        result.get('cmsArticleWebOld')
+        or result.get('cmsArticle')
+        or result.get('data')
+        or []
+    )
+    if not items:
+        print(f"    [EastMoney] 无结果: {title[:30]}...")
+        return None, None, None
+
+    first = items[0] if isinstance(items, list) else None
+    if not first:
+        return None, None, None
+
+    # 【2026-11-12 P1 新增】不再盲取第一条，按「标题相关性」排序后择优。
+    # 11-11 教训：跨省/跨主体同关键词误配隐蔽，取第一条极易配错源。
+    def _clean(t):
+        return re.sub(r'<[^>]+>', '', t) if isinstance(t, str) else ''
+
+    scored = []
+    for it in items:
+        if not isinstance(it, dict):
+            continue
+        u = it.get('url', '')
+        if not u:
+            continue
+        c_title = _clean(it.get('title', ''))
+        c_body = _clean(it.get('content', ''))[:300]
+        rel = _title_relevance(title, c_title + ' ' + c_body)
+        scored.append((rel, c_title, u, it.get('date', '')))
+
+    if not scored:
+        return None, None, None
+
+    scored.sort(key=lambda x: x[0], reverse=True)
+    best_rel, best_title, url, best_date = scored[0]
+    print(f"    [EastMoney] 找到链接(相关度 {best_rel:.2f}, {best_date}): {best_title[:44]}")
+
+    # 相关度过低（<0.25）视为不匹配（同 Tavily 阈值）
+    if best_rel < 0.25:
+        print(f"    [EastMoney] 相关度过低({best_rel:.2f})，放弃: {best_title[:40]}")
+        return None, None, None
+
+    return url, 'eastmoney.com', None
 
 
 # ============================================================
