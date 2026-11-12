@@ -1082,6 +1082,19 @@ def search_news_url(title, max_results=5, bu_name=''):
     bu_name: 事业部名称，用于智能选择白名单站点
     返回：(url, source_name, image_url) 或 (None, None, None)
     """
+    # 方法0.5：【2026-11-12 路线B】博查 Web Search —— 顶替 Tavily 作首选主源
+    # 原因：Tavily 配额耗尽(432)、EastMoney 只覆盖财经。博查为国内语义搜索，
+    # 财经+非财经通吃，支持 freshness 近一周过滤，接替 Tavily 作为首选主源。
+    bocha_key = os.environ.get('BOCHA_API_KEY', '')
+    if bocha_key:
+        result, api_failed = search_with_bocha(title, bocha_key)
+        if result and result[0]:
+            return result
+        if api_failed:
+            # 博查整体故障(配额/限流) → 打日志后继续走 Tavily/其他源
+            print("    [Bocha] API 故障，继续尝试其他源")
+        # else：仅该标题无结果 → 不写缓存，继续尝试其他源（避免整批退化）
+
     # 方法1：尝试Tavily API（如果配置了）
     tavily_key = os.environ.get('TAVILY_API_KEY', '')
     if tavily_key:
@@ -1907,6 +1920,128 @@ def search_with_tavily(title, api_key):
         print(f"    [Tavily] API调用失败: {diag}, msg={e}")
         # 【2026-11-06 P0 修复】API 故障标记 → 调用方写失败缓存
         return (None, None, None), True
+
+
+def search_with_bocha(title, api_key):
+    """
+    【2026-11-12 路线B】使用博查 Web Search API 作为替代主源。
+
+    背景：Tavily 配额耗尽(432)后，EastMoney 虽能兜底但只覆盖财经，
+    对润滑油/化工/可兰素等非财经主题命中差。博查为国内语义搜索 API，
+    中英文通吃、支持 freshness 时间筛选，接替 Tavily 作首选主源。
+
+    返回与 search_with_tavily 同构：(result, api_failed)
+      - result = (url, source, '') 或 (None, None, None)
+      - api_failed = True 表示 API 本身故障(401/403/429/网络异常)
+        → 调用方决定是否写失败缓存；False 表示仅该标题无结果 → 继续其他源
+
+    API 规范（博查 Web Search，兼容 Bing 响应结构）：
+      POST https://api.bochaai.com/v1/web-search
+      Header: Authorization: Bearer <key>
+      Body: {query, count, freshness, summary}
+    """
+    try:
+        import urllib.request
+        import json
+        from urllib.parse import urlparse as _urlparse
+
+        url = "https://api.bochaai.com/v1/web-search"
+        payload = {
+            "query": title,
+            "count": 5,
+            "summary": True,      # 返回摘要（投票时相关度打分辅助）
+            "freshness": "oneWeek",  # 仅近一周结果
+        }
+        req = urllib.request.Request(
+            url,
+            data=json.dumps(payload).encode('utf-8'),
+            headers={
+                'Content-Type': 'application/json',
+                'Authorization': f'Bearer {api_key}',
+            },
+        )
+
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            result = json.loads(resp.read().decode('utf-8'))
+
+        # 防御性解析：兼容 Bing 兼容外壳 / data 包装 / 顶层 value 三种结构
+        articles = None
+        if isinstance(result, dict):
+            root = result.get('data') if isinstance(result.get('data'), dict) else result
+            for key in ('webPages', 'results'):
+                node = root.get(key)
+                if isinstance(node, dict):
+                    inner = node.get('value')
+                    if isinstance(inner, list):
+                        articles = inner
+                        break
+            if articles is None:
+                for key in ('value', 'articles'):
+                    v = root.get(key)
+                    if isinstance(v, list):
+                        articles = v
+                        break
+        if not articles:
+            print(f"    [Bocha] 无有效响应结构: {title[:30]}...")
+            return (None, None, None), False
+
+        candidates = []
+        for art in articles:
+            if not isinstance(art, dict):
+                continue
+            u = art.get('url') or ''
+            if not u:
+                continue
+            res_title = art.get('name') or art.get('title') or ''
+            s = art.get('siteName') or art.get('source') or res_title or '未知来源'
+            # 付费墙
+            if is_paywall_url(u):
+                print(f"    [Bocha] 跳过付费墙: {u[:60]}...")
+                continue
+            # 黑名单域名
+            _dom = _urlparse(u).netloc.lower().replace('www.', '')
+            if any(bad in _dom for bad in UNTRUSTED_DOMAINS):
+                print(f"    [Bocha] 跳过黑名单域名: {_dom}")
+                continue
+            # 旧闻
+            if is_old_url(u, max_days=7):
+                continue
+            # 文章直链强校验（拒绝搜索聚合页/APP 下载页）
+            if not _is_article_url(u, _dom):
+                print(f"    [Bocha] 跳过非文章直链: {u[:60]}...")
+                continue
+            # 相关性打分（与 Tavily 同阈值 0.25）
+            relevance = _title_relevance(title, res_title + ' ' + u)
+            # 可达性探测
+            if not _is_url_reachable(u):
+                print(f"    [Bocha] 跳过不可达URL: {u[:60]}...")
+                continue
+            candidates.append((relevance, int(relevance * 100), u, s, res_title))
+            print(f"    [Bocha] 候选: 相关度 {relevance:.2f} - {res_title[:40]}")
+
+        if candidates:
+            candidates.sort(key=lambda x: (-x[0], -x[1]))
+            best_rel, _, best_url, best_src, best_title = candidates[0]
+            if best_rel >= 0.25:
+                print(f"    [Bocha] 选定最佳候选（相关度 {best_rel:.2f}）: {best_title[:50]}")
+                return (best_url, best_src, ''), False
+            print(f"    [Bocha] 全部候选相关度偏低（最高 {best_rel:.2f} < 0.25），不采用")
+
+        print(f"    [Bocha] 未找到有效结果: {title[:30]}...")
+        return (None, None, None), False
+
+    except Exception as e:
+        # 401=key失效 / 403=无权限 / 429=配额 / 503=服务不可用 / 网络异常
+        http_code = getattr(e, 'code', None)
+        diag = f"type={type(e).__name__}"
+        if http_code is not None:
+            diag += f", http_code={http_code}"
+        reason = getattr(e, 'reason', None)
+        if reason:
+            diag += f", reason={reason}"
+        print(f"    [Bocha] API调用失败: {diag}, msg={e}")
+        return (None, None, None), True
+
 
 def _decode_bing_ck_url(ck_url):
     """
