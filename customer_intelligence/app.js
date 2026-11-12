@@ -108,14 +108,47 @@ function market(){
   if(typeof ELECTROLYTE_DATA==='undefined'){app.innerHTML=panel('市场行情',empty('电解液行情数据未加载（electrolyte_data.js）'));return}
   var el=ELECTROLYTE_DATA||{};
   var seriesKeys=Object.keys(el).filter(function(k){return Array.isArray(el[k])&&el[k].length});
-  var hint='<div class="hint">行业公开现货行情（SMM 电解液 / cngold 碳酸锂），由本地定时采集任务自动更新；仅为产业链景气背景，不代表任何单一客户专属披露指标。</div>';
+  var hint='<div class="hint">行业公开现货行情（SMM 电解液 / cngold 碳酸锂），由本地定时采集任务自动更新；仅为产业链景气背景，不代表任何单一客户专属披露指标。预警为价格走势提示，情景测算为基于单耗假设的敏感性参考，非企业披露数据。</div>';
   var chartBox='<div id="mktChart" style="width:100%;height:460px"></div>';
-  app.innerHTML=panel('市场行情（行业现货 · 定时自动更新）',hint+'<div class="mkt-tabs" id="mktTabs"></div>'+chartBox);
+  var alertBox='<div class="gap"><h3>价格预警（近 20 日涨跌 · 红涨绿跌）</h3><div id="mktAlert" class="gap"></div><h3>情景测算 · 碳酸锂 → 磷酸铁锂正极成本敏感性</h3><div id="mktScen" class="mkt-scen"></div></div>';
+  app.innerHTML=panel('市场行情（行业现货 · 定时自动更新）',hint+'<div class="mkt-tabs" id="mktTabs"></div>'+chartBox+alertBox);
   var t=document.getElementById('mktTabs');
   t.innerHTML='<select id="mktMetric" class="secondary"><option value="">全部电解液 / 添加剂 / 溶剂 / 碳酸锂</option>'+seriesKeys.map(function(k){return '<option value="'+esc(k)+'">'+esc(k)+'</option>'}).join('')+'<option value="__cbt">碳酸锂·电池级</option><option value="__cind">碳酸锂·工业级</option></select>';
   var s=document.getElementById('mktMetric');
   if(s)s.value=state.mktKey||'';
   if(s)s.addEventListener('change',function(){state.mktKey=this.value;state.view='market';render()});
+  function pctChg(cur,prev){return (prev&&prev>0)?((cur/prev-1)*100):null}
+  function arrow(p){if(p==null)return '<span class="tag gray">—</span>';var up=p>0.5;var dn=p<-0.5;if(!up&&!dn)return '<span class="tag gray">0%</span>';return '<span class="tag '+(up?'alert-up':'alert-dn')+'">'+(up?'▲':'▼')+Math.abs(p).toFixed(1)+'%</span>'}
+  function renderMktAlert(el,carbonate){
+    var box=document.getElementById('mktAlert');if(!box)return;
+    var cells=[];
+    function each(name,arr,priceSel){
+      if(!arr||arr.length<25)return;
+      var cur=priceSel(arr[arr.length-1]);
+      var day5=priceSel(arr[Math.max(0,arr.length-6)]);
+      var day20=priceSel(arr[Math.max(0,arr.length-21)]);
+      var day60=priceSel(arr[Math.max(0,arr.length-61)]);
+      if(cur==null||day20==null)return;
+      cells.push('<tr><td>'+esc(name)+'</td><td style="text-align:right">'+esc(Math.round(cur))+'</td><td style="text-align:right">'+arrow(pctChg(cur,day5))+'</td><td style="text-align:right">'+arrow(pctChg(cur,day20))+'</td><td style="text-align:right">'+arrow(pctChg(cur,day60))+'</td></tr>');
+    }
+    Object.keys(el).forEach(function(k){each(k,el[k],function(r){return r['均价']!=null?parseFloat(r['均价']):null})});
+    each('碳酸锂·电池级',Array.isArray(carbonate.battery_grade)?carbonate.battery_grade:null,function(r){return r.price});
+    each('碳酸锂·工业级',Array.isArray(carbonate.industrial_grade)?carbonate.industrial_grade:null,function(r){return r.price});
+    if(!cells.length){box.innerHTML=empty('暂无可计算的行情序列');return}
+    box.innerHTML='<div class="tablewrap"><table class="table"><thead><tr><th>序列</th><th style="text-align:right">最新价</th><th style="text-align:right">5日</th><th style="text-align:right">20日</th><th style="text-align:right">60日</th></tr></thead><tbody>'+cells.join('')+'</tbody></table></div><div class="hint">涨跌幅按可交易近 5/20/60 日对比；▲红=上涨、▼绿=下跌（中国口径红涨绿跌）。仅用于快速扫出近期异动序列，非投资建议。</div>';
+  }
+  function renderMktScen(carbonate){
+    var box=document.getElementById('mktScen');if(!box)return;
+    var cur=null;
+    if(Array.isArray(carbonate.battery_grade)&&carbonate.battery_grade.length)cur=carbonate.battery_grade[carbonate.battery_grade.length-1].price;
+    var curV=cur||90000;
+    var unit='元/吨';
+    var sens=0.24; // 碳酸锂单耗：生产 1 吨磷酸铁锂正极约耗 0.22~0.25 吨碳酸锂（行业经验假设）
+    function cost(v){return (v/10000)*sens} // 单耗对应每吨正极碳酸锂原料成本（万元/吨）
+    var scen=[['低位情景',curV*0.80],['当前（电池级现价）',curV],['高位情景',curV*1.20]];
+    var rows=scen.map(function(s){return '<tr><td>'+esc(s[0])+'</td><td style="text-align:right">'+esc(Math.round(s[1]))+'</td><td style="text-align:right">'+cost(s[1]).toFixed(1)+' 万元/吨</td><td style="text-align:right">'+(cost(s[1])-cost(curV)>=0?'+':'')+(cost(s[1])-cost(curV)).toFixed(2)+' 万元/吨</td></tr>'}).join('');
+    box.innerHTML='<div class="tablewrap"><table class="table"><thead><tr><th>碳酸锂情景</th><th style="text-align:right">碳酸锂价（'+esc(unit)+'）</th><th style="text-align:right">单耗对应正极原料成本</th><th style="text-align:right">较当前变动</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="hint">测算口径：假设 1 吨磷酸铁锂正极约耗 0.24 吨碳酸锂（单耗为行业经验区间 0.22~0.25 的中间值，非企业披露）。碳酸锂每变动 1 万元/吨，对应正极碳酸锂原料成本约 ±'+ (sens*10000/10000).toFixed(2) +' 万元/吨。仅供成本敏感性参考，非价格预测。</div>';
+  }
   function draw(){
     if(window._lastChart){try{window._lastChart.dispose()}catch(e){}window._lastChart=null}
     var chartEl=document.getElementById('mktChart');if(!chartEl)return;
@@ -143,6 +176,8 @@ function market(){
       var chart=echarts.init(chartEl);window._lastChart=chart;
       var isCarbonate=state.mktKey==='__cbt'||state.mktKey==='__cind';
       chart.setOption({backgroundColor:'transparent',animation:false,tooltip:{trigger:'axis'},legend:{type:'scroll',top:0,data:series.map(function(s){return s.name})},grid:{left:80,right:30,top:40,bottom:70},xAxis:{type:'category',data:cats,axisLabel:{rotate:45}},yAxis:{type:'value',scale:true,name:isCarbonate?unit:'元/吨'},dataZoom:[{type:'inside'},{type:'slider',bottom:8}],series:series});
+      renderMktAlert(el,carbonate);
+      renderMktScen(carbonate);
     }).catch(function(e){chartEl.innerHTML=empty('行情数据加载失败：'+e.message)});
   }
   draw();
