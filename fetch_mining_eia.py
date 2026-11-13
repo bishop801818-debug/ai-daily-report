@@ -164,6 +164,29 @@ SOURCES = [
             {"code": "hzenv", "stage": "环评公告", "url": "/gzzsthjjsthjzl"},
         ],
     },
+    # 凉山州(川西锂矿三州之一，冕宁/普格/雷波等)：hpsp 审批频道 3 子栏目目录
+    #   列表标题=批次(受理/拟批准/审批决定，不含项目名) → 详情正文表格提取项目名
+    #   注意：公示多为州县两级(冕宁/会东/普格/盐源等县局代发)，标题常"凉山州XX生态环境局关于…"
+    {
+        "region": "凉山", "province": "四川",
+        "kind": "ls_col", "base": "https://sthj.lsz.gov.cn",
+        "site": "凉山州生态环境局",
+        "channels": [
+            {"code": "jsxmhpwjslgg",  "stage": "受理公示", "url": "/zfxxgk/fdzdgknr/hpsp/jsxmhpwjslgg/"},
+            {"code": "npzjsxmhjyxbgsbgs", "stage": "拟批准公示", "url": "/zfxxgk/fdzdgknr/hpsp/npzjsxmhjyxbgsbgs/"},
+            {"code": "yspjsxmhjyxbgsbgg", "stage": "审批决定", "url": "/zfxxgk/fdzdgknr/hpsp/yspjsxmhjyxbgsbgg/"},
+        ],
+    },
+    # 雅安市(四川锂盐加工核心：宁德时代雅安锂盐基地/雅化/盛新等)：行政审批聚合列表→详情提取
+    #   行政审批列表页即环评公示聚合(受理/拟批准/审批决定混排)，stage 由详情标题反推
+    {
+        "region": "雅安", "province": "四川",
+        "kind": "ya_agg", "base": "https://sthjj.yaan.gov.cn",
+        "site": "雅安市生态环境局",
+        "channels": [
+            {"code": "xzsp", "stage": "环评公告", "url": "/xinwen/list/1009eeba-bc2f-4fdd-9222-f08c9755d1bc.html"},
+        ],
+    },
 ]
 
 # ── 抓取器 ────────────────────────────────────────────────────────
@@ -404,9 +427,21 @@ _POWER_NOISE = ("千伏供电", "千伏输变电", "千伏送出", "升压站", 
 # 项目特征词（防整句正文被误当项目名）
 _FEATURE = ("项目", "工程", "矿区", "矿", "生产线", "技改", "选矿", "回收",
             "盐湖", "锂", "扩建", "新建", "综合利用", "尾矿库")
+# 正文环保措施/工程设施词（详情页正文会被容器级切出，含这些词的几乎必非项目名）
+_BODY_NOISE = ("排气筒", "废气", "粉尘", "收尘", "喷淋", "碱液", "燃烧", "烟气", "尾气",
+               "清洗", "过滤器", "车间", "环保设施", "治理设施", "除尘器", "集气罩",
+               "通风橱", "活性炭", "储罐", "污水处理", "脱硫", "化验室", "工艺流程",
+               "排放", "处置", "不外排", "沉淀池", "循环水", "冷却塔")
+# 正文句式/产能语气词（对应"形成年产/达到/调整为/经XN处理后"等，非名词性项目名）
+_BODY_PATTERNS = (r"形成年产", r"达到.{0,8}年产", r"调整为", r"经.{0,4}(?:一|两|2|1)套",
+                  r"通过\d?根?[^，。]{0,6}(?:排气筒|排放)", r"的生产能力", r"含.{0,3}锂?渣",
+                  r"含部分", r"项目建成后", r"本项目", r"设置.{0,6}(?:设施|装置|系统)",
+                  r"采用.{0,6}(?:工艺|方式)", r"占地面积.{0,6}亩",
+                  r"对.{0,24}(?:项目|原料|工艺).{0,8}(?:进行)?调整", r"\.对.{0,20}项目",
+                  r"\d+/?吨/?年", r"可达到")
 
 def _is_good_name(nm):
-    """候选项目名合规性判断：长度/中文/特征词/表头词/机构名/电力词。"""
+    """候选项目名合规性判断：长度/中文/表头/机构名/电力词/正文噪声词。"""
     if not (5 <= len(nm) <= 60):
         return False
     if not re.search(r"[\u4e00-\u9fa5]", nm):
@@ -414,6 +449,10 @@ def _is_good_name(nm):
     if any(p in nm for p in _POWER_NOISE):
         return False
     if any(w in nm for w in _HEAD_NOISE):
+        return False
+    if any(w in nm for w in _BODY_NOISE):
+        return False
+    if any(re.search(p, nm) for p in _BODY_PATTERNS):
         return False
     if any(w in nm for w in ("根据建设", "我局", "你单位", "环境影响评价文件受理情况",
                              "行政审批", "听证", "联系电话", "通讯地址", "受理情况",
@@ -448,6 +487,9 @@ def _extract_detail_names(dh):
         # 剥离"公示本-"/"拟批准公示："/"审批公示："/"受理公示："等前缀/公告引导
         t = re.sub(r"^(?:公示本[-－—]?|拟?审?批公示[：:]?\s*|受理公示[：:]?\s*|拟审查公示[：:]?\s*)", "", t)
         if not t or len(t) > 600:
+            continue
+        # 无书名号：正文长段落(>60字，如环保措施/产能描述)整体跳过——项目名所在格/行均短
+        if "《" not in t and len(t) > 60:
             continue
         # 书名号列表：《…》逐个提取（跨段/跨 span 的残串会因缺闭合书名号而整体丢弃）
         if "《" in t:
@@ -576,6 +618,84 @@ def grab_hx(src, ch):
         seen.add(r["title"]); uniq.append(r)
     return uniq
 
+def grab_ls(src, ch, max_batches=12):
+    """凉山州：hpsp 审批频道子栏目目录(标题=批次，不含项目名) → 详情正文提取锂项目。
+    公示多为州县两级(冕宁/会东/普格/盐源等县局代发)，stage 直接取 channel 归类。"""
+    rows = []
+    rc, html = http_get(src["base"] + ch["url"])
+    if rc != "200":
+        return rows
+    links = []
+    for m in re.finditer(r'href="\./(\d{6}/t\d+_\d+\.html)"[^>]*>([^<]{2,110})</a>', html, re.S):
+        rel, lt = m.group(1), re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        links.append((src["base"] + ch["url"].rstrip("/") + "/" + rel, lt))
+    seen_l, bl = set(), []
+    for u, lt in links:
+        if u in seen_l:
+            continue
+        seen_l.add(u); bl.append((u, lt))
+    bl = bl[:max_batches]
+    for u, lt in bl:
+        rc2, dh = http_get(u)
+        if rc2 != "200":
+            continue
+        mt = re.search(r"<title>(.*?)</title>", dh, re.S)
+        ht = re.sub(r"<[^>]+>", "", mt.group(1)) if mt else lt
+        pubdate = ""
+        dm = re.search(r"(\d{4})[年-](\d{1,2})[月-](\d{1,2})", dh)
+        if dm:
+            pubdate = "%s-%s-%s" % (dm.group(1), dm.group(2).zfill(2), dm.group(3).zfill(2))
+        for name in _extract_detail_names(dh):
+            rows.append({"stage": ch["stage"], "title": name, "pubdate": pubdate,
+                         "url": u, "contentSource": src["site"], "batch": ht})
+    seen, uniq = set(), []
+    for r in rows:
+        if r["title"] in seen:
+            continue
+        seen.add(r["title"]); uniq.append(r)
+    return uniq
+
+def grab_ya(src, ch, max_batches=25):
+    """雅安市：行政审批聚合列表(受理/拟批准/审批决定混排标题) → 详情正文提取锂项目。
+    雅安为四川锂盐加工核心(宁德时代雅安锂盐基地等)，详情表格含项目名。"""
+    rows = []
+    rc, html = http_get(src["base"] + ch["url"])
+    if rc != "200":
+        return rows
+    links = []
+    for m in re.finditer(r'href="(/xinwen/show/[0-9a-f]{32}\.html)"[^>]*>([^<]{4,140})</a>', html, re.S):
+        t = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        # 只保留环评/生态环境影响评价批次(受/拟对/作出审批意见、批复决定等)
+        if not re.search(r"(建设项目环境影响|生态环境影响|环境影响评价)", t):
+            continue
+        links.append((src["base"] + m.group(1), t))
+    seen_l, bl = set(), []
+    for u, t in links:
+        if u in seen_l:
+            continue
+        seen_l.add(u); bl.append((u, t))
+    bl = bl[:max_batches]
+    for u, lt in bl:
+        rc2, dh = http_get(u)
+        if rc2 != "200":
+            continue
+        mt = re.search(r"<title>(.*?)</title>", dh, re.S)
+        ht = re.sub(r"<[^>]+>", "", mt.group(1)) if mt else lt
+        stage = _detail_stage_ab(ht)
+        pubdate = ""
+        dm = re.search(r"(\d{4})[年-](\d{1,2})[月-](\d{1,2})", dh)
+        if dm:
+            pubdate = "%s-%s-%s" % (dm.group(1), dm.group(2).zfill(2), dm.group(3).zfill(2))
+        for name in _extract_detail_names(dh):
+            rows.append({"stage": stage, "title": name, "pubdate": pubdate,
+                         "url": u, "contentSource": src["site"], "batch": ht})
+    seen, uniq = set(), []
+    for r in rows:
+        if r["title"] in seen:
+            continue
+        seen.add(r["title"]); uniq.append(r)
+    return uniq
+
 # ── 主流程 ────────────────────────────────────────────────────────
 def main():
     args = sys.argv[1:]
@@ -603,6 +723,10 @@ def main():
                 rows = grab_ab(src, ch)
             elif src["kind"] == "gz_col":
                 rows = grab_gz(src, ch)
+            elif src["kind"] == "ls_col":
+                rows = grab_ls(src, ch)
+            elif src["kind"] == "ya_agg":
+                rows = grab_ya(src, ch)
             else:
                 rows = grab_yc(src, ch)
             for r in rows:

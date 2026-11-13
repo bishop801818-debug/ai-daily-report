@@ -1,13 +1,13 @@
 /* 锂矿/锂盐上游 · 环评与监管事件 · 由 fetch_mining_eia.py 自动生成 */
-/* 生成时间: 2026-11-13 10:17 */
+/* 生成时间: 2026-11-13 11:24 */
 
 var MINING_UPDATE = {
   "label": "锂矿/锂盐上游·环评与监管",
   "cadence": "每日更新",
   "schedule": "每日 08:30",
   "session": "2026-11-13",
-  "lastUpdate": "2026-11-13 10:17",
-  "eventCount": 18,
+  "lastUpdate": "2026-11-13 11:24",
+  "eventCount": 20,
   "window": 365,
   "chain": "江西/宜春生态环境部门环评公示 → 锂电上游关键词过滤 → 事件归类"
 };
@@ -38,6 +38,20 @@ var MINING_ITEMS = [
     "contentSource": "宜春市生态环境局经开区分局",
     "keywords": [
       "磷酸铁锂"
+    ],
+    "signal": "产能"
+  },
+  {
+    "region": "雅安",
+    "province": "四川",
+    "source": "雅安市生态环境局",
+    "stage": "拟批准",
+    "title": "宁德时代雅安锂盐生产基地项目",
+    "pubdate": "2026-11-06",
+    "url": "https://sthjj.yaan.gov.cn/xinwen/show/995a4475d078a572838790b0b8b51544.html",
+    "contentSource": "雅安市生态环境局",
+    "keywords": [
+      "锂盐"
     ],
     "signal": "产能"
   },
@@ -94,6 +108,20 @@ var MINING_ITEMS = [
     "contentSource": "环评科",
     "keywords": [
       "钽铌"
+    ],
+    "signal": "产能"
+  },
+  {
+    "region": "雅安",
+    "province": "四川",
+    "source": "雅安市生态环境局",
+    "stage": "受理",
+    "title": "宁德时代雅安锂盐生产基地项目环境影响报告书",
+    "pubdate": "2026-10-23",
+    "url": "https://sthjj.yaan.gov.cn/xinwen/show/56efcb071da72d52abc8d7e065386cc2.html",
+    "contentSource": "雅安市生态环境局",
+    "keywords": [
+      "锂盐"
     ],
     "signal": "产能"
   },
