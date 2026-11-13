@@ -38,6 +38,18 @@
                 var txt = label || url;
                 return '<a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:#0f6e56;text-decoration:underline">'+esc(txt)+'</a>';
             }
+            // 环评标题瘦身(2026-11-13)：削掉"受理公示：XX局关于2026年X月X日对/作出的"等公文引导，
+            // 让"公司+项目+产能"置首、滚动时第一眼看到重点。仅前端展示，不改原始抓取数据。
+            function slimMiningTitle(t){
+                if(!t) return '';
+                var s = String(t).replace(/\s+/g,' ').trim();
+                s = s.replace(/^(?:已?批准公告|拟?审查|拟?审批|拟?受理|受理|审批)\s*公示[:：]\s*/, '');
+                s = s.replace(/^[\u4e00-\u9fa5]{2,16}(?:州|市|县|区|自治区)?生态环境局\s*关于\s*/, '');
+                s = s.replace(/^\d{4}年\d{1,2}月\d{1,2}日\s*/, '');
+                s = s.replace(/^作出的?\s*/, '');
+                s = s.replace(/^(?:关于\s*)?对?\s*/, '');
+                return s.trim();
+            }
             // 2026-11-06 需求：时间统一只显示"几月几日"，不含时分、不含"今天"字样
             function fmtDate(ds){
                 var m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds || '');
@@ -192,6 +204,7 @@
                     var pc = sigma[sig] || '#185fa5';
                     var stageTxt = it.stage || '';
                     var when = (it.pubdate||'').replace(/-/g,'.');
+                    var slimTitle = slimMiningTitle(it.title);
                     row.innerHTML =
                         '<div class="mn-bar" style="background:'+pc+'"></div>'+
                         '<div class="mn-row1">'+
@@ -199,7 +212,7 @@
                         '<span class="mn-pestel" style="background:#eaf4ef;color:#0f6e56">'+esc(it.region)+'</span>'+
                         '<span class="mn-pestel" style="background:#eef2f6;color:#4a5560">'+esc(stageTxt)+'</span>'+
                         '<span class="mn-arrow"></span></div>'+
-                        '<div class="mn-item-title">'+esc(it.title)+'</div>'+
+                        '<div class="mn-item-title">'+esc(slimTitle)+'</div>'+
                         '<div class="mn-impact">'+esc((it.keywords||[]).join('、'))+'</div>'+
                         '<div class="mn-foot"><span>'+esc(when)+'</span>'+
                         '<span class="mn-topic">⛏ 上游环评</span></div>';
@@ -210,7 +223,7 @@
             }
             function openMiningDetail(n){
                 var t = document.getElementById('mnDTitle');
-                if(t) t.textContent = n.title;
+                if(t) t.textContent = slimMiningTitle(n.title);
                 var band = document.getElementById('mnDBand');
                 if(band){ band.style.background = '#0f6e56'; band.innerHTML = '<span>上游环评</span><span>'+esc(n.region+' · '+n.stage)+'</span><span style="margin-left:auto">'+esc(n.signal||'')+'</span>'; }
                 var im = document.getElementById('mnDImpact');
