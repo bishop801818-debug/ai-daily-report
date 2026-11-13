@@ -96,5 +96,64 @@ PYEOF
 # ---------- 6) 同步 index_v3.html 到 dist（发布副本与 ROOT 一致） ----------
 cp -f index_v3.html dist-miaoda-test/index_v3.html && echo "[$(ts)] ⑥ 已同步 index_v3.html → dist-miaoda-test/"
 
-echo "[$(ts)] ===== 完成：宏观要闻已更新（24h 窗口 + 4 副本一致）====="
+# =============================================================================
+# 上游环评段（2026-11-13 并入宏观每日任务，A 方案）
+#   数据源：fetch_mining_eia.py —— 江西/宜春/四川/青海生态环境厅环评公示→锂词过滤
+#   输出：mining_eia_data.js（MINING_UPDATE + MINING_ITEMS），供首页「⛏ 环评」tab
+# =============================================================================
+
+# ---------- 7) 跑环评管道 ----------
+echo "[$(ts)] ⑦ 跑 fetch_mining_eia.py --write ..."
+if ! "$PY" -u fetch_mining_eia.py --write; then
+  echo "[$(ts)] ❌ 环评抓取失败，中止（不写坏/半同步）"
+  exit 1
+fi
+
+# ---------- 8) 同步 4 处副本 ----------
+echo "[$(ts)] ⑧ 同步 mining_eia_data.js 4 副本 ..."
+for d in embedded dist-miaoda-test dist-miaoda-test/embedded; do
+  if [ -d "$d" ]; then
+    cp -f mining_eia_data.js "$d/mining_eia_data.js" && echo "      → $d/mining_eia_data.js"
+  else
+    echo "      ⚠️ 目录不存在，跳过: $d"
+  fi
+done
+
+# ---------- 9) 校验 JS 语法 ----------
+echo "[$(ts)] ⑨ 校验 mining_eia_data.js 语法 ..."
+if ! node --check mining_eia_data.js; then
+  echo "[$(ts)] ❌ 环评 JS 语法非法，中止"
+  exit 1
+fi
+
+# ---------- 10) 校验 4 副本 md5 一致 (R4) ----------
+echo "[$(ts)] ⑩ 校验 mining_eia_data.js 4 副本 md5 一致 ..."
+MN_MD5_CNT=$(md5sum mining_eia_data.js embedded/mining_eia_data.js dist-miaoda-test/mining_eia_data.js dist-miaoda-test/embedded/mining_eia_data.js 2>/dev/null | awk '{print $1}' | sort -u | wc -l)
+if [ "$MN_MD5_CNT" -ne 1 ]; then
+  echo "[$(ts)] ❌ mining 4 副本 md5 不一致（md5 种类=$MN_MD5_CNT）！！"
+  md5sum mining_eia_data.js embedded/mining_eia_data.js dist-miaoda-test/mining_eia_data.js dist-miaoda-test/embedded/mining_eia_data.js
+  exit 1
+fi
+
+# ---------- 11) 更新 index_v3.html 中 mining_eia_data.js?v= 版本号（防旧缓存） ----------
+echo "[$(ts)] ⑪ 更新 index_v3.html 中 mining_eia_data.js?v= 版本号 ..."
+"$PY" - <<PYEOF
+import re
+p = "$BASE/index_v3.html"
+s = open(p, encoding="utf-8").read()
+v = "$NEWV"
+s2, n = re.subn(r'mining_eia_data\.js\?v=\d{8}_\d{4}', 'mining_eia_data.js?v='+v, s)
+if n == 0:
+    print("!! 未找到 mining_eia_data.js?v= 引用，跳过版本号更新")
+elif s2 == s:
+    print("!! mining 版本号已是最新，无需改")
+else:
+    open(p, "w", encoding="utf-8").write(s2)
+    print("   已更新版本号 → mining_eia_data.js?v=" + v)
+PYEOF
+
+# ---------- 12) 同步 index_v3.html 到 dist（环评已改版本号） ----------
+cp -f index_v3.html dist-miaoda-test/index_v3.html && echo "[$(ts)] ⑫ 已同步 index_v3.html → dist-miaoda-test/"
+
+echo "[$(ts)] ===== 完成：宏观要闻 + 上游环评已更新（24h 窗口 + 各自 4 副本一致）====="
 exit 0

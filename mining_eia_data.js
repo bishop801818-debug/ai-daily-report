@@ -1,18 +1,32 @@
 /* 锂矿/锂盐上游 · 环评与监管事件 · 由 fetch_mining_eia.py 自动生成 */
-/* 生成时间: 2026-11-10 17:34 */
+/* 生成时间: 2026-11-13 09:14 */
 
 var MINING_UPDATE = {
   "label": "锂矿/锂盐上游·环评与监管",
   "cadence": "每日更新",
   "schedule": "每日 08:30",
-  "session": "2026-11-10",
-  "lastUpdate": "2026-11-10 17:34",
-  "eventCount": 9,
+  "session": "2026-11-13",
+  "lastUpdate": "2026-11-13 09:14",
+  "eventCount": 10,
   "window": 365,
   "chain": "江西/宜春生态环境部门环评公示 → 锂电上游关键词过滤 → 事件归类"
 };
 
 var MINING_ITEMS = [
+  {
+    "region": "宜春",
+    "province": "江西",
+    "source": "宜春市生态环境局",
+    "stage": "拟受理",
+    "title": "宜春天赐高新材料有限公司年产20000吨磷酸铁锂技改项目生态环境影响报告表拟受理情况的公示",
+    "pubdate": "2026-11-11 09:59",
+    "url": "https://sthjj.yichun.gov.cn/ycssthjj/nslxmgs/pc/content/2120336157853884416/content_2120336157853884416.html",
+    "contentSource": "宜春市生态环境局经开区分局",
+    "keywords": [
+      "磷酸铁锂"
+    ],
+    "signal": "产能"
+  },
   {
     "region": "宜春",
     "province": "江西",
