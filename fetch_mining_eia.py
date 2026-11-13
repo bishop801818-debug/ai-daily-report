@@ -134,6 +134,36 @@ SOURCES = [
             {"code": "shenpi", "stage": "审批公示", "pages": 3},
         ],
     },
+    # ── D 阶段（2026-11-13 追加）：下钻到锂矿产区的州/市局，补审批权最集中的地市通道 ──
+    # 海西州(盐湖锂核心区)：标题即含项目名，一级可直接过滤
+    {
+        "region": "海西", "province": "青海",
+        "kind": "hx_one", "base": "https://sthjj.haixi.gov.cn",
+        "site": "海西州生态环境局",
+        "channels": [
+            {"code": "xmslqk", "stage": "受理公示", "url": "/hjyxpj/xmslqk.htm"},
+            {"code": "nscxmgs", "stage": "拟审查公示", "url": "/hjyxpj/nscxmgs.htm"},
+            {"code": "ypzxmgg", "stage": "已批准公告", "url": "/hjyxpj/ypzxmgg.htm"},
+        ],
+    },
+    # 阿坝州(李家沟锂辉石)：列表标题=批次(受理/拟批准/审批决定) → 详情正文提取锂项目
+    {
+        "region": "阿坝", "province": "四川",
+        "kind": "ab_two", "base": "https://www.abazhou.gov.cn",
+        "site": "阿坝州生态环境局",
+        "channels": [
+            {"code": "c109551", "stage": "环评公告", "url": "/abazhou/c109551/bmxxgk_list.shtml"},
+        ],
+    },
+    # 甘孜州(甲基卡/雅江锂辉石)：专栏聚合页 → 详情正文提取锂项目
+    {
+        "region": "甘孜", "province": "四川",
+        "kind": "gz_col", "base": "https://www.gzz.gov.cn",
+        "site": "甘孜州生态环境局",
+        "channels": [
+            {"code": "hzenv", "stage": "环评公告", "url": "/gzzsthjjsthjzl"},
+        ],
+    },
 ]
 
 # ── 抓取器 ────────────────────────────────────────────────────────
@@ -350,6 +380,202 @@ def grab_yc(src, ch, pages=3):
         seen.add(r["title"]); uniq.append(r)
     return uniq
 
+# ── 甘孜州：专栏聚合页(gzzsthjjsthjzl) → 详情页正文提取锂项目（一级找公告/二级提项目） ──
+# 价值：甘孜=锂辉石主产区(甲基卡/雅江措拉等)，但州局无独立环评栏目列表，
+#       公告散在"生态环境专栏-行政审批"聚合页内(按日期倒序，近期约7-10条)。
+#       标题不含项目名(如"…已受理建设项目环评文件公告")，须进详情正文提取。
+def _detail_stage_ab(ht):
+    """从公告标题反推阶段(阿坝/甘孜批次公告标题区分受理/拟批准/审批决定)"""
+    if "受理" in ht:
+        return "受理"
+    if "拟对" in ht or "审批意见" in ht or "拟批准" in ht:
+        return "拟批准"
+    if "审批决定" in ht or "作出的" in ht or "批复" in ht:
+        return "批复"
+    return "环评公告"
+
+_HEAD_NOISE = ("项目名称", "建设地点", "建设单位", "环境影响评价机构", "环评机构",
+               "受理日期", "公示本", "公众参与说明", "评价机构", "脱密全本", "概况",
+               "序号", "项目代码", "建设性质", "行业类别", "批复文号", "项目总投资")
+# 电力/能源配套工程(给锂矿/盐湖供电的输变电、送出、升压站)非锂产能信号 → 剔除
+_POWER_NOISE = ("千伏供电", "千伏输变电", "千伏送出", "升压站", "输电线路", "输变电工程",
+                "供电工程", "送出工程", "光伏发电", "光伏项目", "风电项目", "水电站",
+                "变电站", "供电线路", "送出线路", "供电所", "配电网工程")
+# 项目特征词（防整句正文被误当项目名）
+_FEATURE = ("项目", "工程", "矿区", "矿", "生产线", "技改", "选矿", "回收",
+            "盐湖", "锂", "扩建", "新建", "综合利用", "尾矿库")
+
+def _is_good_name(nm):
+    """候选项目名合规性判断：长度/中文/特征词/表头词/机构名/电力词。"""
+    if not (5 <= len(nm) <= 60):
+        return False
+    if not re.search(r"[\u4e00-\u9fa5]", nm):
+        return False
+    if any(p in nm for p in _POWER_NOISE):
+        return False
+    if any(w in nm for w in _HEAD_NOISE):
+        return False
+    if any(w in nm for w in ("根据建设", "我局", "你单位", "环境影响评价文件受理情况",
+                             "行政审批", "听证", "联系电话", "通讯地址", "受理情况",
+                             "作出审批意见", "公示如下", "现将", "予以公示", "受理情况公告")):
+        return False
+    # 排除机构名(以机构尾缀结尾且无项目特征词)
+    if nm.endswith(("有限公司", "研究院", "事务所", "服务中心", "中心", "设计院",
+                    "大队", "公司", "环保科技", "工程科技有限公司")) and \
+       not any(w in nm for w in _FEATURE):
+        return False
+    if not any(w in nm for w in _FEATURE):
+        return False
+    return True
+
+def _extract_detail_names(dh):
+    """从批次公告详情页正文提取项目名。
+
+    治本策略（2026-11-13）：只从容器级元素(td/th/p/div/li)提取并**拼接内层文本**，
+    不再把 <span> 当独立提取源 —— 甘孜/阿坝详情页把项目名拆进多个 span
+    （如"甘孜雅江锂矿"+"110 千伏供电工程"），逐 span 提取会产出不含电力词的
+    残段"甘孜雅江锂矿"而逃过过滤；容器级拼接得到完整名"甘孜雅江锂矿110 千伏
+    供电工程"后由 _POWER_NOISE 正确滤除。书名号《…》列表逐个提取。
+    """
+    # 先剥 <script>/<style> 避免噪声
+    dh = re.sub(r"<script.*?</script>", " ", dh, flags=re.S | re.I)
+    dh = re.sub(r"<style.*?</style>", " ", dh, flags=re.S | re.I)
+    out = []
+    for m in re.finditer(r"<(?:td|th|p|div|li)[^>]*>(.*?)</(?:td|th|p|div|li)>", dh, re.S):
+        t = re.sub(r"<[^>]+>", "", m.group(1))
+        t = t.replace("&nbsp;", " ").replace("&ensp;", " ").replace("&amp;", "&")
+        t = re.sub(r"\s+", " ", t).strip()
+        # 剥离"公示本-"/"拟批准公示："/"审批公示："/"受理公示："等前缀/公告引导
+        t = re.sub(r"^(?:公示本[-－—]?|拟?审?批公示[：:]?\s*|受理公示[：:]?\s*|拟审查公示[：:]?\s*)", "", t)
+        if not t or len(t) > 600:
+            continue
+        # 书名号列表：《…》逐个提取（跨段/跨 span 的残串会因缺闭合书名号而整体丢弃）
+        if "《" in t:
+            for mm in re.finditer(r"《([^》]{2,60})》", t):
+                nm = re.sub(r"\s+", "", mm.group(1)).strip("《》 ")
+                if _is_good_name(nm):
+                    out.append(nm)
+            continue
+        # 无书名号：按句子/顿号/分号切段，逐个判合规
+        for frag in re.split(r"[。；;、，,]", t):
+            frag = frag.strip("·．. ")
+            if _is_good_name(frag):
+                out.append(frag)
+    # 去重保序
+    seen, r = set(), []
+    for o in out:
+        if o not in seen:
+            seen.add(o); r.append(o)
+    return r
+
+def grab_ab(src, ch, max_batches=15):
+    """阿坝州：列表(bmxxgk_list.shtml，标题=受理/拟批准/审批决定批次) → 详情提取锂项目"""
+    rows = []
+    rc, html = http_get(src["base"] + ch["url"])
+    if rc != "200":
+        return rows
+    links = []
+    for m in re.finditer(r'href="(/abazhou/c109551/\d{6}/[a-f0-9]+\.shtml)"[^>]*title=[\'"]([^\'"]+)[\'"]', html):
+        links.append((src["base"] + m.group(1), m.group(2)))
+    seen_l, bl = set(), []
+    for u, _ in links:
+        if u in seen_l:
+            continue
+        seen_l.add(u); bl.append(u)
+    bl = bl[:max_batches]
+    for u in bl:
+        rc2, dh = http_get(u)
+        if rc2 != "200":
+            continue
+        mt = re.search(r"<title>(.*?)</title>", dh, re.S)
+        ht = re.sub(r"<[^>]+>", "", mt.group(1)) if mt else ""
+        stage = _detail_stage_ab(ht)
+        pubdate = ""
+        dm = re.search(r"(\d{4})[年-](\d{1,2})[月-](\d{1,2})", dh)
+        if dm:
+            pubdate = "%s-%s-%s" % (dm.group(1), dm.group(2).zfill(2), dm.group(3).zfill(2))
+        for name in _extract_detail_names(dh):
+            # 电力配套工程(输变电/送出/升压站等)非锂产能信号 → 剔除
+            if any(p in name for p in ("千伏", "供电", "输变电", "送出", "升压站", "供电工程")):
+                continue
+            rows.append({"stage": stage, "title": name, "pubdate": pubdate,
+                         "url": u, "contentSource": src["site"], "batch": ht})
+    seen, uniq = set(), []
+    for r in rows:
+        if r["title"] in seen:
+            continue
+        seen.add(r["title"]); uniq.append(r)
+    return uniq
+
+def grab_gz(src, ch, max_batches=20):
+    """甘孜州：专栏聚合页 → 详情正文提取锂项目"""
+    rows = []
+    rc, html = http_get(src["base"] + ch["url"])
+    if rc != "200":
+        return rows
+    links = []
+    for m in re.finditer(r'href="(https?://(?:www\.)?gzz\.gov\.cn/xzsp/article/\d+)"[^>]*>([^<]{0,80}环评[^<]{0,80})', html):
+        if "辐射" in m.group(2):
+            continue
+        links.append((m.group(1), m.group(2).strip()))
+    seen_l, bl = set(), []
+    for u, t in links:
+        if u in seen_l:
+            continue
+        seen_l.add(u); bl.append((u, t))
+    bl = bl[:max_batches]
+    for u, list_title in bl:
+        rc2, dh = http_get(u)
+        if rc2 != "200":
+            continue
+        mt = re.search(r"<title>(.*?)</title>", dh, re.S)
+        ht = re.sub(r"<[^>]+>", "", mt.group(1)) if mt else (list_title or "")
+        stage = _detail_stage_ab(ht)
+        pubdate = ""
+        dm = re.search(r"(\d{4})[年-](\d{1,2})[月-](\d{1,2})", dh)
+        if dm:
+            pubdate = "%s-%s-%s" % (dm.group(1), dm.group(2).zfill(2), dm.group(3).zfill(2))
+        # 详情提取：回调传入本批次公告标题，用于判别电力配套类批次整体跳过
+        for name in _extract_detail_names(dh):
+            # 电力配套工程(给锂矿/盐湖供电的输变电、送出、升压站)非锂产能信号 → 剔除
+            if any(p in name for p in ("千伏", "供电", "输变电", "送出", "升压站", "供电工程")):
+                continue
+            # 详情页项目名残串防护：保底用批次标题(若它本身含锂词)而非残缺名
+            rows.append({"stage": stage, "title": name, "pubdate": pubdate,
+                         "url": u, "contentSource": src["site"], "batch": ht})
+    seen, uniq = set(), []
+    for r in rows:
+        if r["title"] in seen:
+            continue
+        seen.add(r["title"]); uniq.append(r)
+    return uniq
+
+def grab_hx(src, ch):
+    """海西州：栏目首页(xmslqk.htm受理/nscxmgs.htm拟审查/ypzxmgg.htm已批准)，
+    标题即含项目名(如'…对XX项目…受理公示')，一级直接过滤，无需进详情。"""
+    rows = []
+    rc, html = http_get(src["base"] + ch["url"])
+    if rc != "200":
+        return rows
+    # 条目：<li><a href="../../info/{col}/{id}.htm" title="…">…<span>日期</span></a></li>
+    for m in re.finditer(r'href="[^"]*?/info/(\d+)/(\d+)\.htm"[^>]*>([^<]{0,8}公示[^<]*)<span>([^<]*)</span>', html):
+        title = re.sub(r"\s+", " ", m.group(3)).strip()
+        if len(title) < 10:
+            continue
+        rows.append({
+            "stage": ch["stage"],
+            "title": title,
+            "pubdate": m.group(4).strip(),
+            "url": src["base"] + "/info/%s/%s.htm" % (m.group(1), m.group(2)),
+            "contentSource": src["site"],
+        })
+    seen, uniq = set(), []
+    for r in rows:
+        if r["title"] in seen:
+            continue
+        seen.add(r["title"]); uniq.append(r)
+    return uniq
+
 # ── 主流程 ────────────────────────────────────────────────────────
 def main():
     args = sys.argv[1:]
@@ -371,6 +597,12 @@ def main():
                 rows = grab_sc(src, ch)
             elif src["kind"] == "qh_get":
                 rows = grab_qh(src, ch)
+            elif src["kind"] == "hx_one":
+                rows = grab_hx(src, ch)
+            elif src["kind"] == "ab_two":
+                rows = grab_ab(src, ch)
+            elif src["kind"] == "gz_col":
+                rows = grab_gz(src, ch)
             else:
                 rows = grab_yc(src, ch)
             for r in rows:
