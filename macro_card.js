@@ -50,6 +50,29 @@
                 s = s.replace(/^(?:关于\s*)?对?\s*/, '');
                 return s.trim();
             }
+            // 产业链环节映射（2026-11-13）：把"关键词"翻译成产业链位置。
+            // 原关键词(锂矿/碳酸锂…)已完整含于标题，展示层零增量；环节标签提供新信息。
+            var _CHAIN_MAP = [
+                ['上游采矿', ['锂矿','锂云母','锂辉石','锂精矿','锂渣','锂瓷石','钽铌','铌钽']],
+                ['盐湖提锂', ['盐湖','提锂']],
+                ['锂盐冶炼', ['碳酸锂','氢氧化锂','锂盐','金属锂','氯化锂']],
+                ['正极材料', ['磷酸铁锂','正极材料','三元前驱体','锰酸锂','钴酸锂','高镍','磷酸锰铁锂','负极材料','锂电材料','电解液','六氟磷酸锂','隔膜']],
+                ['电池储能', ['锂离子电池','动力电池','储能电池','储能项目','电池生产线','锂电池']],
+                ['回收利用', ['锂电回收','电池回收','退役电池','锂渣综合利用','锂云母尾矿']],
+                ['关联金属', ['镍钴','钴镍','镍氢','硫酸镍','硫酸钴']],
+            ];
+            function chainStages(kws){
+                var out = [];
+                (kws||[]).forEach(function(k){
+                    for(var i=0;i<_CHAIN_MAP.length;i++){
+                        if(_CHAIN_MAP[i][1].indexOf(k) >= 0){
+                            if(out.indexOf(_CHAIN_MAP[i][0]) < 0) out.push(_CHAIN_MAP[i][0]);
+                            break;
+                        }
+                    }
+                });
+                return out;
+            }
             // 2026-11-06 需求：时间统一只显示"几月几日"，不含时分、不含"今天"字样
             function fmtDate(ds){
                 var m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds || '');
@@ -205,15 +228,18 @@
                     var stageTxt = it.stage || '';
                     var when = (it.pubdate||'').replace(/-/g,'.');
                     var slimTitle = slimMiningTitle(it.title);
+                    var chainChips = chainStages(it.keywords).map(function(s){
+                        return '<span class="mn-pestel" style="background:#e6f1fb;color:#185fa5">'+esc(s)+'</span>';
+                    }).join('');
                     row.innerHTML =
                         '<div class="mn-bar" style="background:'+pc+'"></div>'+
                         '<div class="mn-row1">'+
                         '<span class="mn-pestel" style="background:#fff3e6;color:#b9770e">'+esc(sig)+'</span>'+
                         '<span class="mn-pestel" style="background:#eaf4ef;color:#0f6e56">'+esc(it.region)+'</span>'+
                         '<span class="mn-pestel" style="background:#eef2f6;color:#4a5560">'+esc(stageTxt)+'</span>'+
+                        chainChips+
                         '<span class="mn-arrow"></span></div>'+
                         '<div class="mn-item-title">'+esc(slimTitle)+'</div>'+
-                        '<div class="mn-impact">'+esc((it.keywords||[]).join('、'))+'</div>'+
                         '<div class="mn-foot"><span>'+esc(when)+'</span>'+
                         '<span class="mn-topic">⛏ 上游环评</span></div>';
                     row.onclick = function(){ openMiningDetail(it); };
