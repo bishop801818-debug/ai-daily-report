@@ -172,6 +172,7 @@
                 } else {
                     if(_mnRaf) cancelAnimationFrame(_mnRaf);
                     renderMining();
+                    startAutoScroll();   // 环评与宏观同用 mnListWrap 自动滚动
                 }
             }
             function renderMining(){
