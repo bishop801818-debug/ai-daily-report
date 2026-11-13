@@ -31,6 +31,13 @@
                 return '';
             }
             function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+            // 来源 URL 渲染为可点击超链接（详情弹窗 mnDSrc）；无 url 时退化纯文本
+            function srcHtml(url, label){
+                if(!url){ return esc(label || ''); }
+                url = String(url).trim();
+                var txt = label || url;
+                return '<a href="'+esc(url)+'" target="_blank" rel="noopener" style="color:#0f6e56;text-decoration:underline">'+esc(txt)+'</a>';
+            }
             // 2026-11-06 需求：时间统一只显示"几月几日"，不含时分、不含"今天"字样
             function fmtDate(ds){
                 var m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds || '');
@@ -98,7 +105,7 @@
                     li.textContent = a;
                     al.appendChild(li);
                 });
-                document.getElementById('mnDSrc').textContent = n.source + (n.url ? (' · ' + n.url) : '');
+                document.getElementById('mnDSrc').innerHTML = esc(n.source) + (n.url ? (' · ' + srcHtml(n.url)) : '');
                 document.getElementById('mnDrawer').classList.add('open');
                 document.getElementById('mnMask').classList.add('show');
             }
@@ -210,7 +217,7 @@
                 var al = document.getElementById('mnDActions');
                 if(al){ al.innerHTML = ''; }
                 var src = document.getElementById('mnDSrc');
-                if(src){ src.textContent = (n.url || '') + (n.contentSource ? ' · '+n.contentSource : ''); src.style.wordBreak='break-all'; }
+                if(src){ src.innerHTML = srcHtml(n.url) + (n.contentSource ? ' · '+esc(n.contentSource) : ''); src.style.wordBreak='break-all'; }
                 var d = document.getElementById('mnDrawer'), m = document.getElementById('mnMask');
                 if(d) d.classList.add('open');
                 if(m) m.classList.add('show');
