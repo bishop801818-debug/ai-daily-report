@@ -70,10 +70,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 <!-- 预加载关键资源 -->
 <link rel="preload" href="echarts.min.js" as="script">
 <link rel="preload" href="inline_03.min.js?v=20261114_1755" as="script">
-<link rel="preload" href="latest_data.js" as="script">
+<link rel="preload" href="latest_data.js?v=20261116_001" as="script">
     <link rel="preload" href="bu_logos.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION="20261113_001"</script>
-<script src="embedded_data.gz.js?v=20261113_001"></script>
+<script>window.HTML_VERSION="20261116_001"</script>
+<script src="embedded_data.gz.js?v=20261116_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -82,7 +82,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- 资源预加载（仅保留首屏关键资源，大文件延迟加载） -->
     <script defer src="echarts.min.js"></script>
-    <script defer src="electrolyte_data.js?v=20261112"></script>
+    <script defer src="electrolyte_data.js?v=20261113"></script>
     <script defer src="recycling_data_v3.js?v=20261020_002"></script>
     <script defer src="chemical_data.js?v=20261020_002"></script>
     <script src="_radar_scoring_config.js?v=20261020_002"></script>
@@ -172,7 +172,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 /* Hero Banner（图片横幅） —— 替代原 .header + .main-nav-menu 区域 */
         .hero-banner {
             position: relative;
-            height: 300px;
+            height: 390px;
             border-radius: 12px;
             margin-bottom: 24px;
             box-shadow: 0 2px 16px rgba(7,82,54,0.06);
@@ -6339,6 +6339,23 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     .mn-actions li { font-size: 12.5px; color: #3a4654; line-height: 1.7; padding: 6px 0 6px 22px; position: relative; border-bottom: 1px dashed #eef1f4; }
     .mn-actions li::before { content: ''; position: absolute; left: 6px; top: 12px; width: 6px; height: 6px; border-radius: 50%; background: #0f6e56; }
 
+        /* 首屏事业部环绕入口：仅覆盖横幅内容，顶部导航保持原有DOM和样式。 */
+        #heroBanner { isolation:isolate; }
+        #heroBanner .hero-bg { z-index:-2; }
+        #heroBanner > .hero-overlay { z-index:-1; }
+        #heroBanner .hero-content { left:50%; bottom:0; z-index:4; max-width:none; width:max-content; }
+        #heroBanner .hero-subtitle { font-size:clamp(32px,3.4vw,52px); line-height:1.15; margin:0; padding:4px 18px 6px; background-image:linear-gradient(rgba(244,255,251,.84),rgba(244,255,251,.84)),url("assets/hero-banner-clean-test.webp?v=20261105_01"); background-size:100% 100%; background-position:center; -webkit-text-stroke:1.15px rgba(0,45,28,.62); filter:drop-shadow(0 2px 9px rgba(0,25,15,.55)); }
+        #heroBanner .bu-orbit { position:absolute; inset:0; z-index:auto; pointer-events:none; }
+        #heroBanner .bu-orbit-item { --x:50%; --y:50%; position:absolute; left:var(--x); top:var(--y); width:94px; min-height:72px; margin-left:-47px; margin-top:-36px; padding:2px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; border:0; border-radius:0; background:transparent; box-shadow:none; color:#063d2d; cursor:pointer; pointer-events:auto; }
+        #heroBanner .bu-orbit-item:hover,#heroBanner .bu-orbit-item:focus-visible { filter:brightness(1.12); outline:2px solid rgba(8,105,72,.42); outline-offset:2px; }
+        #heroBanner .bu-orbit-item img { width:58px; height:44px; object-fit:contain; mix-blend-mode:multiply; }
+        #heroBanner .bu-orbit-item span { font-size:16px; line-height:1.1; font-weight:800; white-space:nowrap; color:#063d2d; text-shadow:0 1px 0 #fff,0 0 5px rgba(255,255,255,.92); }
+        #heroBanner .bu-orbit-item.center { width:116px; min-height:88px; margin-left:-58px; margin-top:-44px; }
+        #heroBanner .bu-orbit-item.center img { width:78px; height:58px; }
+        #heroBanner .u1{--x:50%;--y:44%} #heroBanner .u2{--x:41.6%;--y:28.3%} #heroBanner .u3{--x:50%;--y:17.1%} #heroBanner .u4{--x:58.4%;--y:28.3%} #heroBanner .u5{--x:63.7%;--y:47.4%} #heroBanner .u6{--x:59.5%;--y:65.3%} #heroBanner .u7{--x:50%;--y:63%} #heroBanner .u8{--x:40.5%;--y:65.3%} #heroBanner .u9{--x:36.3%;--y:47.4%}
+        @media(max-width:900px){ #heroBanner .bu-orbit-item{width:76px;min-height:62px;margin-left:-38px;margin-top:-31px} #heroBanner .bu-orbit-item img{width:46px;height:36px} #heroBanner .bu-orbit-item span{font-size:13px} #heroBanner .bu-orbit-item.center img{width:62px;height:47px} #heroBanner .bu-orbit-item.center{width:92px;min-height:70px;margin-left:-46px;margin-top:-35px} }
+        @media(max-width:768px){ #heroBanner{height:440px} #heroBanner .hero-content{display:block;bottom:0} #heroBanner .hero-subtitle{font-size:24px;letter-spacing:1px;padding:3px 8px} #heroBanner .bu-orbit-item{width:68px;min-height:56px;margin-left:-34px;margin-top:-28px} #heroBanner .bu-orbit-item img{width:40px;height:32px} #heroBanner .bu-orbit-item span{font-size:12px} #heroBanner .bu-orbit-item.center img{width:56px;height:42px} #heroBanner .bu-orbit-item.center{width:82px;min-height:66px;margin-left:-41px;margin-top:-33px} #heroBanner .u2{--x:25.2%;--y:27.9%} #heroBanner .u3{--x:50%;--y:20.2%} #heroBanner .u4{--x:74.8%;--y:27.9%} #heroBanner .u5{--x:87.8%;--y:44.2%} #heroBanner .u6{--x:75.9%;--y:58.5%} #heroBanner .u7{--x:50%;--y:63%} #heroBanner .u8{--x:26.7%;--y:58.5%} #heroBanner .u9{--x:11.8%;--y:44.2%} }
+
     </style></style>
 
     <!-- 页面加载动画 -->
@@ -6353,8 +6370,8 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <!-- Hero Banner（图片横幅） -->
         <div class="hero-banner" id="heroBanner">
             <picture>
-                <source srcset="assets/hero-banner.webp?v=20261020_002" type="image/webp">
-                <img class="hero-bg" src="assets/hero-banner.webp?v=20261020_002" alt="龙蟠科技" loading="lazy">
+                <source srcset="assets/hero-banner-clean-test.webp?v=20261105_01" type="image/webp">
+                <img class="hero-bg" src="assets/hero-banner-clean-test.webp?v=20261105_01" alt="AI战略信息中台城市背景" loading="lazy">
             </picture>
             <div class="hero-overlay"></div>
             <!-- 主导航菜单（浮于图上，毛玻璃半透明白底） -->
@@ -6497,7 +6514,19 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
             </div>
             </div>
 
-            <!-- Hero 文字内容（浮于图左下） -->
+            <div class="bu-orbit" aria-label="集团事业部入口">
+                <button type="button" class="bu-orbit-item center u1" onclick="openPanel('czly')" aria-label="打开常州锂源详情"><img src="data/images/czly_logo.webp" alt=""><span>常州锂源</span></button>
+                <button type="button" class="bu-orbit-item u2" onclick="openPanel('sdmd')" aria-label="打开山东美多详情"><img src="data/images/sdmd_logo.webp" alt=""><span>山东美多</span></button>
+                <button type="button" class="bu-orbit-item u3" onclick="openPanel('sjl')" aria-label="打开三金锂电详情"><img src="data/images/sjl_logo.webp" alt=""><span>三金锂电</span></button>
+                <button type="button" class="bu-orbit-item u4" onclick="openPanel('lpsd')" aria-label="打开龙蟠时代详情"><img src="data/images/lpsd_logo.webp" alt=""><span>龙蟠时代</span></button>
+                <button type="button" class="bu-orbit-item u5" onclick="openPanel('felt')" aria-label="打开法恩莱特详情"><img src="data/images/felt_logo.webp" alt=""><span>法恩莱特</span></button>
+                <button type="button" class="bu-orbit-item u6" onclick="openPanel('lubricant')" aria-label="打开润滑油详情"><img src="data/images/lubricant_logo.webp" alt=""><span>润滑油</span></button>
+                <button type="button" class="bu-orbit-item u7" onclick="openPanel('kelan')" aria-label="打开可兰素详情"><img src="data/images/kelan_logo.webp" alt=""><span>可兰素</span></button>
+                <button type="button" class="bu-orbit-item u8" onclick="openPanel('dkhx')" aria-label="打开迪克化学详情"><img src="data/images/dkhx_logo.webp" alt=""><span>迪克化学</span></button>
+                <button type="button" class="bu-orbit-item u9" onclick="openPanel('bych')" aria-label="打开铂源催化详情"><img src="data/images/bych_logo.webp" alt=""><span>铂源催化</span></button>
+            </div>
+
+            <!-- 标题沿用原内容，但下移避开背景中品牌字样 -->
             <div class="hero-content">
                 <h2 class="hero-subtitle">AI <strong>战略信息</strong>中台</h2>
             </div>
@@ -6641,50 +6670,6 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 </div>
             </div>
         </section>
-<!-- BU 矩阵 -->
-        
-        <!-- 集团矩阵（9宫格） -->
-<section class="matrix-section">
-            <div class="section-title" style="text-align: center;">🏢 集团矩阵</div>
-                                    <div id="matrix-grid" class="matrix-grid">
-                <div class="matrix-card" onclick="openPanel('czly')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/czly_logo.webp" alt="常州锂源" />
-                    <div class="matrix-card-name">常州锂源</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('sdmd')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/sdmd_logo.webp" alt="锂源动力" />
-                    <div class="matrix-card-name">山东美多</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('sjl')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/sjl_logo.webp" alt="三金锂电" />
-                    <div class="matrix-card-name">三金锂电</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('lpsd')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/lpsd_logo.webp" alt="龙蟠时代" />
-                    <div class="matrix-card-name">龙蟠时代</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('felt')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/felt_logo.webp" alt="法恩莱特" />
-                    <div class="matrix-card-name">法恩莱特</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('lubricant')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/lubricant_logo.webp" alt="润滑油" />
-                    <div class="matrix-card-name">润滑油</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('kelan')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/kelan_logo.webp" alt="可兰素" />
-                    <div class="matrix-card-name">可兰素</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('dkhx')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/dkhx_logo.webp" alt="迪克化学" />
-                    <div class="matrix-card-name">迪克化学</div>
-                </div>
-                <div class="matrix-card" onclick="openPanel('bych')">
-                    <img loading="lazy" class="matrix-card-logo" src="data/images/bych_logo.webp" alt="铂源催化" />
-                    <div class="matrix-card-name">铂源催化</div>
-                </div>
-            </div></section>
-
 <!-- 右侧滑入面板 -->
 <div class="panel-overlay" id="panelOverlay">
     <div class="panel-backdrop" onclick="closePanel()"></div>
@@ -6989,9 +6974,9 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <script src="inline_02.js"></script>
 
         <!-- 宏观/行业要闻卡片（替换原数据库看板） -->
-        <script src="macro_data.js?v=20261112_1015"></script>
+        <script src="macro_data.js?v=20261113_0959"></script>
         <script src="mining_eia_data.js?v=20261113_1122"></script>
-        <script src="macro_card.js?v=20261110_1654"></script>
+        <script src="macro_card.js?v=20261113_1330"></script>
     </body>
 </html>
 <!-- 宏观/行业要闻 详情抽屉 -->
