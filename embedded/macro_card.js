@@ -30,6 +30,11 @@
                 return '';
             }
             function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+            // 每条新闻标题的可点搜索链接：以标题为关键词搜索(Bing)，用于无原始落地页的快讯。
+            function srcHref(t){
+                var q = String(t||'').replace(/[。.，,！!？?；;：:\s]+/g,' ').trim();
+                return "https://www.bing.com/search?q=" + encodeURIComponent(q) + "&mkt=zh-CN";
+            }
             // 2026-11-06 需求：时间统一只显示"几月几日"，不含时分、不含"今天"字样
             function fmtDate(ds){
                 var m = /(\d{4})-(\d{1,2})-(\d{1,2})/.exec(ds || '');
@@ -66,11 +71,11 @@
                         '<span class="mn-urgency '+esc(it.urgency)+'">'+urgTxt+'</span>'+
                         '<span class="mn-arrow"></span>'+
                         '</div>'+
-                        '<div class="mn-item-title">'+esc(it.title)+'</div>'+
+                        '<div class="mn-item-title"><a class="mn-srclink" href="'+srcHref(it.title)+'" target="_blank" rel="noopener" title="点击搜索本条新闻来源">'+esc(it.title)+'<span class="mn-srclic">↗</span></a></div>'+
                         '<div class="mn-impact">'+esc(it.impact)+'</div>'+
                         '<div class="mn-foot"><span>'+esc(stamp)+'</span>'+
                         (topic?'<span class="mn-topic">'+esc(topic)+'</span>':'')+'</div>';
-                    row.onclick = function(){ openDetail(it); };
+                    row.onclick = function(e){ if(e.target && e.target.closest && e.target.closest('a')) return; openDetail(it); };
                     el.appendChild(row);
                 });
             }

@@ -31,6 +31,12 @@
                 return '';
             }
             function esc(s){ return (s||'').replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c];}); }
+            // 每条新闻标题的可点搜索链接：以标题为关键词搜索(Bing)，用于无原始落地页的快讯。
+            // 去掉末尾标点、压空格，避免搜索串过脏；返回 URL(单引号安全，防注入)。
+            function srcHref(t){
+                var q = String(t||'').replace(/[。.，,！!？?；;：:\s]+/g,' ').trim();
+                return "https://www.bing.com/search?q=" + encodeURIComponent(q) + "&mkt=zh-CN";
+            }
             // 来源 URL 渲染为可点击超链接（详情弹窗 mnDSrc）；无 url 时退化纯文本
             function srcHtml(url, label){
                 if(!url){ return esc(label || ''); }
@@ -109,11 +115,11 @@
                         '<span class="mn-urgency '+esc(it.urgency)+'">'+urgTxt+'</span>'+
                         '<span class="mn-arrow"></span>'+
                         '</div>'+
-                        '<div class="mn-item-title">'+esc(it.title)+'</div>'+
+                        '<div class="mn-item-title"><a class="mn-srclink" href="'+srcHref(it.title)+'" target="_blank" rel="noopener" title="点击搜索本条新闻来源">'+esc(it.title)+'<span class="mn-srclic">↗</span></a></div>'+
                         '<div class="mn-impact">'+esc(it.impact)+'</div>'+
                         '<div class="mn-foot"><span>'+esc(stamp)+'</span>'+
                         (topic?'<span class="mn-topic">'+esc(topic)+'</span>':'')+'</div>';
-                    row.onclick = function(){ openDetail(it); };
+                    row.onclick = function(e){ if(e.target && e.target.closest && e.target.closest('a')) return; openDetail(it); };   // a 链接只跳搜索，不打开抽屉
                     el.appendChild(row);
                 });
             }
