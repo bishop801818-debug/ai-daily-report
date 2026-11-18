@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国锂电回收市场分析报告 · 2026年10月</title>
+<style>
+:root {
+  --primary: #064e3b;
+  --primary-light: #0AA66A;
+  --primary-dark: #022c1d;
+  --text-color: #1a1a1a;
+  --text-secondary: #555;
+  --text-light: #888;
+  --border-color: #e0e0e0;
+  --bg-light: #f4faf7;
+  --bg-white: #fff;
+  --green: #2e7d32;
+  --orange: #ef6c00;
+  --red: #c62828;
+  --blue-light: rgba(6,78,59,0.06);
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; color: var(--text-color); background: var(--bg-light); line-height: 1.8; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+
+.topbar { position: sticky; top: 0; z-index: 100; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+.topbar-left { display: flex; align-items: center; gap: 8px; }
+.topbar-back-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.topbar-back-btn:hover { background: rgba(255,255,255,0.25); }
+.topbar-export-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); padding: 5px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.topbar-export-btn:hover { background: rgba(255,255,255,0.35); }
+.topbar-export-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.topbar-export-btn.loading::after { content: ' 生成中…'; }
+.topbar-center { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.topbar-right { font-size: 12px; opacity: 0.85; }
+
+.page-wrapper { display: flex; max-width: 1200px; margin: 0 auto; padding: 24px 16px; gap: 20px; }
+.toc-sidebar { flex: 0 0 200px; position: sticky; top: 80px; height: fit-content; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.toc-sidebar h3 { font-size: 13px; color: var(--primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); font-weight: 700; }
+.toc-list { list-style: none; }
+.toc-list a { display: block; padding: 6px 8px; border-radius: 6px; font-size: 12px; color: var(--text-secondary); transition: all 0.2s; }
+.toc-list a:hover { background: var(--blue-light); color: var(--primary); }
+.toc-list a.active { background: var(--blue-light); color: var(--primary); font-weight: 600; }
+.toc-part { font-weight: 700; color: var(--text-color); }
+.toc-sub { padding-left: 16px; font-size: 11px; }
+.main-content { flex: 1; min-width: 0; }
+
+.report-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; padding: 40px 32px 32px; margin-bottom: 20px; }
+.report-header .report-subtitle { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+.report-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.report-header .report-meta { font-size: 13px; opacity: 0.75; display: flex; gap: 16px; flex-wrap: wrap; }
+.report-header .report-meta span { display: flex; align-items: center; gap: 4px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.kpi-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 3px solid var(--primary); }
+.kpi-label { font-size: 12px; color: var(--text-light); margin-bottom: 6px; font-weight: 500; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.kpi-change { font-size: 12px; margin-top: 4px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+.kpi-change.up { background: rgba(46,125,50,0.1); color: var(--green); }
+.kpi-change.down { background: rgba(198,40,40,0.1); color: var(--red); }
+.kpi-change.neutral { background: rgba(100,100,100,0.08); color: var(--text-light); }
+
+.part-section { background: #fff; border-radius: 12px; margin-bottom: 20px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.part-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border-color); }
+.part-title .part-num { width: 32px; height: 32px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+
+.insight-block { margin-bottom: 16px; line-height: 1.9; font-size: 14px; }
+.insight-block p { margin-bottom: 10px; text-align: justify; }
+.highlight { background: linear-gradient(transparent 60%, rgba(6,78,59,0.18) 60%); font-weight: 600; }
+.strong { font-weight: 700; color: var(--text-color); }
+
+.event-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.event-table thead th { background: var(--bg-light); border-bottom: 2px solid var(--border-color); padding: 8px 12px; text-align: left; font-weight: 600; color: var(--text-secondary); }
+.event-table tbody td { padding: 10px 12px; border-bottom: 1px solid var(--border-color); vertical-align: top; }
+.event-table tbody tr:hover { background: var(--bg-light); }
+.event-table .priority-A { color: var(--primary); font-weight: 700; }
+.event-table .priority-B { color: var(--orange); font-weight: 700; }
+.event-table .priority-C { color: var(--text-light); }
+
+.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.data-table thead th { background: var(--bg-light); border-bottom: 2px solid var(--border-color); padding: 8px 12px; text-align: right; font-weight: 600; color: var(--text-secondary); }
+.data-table thead th:first-child { text-align: left; }
+.data-table tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border-color); text-align: right; }
+.data-table tbody td:first-child { text-align: left; font-weight: 500; }
+.data-table tbody tr.row-highlight { background: var(--blue-light); }
+.data-table tbody tr.row-highlight td { color: var(--primary); font-weight: 600; }
+.data-table tbody tr:hover { background: var(--bg-light); }
+
+.chart-card { background: #fff; border-radius: 10px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.chart-card h4 { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 600; }
+.chart-container { width: 100%; height: 280px; }
+
+.callout { border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13px; line-height: 1.8; }
+.callout-info { background: rgba(6,78,59,0.06); border-left: 4px solid var(--primary); }
+.callout-warn { background: rgba(239,108,0,0.08); border-left: 4px solid var(--orange); }
+.callout-danger { background: rgba(198,40,40,0.07); border-left: 4px solid var(--red); }
+.callout-success { background: rgba(46,125,50,0.08); border-left: 4px solid var(--green); }
+.callout-title { font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+.callout p { color: var(--text-secondary); }
+
+.sub-title { font-size: 15px; font-weight: 700; color: var(--text-color); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+.sub-title::before { content: ''; width: 4px; height: 16px; background: var(--primary); border-radius: 2px; }
+
+.data-source { font-size: 11px; color: var(--text-light); margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border-color); }
+.data-source span { display: inline-flex; align-items: center; gap: 2px; margin-right: 12px; }
+
+.rec-card { border-radius: 10px; padding: 16px 20px; margin: 12px 0; border: 1px solid; }
+.rec-opportunity { background: rgba(46,125,50,0.07); border-color: rgba(46,125,50,0.3); }
+.rec-risk { background: rgba(198,40,40,0.07); border-color: rgba(198,40,40,0.3); }
+.rec-action { background: rgba(6,78,59,0.07); border-color: rgba(6,78,59,0.3); }
+.rec-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.rec-opportunity .rec-title { color: var(--green); }
+.rec-risk .rec-title { color: var(--red); }
+.rec-action .rec-title { color: var(--primary); }
+.rec-item { font-size: 13px; color: var(--text-secondary); padding: 5px 0; display: flex; gap: 8px; line-height: 1.7; }
+.rec-item::before { content: attr(data-num); font-weight: 700; color: var(--text-light); flex-shrink: 0; }
+
+.conclusion-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.conclusion-banner h3 { font-size: 16px; margin-bottom: 10px; opacity: 0.9; }
+.conclusion-banner p { font-size: 15px; line-height: 1.8; }
+
+.report-footer { text-align: center; color: var(--text-light); font-size: 12px; padding: 24px 0; margin-top: 20px; border-top: 1px solid var(--border-color); }
+
+.price-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.price-table th { background: var(--bg-light); padding: 8px 12px; text-align: center; font-weight: 600; border: 1px solid var(--border-color); }
+.price-table td { padding: 8px 12px; text-align: center; border: 1px solid var(--border-color); }
+.price-table td:first-child { text-align: left; font-weight: 600; }
+.price-up { color: var(--red); font-weight: 700; }
+.price-down { color: var(--green); font-weight: 700; }
+.price-flat { color: var(--text-light); font-weight: 700; }
+
+.lp-card { background: linear-gradient(135deg, rgba(6,78,59,0.08), rgba(6,78,59,0.03)); border: 1px solid rgba(6,78,59,0.2); border-radius: 12px; padding: 16px 20px; margin: 16px 0; }
+.lp-card-title { font-size: 13px; font-weight: 700; color: var(--primary); margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.lp-card-body { font-size: 13px; color: var(--text-secondary); line-height: 1.8; }
+.lp-card-body strong { color: var(--text-color); }
+
+.felt-list-item { font-size: 14px; color: var(--text-secondary); padding: 8px 0 8px 28px; line-height: 1.9; border-bottom: 1px solid var(--border-color); position: relative; }
+.felt-list-item:last-child { border-bottom: none; }
+.felt-list-item strong { color: var(--text-color); font-weight: 600; }
+.felt-list-wrap { counter-reset: item; }
+.felt-list-wrap .felt-list-item:nth-child(1)::before { content: '①'; }
+.felt-list-wrap .felt-list-item:nth-child(2)::before { content: '②'; }
+.felt-list-wrap .felt-list-item:nth-child(3)::before { content: '③'; }
+.felt-list-wrap .felt-list-item:nth-child(4)::before { content: '④'; }
+.felt-list-wrap .felt-list-item:nth-child(5)::before { content: '⑤'; }
+.felt-list-wrap .felt-list-item:nth-child(6)::before { content: '⑥'; }
+.felt-list-wrap .felt-list-item:nth-child(7)::before { content: '⑦'; }
+.felt-action-urgent { border-left: 3px solid var(--red) !important; background: rgba(198,40,40,0.04); padding: 8px 12px 8px 28px !important; }
+.felt-action-urgent strong { color: var(--red) !important; }
+.felt-action-urgent::before { color: var(--red) !important; }
+
+@media print { .topbar, .toc-sidebar { display: none; } .page-wrapper { padding: 0; } .main-content { max-width: 100%; } .part-section { break-inside: avoid; } }
+@media (max-width: 1100px) { .toc-sidebar { display: none; } .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+</style>
+<script src="inline_01.js"></script>
+<script src="bu_gate.js"></script>
+<script>
+(function(){
+  var ALLOWED_BU = ["sdmd"];
+  window.addEventListener('load', function() {
+    var deptId = (function(){
+      var m = location.search.match(/[?&]__dept=([^&]+)/);
+      if(m) return decodeURIComponent(m[1]);
+      m = location.search.match(/[?&]departmentId=([^&]+)/);
+      if(m) return decodeURIComponent(m[1]);
+      return '';
+    })();
+    if (!deptId) return;
+    var ids = (deptId||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+    var hasAccess = ALLOWED_BU.some(function(bu) {
+      return isAllowed && isAllowed(bu, ids);
+    });
+    if (!hasAccess) {
+      document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f5f6fa"><div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">⛔</div><div style="font-size:22px;font-weight:700;color:#c0392b">无权限访问</div><div style="margin-top:8px;color:#888;font-size:14px">您所在的部门无权查看该报告，请联系管理员。</div></div></div>';
+    }
+  });
+})();
+</script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="javascript:history.back()" class="topbar-back-btn">← 返回</a>
+    <button class="topbar-export-btn" id="exportBtn" onclick="exportReport()">📥 导出报告</button>
+  </div>
+  <div class="topbar-center">中国锂电回收市场月度分析报告</div>
+  <div class="topbar-right">2026年10月</div>
+</div>
+
+<div class="page-wrapper">
+<aside class="toc-sidebar">
+  <h3>目 录</h3>
+  <ul class="toc-list">
+    <li><a href="#p1" class="toc-part">一、行业热点解读</a></li>
+    <li><a href="#p2" class="toc-part">二、黑粉处理量分析</a></li>
+    <li><a href="#p3" class="toc-part">三、黑粉市场价格分析</a></li>
+    <li><a href="#p4" class="toc-part">四、山东美多专题诊断</a></li>
+    <li><a href="#p5" class="toc-part">五、总结与建议</a></li>
+  </ul>
+</aside>
+
+<main class="main-content">
+
+<header class="report-header">
+  <div class="report-subtitle">中国锂电回收市场 · 锂电回收行业</div>
+  <h1>2026年10月 月度分析报告</h1>
+  <div class="report-meta">
+    <span>📅 数据月份：2026年10月</span>
+    <span>📊 报告日期：2026年11月18日</span>
+    <span>⚙️ 数据来源：锂电回收数据库 · 碳酸锂数据库 · 山东美多早报</span>
+  </div>
+</header>
+
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-label">10月黑粉处理量（鑫椤）</div>
+    <div class="kpi-value">37,830吨</div>
+    <div class="kpi-change up">▲ 同比 +49.5%（环比仅+0.5%）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">磷酸铁锂占比</div>
+    <div class="kpi-value">68.1%</div>
+    <div class="kpi-change up">▲ 占比新高（25,760吨，同比+95.3%）</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">电池级碳酸锂月末价</div>
+    <div class="kpi-value">10.98万/吨</div>
+    <div class="kpi-change down">▼ 月内自高点 -12.5%，逼近10万</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">10月碳酸锂月均价</div>
+    <div class="kpi-value">11.64万/吨</div>
+    <div class="kpi-change down">▼ 环比 -17.9%（9月14.17万）</div>
+  </div>
+</div>
+
+<!-- ========== PART 1 ========== -->
+<section class="part-section" id="p1">
+  <div class="part-title"><span class="part-num">1</span>行业热点解读</div>
+
+  <div class="insight-block">
+    <p><span class="highlight">2026年10月，锂电回收行业呈现"量稳价崩、规范出清提速"的显著特征：鑫椤黑粉处理量37,830吨，同比+49.5%，但环比仅+0.5%——行业总量在高位趋于平稳，告别9月的+39.3%放量；磷酸铁锂占比升至68.1%创年内新高（25,760吨，同比+95.3%），货源进一步向铁锂集中。</span>而价格端则出现崩塌式下行——电池级碳酸锂月内自12.55万元/吨一路回落至10.98万元/吨（月内-12.5%），10月13日单日大跌近12%、价格逼近10万元大关；黑粉端铁锂极片粉1.78万元/吨（环比-31.5%）、三元523极片粉8.72万元/吨（-12.2%）、钴酸锂极片粉18.66万元/吨（-7.7%），"量稳价崩"的利润挤压达到年内极致。</p>
+    <p>政策端进入史上最严落地月：<strong>10月6日工信部等六部门联合发布的《新能源汽车废旧动力电池回收和综合利用管理暂行办法》正式生效</strong>，车电一体报废制度与动力电池"数字身份证"同步落地，全生命周期追溯全面法定化；<strong>梯次利用白名单制度废止后续发酵，"白名单企业产能利用率仅18%"、超九成电池回收企业面临出局</strong>——行业正从"合规准入"迈入"强制出清"阶段。国务院办公厅《健全新能源汽车动力电池回收利用体系行动方案》与财政部下调新能源汽车出口退税率（2027年4月起）等政策叠加，回收赛道"规范化红利"与"产能过剩博弈"并行。</p>
+  </div>
+
+  <div class="sub-title">一、核心政策动态（最高优先级）</div>
+
+  <table class="event-table">
+    <thead>
+      <tr><th style="width:50px">级别</th><th>政策/事件</th><th style="width:90px">日期</th><th>对回收行业影响</th><th>战略含义</th></tr>
+    </thead>
+    <tbody><tr>
+        <td class="priority-A">A级</td>
+        <td><strong>工信部等六部门《暂行办法》正式生效</strong><br><span style="color:#888;font-size:12px">10月6日工信部等六部门联合发布的《新能源汽车废旧动力电池回收和综合利用管理暂行办法》正式生效，明确动力电池"车电一体报废、全生命周期溯源平台+电池数字身份证"制度，回收责任边界进一步细化，回收服务网点建设要求明确。央视新闻联播10月8日专题报道"锂电池回收一码溯源"。</span></td>
+        <td>2026-10-06</td>
+        <td>溯源平台法定化落地，非正规渠道原料被系统性挤出，白名单企业货源份额扩大；"数字身份证"使每块电池流向可追溯</td>
+        <td>合规资质成为原料竞争通行证，无溯源能力企业加速出清</td>
+      </tr><tr>
+        <td class="priority-A">A级</td>
+        <td><strong>梯次利用白名单废止发酵：产能利用率仅18%、超九成企业面临出局</strong><br><span style="color:#888;font-size:12px">工信部7月30日废止梯次利用企业公告管理制度后持续发酵。10月多篇报道指出，当前电池回收行业"白名单企业产能利用率仅18%"，产能严重过剩；"超九成动力电池回收企业面临出清"，大量中小企业缺乏核心技术与资金门槛。8月起"7·30新政"持续挤压小作坊。</span></td>
+        <td>2026-10-07</td>
+        <td>铁锂电池包→梯次利用出路被封后，再生利用成为唯一合规路径；但产能利用率仅18%揭示行业"供给远超需求"的严重过剩</td>
+        <td>行业进入强制出清期，第二波退出潮指向缺乏核心技术的二三线企业</td>
+      </tr><tr>
+        <td class="priority-A">A级</td>
+        <td><strong>国务院办公厅印发《健全新能源汽车动力电池回收利用体系行动方案》</strong><br><span style="color:#888;font-size:12px">10月发布，提出健全回收利用体系、推动"白名单"强制准入、加强全生命周期溯源管理。经济日报连续发文"有序开采退役电池这座城市矿山""推动电池回收白名单强制准入"，重庆启动回收利用体系建设揭榜挂帅，贵州培育5家白名单龙头项目。</span></td>
+        <td>2026-10-26</td>
+        <td>"白名单"从"推荐"走向"强制准入"，成为行业生存门槛；多地启动地方试点（重庆、贵州、武汉）</td>
+        <td>政策从"顶层设计"下沉到"地方执行"，回收产能审批与货源分配将向白名单集中</td>
+      </tr><tr>
+        <td class="priority-B">B级</td>
+        <td><strong>财政部下调新能源汽车出口退税率（2027年4月起）</strong><br><span style="color:#888;font-size:12px">财政部、税务总局、工信部10月下调部分新能源汽车出口退税率，2027年4月起实施。中银证券、西部证券点评认为将压缩整车出口盈利空间，推动产业链"从卖产品到建生态"出海转型。</span></td>
+        <td>2026-10-18</td>
+        <td>中长期影响整车出口与配套电池出海节奏，回收环节的中伟新材与德国CRONIMET等"回收出海"路径获得示范</td>
+        <td>回收出海与海外产能布局成为对冲出口退税率下调的重要方向</td>
+      </tr><tr>
+        <td class="priority-B">B级</td>
+        <td><strong>多地出台地方实施细则</strong><br><span style="color:#888;font-size:12px">武汉10月施行新能源汽车废旧动力电池回收管理暂行办法；重庆启动回收利用体系建设"揭榜挂帅"；贵州培育5家白名单龙头项目；界首高新区打造动力电池循环利用产业集群；铜仁43家企业构建电池回收全链条产业生态。</span></td>
+        <td>2026-10</td>
+        <td>地方集群化布局使回收产能与货源向核心园区集中，区域龙头"造血"能力增强</td>
+        <td>产业集群化成为确定性趋势，头部回收园区的综合成本优势扩大</td>
+      </tr></tbody>
+  </table>
+
+  <div class="sub-title">二、头部企业动态（10月）</div>
+
+  <table class="event-table">
+    <thead>
+      <tr><th style="width:130px">企业</th><th>动态</th><th style="width:180px">数据亮点</th><th>战略含义</th></tr>
+    </thead>
+    <tbody><tr>
+        <td><strong>宁德时代 / 邦普循环</strong></td>
+        <td>全球回收龙头地位巩固。10月报道其"2025年回收21.0万吨、三元前驱体累计100万吨、全球市占率30.5%、遍布240家回收网点"；首创"RPPD逆向产品定位设计"技术理念，入选国家级绿色工厂并获欧洲发明家奖；宜昌基地"全国每5块废旧动力电池就有1块在宜昌重生、回收率领先全球"；跨入百亿企业行列，成为宁乡储能产业链链主</td>
+        <td>10月7,950吨（份额21.0%）、同比+22.3%、环比-4.2%；铁锂2,900/三元5,050</td>
+        <td>绝对龙头地位稳固但份额由9月22.1%降至21.0%，铁锂占比下降、三元占比上升，主动结构调整</td>
+      </tr><tr>
+        <td><strong>格林美（荆门/湖南）</strong></td>
+        <td>回收业务高增且持续盈利。10月报道其"锂回收率超96.5%、镍钴超99.5%"（较9月的镍钴锰98%/锂95%更优），荆门园区2025年回收动力锂电池5.2万吨、5万吨黑粉回收示范线建成，动力锂电池回收拆解5.26万吨；构建新能源全生命周期价值链，回收业务持续盈利</td>
+        <td>10月3,050吨（份额8.1%）跃居行业第三，同比+281.2%、环比+52.5%；铁锂3,050吨</td>
+        <td>回收率指标（锂96.5%/镍钴99.5%）行业领先，10月同比+281%、环比+52.5%为头部最大增量，铁锂单极放量显著</td>
+      </tr><tr>
+        <td><strong>中伟循环</strong></td>
+        <td>回收产能持续扩张。10月中伟循环"年处理3万吨三元电池黑粉改扩建项目"环评获批（贵州大龙经济开发区）；与德国CRONIMET合作在欧洲共建废旧电池循环工厂，海外回收产能布局落地</td>
+        <td>贵州3万吨黑粉改扩建环评获批；欧洲回收工厂启动</td>
+        <td>中伟三元黑粉改扩建+欧洲循环工厂双线布局，是"回收出海+高值化"的代表路径</td>
+      </tr><tr>
+        <td><strong>天赐材料 / 赣锋循环</strong></td>
+        <td>天赐材料锂电池回收及锂材料深加工项目规模化量产，成为产业链一体化新军；赣锋循环科技锂循环利用率达92%以上，江西新余"一钢独大转向三足鼎立、锂电回收闭环成型"</td>
+        <td>赣锋10月1,050吨（同比+483.3%）；新余锂电回收闭环成型</td>
+        <td>天赐量产+赣锋新余闭环，锂电回收向"材料一体化"纵深整合</td>
+      </tr><tr>
+        <td><strong>杰瑞再生循环</strong></td>
+        <td>10月"10万吨电池回收项目落地安徽颍上"，联合安徽洁途新能源签约电池回收项目；骆驼股份拟投建动力电池梯次利用及再生产业园、并布局海外电池回收业务；远达环保废旧锂电池资源循环利用装备入选重庆首台（套）名单</td>
+        <td>安徽颍上10万吨项目落地</td>
+        <td>中部（安徽）、区域新产能持续落地，回收产能全国蔓延态势加剧</td>
+      </tr><tr>
+        <td><strong>湖南五创循环</strong></td>
+        <td>宁乡废旧锂电池回收利用产业集群入选国家级特色集群，五创循环年产值达12亿元、锂收率超95%</td>
+        <td>10月1,850吨（份额4.9%）、同比+23.3%；锂收率95%+</td>
+        <td>宁乡集群获国家级认定，区域化回收产业生态成型</td>
+      </tr></tbody>
+  </table>
+
+  <div class="sub-title">三、新建项目与产能布局（10月）</div>
+  <div class="callout callout-info">
+    <div class="callout-title">产能持续扩张 vs 产能利用率仅18%：供需错配是本月的最大矛盾</div>
+    <p>10月回收赛道项目仍在密集落地：<strong>杰瑞再生循环10万吨项目落地安徽颍上</strong>、<strong>中伟循环3万吨三元电池黑粉改扩建项目环评获批（贵州大龙）</strong>、<strong>山西四方威能50MW风电及40MWh储能招标启动</strong>、<strong>贵州星茂废旧锂电池资源循环利用项目推进</strong>、<strong>富春环保拟投3万吨废旧锂电池回收项目</strong>、<strong>雄韬股份赤壁电池回收项目按计划推进</strong>、<strong>宁乡废旧锂电池回收利用产业集群入选国家级特色集群</strong>。<br><br>
+    但同一月，行业"<b>白名单企业产能利用率仅18%</b>""<b>超九成动力电池回收企业面临出清</b>"的警示刷屏——供给端产能已达数十万吨级别，而10月黑粉月处理量仅37,830吨。<b>回收产能的超大规模扩张与极低产能利用率之间的错配，正成为本行业最大的结构性问题</b>，预计将加速无核心技术与无稳定货源的二三线企业退出。</p>
+  </div>
+</section>
+
+<!-- ========== PART 2 ========== -->
+<section class="part-section" id="p2">
+  <div class="part-title"><span class="part-num">2</span>黑粉处理量分析</div>
+
+  <div class="insight-block">
+    <p><span class="highlight">鑫椤数据2026年10月黑粉处理量37,830吨，同比+49.5%、环比仅+0.5%——行业总量在高位趋稳，告别9月的+39.3%放量。</span>结构上铁锂25,760吨（占68.1%，同比+95.3%、环比+9.6%）、三元+钴酸锂12,070吨（占31.9%，同比-0.4%、环比-14.6%）。<strong>铁锂占比由9月62.5%进一步升至68.1%创年内新高</strong>，铁锂单极主导格局持续强化，而三元系则出现年内最明显收缩（环比-14.6%）。</p>
+    <p>分企业看，湖南邦普以7,950吨（份额21.0%）继续一家独大但环比-4.2%、份额较9月的22.1%继续小幅稀释；<strong>荆门格林美3,050吨（同比+281.2%、环比+52.5%）跃升至行业第三</strong>，为本期头部最大增量；池州西恩3,950吨居第二（环比-6.0%）；衢州华友2,700吨、赣州龙凯2,600吨、浙江新时代中能2,490吨（环比+17.5%）紧随其后。<strong>格林美的铁锂单极放量（3,050吨全为铁锂）与天奇金泰阁（1,650吨，同比+275%）的高增，构成TOP13中最大的两点增量。</strong></p>
+    <p>需特别说明：<strong>2026年7月数据本期仍缺失</strong>（库中6月之后依次为8月、9月、10月），故年累曲线在"26-07"处仍呈断点，属数据源缺口。9月出现的"池州西恩等5家企业从0跃升"现象在10月已消化——池州西恩10月维持3,950吨（环比-6.0%），未出现二次跳变，初步印证9月放量为一次性口径调整而非持续异常。</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">⚠️ 数据说明</div>
+    <p>锂电回收数据库当前最新鑫椤月度数据为<b>2026年10月</b>（更新于2026-11-18）；<b>2026年7月数据仍缺失</b>，故月度趋势与年累曲线在"26-07"处呈断点，属数据源缺口而非统计口径调整。图表数据截至2026年10月。同比基于2025年10月基数（25,310吨）计算。</p>
+  </div>
+
+  <div class="sub-title">一、总量月度趋势（2024年1月—2026年10月）</div>
+  <div class="chart-card">
+    <h4>黑粉处理量月度趋势（吨）· 数据截至2026年10月（26-07 数据缺失）</h4>
+    <div class="chart-container" id="chart-volume"></div>
+  </div>
+
+  <div class="sub-title">二、铁锂与三元系黑粉处理量对比（2024年1月—2026年10月）</div>
+  <div class="chart-card">
+    <h4>黑粉处理量按电池类型拆分（吨）· 数据截至2026年10月</h4>
+    <div class="chart-container" id="chart-volume-split"></div>
+  </div>
+
+  <div class="sub-title">三、2026年10月企业TOP13排名（鑫椤最新数据）</div>
+  <div class="chart-card">
+    <h4>黑粉处理量企业TOP13（2026年10月）</h4>
+    <div class="chart-container" id="chart-enterprise"></div>
+  </div>
+
+  <div class="sub-title">四、年累处理量趋势（2025年1月—2026年10月）</div>
+  <div class="chart-card">
+    <h4>黑粉处理量年累趋势（吨）· 26-07 数据缺失形成断点</h4>
+    <div class="chart-container" id="chart-cumulative"></div>
+  </div>
+
+  <div class="sub-title">五、2026年10月企业TOP13明细</div>
+  <table class="data-table">
+    <thead>
+      <tr><th style="width:44px">排名</th><th>企业名称</th><th>铁锂（吨）</th><th>三元+钴酸锂（吨）</th><th>当月总计（吨）</th><th>市场份额</th><th>同比</th></tr>
+    </thead>
+    <tbody><tr class="row-highlight"><td>①</td><td>湖南邦普循环科技</td><td>2,900</td><td>5,050</td><td>7,950</td><td>21.0%</td><td>+22.3%</td></tr><tr><td>②</td><td>池州西恩新材料科技</td><td>2,450</td><td>1,500</td><td>3,950</td><td>10.4%</td><td>+146.9%</td></tr><tr><td>③</td><td>荆门市格林美新材料</td><td>3,050</td><td>0</td><td>3,050</td><td>8.1%</td><td>+281.2%</td></tr><tr><td>④</td><td>衢州华友资源再生科技</td><td>1,500</td><td>1,200</td><td>2,700</td><td>7.1%</td><td>+98.5%</td></tr><tr><td>⑤</td><td>赣州龙凯科技</td><td>2,600</td><td>0</td><td>2,600</td><td>6.9%</td><td>+62.5%</td></tr><tr><td>⑥</td><td>浙江新时代中能循环科技</td><td>1,890</td><td>600</td><td>2,490</td><td>6.6%</td><td>+192.9%</td></tr><tr><td>⑦</td><td>南都华铂</td><td>2,280</td><td>0</td><td>2,280</td><td>6.0%</td><td>-24.0%</td></tr><tr><td>⑧</td><td>湖南顺华</td><td>2,250</td><td>0</td><td>2,250</td><td>5.9%</td><td>——</td></tr><tr><td>⑨</td><td>江西睿达新能源科技</td><td>1,550</td><td>300</td><td>1,850</td><td>4.9%</td><td>+208.3%</td></tr><tr><td>⑩</td><td>湖南五创循环科技</td><td>1,850</td><td>0</td><td>1,850</td><td>4.9%</td><td>+23.3%</td></tr><tr><td>⑪</td><td>江西天奇金泰阁钴业</td><td>1,250</td><td>400</td><td>1,650</td><td>4.4%</td><td>+275.0%</td></tr><tr><td>⑫</td><td>赣州腾远钴业新材料股份</td><td>0</td><td>1,120</td><td>1,120</td><td>3.0%</td><td>+103.6%</td></tr><tr><td>⑬</td><td>江西赣锋循环科技</td><td>1,050</td><td>0</td><td>1,050</td><td>2.8%</td><td>+483.3%</td></tr></tbody>
+  </table>
+  <div class="data-source">
+    <span>⚙️ 数据来源：鑫椤数据（锂电回收数据库，2026-11-18 更新）</span>
+    <span>📌 注：TOP13合计 34,790 吨，占全行业 92.0%；部分企业铁锂+三元之和不等于总计，系归类口径差异</span>
+  </div>
+
+  <div class="sub-title">六、10月增量异常企业溯源（9月 → 10月变动）</div>
+  <table class="data-table">
+    <thead>
+      <tr><th>企业</th><th>9月当月（吨）</th><th>10月当月（吨）</th><th>10月构成</th><th>同比</th></tr>
+    </thead>
+    <tbody><tr><td><strong>荆门格林美新材料</strong></td><td>2,000</td><td class="price-up">3,050</td><td>铁锂3,050</td><td class="price-up">+281.2%</td></tr><tr><td><strong>江西天奇金泰阁钴业</strong></td><td>600</td><td class="price-up">1,650</td><td>铁锂1,250 / 三元400</td><td class="price-up">+275.0%</td></tr><tr><td><strong>浙江新时代中能循环科技</strong></td><td>2,120</td><td class="price-up">2,490</td><td>铁锂1,890 / 三元600</td><td class="price-up">+192.9%</td></tr><tr><td><strong>湖南睿达新能源科技</strong></td><td>1,950</td><td class="price-down">1,850</td><td>铁锂1,550 / 三元300</td><td class="price-up">+208.3%</td></tr><tr><td><strong>池州西恩新材料科技</strong></td><td>4,200</td><td class="price-down">3,950</td><td>铁锂2,450 / 三元1,500</td><td class="price-up">+146.9%</td></tr><tr><td><strong>湖南邦普循环科技</strong></td><td>8,300</td><td class="price-down">7,950</td><td>铁锂2,900 / 三元5,050</td><td class="price-up">+22.3%</td></tr></tbody>
+  </table>
+  <div class="callout callout-danger">
+    <div class="callout-title">10月增量来源：格林美铁锂单极放量领跑，9月"从0跃升"现象已消化</div>
+    <p>10月总量环比仅+0.5%（+190吨），但内部结构大幅调整。<b>最大增量来自荆门格林美（+1,050吨，全为铁锂，环比+52.5%、同比+281.2%），天奇金泰阁（+1,050吨，环比+175%）与新时代中能（+370吨，环比+17.5%）</b>贡献次之；而邦普（-350吨）、池州西恩（-250吨）、五创（-150吨）则主动或被动收缩。<b>10月的结构信号是"铁锂货源继续放量、三元系同步收缩"</b>——铁锂+9.6%而三元-14.6%，三元系黑粉正在被行业主动去化。<br><br>
+    同时，9月经核验的"池州西恩等5家企业从0跃升"现象在10月<b>未再出现二次跳变</b>（池州西恩10月环比-6.0%），初步支撑"9月放量为一次性口径调整"的判断；格林美在此基础上升级为新的铁锂放量引擎，其回收率指标（锂96.5%/镍钴99.5%）领先，规模放大具备真实产业支撑。</p>
+  </div>
+
+  <div class="sub-title">七、市场格局分析</div>
+  <div class="callout callout-info">
+    <div class="callout-title">格局新变化：龙头份额持续稀释、格林美跃升、铁锂占比创年内新高</div>
+    <p>与9月"邦普一家独大（22.1%）"相比，10月三大变化：<strong>一是龙头份额继续稀释</strong>——邦普份额降至21.0%、环比-4.2%，仍在行业放量中主动控量保毛利，同时其三元/铁锂结构（三元5,050、铁锂2,900）显示出向高值三元回收倾斜的调整；<strong>二是第二梯队重排</strong>——格林美以环比+52.5%跃升至第三位（份额8.1%）、池州西恩稳住第二（10.4%）、新时代中能（+17.5%）与腾远（+103.6%）高增，TOP13 合计占92.0%、集中度较9月的88.3%回升；<strong>三是铁锂占比创年内新高（68.1%）</strong>，三元系环比-14.6%被主动去化，行业货源焦点彻底锁定铁锂。<br><br>
+    政策驱动上，六部门《暂行办法》生效 + "数字身份证"实施 + "白名单强制准入"预期，三项叠加使<b>合规铁锂退役电池的唯一出路锁定再生利用</b>；但"产能利用率仅18%""超九成企业将出局"警示供给侧严重过剩，<b>10月是"政策出清红利"与"产能过剩隐忧"并存的分化月</b>。</p>
+  </div>
+</section>
+
+<!-- ========== PART 3 ========== -->
+<section class="part-section" id="p3">
+  <div class="part-title"><span class="part-num">3</span>黑粉市场价格分析</div>
+
+  <div class="insight-block">
+    <p><span class="highlight">2026年10月，锂价崩塌式下行使黑粉端全线走弱，量稳价崩达到年内极致。</span>电池级碳酸锂月内由10月8日12.55万元/吨一路回落至10月20日10.98万元/吨（月内-12.5%），10月13日碳酸锂期货主力单日大跌近12%、价格逼近10万元大关，10月16日电池级现货报10.1万元/吨企稳；10月月均价11.64万元/吨、环比大幅-17.9%（9月14.17万），创年内新低。</p>
+    <p>黑粉端同步崩塌：铁锂极片粉1.78万元/吨（月均，环比-31.5%）跌幅惨烈，三元523极片粉8.72万元/吨（-12.2%）、钴酸锂极片粉18.66万元/吨（-7.7%）。<strong>与9月"碳酸锂跌、三元系跟跌"的剪刀差不同，10月是"碳酸锂崩、铁锂极片粉以更大跌幅跟跌"</strong>——铁锂极片粉（-31.5%）成为三类极片粉中跌幅最大的品种，反映铁锂货源放量（+9.6%）对价格的挤压。石墨粉1,400元/吨、退役铁锂钢壳电包1.13万/吨、退役三元铝壳电包4.34万/吨均连续持平，电池包报价在梯次利用废止背景下保持刚性与稳定。</p>
+  </div>
+
+  <div class="sub-title">一、电池级碳酸锂现货价走势（2026年10月，产品端环境）</div>
+  <div class="chart-card">
+    <h4>电池级碳酸锂现货价日度走势（2026年10月，单位：万元/吨）· 电池级99.5%（矿石）</h4>
+    <div class="chart-container" id="chart-carb"></div>
+    <div class="data-source"><span>📊 数据来源：碳酸锂数据库（2026-10-24 更新，共10个报价日）</span></div>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title">碳酸锂10月"崩塌式下行"解析：月内逼近10万元大关</div>
+    <p><strong>阶段一（10月上旬高位承压）：</strong>10月8—10日电池级矿石系连续3个交易日持稳于12.55万元/吨，为10月高点；碳酸锂期货主力合约节后承压。<br><br>
+    <strong>阶段二（10月中旬加速下挫）：</strong>10月13日<strong>碳酸锂期货主力单日大跌近12%、价格逼近10万元关口</strong>（券商中国报道）；现货端电池级矿石系10月12日降至11.85、10月13日11.50、14日11.35、15日11.15万元/吨，快速下探。<br><br>
+    <strong>阶段三（10月下旬寻底企稳）：</strong>10月16日电池级现货报10.1万元/吨企稳（金投价格网），矿石系10月16日10.95、10月19日10.95、10月20日10.98万元/吨触底微弹。<b>10月月均价11.64万元/吨、环比-17.9%，为年内新低，11万元关口一度失守、10万元关口岌岌可危。</b></p>
+  </div>
+
+  <div class="sub-title">二、三类黑粉极片粉价格走势（2024年1月—2026年10月）</div>
+  <div class="chart-card">
+    <h4>黑粉极片粉月度均价走势（万元/吨）· 数据截至2026年10月</h4>
+    <div class="chart-container" id="chart-price"></div>
+  </div>
+
+  <div class="sub-title">三、石墨粉与退役电池包价格走势</div>
+  <div class="chart-card">
+    <h4>石墨粉月度均价走势（元/吨）</h4>
+    <div class="chart-container" id="chart-graphite"></div>
+  </div>
+  <div class="chart-card">
+    <h4>退役锂动力电池包价格走势（万元/吨）</h4>
+    <div class="chart-container" id="chart-battery-pack"></div>
+  </div>
+
+  <div class="sub-title">四、2026年10月黑粉价格关键节点解读</div>
+  <table class="price-table">
+    <thead>
+      <tr><th style="width:170px">品种</th><th style="width:160px">10月价格</th><th>10月走势特征</th><th>价格驱动因素</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>电池级碳酸锂</td>
+        <td class="price-down">月末10.98万/吨<br><span style="font-size:12px;font-weight:400">月均11.64万（年内新低）</span></td>
+        <td>崩塌式下行：10/8 高点12.55万 → 10/20 10.98万（-12.5%），10/13单日大跌近12%</td>
+        <td>供给宽松预期强化（10月排产高企）；锂价跌破11万后多头止损；下游观望情绪浓</td>
+      </tr>
+      <tr>
+        <td>铁锂极片粉（4.2%≥Li&gt;3.6%）</td>
+        <td class="price-down">1.78万/吨（月均，-31.5%）</td>
+        <td>三类极片粉中跌幅最大，崩塌式回落</td>
+        <td>铁锂货源10月+9.6%放量挤压价格；碳酸锂暴跌带动铁锂废料估值大幅下修</td>
+      </tr>
+      <tr>
+        <td>三元523极片粉</td>
+        <td class="price-down">8.72万/吨（月均，-12.2%）</td>
+        <td>跟随碳酸锂回落</td>
+        <td>碳酸锂与钴镍金属承压；三元系处理量环比-14.6%、需求端无支撑</td>
+      </tr>
+      <tr>
+        <td>钴酸锂极片粉</td>
+        <td class="price-down">18.66万/吨（月均，-7.7%）</td>
+        <td>三类中跌幅相对较小</td>
+        <td>钴价相对抗跌；钴酸锂废料估值下修但幅度小于铁锂</td>
+      </tr>
+      <tr>
+        <td>石墨粉</td>
+        <td class="price-flat">1,400元/吨</td>
+        <td>连续5个月持平</td>
+        <td>负极废料供需稳定</td>
+      </tr>
+      <tr>
+        <td>退役铁锂钢壳电包</td>
+        <td class="price-flat">1.13万/吨</td>
+        <td>持平（连续4个月）</td>
+        <td>梯次利用白名单废止后整包再生唯一出路，整包报价获底部支撑</td>
+      </tr>
+      <tr>
+        <td>退役三元铝壳电包</td>
+        <td class="price-flat">4.34万/吨</td>
+        <td>持平（连续4个月）</td>
+        <td>整包再生需求刚性，估值与极片粉脱钩保持稳定</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-danger">
+    <div class="callout-title">量稳价崩：回收端利润挤压达到年内极致</div>
+    <p>10月出现对回收企业极为不利的组合：<strong>处理量高位持稳（环比+0.5%）但价格端崩塌</strong>——碳酸锂月均-17.9%、铁锂极片粉-31.5%、三元523极片粉-12.2%、钴酸锂极片粉-7.7%。<b>这意味着回收企业"多处理、多囤货"却面临"价格大幅下跌、库存贬值"的双重打击</b>，9月唯一的亮点铁锂极片粉（逆势+1.1%）在10月反而以-31.5%成了重灾区——因为铁锂货源放量，加工价差被供给挤压。<br><br>
+    对以铁锂为主的企业，10月是"量升但利更薄"；对以三元/钴系为主的企业则是"量缩价跌"的双杀。<b>建议回收企业在碳酸锂跌破11万的环境下，严格控制原料库存、加快周转，避免持有高价废料；同时等待价格企稳信号（碳酸锂10万元关口能否守住）后再调整采购策略。</b></p>
+  </div>
+</section>
+
+<!-- ========== PART 4 ========== -->
+<section class="part-section" id="p4">
+  <div class="part-title"><span class="part-num">4</span>山东美多专题诊断</div>
+
+  <div class="insight-block">
+    <p><span class="highlight">2026年10月，山东美多（SDMD）面临"上游崩塌、原料变宽、出清加速"的三重环境：碳酸锂价格崩塌式下行（月均11.64万元/吨、环比-17.9%，月内跌破11万逼近10万关口），产品端售价与库存面临巨大减值压力；而回收行业处理量高位持稳（37,830吨）、铁锂占比升至68.1%（同比+95.3%），铁锂货源空前充裕但价格（铁锂极片粉-31.5%）同步崩塌。</span>山东美多作为磷酸铁锂正极材料企业，正处在"上游利空（锂价崩）、原料无限宽（铁锂放量）但价格同步塌陷（极片粉-31.5%）"的极端挤压带中。</p>
+    <p>10月山东美多早报（18个交易日、487条）释放三条关键信号：<strong>压力一</strong>——碳酸锂期货10月13日单日大跌近12%逼近10万元关口、电池级现货跌至10.1万元/吨，正极产品售价与库存减值压力达到年内峰值；<strong>机遇一</strong>——碳酸锂暴跌带来正极材料成本中枢大幅下移，若SDMD能以一体化回收/低成本铁锂锁定低价料，反而能在行业洗牌中建立成本优势；<strong>机遇二</strong>——国家层面"数字身份证"落地叠加"白名单强制准入"预期，回收行业从"量增价跌"转向"强制出清"，具备回收一体化与低成本能力的企业将获得集中度红利。</p>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">⚠️ 数据说明：本节口径与9月报告一致</div>
+    <p>本节沿用9月报告的<b>山东美多早报（2026-09、2026-10）</b>行业视角与产品端环境分析。返还到本报告生成时（2026-11-18），雷达台账 SDMD 数据仍无10月经营硬指标，故本节不列示经营台账数据，仅基于早报的行业信号与产品端价格环境展开诊断。</p>
+  </div>
+
+  <div class="sub-title">一、10月山东美多所处的三组关键环境数据</div>
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <div class="kpi-label">碳酸锂月均价（产品端售价环境）</div>
+      <div class="kpi-value">11.64万/吨</div>
+      <div class="kpi-change down">▼ 环比 -17.9%（9月14.17万，年内新低）</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">铁锂原料占比（上游供给结构）</div>
+      <div class="kpi-value">68.1%</div>
+      <div class="kpi-change up">▲ 占比年内新高，货源空前变宽</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">行业铁锂极片粉月均价（加工价差）</div>
+      <div class="kpi-value">1.78万/吨</div>
+      <div class="kpi-change down">▼ 环比 -31.5%，崩塌式回落</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">行业处理量（上游供给锚）</div>
+      <div class="kpi-value">37,830吨</div>
+      <div class="kpi-change up">▲ 同比 +49.5%（环比+0.5%高位持稳）</div>
+    </div>
+  </div>
+
+  <div class="lp-card">
+    <div class="lp-card-title">🏷️ 10月山东美多相关信号速览（早报口径）</div>
+    <div class="lp-card-body">
+      <table class="data-table" style="margin:0">
+        <thead><tr><th style="width:130px">维度</th><th>10月关键信号</th><th style="width:130px">对SDMD的含义</th></tr></thead>
+        <tbody>
+          <tr><td style="text-align:left">产品售价</td><td style="text-align:left">电池级碳酸锂月均11.64万元/吨（环比-17.9%），月末10.98万元/吨，10/13单日大跌近12%逼近10万关口，11万元关口失守</td><td style="text-align:right;color:var(--red)">售价崩塌，库存减值压力年内峰值</td></tr>
+          <tr><td style="text-align:left">原料供给</td><td style="text-align:left">10月黑粉处理量37,830吨（同比+49.5%），铁锂25,760吨（占68.1%、同比+95.3%），铁锂货源空前充裕</td><td style="text-align:right;color:var(--green)">铁锂原料极度充裕，可选空间大</td></tr>
+          <tr><td style="text-align:left">加工价差</td><td style="text-align:left">铁锂极片粉月均1.78万元/吨（环比-31.5%）为三类中跌幅最大，铁锂加工价差被供给挤压</td><td style="text-align:right;color:var(--orange)">价差收窄，外购铁锂加工利润承压</td></tr>
+          <tr><td style="text-align:left">政策环境</td><td style="text-align:left">六部门《暂行办法》10/6生效，动力电池"数字身份证"，梯次利用白名单废止，不超过九成企业面临出清</td><td style="text-align:right;color:var(--green)">行业强制出清，合规龙头获集中度红利</td></tr>
+          <tr><td style="text-align:left">回收对标</td><td style="text-align:left">格林美锂回收率96.5%、镍钴99.5%；邦普"每5块电池1块宜昌重生"；天赐材料回收项目规模化量产</td><td style="text-align:right">回收技术标杆进一步抬升</td></tr>
+          <tr><td style="text-align:left">下游出口</td><td style="text-align:left">财政部下调新能源汽车出口退税率（2027年4月起），前三季度新能源汽车产销稳增、出口大幅放量</td><td style="text-align:right;color:var(--orange)">出口盈利承压，产业链出海转型</td></tr>
+          <tr><td style="text-align:left">技术路线</td><td style="text-align:left">巨湾技研全国首个全固态电池量产下线；亿纬锂能发布全固态及钠电方案；日本JX/韩国原子能研究院提锂新技术</td><td style="text-align:right;color:var(--orange)">固态/钠电迭代窗口临近</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="callout callout-danger">
+    <div class="callout-title">碳酸锂崩塌式下行对山东美多的双向影响</div>
+    <p><strong>压力（售价崩塌+库存减值+价差双向挤压）：</strong>10月碳酸锂月均环比-17.9%、11万元关口失守，正极产品售价随之崩塌；铁锂极片粉同步-31.5%，加工价差被货源放量挤压——SDMD面临"产品售价跌、原料价格也跌、价差收窄"的三重压力，若持有高价碳酸锂/黑粉库存，存在实质性跌价损失。<br><br>
+    <strong>机遇（低价原料窗口+洗牌红利）：</strong>碳酸锂暴跌带来铁锂原料成本中枢大幅下移（铁锂极片粉1.78万/吨、同比-31.5%），是行业成本重构的窗口期；同时"数字身份证"+"白名单强制准入"推动行业强制出清，超九成无核心技术企业将退出，<strong>具备回收一体化与低成本锁料能力的企业将在洗牌后获得集中度红利。</strong><br><br>
+    <strong>战略启示：</strong>10月的核心启示是"<b>在锂价崩塌期，价格是风险（库存），成本是机会（采购）。</b>"建议SDMD把重心从"追量"转向"控库+抄底低成本料"，以低价铁锂原料降低成本中枢，同时加速回收一体化建设，用"低成本+合规"双优势布局行业出清后的集中度红利。</p>
+  </div>
+
+  <div class="sub-title">二、山东美多专属行动建议</div>
+
+  <div class="felt-list-wrap" style="margin-bottom:4px">
+    <div class="felt-list-item felt-action-urgent"><strong>本周内（紧急）</strong>：立即启动碳酸锂与黑粉库存减值压力测试。10月碳酸锂由12.55万元/吨跌至10.98万元/吨（-12.5%）、铁锂极片粉-31.5%，若SDMD持有高价碳酸锂或铁锂废料库存，存在实质性跌价损失；建议财务与供应链联合测算在手库存成本与现价差，按会计政策及时计提，并暂停高位追料。</div>
+    <div class="felt-list-item felt-action-urgent"><strong>本周内（紧急）</strong>：完成"数字身份证"与溯源平台对接准备。六部门《暂行办法》10月6日已生效，动力电池"数字身份证"制度落地，建议立即对接全国溯源平台，确保自身回收料/再生产品在溯源体系内合规可追溯，避免在新规执行中失去原料与客户资格。</div>
+  </div>
+
+  <div class="felt-list-wrap" style="margin-bottom:4px">
+    <div class="felt-list-item"><strong>本月内（高优先级）</strong>：把握碳酸锂暴跌的低成本采购窗口。碳酸锂月均11.64万元/吨（环比-17.9%）已创年内新低，铁锂极片粉1.78万元/吨，建议在价格企稳信号（10万元关口）确认后，分批锁定低成本铁锂/碳酸锂原料，把成本中枢下移转化为售价竞争优势。</div>
+    <div class="felt-list-item"><strong>本月内（高优先级）</strong>：对标格林美/邦普强化回收一体化。格林美锂回收率96.5%、镍钴99.5%，邦普"每5块电池1块宜昌重生"，天赐材料回收项目已量产——建议对标评估自身回收线的提升空间，加速回收一体化建设，用自供低成本料对冲外购高价波动。</div>
+    <div class="felt-list-item"><strong>本月内（高优先级）</strong>：跟踪"白名单强制准入"政策落地。经济日报推动"白名单"强制准入，超九成企业面临出清，建议确保自身处于白名单合规梯队，抢占行业出清后的货源与客户分配先机。</div>
+  </div>
+
+  <div class="felt-list-wrap">
+    <div class="felt-list-item"><strong>本季内（中优先级）</strong>：关注出口退税率下调的产业链传导。财政部下调新能源汽车出口退税率（2027年4月起），三季度整车出口已大幅放量，建议关注海外客户结构变化，评估是否布局海外产能或出口降本路径。</div>
+    <div class="felt-list-item"><strong>本季内（中优先级）</strong>：跟踪固态/钠电技术迭代对回收工艺的影响。巨湾全固态电池量产下线、亿纬全固态及钠电方案发布，建议评估新一代电池（含钠电、固态）的回收工艺储备，避免技术代际切换时的工艺落后风险。</div>
+  </div>
+
+  <div class="data-source">
+    <span>📊 数据来源：山东美多早报系统（2026-10，18个交易日487条）· 碳酸锂数据库（2026-10）· 锂电回收数据库（2026-11-18 更新）</span>
+    <span>📌 注：雷达台账 SDMD 10月数据尚未更新，本节不含10月经营台账硬指标</span>
+  </div>
+</section>
+
+<!-- ========== PART 5 ========== -->
+<section class="part-section" id="p5">
+  <div class="part-title"><span class="part-num">5</span>总结与建议</div>
+
+  <div class="conclusion-banner">
+    <h3>核心结论</h3>
+    <p>2026年10月，锂电回收行业进入<strong>"量稳价崩、规范出清提速"的分化月</strong>：鑫椤黑粉处理量37,830吨（同比+49.5%）高位持稳，环比仅+0.5%，告别9月放量；铁锂25,760吨（占68.1%、同比+95.3%）占比创年内新高、单极主导格局确立；但电池级碳酸锂月均11.64万元/吨（环比-17.9%）、月内自高点-12.5%、跌破11万逼近10万关口，黑粉端铁锂极片粉-31.5%、三元523极片粉-12.2%、钴酸锂极片粉-7.7%全线崩塌——形成"量稳价崩"的年内极致利润挤压。政策端为史上最严落地月：10月6日六部门《暂行办法》生效、"数字身份证"落地、梯次利用白名单废止发酵（产能利用率仅18%）、超九成企业面临出清，行业正从"合规准入"迈入"强制出清"。山东美多处在"上游利空、原料变宽但价差收窄"的挤压带，但碳酸锂暴跌提供了低成本锁料与洗牌红利的对冲窗口。</p>
+  </div>
+
+  <div class="rec-card rec-opportunity">
+    <div class="rec-title">💡 市场机遇</div>
+    <div class="rec-item" data-num="①">铁锂单极确定性强：10月铁锂处理量25,760吨（占68.1%、同比+95.3%）创年内新高，格林美（环比+52.5%）、天奇金泰阁（+175%）成为新放量引擎——梯次利用白名单废止+《暂行办法》生效后，再生利用成为铁锂退役电池唯一合规出路。</div>
+    <div class="rec-item" data-num="②">低成本锁定窗口：碳酸锂月均-17.9%创年内新低、铁锂极片粉-31.5%，具备一体化回收能力的企业可在价格企稳后以极低成本锁定原料，把成本中枢下移转化为竞争优势。</div>
+    <div class="rec-item" data-num="③">"白名单强制准入"红利：经济日报推动"白名单"强制准入、国务院行动方案推进，行业强制出清将向合规龙头集中货源与客户，集中度红利可期。</div>
+    <div class="rec-item" data-num="④">回收技术价值凸显：格林美锂回收率96.5%/镍钴99.5%、邦普"每5块电池1块宜昌重生"、天赐规模化量产，技术与产能一体化的头部企业盈利确定性增强。</div>
+    <div class="rec-item" data-num="⑤">产业集群化机遇：宁乡入选国家级特色集群、界首/铜仁/贵州集群化布局，"城市矿山"区域生态成型，具备区位先发优势的企业受益。</div>
+  </div>
+
+  <div class="rec-card rec-risk">
+    <div class="rec-title">⚠️ 主要风险</div>
+    <div class="rec-item" data-num="①">量稳价崩的利润挤压：10月价格崩塌（碳酸锂-17.9%、铁锂极片粉-31.5%、三元-12.2%、钴酸锂-7.7%）而处理量仅+0.5%，回收企业"多处理却收益缩水"，且前期高价库存存在重大减值风险。</div>
+    <div class="rec-item" data-num="②">产能过剩持续恶化：白名单企业产能利用率仅18%、超九成企业面临出清，单项目规模仍在扩张（杰瑞颍上10万吨），供给严重过剩短期难以缓解。</div>
+    <div class="rec-item" data-num="③">碳酸锂破10万风险：碳酸锂月内跌破11万、月末10.98万逼近10万关口，若10万元关口失守，将进一步冲击废料估值与正极售价。</div>
+    <div class="rec-item" data-num="④">加工价差双向挤压：铁锂极片粉-31.5%临近年内最大跌幅，铁锂货源放量反而挤压加工价差，以铁锂为主的企业"量升利薄"。</div>
+    <div class="rec-item" data-num="⑤">技术代际与出口变量：巨湾全固态量产、出口退税率下调（2027年4月起），技术迭代与出口政策变化构成中期不确定性。</div>
+  </div>
+
+  <div class="rec-card rec-action">
+    <div class="rec-title">🚀 战略建议</div>
+    <div class="rec-item" data-num="①">短期（1—3个月）：<b>控库+抄底低成本料，优先于增量扩张</b>。完成碳酸锂/黑粉库存减值压力测试与计提；在碳酸锂10万元关口企稳确认后分批锁定低成本铁锂原料；钴系与高价废料"快进快出、不留库存"；完成"数字身份证"溯源平台对接，确保合规在列。</div>
+    <div class="rec-item" data-num="②">中期（3—12个月）：<b>用回收一体化对冲锂价崩塌</b>。对标格林美（锂96.5%/镍钴99.5%）、邦普提升铁锂自供比例，用自供低成本料对冲外购高价波动；布局"白名单强制准入"合规梯队，抢占行业出清后的货源与客户分配先机；关注出口退税率下调的产业链传导，评估出海路径。</div>
+    <div class="rec-item" data-num="③">长期（1—3年）：<b>卡位出清红利与区域集群</b>。把握"超九成企业出清"的整合窗口，主动参与二三线落后产能的兼并与标准输出；布局宁乡/界首/铜仁等国家级回收产业集群的区位先发；跟踪固态/钠电电池的回收工艺储备（巨湾GWh级全固态量产、亿纬钠电方案），避免技术代际切换时的工艺落后；关注2030年综合利用量百万吨级目标下的长期产能整合机会。</div>
+  </div>
+</section>
+
+<div class="report-footer">
+  本报告数据来源：鑫椤数据（锂电回收数据库，2026-10）· 碳酸锂数据库（2026-10）· 山东美多早报系统（2026-10，18个交易日487条）· 仅供参考，不构成投资建议<br>
+  龙蟠科技信息中台 · 2026年11月18日
+</div>
+
+</main>
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script>
+(function(){
+  var AX = ["24-01","24-02","24-03","24-04","24-05","24-06","24-07","24-08","24-09","24-10","24-11","24-12","25-01","25-02","25-03","25-04","25-05","25-06","25-07","25-08","25-09","25-10","25-11","25-12","26-01","26-02","26-03","26-04","26-05","26-06","26-08","26-09","26-10"];
+  var TOT = [19580,17520,24520,25510,25470,20510,17500,17310,19430,19900,23620,23430,17430,16676.3,20426.6,20404.4,19649.4,17186.4,19800.6,20413,22283,25310,26660,28776.5,29286,21497,24500,25900,25850,26170,27020,37640,37830];
+  var LFP = [9110,7710,11030,11230,12200,11000,7800,6950,9400,9900,13750,14270,8350,7576.3,10076.6,9974.4,7529.4,8176.4,9850.6,12503,11973,13190,13760,14576.5,15036,10796.6,12550,12750,13050,13090,14060,23510,25760];
+  var NCM = [10470,9810,13490,14280,13270,9510,9700,10360,10030,10000,9870,9160,9080,9100,10350,10430,12120,9010,9950,7910,10310,12120,12900,14200,14250,10700,11950,13150,12800,13080,12960,14130,12070];
+
+  function mkTip(fmt){return {trigger:'axis',axisPointer:{type:'cross'},formatter:fmt||function(p){return p[0].axisValue+'<br/><b>'+(p[0].value==null?'缺失':p[0].value.toLocaleString())+'</b>';}};}
+
+  // 1 总量趋势
+  var c1 = echarts.init(document.getElementById('chart-volume'));
+  c1.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'},formatter:function(ps){if(!ps||!ps.length)return '';var p=ps[0];if(p.value==null)return p.axisValue+'<br/>数据缺失';return p.axisValue+'<br/><b>'+p.value.toLocaleString()+' 吨</b>';}},
+    grid:{left:'3%',right:'4%',bottom:'3%',top:'10%',containLabel:true},
+    xAxis:{type:'category',data:AX,axisLabel:{fontSize:10,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10,formatter:function(v){return (v/10000).toFixed(1)+'万';}},min:0,max:42000},
+    series:[{name:'黑粉处理量',type:'bar',data:TOT,
+      itemStyle:{color:function(p){if(p.dataIndex>=AX.length-2)return '#0AA66A';if(p.dataIndex>=AX.length-3)return '#f0a500';if(p.dataIndex>=24)return '#064e3b';if(p.dataIndex>=12)return '#5b9e86';return '#a8d5c2';},borderRadius:[3,3,0,0]},
+      barMaxWidth:20,
+      markLine:{silent:true,symbol:'none',lineStyle:{color:'#888',type:'dashed'},data:[{xAxis:23,name:'2025/26分界',label:{show:true,formatter:'2025/26分界',fontSize:9,color:'#888',position:'insideEndTop'}}]},
+      markPoint:{silent:true,data:[{coord:['26-10',37830],value:'37,830',symbolSize:0,label:{show:true,fontSize:10,color:'#064e3b',fontWeight:'bold',position:'top'}}]}}]
+  });
+
+  // 2 铁锂三元拆分
+  var c2 = echarts.init(document.getElementById('chart-volume-split'));
+  c2.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'},formatter:function(params){var total=0;params.forEach(function(p){total+=(p.value||0);});var res=params[0].axisValue+'<br/>';params.forEach(function(p){res+='<span style="display:inline-block;margin-right:4px;border-radius:50%;width:10px;height:10px;background:'+p.color+';"></span>'+p.seriesName+': <b>'+(p.value==null?'缺失':p.value.toLocaleString())+'</b> 吨<br/>';});res+='<b>合计: '+total.toLocaleString()+' 吨</b>';return res;}},
+    legend:{data:['磷酸铁锂','三元+钴酸锂'],top:5,textStyle:{fontSize:11}},
+    grid:{left:'3%',right:'4%',bottom:'8%',top:'18%',containLabel:true},
+    xAxis:{type:'category',data:AX,axisLabel:{fontSize:10,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10,formatter:function(v){return (v/1000).toFixed(0)+'k';}}},
+    series:[{name:'磷酸铁锂',type:'bar',stack:'total',data:LFP,itemStyle:{color:'#0AA66A'},barMaxWidth:18},
+            {name:'三元+钴酸锂',type:'bar',stack:'total',data:NCM,itemStyle:{color:'#064e3b'},barMaxWidth:18}]
+  });
+
+  // 3 企业TOP13
+  var c3 = echarts.init(document.getElementById('chart-enterprise'));
+  c3.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:function(p){return '<b>'+p[0].name+'</b><br/>处理量: '+p[0].value.toLocaleString()+' 吨';}},
+    grid:{left:'3%',right:'12%',bottom:'3%',top:'3%',containLabel:true},
+    xAxis:{type:'value',name:'吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10,formatter:function(v){return (v/1000).toFixed(1)+'k';}}},
+    yAxis:{type:'category',data:["湖南邦普循环科技","池州西恩新材料科技","荆门市格林美新材料","衢州华友资源再生科技","赣州龙凯科技","浙江新时代中能循环科技","南都华铂","湖南顺华","江西睿达新能源科技","湖南五创循环科技","江西天奇金泰阁钴业","赣州腾远钴业新材料股份","江西赣锋循环科技"],axisLabel:{fontSize:10,width:130,overflow:'truncate'},inverse:true},
+    series:[{name:'2026-10处理量',type:'bar',data:[7950,3950,3050,2700,2600,2490,2280,2250,1850,1850,1650,1120,1050],
+      itemStyle:{color:function(p){return p.dataIndex===0?'#064e3b':'#0AA66A';},borderRadius:[0,3,3,0]},barMaxWidth:20,
+      label:{show:true,position:'right',fontSize:9,color:'#555',formatter:function(p){return p.value.toLocaleString();}}}]
+  });
+
+  // 4 年累
+  var c4 = echarts.init(document.getElementById('chart-cumulative'));
+  c4.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'},formatter:function(params){var res=params[0].axisValue+'<br/>';params.forEach(function(p){res+='<span style="display:inline-block;margin-right:4px;border-radius:50%;width:10px;height:10px;background:'+p.color+';"></span>'+p.seriesName+': <b>'+(p.value==null?'缺失':p.value.toLocaleString())+'</b> 吨<br/>';});return res;}},
+    legend:{data:['2025年累合计','2026年累合计','2025铁锂年累','2025三元年累'],top:5,textStyle:{fontSize:10}},
+    grid:{left:'3%',right:'4%',bottom:'8%',top:'18%',containLabel:true},
+    xAxis:{type:'category',data:["25-01","25-02","25-03","25-04","25-05","25-06","25-07","25-08","25-09","25-10","25-11","25-12","26-01","26-02","26-03","26-04","26-05","26-06","26-08","26-09","26-10"],axisLabel:{fontSize:10,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10,formatter:function(v){return (v/10000).toFixed(0)+'万';}}},
+    series:[{name:'2025年累合计',type:'line',data:[17430,34106.3,54532.9,74937.3,94586.7,111773.1,131573.7,151986.7,174269.7,199579.7,226239.7,255016.2],smooth:true,lineStyle:{color:'#888',width:1.5,type:'dashed'},itemStyle:{color:'#888'}},
+            {name:'2026年累合计',type:'line',data:[29286,50783,75283,101183,127033,153203,180223,217863,255693],smooth:true,connectNulls:false,lineStyle:{color:'#ef6c00',width:2.5},itemStyle:{color:'#ef6c00'},
+              markLine:{silent:true,lineStyle:{color:'#c62828',type:'dashed'},data:[{xAxis:'26-07',label:{fontSize:9,formatter:'7月数据缺失'}}]}},
+            {name:'2025铁锂年累',type:'line',data:[8350,15926.3,26002.9,35977.3,43506.7,51683.1,61533.7,74036.7,86009.7,99199.7,112959.7,127536.2],smooth:true,lineStyle:{color:'#0AA66A',width:1.5},itemStyle:{color:'#0AA66A'}},
+            {name:'2025三元年累',type:'line',data:[9080,18180,28530,38960,51080,60090,70040,77950,88260,100380,113280,127480],smooth:true,lineStyle:{color:'#064e3b',width:1.5},itemStyle:{color:'#064e3b'}}]
+  });
+
+  // 5 三类极片粉
+  var c5 = echarts.init(document.getElementById('chart-price'));
+  c5.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'},formatter:function(params){var res=params[0].axisValue+'<br/>';params.forEach(function(p){res+='<span style="display:inline-block;margin-right:4px;border-radius:50%;width:10px;height:10px;background:'+p.color+';"></span>'+p.seriesName+': <b>'+p.value+'</b> 万元/吨<br/>';});return res;}},
+    legend:{data:['铁锂极片粉','三元523极片粉','钴酸锂极片粉'],top:5,textStyle:{fontSize:11}},
+    grid:{left:'3%',right:'4%',bottom:'8%',top:'18%',containLabel:true},
+    xAxis:{type:'category',data:AX,axisLabel:{fontSize:10,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'万元/吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10}},
+    series:[{name:'铁锂极片粉',type:'line',data:[1.2955,1.3494,1.6229,1.7055,1.7367,1.6174,1.4113,1.1705,1.0871,1.0868,1.099,1.085,1.1621,1.18,1.1243,1.1077,0.9721,0.95,0.9361,0.93,0.93,0.9456,1.0385,1.1274,1.4867,1.5281,1.5736,2.5362,3.0958,2.9314,2.5595,2.5889,1.7778],smooth:true,lineStyle:{color:'#0AA66A',width:2},itemStyle:{color:'#0AA66A'},areaStyle:{color:'rgba(10,166,106,0.08)'}},
+            {name:'三元523极片粉',type:'line',data:[5.2941,5.4639,6.2895,6.4041,6.6,6.29,5.477,5.1795,5.1414,5.1105,5.0229,5.0027,5.2953,5.4074,6.0405,6.6091,6.4179,6.38,6.3452,6.33,6.33,6.7383,7.276,7.5387,8.4667,8.4875,8.6682,10.4052,12.1426,12.1033,10.3757,9.9305,8.7172],smooth:true,lineStyle:{color:'#064e3b',width:2},itemStyle:{color:'#064e3b'}},
+            {name:'钴酸锂极片粉',type:'line',data:[7.9655,7.9378,8.5676,8.5136,8.6152,8.3753,7.6722,7.2877,7.2238,7.1511,6.9505,7.0718,7.2911,7.3447,10.8233,13.0018,12.8132,12.78,12.7243,12.7038,12.6074,18.6217,20.3505,21.4957,24.9795,25.1812,26.0273,26.081,26.3821,26.6852,21.7971,20.2174,18.655],smooth:true,lineStyle:{color:'#ef6c00',width:2},itemStyle:{color:'#ef6c00'}}]
+  });
+
+  // 6 石墨粉
+  var c6 = echarts.init(document.getElementById('chart-graphite'));
+  c6.setOption({
+    tooltip:{trigger:'axis',formatter:function(p){return p[0].axisValue+'<br/><b>'+p[0].value.toLocaleString()+' 元/吨</b>';}},
+    grid:{left:'3%',right:'4%',bottom:'8%',top:'10%',containLabel:true},
+    xAxis:{type:'category',data:AX,axisLabel:{fontSize:10,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'元/吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10,formatter:function(v){return v+'元';}},min:900,max:1500},
+    series:[{type:'line',data:[1025.0,1025.0,1025.0,1047.7273,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1150.0,1225.0,1300.0,1300.0,1300.0,1300.0,1300.0,1319.0476,1400.0,1400.0,1400.0,1400.0,1400.0],smooth:true,lineStyle:{color:'#ef6c00',width:2},itemStyle:{color:'#ef6c00'},areaStyle:{color:'rgba(239,108,0,0.08)'},
+      markLine:{silent:true,lineStyle:{color:'#888',type:'dashed'},data:[{xAxis:11,label:{fontSize:9,formatter:'2025分界'}},{xAxis:23,label:{fontSize:9,formatter:'2026分界'}}]}}]
+  });
+
+  // 7 电池包
+  var c7 = echarts.init(document.getElementById('chart-battery-pack'));
+  c7.setOption({
+    tooltip:{trigger:'axis',formatter:function(params){var res=params[0].axisValue+'<br/>';params.forEach(function(p){res+='<span style="display:inline-block;margin-right:4px;border-radius:50%;width:10px;height:10px;background:'+p.color+';"></span>'+p.seriesName+': <b>'+p.value+'</b> 万元/吨<br/>';});return res;}},
+    legend:{data:['铁锂钢壳电池包','三元铝壳电池包'],top:5,textStyle:{fontSize:11}},
+    grid:{left:'3%',right:'4%',bottom:'8%',top:'18%',containLabel:true},
+    xAxis:{type:'category',data:AX,axisLabel:{fontSize:10,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'万元/吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10}},
+    series:[{name:'铁锂钢壳电池包',type:'line',data:[0.7159,0.7611,0.8148,0.84,0.7957,0.7568,0.6739,0.6086,0.5776,0.5974,0.5948,0.59,0.5958,0.5911,0.6048,0.5909,0.5821,0.57,0.5813,0.6419,0.6248,0.6278,0.6805,0.7639,0.8967,0.8556,1.0123,1.0843,1.1368,1.13,1.13,1.13,1.13],smooth:true,lineStyle:{color:'#0AA66A',width:2},itemStyle:{color:'#0AA66A'},areaStyle:{color:'rgba(10,166,106,0.08)'}},
+            {name:'三元铝壳电池包',type:'line',data:[2.1427,2.3167,2.4857,2.6186,2.6262,2.4453,2.2483,2.1309,2.0957,2.1421,2.1124,2.0518,2.0558,2.06,2.121,2.325,2.3137,2.2115,2.2009,2.33,2.3904,2.735,2.9265,3.1774,3.9043,3.8963,4.0968,4.229,4.3926,4.34,4.34,4.34,4.34],smooth:true,lineStyle:{color:'#064e3b',width:2},itemStyle:{color:'#064e3b'}}]
+  });
+
+  // 8 碳酸锂日度
+  var c8 = echarts.init(document.getElementById('chart-carb'));
+  c8.setOption({
+    tooltip:{trigger:'axis',axisPointer:{type:'cross'},formatter:function(params){var res=params[0].axisValue+'<br/>';params.forEach(function(p){res+='<span style="display:inline-block;margin-right:4px;border-radius:50%;width:10px;height:10px;background:'+p.color+';"></span>'+p.seriesName+': <b>'+(p.value==null?'-':p.value.toFixed(2))+'</b> 万元/吨<br/>';});return res;}},
+    legend:{data:['电池级矿石系均价'],top:5,textStyle:{fontSize:11}},
+    grid:{left:'3%',right:'4%',bottom:'8%',top:'18%',containLabel:true},
+    xAxis:{type:'category',data:["10/08","10/09","10/10","10/12","10/13","10/14","10/15","10/16","10/19","10/20"],axisLabel:{fontSize:9,rotate:45},splitLine:{show:false}},
+    yAxis:{type:'value',name:'万元/吨',nameTextStyle:{fontSize:11},axisLabel:{fontSize:10},min:10,max:13},
+    series:[{name:'电池级矿石系均价',type:'line',data:[12.55,12.55,12.55,11.85,11.5,11.35,11.15,10.95,10.95,10.98],smooth:true,lineStyle:{color:'#ef6c00',width:2.5},itemStyle:{color:'#ef6c00'},
+              areaStyle:{color:'rgba(239,108,0,0.10)'},
+              markPoint:{silent:true,data:[{coord:['10/08',12.55],value:'12.55 高点',symbolSize:0,label:{show:true,fontSize:10,color:'#ef6c00',fontWeight:'bold',position:'top'}},
+                                          {coord:['10/16',10.95],value:'10.95 低点',symbolSize:0,label:{show:true,fontSize:10,color:'#0AA66A',fontWeight:'bold',position:'bottom'}}]}}]
+  });
+
+  var links=document.querySelectorAll('.toc-list a');
+  var sections=document.querySelectorAll('.part-section');
+  var observer=new IntersectionObserver(function(entries){entries.forEach(function(entry){if(entry.isIntersecting){links.forEach(function(l){l.classList.remove('active');});var t=document.querySelector('.toc-list a[href="#'+entry.target.id+'"]');if(t)t.classList.add('active');}});},{threshold:0.3});
+  sections.forEach(function(s){observer.observe(s);});
+  var charts=[c1,c2,c3,c4,c5,c6,c7,c8];
+  window.__recyCharts=charts;
+  window.addEventListener('resize',function(){charts.forEach(function(c){c.resize();});});
+})();
+function exportReport(){
+  var btn=document.getElementById('exportBtn');
+  btn.disabled=true;btn.classList.add('loading');
+  html2canvas(document.body,{scale:2,useCORS:true,backgroundColor:'#f4faf7'}).then(function(canvas){
+    var imgData=canvas.toDataURL('image/png');
+    var xhr=new XMLHttpRequest();
+    xhr.open('POST','http://localhost:8889/api/export-pptx',true);
+    xhr.setRequestHeader('Content-Type','application/json');
+    xhr.responseType='blob';
+    xhr.onload=function(){
+      if(xhr.status===200){var blob=xhr.response;var url=URL.createObjectURL(blob);var a=document.createElement('a');a.href=url;a.download='中国锂电回收市场2026年10月分析报告.png';a.click();URL.revokeObjectURL(url);}
+      else{alert('导出失败，请检查服务器是否运行');}
+      btn.disabled=false;btn.classList.remove('loading');
+    };
+    xhr.onerror=function(){alert('导出失败，请检查服务器是否运行于 localhost:8889');btn.disabled=false;btn.classList.remove('loading');};
+    xhr.send(JSON.stringify({image:imgData,title:'中国锂电回收市场2026年10月分析报告'}));
+  }).catch(function(err){alert('截图失败：'+err.message);btn.disabled=false;btn.classList.remove('loading');});
+}
+</script>
+</body>
+</html>
