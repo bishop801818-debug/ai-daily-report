@@ -70,10 +70,10 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 <!-- 预加载关键资源 -->
 <link rel="preload" href="echarts.min.js" as="script">
 <link rel="preload" href="inline_03.min.js?v=20261114_1755" as="script">
-<link rel="preload" href="latest_data.js?v=20261118_001" as="script">
+<link rel="preload" href="latest_data.js?v=20261119_001" as="script">
     <link rel="preload" href="bu_logos.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION="20261118_001"</script>
-<script src="embedded_data.gz.js?v=20261118_001"></script>
+<script>window.HTML_VERSION="20261119_001"</script>
+<script src="embedded_data.gz.js?v=20261119_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
@@ -82,7 +82,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- 资源预加载（仅保留首屏关键资源，大文件延迟加载） -->
     <script defer src="echarts.min.js"></script>
-    <script defer src="electrolyte_data.js?v=20261118"></script>
+    <script defer src="electrolyte_data.js?v=20261119"></script>
     <script defer src="recycling_data_v3.js?v=20261020_002"></script>
     <script defer src="chemical_data.js?v=20261020_002"></script>
     <script src="_radar_scoring_config.js?v=20261020_002"></script>
@@ -6363,7 +6363,31 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         @media(max-width:900px) { #heroBanner .bu-skyline-item{width:88px;height:58px;margin-left:-44px;margin-top:-29px} #heroBanner .bu-skyline-item img{width:56px;height:36px} #heroBanner .bu-skyline-item span{font-size:11px} }
         @media(max-width:768px) { #heroBanner{height:360px} #heroBanner .hero-content{display:block;right:12px;bottom:8px} #heroBanner .hero-subtitle{font-size:clamp(20px,4.4vw,28px);letter-spacing:1px} #heroBanner .bu-skyline-item{width:70px;height:54px;margin-left:-35px;margin-top:-27px} #heroBanner .bu-skyline-item img{width:42px;height:30px} #heroBanner .bu-skyline-item span{font-size:9px} #heroBanner .bu-sky-u5{--y:70%} }
         @media(prefers-reduced-motion:reduce) { #heroBanner .bu-skyline-item::before{animation:none} }
-    </style></style>
+
+                /* BU 标识悬停时的轻微上浮反馈 */
+        #heroBanner .bu-skyline-item { transition:transform .22s ease-out,filter .22s ease-out; }
+        #heroBanner .bu-skyline-item:hover,#heroBanner .bu-skyline-item:focus-visible { transform:translateY(-4px) scale(1.035); filter:brightness(1.13) drop-shadow(0 5px 4px rgba(0,30,20,.28)); }
+        @media(prefers-reduced-motion:reduce) { #heroBanner .bu-skyline-item { transition:none; } #heroBanner .bu-skyline-item:hover,#heroBanner .bu-skyline-item:focus-visible { transform:none; } }
+                
+        /* Lopal 标识与龙蟠科技字样的流动高光 */
+        #heroBanner .hero-lopal-sheen { position:absolute; z-index:2; left:50%; bottom:2px; width:clamp(180px,17vw,250px); height:48px; transform:translateX(-50%); overflow:hidden; border-radius:50%; pointer-events:none; }
+        #heroBanner .hero-lopal-sheen::before { content:''; position:absolute; inset:0; background:linear-gradient(108deg,transparent 0%,transparent 37%,rgba(224,255,238,.04) 43%,rgba(218,255,235,.68) 49%,rgba(104,255,179,.28) 53%,transparent 62%); background-size:240% 100%; background-position:-110% 50%; opacity:.76; animation:hero-lopal-sweep 5.4s ease-in-out infinite; }
+        @keyframes hero-lopal-sweep { 0%,10% { background-position:-110% 50%; opacity:0; } 24% { opacity:.76; } 62% { background-position:110% 50%; opacity:.76; } 78%,100% { background-position:110% 50%; opacity:0; } }
+        @media(prefers-reduced-motion:reduce) { #heroBanner .hero-lopal-sheen::before { animation:none; opacity:0; } }
+        /* 城市楼体微光流动与风车旋转 */
+        #heroBanner .hero-city-sheen { position:absolute; z-index:2; inset:38% 0 18%; overflow:hidden; pointer-events:none; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 78%,transparent 100%); mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 78%,transparent 100%); }
+        #heroBanner .hero-city-sheen::before { content:''; position:absolute; top:0; bottom:0; left:0; width:24%; background:linear-gradient(90deg,transparent,rgba(145,255,215,.1) 28%,rgba(230,255,248,.32) 52%,rgba(100,255,197,.12) 70%,transparent); filter:blur(7px); mix-blend-mode:screen; opacity:.38; animation:hero-city-light-pass 14s ease-in-out infinite; }
+        #heroBanner .hero-windmill { position:absolute; z-index:4; left:var(--hub-x,89%); top:var(--hub-y,49%); width:var(--rotor-size,72px); height:calc(var(--rotor-size,72px)*1.45); transform:translate(-50%,-34.48%); pointer-events:none; }
+        #heroBanner .hero-windmill::before { content:''; position:absolute; left:50%; top:34.48%; width:100%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(255,255,255,.015); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); -webkit-mask-image:radial-gradient(ellipse,#000 24%,rgba(0,0,0,.82) 50%,transparent 88%); mask-image:radial-gradient(ellipse,#000 24%,rgba(0,0,0,.82) 50%,transparent 88%); }
+        #heroBanner .hero-windmill svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 1.5px rgba(221,255,247,.42)); }
+        #heroBanner .hero-windmill-mast { stroke:rgba(230,255,249,.76); stroke-width:2; stroke-linecap:round; }
+        #heroBanner .hero-windmill-blades { transform-box:fill-box; transform-origin:center center; animation:hero-wind-turn 8.5s linear infinite; }
+        #heroBanner .hero-windmill-blades path { fill:rgba(225,255,248,.74); stroke:rgba(166,237,220,.58); stroke-width:.8; }
+        #heroBanner .hero-windmill-hub { fill:#e7fff7; stroke:rgba(80,174,156,.75); stroke-width:1; }
+        @keyframes hero-city-light-pass { 0%,12% { transform:translateX(-115%); opacity:0; } 22% { opacity:.38; } 65% { transform:translateX(430%); opacity:.38; } 78%,100% { transform:translateX(430%); opacity:0; } }
+        @keyframes hero-wind-turn { to { transform:rotate(360deg); } }
+        @media(prefers-reduced-motion:reduce) { #heroBanner .hero-city-sheen::before,#heroBanner .hero-windmill-blades { animation:none; } }
+</style></style>
 
     <!-- 页面加载动画 -->
     <div class="loading-overlay" id="loadingOverlay">
@@ -6381,6 +6405,21 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 <img class="hero-bg" src="assets/hero-banner.webp?v=20261020_002" alt="龙蟠科技" loading="lazy">
             </picture>
             <div class="hero-overlay"></div>
+            <div class="hero-city-sheen" aria-hidden="true"></div>
+            <div class="hero-windmill" id="heroWindmill" aria-hidden="true">
+                <svg viewBox="0 0 100 145" preserveAspectRatio="none">
+                    <line class="hero-windmill-mast" x1="50" y1="50" x2="50" y2="145"></line>
+                    <g class="hero-windmill-blades">
+                        <path d="M48 49 C45 37 43 17 48 2 C50 -2 54 15 53 49 Z"></path>
+                        <path d="M48 49 C45 37 43 17 48 2 C50 -2 54 15 53 49 Z" transform="rotate(120 50 50)"></path>
+                        <path d="M48 49 C45 37 43 17 48 2 C50 -2 54 15 53 49 Z" transform="rotate(240 50 50)"></path>
+                    </g>
+                    <circle class="hero-windmill-hub" cx="50" cy="50" r="3"></circle>
+                </svg>
+            </div>
+
+            
+            
             <!-- 主导航菜单（浮于图上，毛玻璃半透明白底） -->
             <div class="main-nav-menu" id="mainNavMenu" style="background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; border:none !important; box-shadow:none !important;">
             <div class="main-nav-pill" id="mainNavPill"></div>
@@ -6534,7 +6573,35 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 <button type="button" class="bu-skyline-item bu-sky-u9" onclick="openPanel('bych')" aria-label="打开铂源催化弹窗"><img src="data/images/bych_logo.webp" alt=""><span>铂源催化</span></button>
             </div>
 
-            <!-- 标题采用测试页确认的位置：右下方，不遮挡背景品牌字样 -->
+            
+            
+                        <div class="hero-lopal-sheen" aria-hidden="true"></div>
+
+                        <script>
+            (() => {
+              const hero = document.getElementById('heroBanner');
+              const img = hero && hero.querySelector('.hero-bg');
+              const rotor = document.getElementById('heroWindmill');
+              if (!hero || !img || !rotor) return;
+              const hubX = 1712, hubY = 207, rotorDiameter = 100;
+              const positionRotor = () => {
+                const box = hero.getBoundingClientRect();
+                const iw = img.naturalWidth || 1920, ih = img.naturalHeight || 460;
+                if (!box.width || !box.height) return;
+                const scale = Math.max(box.width/iw, box.height/ih);
+                const x = hubX*scale + (box.width-iw*scale)/2;
+                const y = hubY*scale;
+                rotor.style.setProperty('--hub-x', `${x}px`);
+                rotor.style.setProperty('--hub-y', `${y}px`);
+                rotor.style.setProperty('--rotor-size', `${rotorDiameter*scale}px`);
+                rotor.style.display = x > -40 && x < box.width+40 ? 'block' : 'none';
+              };
+              positionRotor();
+              if (!img.complete) img.addEventListener('load', positionRotor, {once:true});
+              addEventListener('resize', positionRotor, {passive:true});
+            })();
+            </script>
+<!-- 标题采用测试页确认的位置：右下方，不遮挡背景品牌字样 -->
             <div class="hero-content" style="position:absolute;left:auto;right:24px;bottom:10px;transform:none;z-index:12;display:block;visibility:visible;opacity:1;max-width:none;text-align:right">
                 <h2 class="hero-subtitle" style="display:block;color:#f4fff9;-webkit-text-fill-color:#f4fff9;background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-stroke:.7px rgba(0,54,35,.75);filter:drop-shadow(0 2px 9px rgba(0,25,15,.65));font-size:clamp(25px,3.1vw,38px);padding:0;margin:0;white-space:nowrap">AI <strong>战略信息</strong>中台</h2>
             </div>
@@ -7026,10 +7093,11 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <script src="inline_02.js"></script>
 
         <!-- 宏观/行业要闻卡片（替换原数据库看板） -->
-        <script src="macro_data.js?v=20261116_1010"></script>
-        <script src="mining_eia_data.js?v=20261116_1010"></script>
+        <script src="macro_data.js?v=20261118_1322"></script>
+        <script src="mining_eia_data.js?v=20261118_1322"></script>
         <script src="macro_card.js?v=20261116_1135"></script>
-    </body>
+    
+</body>
 </html>
 <!-- 宏观/行业要闻 详情抽屉 -->
 <div class="mn-mask" id="mnMask" onclick="mnCloseDetail()"></div>
@@ -7131,7 +7199,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .b2c-empty{padding:30px;text-align:center;color:var(--muted);}
 #market-section .b2c-note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.7;}
 </style>
-<script>window.SCRAP_BATTERY_REGIONS = {"generated_at": "2026-11-06 19:14:53", "date": "2026-11-05", "source": "废通通(数据源自SMM废锂电系统)", "summary": "2026-11-05 全国分地区废旧电池回收报价, 46家(↑0/↓0/持平41)", "url": "http://mp.weixin.qq.com/s?__biz=MzcwODQ5NDQ2OA==&mid=2247483888&idx=1&sn=2a607f3cb6ac145dff1d9c5eca65d0c4&chksm=f4b1fb05607bac81caa86bf16ad95c18e35671fd3fb82454eab7f6ba70ca123478b80d6c2d51#rd", "regions": [{"region": "华东", "companies": [{"name": "安徽华铂", "料型": "磷酸铁锂电池粉", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "安徽奕晗", "料型": "磷酸铁锂铝壳", "报价": "11000元/吨", "条件": "仅报价；含税；报价仅供参考，欢迎带货询价；可来料加工", "change": "—", "prev_quote": "11000元/吨"}, {"name": "安徽锂晟", "料型": "磷酸铁锂方形铝壳", "报价": "15000元/吨", "条件": "持平；按原单", "change": "—", "prev_quote": "15000元/吨"}, {"name": "山东丰融", "料型": "三元软包", "报价": "31000元/吨", "条件": "持平；含税；具体价格电议", "change": "—", "prev_quote": "31000元/吨"}, {"name": "山东太古", "料型": "三元软包", "报价": "30000元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "30000元/吨"}, {"name": "山东美多", "料型": "铁锂电池粉", "报价": "4000元/吨", "条件": "仅报价；含税货到；视货量、货品、距离等具体商谈", "change": "—", "prev_quote": "4000元/吨"}, {"name": "德州环锂", "料型": "铁锂软包", "报价": "9000元/吨", "条件": "持平；含税；未泡水未火烧，清一色", "change": "—", "prev_quote": "9000元/吨"}, {"name": "杭州危安宝", "料型": "磷酸铁锂铝壳", "报价": "14000元/吨", "条件": "持平；含税；具体价格电议", "change": "—", "prev_quote": "14000元/吨"}, {"name": "江苏维锂", "料型": "磷酸铁锂未注液卷芯", "报价": "16000元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "16000元/吨"}, {"name": "江西花兰田", "料型": "三元软包", "报价": "42000元/吨", "条件": "持平；不含税", "change": "—", "prev_quote": "42000元/吨"}, {"name": "江西金铜", "料型": "大三元18650", "报价": "21000元/吨", "条件": "持平；不含税", "change": "—", "prev_quote": "21000元/吨"}, {"name": "福建常青", "料型": "三元圆柱电芯", "报价": "35000元/吨", "条件": "持平；5系及以上；含13%增值税；货量30吨以上带货询价", "change": "—", "prev_quote": "35000元/吨"}, {"name": "赣州腾远", "料型": "纯钴电池粉钴系数", "报价": "62折", "条件": "持平；含税到厂", "change": "—", "prev_quote": "62折"}]}, {"region": "华北", "companies": [{"name": "山西亚鑫", "料型": "三元软包电池", "报价": "33000元/吨", "条件": "持平；含税；电池自提，黑粉送到", "change": "—", "prev_quote": "33000元/吨"}, {"name": "山西迪诺思", "料型": "铁锂铝壳", "报价": "14500元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "14500元/吨"}, {"name": "通辽中发", "料型": "三元电池", "报价": "43000元/吨", "条件": "持平；不含税", "change": "—", "prev_quote": "43000元/吨"}]}, {"region": "华中", "companies": [{"name": "安阳锂池", "料型": "三元软包", "报价": "34000元/吨", "条件": "仅报价；含税", "change": "—", "prev_quote": "34000元/吨"}, {"name": "武汉瑞科美", "料型": "磷酸铁锂极片", "报价": "18000元/吨", "条件": "持平；未注液，含13%税；以现场实际看货确认为准", "change": "—", "prev_quote": "18000元/吨"}, {"name": "河南嵘慷", "料型": "磷酸铁锂极片粉锂电", "报价": "6500元/吨", "条件": "持平；含锂量3.85%以上；含税", "change": "—", "prev_quote": "6500元/吨"}, {"name": "河南福鑫", "料型": "磷酸铁锂极片粉", "报价": "4000元/锂点", "条件": "持平；含税到厂", "change": "—", "prev_quote": "4000元/锂点"}, {"name": "湖南宏杉", "料型": "磷酸铁锂正极片", "报价": "21000元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "21000元/吨"}, {"name": "湖南犇牛", "料型": "磷酸铁锂极片粉锂点", "报价": "4200元/吨", "条件": "持平；锂含量＞3.85%；含税", "change": "—", "prev_quote": "4200元/吨"}, {"name": "湖南裕能循环", "料型": "铁锂正极片粉", "报价": "3900元/吨", "条件": "持平；含税；报价仅供参考，欢迎带货询价；直接代加工等战略合作业务", "change": "—", "prev_quote": "3900元/吨"}, {"name": "湖南顺华", "料型": "磷酸铁锂正极片粉", "报价": "2600元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "2600元/吨"}, {"name": "立元高科", "料型": "废旧磷酸铁锂铝壳", "报价": "16700元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "16700元/吨"}, {"name": "郑州杰瑞", "料型": "磷酸铁锂圆柱", "报价": "9450元/吨", "条件": "仅报价；含13%税；以现场看货、双方协商为准", "change": "—", "prev_quote": "9450元/吨"}, {"name": "骆驼集团", "料型": "三元软包电池", "报价": "24000元/吨", "条件": "持平；含税；本周限收200吨；具体价格电议", "change": "—", "prev_quote": "24000元/吨"}]}, {"region": "华南", "companies": [{"name": "广东卓延", "料型": "三元软包", "报价": "34000元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "34000元/吨"}, {"name": "广东登润", "料型": "铁锂电池", "报价": "14500元/吨", "条件": "持平；不含税；不泡水不火烧", "change": "—", "prev_quote": "14500元/吨"}, {"name": "广东粤宏", "料型": "铁锂铝壳", "报价": "11500～12000元/吨", "条件": "仅报价；不含税", "change": "—", "prev_quote": "11500～12000元/吨"}, {"name": "广东粤茂", "料型": "三元软包", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "广东马内", "料型": "石墨粉", "报价": "3400元/吨", "条件": "持平；含税；石墨粉出售", "change": "—", "prev_quote": "3400元/吨"}, {"name": "广州优美", "料型": "铁锂铝壳", "报价": "16000元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "16000元/吨"}, {"name": "广州融捷", "料型": "三元电池粉镍钴折扣", "报价": "68折", "条件": "仅报价；到厂含税；Ni＋Co≥23%，Fe＋Al＜3%；同项锂折扣68", "change": "—", "prev_quote": "68折"}, {"name": "广西智亮", "料型": "原通知", "报价": "见本厂调价原文", "条件": "持平", "change": "—", "prev_quote": "见本厂调价原文"}, {"name": "惠州彬导", "料型": "纯钴极片", "报价": "150000元/吨", "条件": "持平；不含税", "change": "—", "prev_quote": "150000元/吨"}, {"name": "杰成镍钴", "料型": "三元极片粉镍钴系数", "报价": "73折", "条件": "仅报价；含税到厂；不计铝价", "change": "—", "prev_quote": "73折"}, {"name": "深圳洪兴", "料型": "磷酸铁锂正极", "报价": "30000元/吨", "条件": "持平；含税；极片均未注液", "change": "—", "prev_quote": "30000元/吨"}, {"name": "深圳金涞", "料型": "大三元铝壳", "报价": "26000～30000元/吨", "条件": "持平；含税", "change": "—", "prev_quote": "26000～30000元/吨"}, {"name": "深圳鑫茂", "料型": "铁锂极片", "报价": "16500元/吨", "条件": "持平；含税；具体看料后再定价", "change": "—", "prev_quote": "16500元/吨"}, {"name": "绿循新能源", "料型": "523／111铝壳", "报价": "25000～27000元/吨", "条件": "持平；含税；最终以实际报价为准", "change": "—", "prev_quote": "25000～27000元/吨"}]}, {"region": "西南", "companies": [{"name": "华西能源（成都）", "料型": "未循环铁锂汽车底盘", "报价": "250～350元/度电", "条件": "持平；不含税", "change": "—", "prev_quote": "250～350元/度电"}, {"name": "四川正宏", "料型": "铁锂电池粉", "报价": "8300元/吨", "条件": "仅报价；含税到货；具体看料后再定价", "change": "—", "prev_quote": "8300元/吨"}]}, {"region": "跨地区及其他企业", "companies": [{"name": "中联锂电", "料型": "纯钴极片", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "恒创睿能", "料型": "纯钴极片", "报价": "205000元/吨", "条件": "仅报价；含13%增值税；报价仅供参考，欢迎带货询价；双白名单企业，支持代加工等战略合作服务", "change": "—", "prev_quote": "205000元/吨"}, {"name": "蜀道集团", "料型": "大三元钢壳、塑壳", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}]}]};</script>
+<script>window.SCRAP_BATTERY_REGIONS = {"generated_at": "2026-11-19 09:12:25", "date": "2026-11-06", "source": "废通通(数据源自SMM废锂电系统)", "summary": "2026-11-06 全国分地区废旧电池回收报价, 46家(↑2/↓0/持平39)", "url": "http://mp.weixin.qq.com/s?__biz=MzcwODQ5NDQ2OA==&mid=2247483930&idx=1&sn=65f6144f3302c044ae5c97efb5975002&chksm=f4b92b01339209f8d5b0012c42d20beb96323e2df1232eab15e898a5569e6fffd2e2cc384a6c#rd", "regions": [{"region": "华东", "companies": [{"name": "安徽华铂", "料型": "磷酸铁锂电池粉", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "安徽奕晗", "料型": "磷酸铁锂铝壳", "报价": "11000元/吨", "条件": "仅报价；含税；报价仅供参考，欢迎带货询价；可来料加工", "change": "持平", "prev_quote": "11000元/吨"}, {"name": "安徽锂晟", "料型": "磷酸铁锂方形铝壳", "报价": "15000元/吨", "条件": "持平；按原单", "change": "持平", "prev_quote": "15000元/吨"}, {"name": "山东丰融", "料型": "三元软包", "报价": "31000元/吨", "条件": "持平；含税；具体价格电议", "change": "持平", "prev_quote": "31000元/吨"}, {"name": "山东太古", "料型": "三元软包", "报价": "30000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "30000元/吨"}, {"name": "山东美多", "料型": "铁锂电池粉", "报价": "4000元/吨", "条件": "仅报价；含税货到；视货量、货品、距离等具体商谈", "change": "持平", "prev_quote": "4000元/吨"}, {"name": "德州环锂", "料型": "铁锂软包", "报价": "9000元/吨", "条件": "持平；含税；未泡水未火烧，清一色", "change": "持平", "prev_quote": "9000元/吨"}, {"name": "杭州危安宝", "料型": "磷酸铁锂铝壳", "报价": "14000元/吨", "条件": "持平；含税；具体价格电议", "change": "持平", "prev_quote": "14000元/吨"}, {"name": "江苏维锂", "料型": "磷酸铁锂未注液卷芯", "报价": "16000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "16000元/吨"}, {"name": "江西花兰田", "料型": "三元软包", "报价": "42000元/吨", "条件": "持平；不含税", "change": "持平", "prev_quote": "42000元/吨"}, {"name": "江西金铜", "料型": "大三元软包", "报价": "28000元/吨", "条件": "上涨；不含税", "change": "↑", "prev_quote": "21000元/吨"}, {"name": "福建常青", "料型": "三元圆柱电芯", "报价": "35000元/吨", "条件": "持平；5系及以上；含13%增值税；货量30吨以上带货询价", "change": "持平", "prev_quote": "35000元/吨"}, {"name": "赣州腾远", "料型": "纯钴电池粉钴系数", "报价": "62折", "条件": "持平；含税到厂", "change": "持平", "prev_quote": "62折"}]}, {"region": "华北", "companies": [{"name": "山西亚鑫", "料型": "三元软包电池", "报价": "33000元/吨", "条件": "持平；含税；电池自提，黑粉送到", "change": "持平", "prev_quote": "33000元/吨"}, {"name": "山西迪诺思", "料型": "铁锂铝壳", "报价": "14500元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "14500元/吨"}, {"name": "通辽中发", "料型": "三元电池", "报价": "43000元/吨", "条件": "持平；不含税", "change": "持平", "prev_quote": "43000元/吨"}]}, {"region": "华中", "companies": [{"name": "安阳锂池", "料型": "三元软包", "报价": "34000元/吨", "条件": "仅报价；含税", "change": "持平", "prev_quote": "34000元/吨"}, {"name": "武汉瑞科美", "料型": "磷酸铁锂极片", "报价": "18000元/吨", "条件": "持平；未注液，含13%税；以现场实际看货确认为准", "change": "持平", "prev_quote": "18000元/吨"}, {"name": "河南嵘慷", "料型": "磷酸铁锂极片粉锂电", "报价": "6500元/吨", "条件": "持平；含锂量3.85%以上；含税", "change": "持平", "prev_quote": "6500元/吨"}, {"name": "河南福鑫", "料型": "磷酸铁锂极片粉", "报价": "4000元/锂点", "条件": "持平；含税到厂", "change": "持平", "prev_quote": "4000元/锂点"}, {"name": "湖南宏杉", "料型": "磷酸铁锂正极片", "报价": "21000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "21000元/吨"}, {"name": "湖南犇牛", "料型": "磷酸铁锂极片粉锂点", "报价": "4200元/吨", "条件": "持平；锂含量＞3.85%；含税", "change": "持平", "prev_quote": "4200元/吨"}, {"name": "湖南裕能循环", "料型": "铁锂正极片粉", "报价": "3900元/吨", "条件": "持平；含税；报价仅供参考，欢迎带货询价；直接代加工等战略合作业务", "change": "持平", "prev_quote": "3900元/吨"}, {"name": "湖南顺华", "料型": "磷酸铁锂正极片粉", "报价": "2600元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "2600元/吨"}, {"name": "立元高科", "料型": "废旧磷酸铁锂铝壳", "报价": "16700元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "16700元/吨"}, {"name": "郑州杰瑞", "料型": "磷酸铁锂圆柱", "报价": "9450元/吨", "条件": "仅报价；含13%税；以现场看货、双方协商为准", "change": "持平", "prev_quote": "9450元/吨"}, {"name": "骆驼集团", "料型": "三元软包电池", "报价": "24000元/吨", "条件": "持平；含税；本周限收200吨；具体价格电议", "change": "持平", "prev_quote": "24000元/吨"}]}, {"region": "华南", "companies": [{"name": "广东卓延", "料型": "三元软包", "报价": "34000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "34000元/吨"}, {"name": "广东登润", "料型": "铁锂电池", "报价": "14500元/吨", "条件": "持平；不含税；不泡水不火烧", "change": "持平", "prev_quote": "14500元/吨"}, {"name": "广东粤宏", "料型": "铁锂铝壳", "报价": "11500～12000元/吨", "条件": "仅报价；不含税", "change": "持平", "prev_quote": "11500～12000元/吨"}, {"name": "广东粤茂", "料型": "三元软包", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "广东马内", "料型": "石墨粉", "报价": "3400元/吨", "条件": "持平；含税；石墨粉出售", "change": "持平", "prev_quote": "3400元/吨"}, {"name": "广州优美", "料型": "铁锂铝壳", "报价": "16000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "16000元/吨"}, {"name": "广州融捷", "料型": "三元电池粉镍钴折扣", "报价": "68折", "条件": "仅报价；到厂含税；Ni＋Co≥23%，Fe＋Al＜3%；同项锂折扣68", "change": "持平", "prev_quote": "68折"}, {"name": "广西智亮", "料型": "三元软包", "报价": "21000元/吨", "条件": "持平；不含税，含税另算；视货量、货品、距离等具体商谈", "change": "—", "prev_quote": "见本厂调价原文"}, {"name": "惠州彬导", "料型": "纯钴极片", "报价": "150000元/吨", "条件": "持平；不含税", "change": "持平", "prev_quote": "150000元/吨"}, {"name": "杰成镍钴", "料型": "三元极片粉镍钴系数", "报价": "73折", "条件": "仅报价；含税到厂；不计铝价", "change": "持平", "prev_quote": "73折"}, {"name": "深圳洪兴", "料型": "磷酸铁锂正极", "报价": "30000元/吨", "条件": "持平；含税；极片均未注液", "change": "持平", "prev_quote": "30000元/吨"}, {"name": "深圳金涞", "料型": "大三元铝壳", "报价": "26000～30000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "26000～30000元/吨"}, {"name": "深圳鑫茂", "料型": "铁锂极片", "报价": "17500元/吨", "条件": "上涨；含税；具体看料后再定价", "change": "↑", "prev_quote": "16500元/吨"}, {"name": "绿循新能源", "料型": "523／111铝壳", "报价": "25000～27000元/吨", "条件": "持平；含税；最终以实际报价为准", "change": "持平", "prev_quote": "25000～27000元/吨"}]}, {"region": "西南", "companies": [{"name": "华西能源（成都）", "料型": "未循环铁锂汽车底盘", "报价": "250～350元/度电", "条件": "持平；不含税", "change": "持平", "prev_quote": "250～350元/度电"}, {"name": "四川正宏", "料型": "铁锂电池粉", "报价": "8300元/吨", "条件": "仅报价；含税到货；具体看料后再定价", "change": "持平", "prev_quote": "8300元/吨"}]}, {"region": "跨地区及其他企业", "companies": [{"name": "中联锂电", "料型": "纯钴极片", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "恒创睿能", "料型": "纯钴极片", "报价": "205000元/吨", "条件": "持平；含13%增值税；报价仅供参考，欢迎带货询价；双白名单企业，支持代加工等战略合作服务", "change": "持平", "prev_quote": "205000元/吨"}, {"name": "蜀道集团", "料型": "大三元钢壳、塑壳", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}]}]}</script>
 <script>
 (function(){
   var DATA = window.SCRAP_BATTERY_REGIONS || null;
@@ -7263,5 +7331,6 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 })();
 </script>
 </style>
+
 </body>
 </html>
