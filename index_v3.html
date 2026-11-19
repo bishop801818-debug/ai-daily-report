@@ -72,7 +72,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 <link rel="preload" href="inline_03.min.js?v=20261114_1755" as="script">
 <link rel="preload" href="latest_data.js?v=20261118_001" as="script">
     <link rel="preload" href="bu_logos.json" as="fetch" crossorigin>
-<script>window.HTML_VERSION="20261118_001"</script>
+<script>window.HTML_VERSION="20261118_1609"</script>
 <script src="embedded_data.gz.js?v=20261118_001"></script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -82,7 +82,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <!-- 资源预加载（仅保留首屏关键资源，大文件延迟加载） -->
     <script defer src="echarts.min.js"></script>
-    <script defer src="electrolyte_data.js?v=20261118"></script>
+    <script defer src="electrolyte_data.js?v=20261119"></script>
     <script defer src="recycling_data_v3.js?v=20261020_002"></script>
     <script defer src="chemical_data.js?v=20261020_002"></script>
     <script src="_radar_scoring_config.js?v=20261020_002"></script>
@@ -6363,7 +6363,31 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         @media(max-width:900px) { #heroBanner .bu-skyline-item{width:88px;height:58px;margin-left:-44px;margin-top:-29px} #heroBanner .bu-skyline-item img{width:56px;height:36px} #heroBanner .bu-skyline-item span{font-size:11px} }
         @media(max-width:768px) { #heroBanner{height:360px} #heroBanner .hero-content{display:block;right:12px;bottom:8px} #heroBanner .hero-subtitle{font-size:clamp(20px,4.4vw,28px);letter-spacing:1px} #heroBanner .bu-skyline-item{width:70px;height:54px;margin-left:-35px;margin-top:-27px} #heroBanner .bu-skyline-item img{width:42px;height:30px} #heroBanner .bu-skyline-item span{font-size:9px} #heroBanner .bu-sky-u5{--y:70%} }
         @media(prefers-reduced-motion:reduce) { #heroBanner .bu-skyline-item::before{animation:none} }
-    </style></style>
+
+                /* BU 标识悬停时的轻微上浮反馈 */
+        #heroBanner .bu-skyline-item { transition:transform .22s ease-out,filter .22s ease-out; }
+        #heroBanner .bu-skyline-item:hover,#heroBanner .bu-skyline-item:focus-visible { transform:translateY(-4px) scale(1.035); filter:brightness(1.13) drop-shadow(0 5px 4px rgba(0,30,20,.28)); }
+        @media(prefers-reduced-motion:reduce) { #heroBanner .bu-skyline-item { transition:none; } #heroBanner .bu-skyline-item:hover,#heroBanner .bu-skyline-item:focus-visible { transform:none; } }
+                
+        /* Lopal 标识与龙蟠科技字样的流动高光 */
+        #heroBanner .hero-lopal-sheen { position:absolute; z-index:2; left:50%; bottom:2px; width:clamp(180px,17vw,250px); height:48px; transform:translateX(-50%); overflow:hidden; border-radius:50%; pointer-events:none; }
+        #heroBanner .hero-lopal-sheen::before { content:''; position:absolute; inset:0; background:linear-gradient(108deg,transparent 0%,transparent 37%,rgba(224,255,238,.04) 43%,rgba(218,255,235,.68) 49%,rgba(104,255,179,.28) 53%,transparent 62%); background-size:240% 100%; background-position:-110% 50%; opacity:.76; animation:hero-lopal-sweep 5.4s ease-in-out infinite; }
+        @keyframes hero-lopal-sweep { 0%,10% { background-position:-110% 50%; opacity:0; } 24% { opacity:.76; } 62% { background-position:110% 50%; opacity:.76; } 78%,100% { background-position:110% 50%; opacity:0; } }
+        @media(prefers-reduced-motion:reduce) { #heroBanner .hero-lopal-sheen::before { animation:none; opacity:0; } }
+        /* 城市楼体微光流动与风车旋转 */
+        #heroBanner .hero-city-sheen { position:absolute; z-index:2; inset:38% 0 18%; overflow:hidden; pointer-events:none; -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 78%,transparent 100%); mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 78%,transparent 100%); }
+        #heroBanner .hero-city-sheen::before { content:''; position:absolute; top:0; bottom:0; left:0; width:24%; background:linear-gradient(90deg,transparent,rgba(145,255,215,.1) 28%,rgba(230,255,248,.32) 52%,rgba(100,255,197,.12) 70%,transparent); filter:blur(7px); mix-blend-mode:screen; opacity:.38; animation:hero-city-light-pass 14s ease-in-out infinite; }
+        #heroBanner .hero-windmill { position:absolute; z-index:4; left:var(--hub-x,89%); top:var(--hub-y,49%); width:var(--rotor-size,72px); height:calc(var(--rotor-size,72px)*1.45); transform:translate(-50%,-34.48%); pointer-events:none; }
+        #heroBanner .hero-windmill::before { content:''; position:absolute; left:50%; top:34.48%; width:100%; aspect-ratio:1; transform:translate(-50%,-50%); border-radius:50%; background:rgba(255,255,255,.015); -webkit-backdrop-filter:blur(2px); backdrop-filter:blur(2px); -webkit-mask-image:radial-gradient(ellipse,#000 24%,rgba(0,0,0,.82) 50%,transparent 88%); mask-image:radial-gradient(ellipse,#000 24%,rgba(0,0,0,.82) 50%,transparent 88%); }
+        #heroBanner .hero-windmill svg { position:absolute; inset:0; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 0 1.5px rgba(221,255,247,.42)); }
+        #heroBanner .hero-windmill-mast { stroke:rgba(230,255,249,.76); stroke-width:2; stroke-linecap:round; }
+        #heroBanner .hero-windmill-blades { transform-box:fill-box; transform-origin:center center; animation:hero-wind-turn 8.5s linear infinite; }
+        #heroBanner .hero-windmill-blades path { fill:rgba(225,255,248,.74); stroke:rgba(166,237,220,.58); stroke-width:.8; }
+        #heroBanner .hero-windmill-hub { fill:#e7fff7; stroke:rgba(80,174,156,.75); stroke-width:1; }
+        @keyframes hero-city-light-pass { 0%,12% { transform:translateX(-115%); opacity:0; } 22% { opacity:.38; } 65% { transform:translateX(430%); opacity:.38; } 78%,100% { transform:translateX(430%); opacity:0; } }
+        @keyframes hero-wind-turn { to { transform:rotate(360deg); } }
+        @media(prefers-reduced-motion:reduce) { #heroBanner .hero-city-sheen::before,#heroBanner .hero-windmill-blades { animation:none; } }
+</style></style>
 
     <!-- 页面加载动画 -->
     <div class="loading-overlay" id="loadingOverlay">
@@ -6381,6 +6405,21 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 <img class="hero-bg" src="assets/hero-banner.webp?v=20261020_002" alt="龙蟠科技" loading="lazy">
             </picture>
             <div class="hero-overlay"></div>
+            <div class="hero-city-sheen" aria-hidden="true"></div>
+            <div class="hero-windmill" id="heroWindmill" aria-hidden="true">
+                <svg viewBox="0 0 100 145" preserveAspectRatio="none">
+                    <line class="hero-windmill-mast" x1="50" y1="50" x2="50" y2="145"></line>
+                    <g class="hero-windmill-blades">
+                        <path d="M48 49 C45 37 43 17 48 2 C50 -2 54 15 53 49 Z"></path>
+                        <path d="M48 49 C45 37 43 17 48 2 C50 -2 54 15 53 49 Z" transform="rotate(120 50 50)"></path>
+                        <path d="M48 49 C45 37 43 17 48 2 C50 -2 54 15 53 49 Z" transform="rotate(240 50 50)"></path>
+                    </g>
+                    <circle class="hero-windmill-hub" cx="50" cy="50" r="3"></circle>
+                </svg>
+            </div>
+
+            
+            
             <!-- 主导航菜单（浮于图上，毛玻璃半透明白底） -->
             <div class="main-nav-menu" id="mainNavMenu" style="background:transparent !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; border:none !important; box-shadow:none !important;">
             <div class="main-nav-pill" id="mainNavPill"></div>
@@ -6534,7 +6573,35 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
                 <button type="button" class="bu-skyline-item bu-sky-u9" onclick="openPanel('bych')" aria-label="打开铂源催化弹窗"><img src="data/images/bych_logo.webp" alt=""><span>铂源催化</span></button>
             </div>
 
-            <!-- 标题采用测试页确认的位置：右下方，不遮挡背景品牌字样 -->
+            
+            
+                        <div class="hero-lopal-sheen" aria-hidden="true"></div>
+
+                        <script>
+            (() => {
+              const hero = document.getElementById('heroBanner');
+              const img = hero && hero.querySelector('.hero-bg');
+              const rotor = document.getElementById('heroWindmill');
+              if (!hero || !img || !rotor) return;
+              const hubX = 1712, hubY = 207, rotorDiameter = 100;
+              const positionRotor = () => {
+                const box = hero.getBoundingClientRect();
+                const iw = img.naturalWidth || 1920, ih = img.naturalHeight || 460;
+                if (!box.width || !box.height) return;
+                const scale = Math.max(box.width/iw, box.height/ih);
+                const x = hubX*scale + (box.width-iw*scale)/2;
+                const y = hubY*scale;
+                rotor.style.setProperty('--hub-x', `${x}px`);
+                rotor.style.setProperty('--hub-y', `${y}px`);
+                rotor.style.setProperty('--rotor-size', `${rotorDiameter*scale}px`);
+                rotor.style.display = x > -40 && x < box.width+40 ? 'block' : 'none';
+              };
+              positionRotor();
+              if (!img.complete) img.addEventListener('load', positionRotor, {once:true});
+              addEventListener('resize', positionRotor, {passive:true});
+            })();
+            </script>
+<!-- 标题采用测试页确认的位置：右下方，不遮挡背景品牌字样 -->
             <div class="hero-content" style="position:absolute;left:auto;right:24px;bottom:10px;transform:none;z-index:12;display:block;visibility:visible;opacity:1;max-width:none;text-align:right">
                 <h2 class="hero-subtitle" style="display:block;color:#f4fff9;-webkit-text-fill-color:#f4fff9;background:none;-webkit-background-clip:initial;background-clip:initial;-webkit-text-stroke:.7px rgba(0,54,35,.75);filter:drop-shadow(0 2px 9px rgba(0,25,15,.65));font-size:clamp(25px,3.1vw,38px);padding:0;margin:0;white-space:nowrap">AI <strong>战略信息</strong>中台</h2>
             </div>
@@ -7029,7 +7096,8 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
         <script src="macro_data.js?v=20261118_1322"></script>
         <script src="mining_eia_data.js?v=20261118_1322"></script>
         <script src="macro_card.js?v=20261116_1135"></script>
-    </body>
+    
+</body>
 </html>
 <!-- 宏观/行业要闻 详情抽屉 -->
 <div class="mn-mask" id="mnMask" onclick="mnCloseDetail()"></div>
@@ -7263,5 +7331,6 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 })();
 </script>
 </style>
+
 </body>
 </html>
