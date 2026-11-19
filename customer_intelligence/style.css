@@ -21,6 +21,33 @@
 .page-subtitle{margin:6px 0 0;color:#71877a;font-size:12px}.hub-nav{display:flex;gap:7px;margin:2px 0 14px;padding:5px;background:#e7efea;border-radius:10px;width:max-content;max-width:100%;overflow:auto}.hub-nav button{white-space:nowrap;background:transparent;color:#63786d}.hub-nav button.on{background:#fff;color:#0d7255;box-shadow:0 2px 8px #153d2b12}.filters .primary-filter{flex:1 1 140px}.advanced-filters{flex:0 0 100%;order:5;border-top:1px solid var(--line);padding-top:8px}.advanced-filters summary{cursor:pointer;color:#547866;font-size:12px;padding:4px}.advanced-filters>div{display:flex;gap:10px;flex-wrap:wrap;padding-top:8px}.advanced-filters label{min-width:140px}.hub-nav+.filters{margin-top:0}.view-heading{display:flex;align-items:end;justify-content:space-between;margin:6px 0 14px}.view-heading h2{font-size:20px}.view-heading p{margin:6px 0 0;color:#788c80;font-size:12px}.view-heading>span{font-size:12px;color:#3c7557}.ledger-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.ledger-item{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:var(--shadow)}.ledger-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.ledger-date{margin-left:auto;font-size:10px;color:#87998e}.ledger-item h3{margin:12px 0 7px}.ledger-item p{font-size:12px;line-height:1.8;color:#587061;margin:0}.ledger-meta{border-top:1px solid #edf2ee;margin-top:11px;padding-top:8px;color:#83978a;font-size:10px;line-height:1.6}.home-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}.home-actions>span{margin-left:auto}.customer-status{font-size:11px;color:#778c7f}@media(max-width:700px){.hub-nav{width:100%}.ledger-grid{grid-template-columns:1fr}.view-heading{align-items:start}.advanced-filters>div{display:grid;grid-template-columns:1fr 1fr;width:100%}}
 .time-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:13px 0}.time-tabs button{background:#eef4ef;color:#5b7465;border:1px solid #dce8df}.time-tabs button.on{background:#0d7255;color:white;border-color:#0d7255}.time-tabs b{margin-left:5px;opacity:.8}.period-banner{display:flex;justify-content:space-between;align-items:center;gap:14px;background:#f1f7f3;border:1px solid #dcebe1;border-left:3px solid #0d7255;border-radius:8px;padding:11px 14px;margin:12px 0}.period-banner>div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.period-banner strong{font-size:12px;color:#24593e}.period-banner span,.period-banner small{font-size:11px;color:#71877a}.post-cutoff{margin:15px 0;border-color:#eadfc8}.post-cutoff .head{background:#fffbf2}.post-cutoff .body{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.archive-note{font-size:11px;line-height:1.8;color:#768a7c;margin:16px 3px}.ledger-empty{grid-column:1/-1;background:#fff;border:1px solid var(--line);border-radius:12px}.scope-note{line-height:1.7}@media(max-width:700px){.period-banner{align-items:flex-start;flex-direction:column}.post-cutoff .body{grid-template-columns:1fr}}
 
+/* 客户项目阶段桶（借鉴竞品台项目与产能分类组织） */
+.cust-stage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 14px}
+.cust-stage-col{background:#f7faf8;border:1px solid var(--line);border-radius:12px;padding:13px 14px;min-width:0;display:flex;flex-direction:column}
+.cust-stage-col>h4{display:flex;align-items:center;gap:8px;margin:0 0 4px;font-size:13px;color:#2e5f46}
+.cust-stage-col>h4 em{font-style:normal;background:var(--green);color:#fff;border-radius:12px;font-size:10px;padding:2px 8px}
+.cust-stage-note{font-size:10px;color:#83978a;margin:0 0 9px;line-height:1.5}
+.cust-stage-list{display:flex;flex-direction:column;gap:8px}
+.cust-stage-empty{font-size:11px;color:#9aa89f;padding:8px 2px;line-height:1.6}
+.cust-stage-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.cust-stage-card b{display:block;font-size:12px;color:#315b45;line-height:1.5}
+.cust-stage-card small{display:block;font-size:10px;color:#87998e;margin-top:4px;line-height:1.5}
+.cust-stage-card .cap{display:inline-block;margin-top:6px;font-size:10px;color:#fff;background:#3a8a6c;border-radius:6px;padding:2px 6px}
+.cust-stage-kind{font-size:10px;color:#6f8377}
+@media(max-width:1000px){.cust-stage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.cust-stage-grid{grid-template-columns:1fr}}
+/* 技术/认证指标卡（借鉴竞品台技术信号汇总） */
+.cust-tech{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:4px 0 14px}
+.cust-tech>div{padding:13px 15px;background:#f7faf8;border:1px solid var(--line);border-radius:10px}
+.cust-tech small{display:block;color:#71877a;font-size:11px}
+.cust-tech b{display:block;color:var(--green);font-size:22px;margin-top:6px}
+/* 需求监控：待确认候选（需求雷达，借鉴竞品台新锐雷达组织） */
+.cust-pending-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:14px 16px}
+.cust-pending-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.cust-pending-top .ledger-date{margin-left:auto}
+.cust-pending-card h3{margin:10px 0 5px;font-size:14px}
+.cust-pending-card p{font-size:12px;line-height:1.75;color:#587061;margin:7px 0}
+.cust-pending-gate{margin-top:10px;border-top:1px solid #edf2ee;padding-top:8px;font-size:10px;color:#8b7a55;line-height:1.6}
 /* 页面职责收束：总览只承担周度决策入口 */
 .overview-signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .signal-card{background:#fff;border:1px solid var(--line);border-radius:11px;padding:15px 16px;min-width:0}
