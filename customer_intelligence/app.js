@@ -20,7 +20,7 @@ function mapView(){
   frame.addEventListener('load',function(){try{var doc=frame.contentDocument;function size(){frame.style.height=(doc.documentElement.scrollHeight+12)+'px'}size();if(frame._observer)frame._observer.disconnect();frame._observer=new ResizeObserver(size);frame._observer.observe(doc.body)}catch(e){frame.style.height='2200px'}});
 }
 
-function render(){document.body.classList.toggle('map-view-active',state.view==='map');crumbs();var fLabels=document.querySelectorAll('.filters .primary-filter');if(fLabels[2])fLabels[2].childNodes[0].nodeValue=state.view==='ledger'?'披露日期起':'时间起';if(fLabels[3])fLabels[3].childNodes[0].nodeValue=state.view==='ledger'?'披露日期止':'时间止';document.querySelectorAll('.hub-nav [data-view]').forEach(function(b){b.classList.toggle('on',b.dataset.view===state.view||(state.view==='customer'&&b.dataset.view==='customerList'))});if(state.view==='home')home();else if(state.view==='ledger')ledger();else if(state.view==='sources')sourceNetwork();else if(state.view==='customerList')customerList();else if(state.view==='graph')graph();else if(state.view==='map')mapView();else if(state.view==='demand')demandView();else if(state.view==='customer')detail();else if(state.view==='event')eventDetail();else manage()}
+function render(){document.body.classList.toggle('map-view-active',state.view==='map');crumbs();var fLabels=document.querySelectorAll('.filters .primary-filter');if(fLabels[2])fLabels[2].childNodes[0].nodeValue=state.view==='ledger'?'披露日期起':'时间起';if(fLabels[3])fLabels[3].childNodes[0].nodeValue=state.view==='ledger'?'披露日期止':'时间止';document.querySelectorAll('.hub-nav [data-view]').forEach(function(b){b.classList.toggle('on',b.dataset.view===state.view)});if(state.view==='home')home();else if(state.view==='ledger')ledger();else if(state.view==='graph')graph();else if(state.view==='map')mapView();else if(state.view==='demand')demandView();else if(state.view==='customer')detail();else if(state.view==='event')eventDetail();else manage()}
 function ledger(){
   var w=reportingWindow(new Date()),es=eventList('published'),pubDate=function(e){return asLocal(published(e))};
   var week=es.filter(function(e){return inWindow(e,w)}).sort(function(a,b){return String(published(b)||'').localeCompare(String(published(a)||''))});
@@ -59,9 +59,9 @@ function home(){
   var mt='<div class="metrics">'+stat.map(function(x){return '<div class="panel metric"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><small>'+esc(x[2])+'</small></div>'}).join('')+'</div>';
   var scope='<div class="period-banner"><div><strong>本周观察窗口</strong><span>'+w.stamp(w.start)+' 00:00 — '+w.stamp(w.end)+' 12:00（北京时间）</span></div><small>'+(w.closed?'已到周五中午截点。':'周五 12:00 截点。')+'</small></div>';
   var cards=weekly.slice(0,5).map(function(e){var impact=e.impactHypothesis?'<div class="signal-impact"><b>影响判断</b>'+esc(e.impactHypothesis)+'</div>':'<div class="signal-impact pending-copy">影响判断待补充</div>';return '<article class="signal-card"><div class="ledger-top">'+tag(labels[e.category]||'其他')+' '+tag(sourceState(e),e.evidenceStatus==='verified'?'':'warn')+'<span class="ledger-date">披露 '+esc(date(published(e)))+'</span></div><h3><button class="link" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3><div class="signal-company">'+esc((e.companyIds||[]).map(companyName).join('、'))+'</div><p>'+esc(e.factualSummary||'事实摘要待补充')+'</p>'+impact+'</article>'}).join('')||empty('本观察窗口内暂无已录入的披露动态');
-  var actionsUI='<div class="home-actions"><button data-view="ledger">查看本周台账 →</button><button class="secondary" data-view="customerList">选择客户专题 →</button></div>';
+  var actionsUI='<div class="home-actions"><button data-view="ledger">查看本周台账 →</button></div>';
   var sourceCount=(state.data.sources||[]).length, catalogCount=(window.CUSTOMER_SOURCE_GROUPS||[]).reduce(function(n,g){return n+g.items.length},0);
-  app.innerHTML=scope+mt+actionsUI+panel('本周重点情报','<div class="overview-signals">'+cards+'</div>','<button class="secondary" data-view="ledger">全部动态 →</button>')+'<section class="source-overview panel"><div><span class="source-kicker">来源覆盖</span><h2>从披露、项目、技术、需求与供应链多线索核对客户动态</h2><p>当前数据集 '+sourceCount+' 条来源记录；监测目录 '+catalogCount+' 个公开入口。目录不代表已自动采集，未接入来源不会生成事件。</p></div><button class="secondary" data-view="sources">查看信源覆盖 →</button></section>'
+  app.innerHTML=scope+mt+actionsUI+panel('本周重点情报','<div class="overview-signals">'+cards+'</div>','<button class="secondary" data-view="ledger">全部动态 →</button>');
 }
 function sourceNetwork(){
   var groups=window.CUSTOMER_SOURCE_GROUPS||[],known=state.data.sources||[],q=(state.sourceQuery||'').trim().toLowerCase(),selected=state.sourceGroup||'all';
@@ -201,7 +201,7 @@ function graph(){
   ];
   var stats='<div class="gstat"><span class="gs-t">'+(state.graphBU?esc(divName[state.graphBU]||state.graphBU.toUpperCase()):'集团全景')+'</span>'+gs.join('')+'</div>';
   var searchUI='<div class="gsearch"><input id="gq" placeholder="搜索企业 / 别名（过滤节点）" value="'+esc(state.graphQ||'')+'">'+(q?'<button data-gclear title="清除">×</button>':'')+'</div>';
-  var hint='<div class="graph-intro"><strong>关系口径</strong><span>'+(state.graphBU?'连线表示该事业部规划名单中的归属，不代表已核实的采购或供货关系。':'节点代表事业部与规划名单企业，连线仅表示名单归属，不代表已核实的采购或供货关系。')+'</span></div><div class="hint">'+(state.graphBU?'点击企业节点进入客户专题；按规划分级着色。':'点击事业部进入该事业部视图；可搜索企业并筛选分级。')+'</div>';
+  var hint='<div class="graph-intro"><strong>关系口径</strong><span>'+(state.graphBU?'连线表示该事业部规划名单中的归属，不代表已核实的采购或供货关系。':'节点代表事业部与规划名单企业，连线仅表示名单归属，不代表已核实的采购或供货关系。')+'</span></div><div class="hint">'+(state.graphBU?'点击企业节点查看客户详情；按规划分级着色。':'点击事业部进入该事业部视图；可搜索企业并筛选分级。')+'</div>';
   app.innerHTML=buSel+searchUI+stats+hint+'<div class="graphbox" id="graphbox"></div>';
   var cats=[{name:'钻石'},{name:'黄金'},{name:'其他'}];
   var chart=echarts.init($('graphbox'));
