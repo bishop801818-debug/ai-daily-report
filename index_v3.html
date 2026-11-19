@@ -6870,19 +6870,14 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
   <!-- ① 速览卡带 -->
   <div id="b2cView" style="display:none;">
   <div class="b2c-head">
-    <div class="section-title">① B2C · 行情速览 <span class="hint">集团 B2C / 电池回收 — 全国分地区废旧电池回收执行价（废通通，数据源自 SMM 废锂电系统）</span></div>
+    <div class="section-title">① B2C · 行情速览 <span class="hint">集团 B2C / 电池回收 — 全国分地区废旧电池回收执行价（smmnn.com 废锂电分地区报价，每日更新）</span></div>
     <div class="b2c-meta" id="b2cMeta">加载中...</div>
   </div>
   <div class="b2c-kpis" id="b2cKpis"></div>
   <div class="section-title" style="margin-top:20px;">② 分地区回收报价 <span class="hint">已折叠收起，点击区域标签翻页查看各区报价，再点收起</span></div>
   <div class="b2c-regions" id="b2cRegions"></div>
   
-<!--FG_VIEW_BEGIN-->
-  <div class="section-title" style="margin-top:20px;">③ 每日废锂电品类行情 <span class="hint">废钢网·再生电池价格行情（品类均价，日更）</span></div>
-  <div class="fg-meta" id="fgMeta">加载中...</div>
-  <div class="fg-table-wrap"><table class="fg-table" id="fgTable"><tbody></tbody></table></div>
-  <div class="fg-note" id="fgNote"></div>
-<!--FG_VIEW_END-->
+
 <div class="b2c-note" id="b2cNote"></div>
 </div>
 <div class="overview-section">
@@ -7182,11 +7177,6 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .b2c-pager button{border:1px solid var(--border);background:var(--card);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:12px;}
 #market-section .b2c-pager button:hover{border-color:var(--accent);color:var(--accent);}
 #market-section .b2c-pager button:disabled{opacity:.4;cursor:default;}
-#market-section .b2c-legend{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:11.5px;color:var(--muted);margin:-4px 0 12px;line-height:1.6;}
-#market-section .b2c-legend b{font-weight:600;color:var(--text);margin-right:2px;}
-#market-section .b2c-legend .chg-up{color:#e53935;}
-#market-section .b2c-legend .chg-dn{color:#0a9e6c;}
-#market-section .b2c-legend .chg-flat{color:var(--muted);}
 #market-section .b2c-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;}
 #market-section .b2c-card-h{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#f0f6fb;border-bottom:1px solid var(--border);cursor:pointer;user-select:none;}
 #market-section .b2c-card-h .r{font-size:15px;font-weight:700;color:var(--accent);}
@@ -7198,7 +7188,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .b2c-card td{font-size:12.5px;padding:8px 12px;border-bottom:1px solid #eef1f5;vertical-align:top;}
 #market-section .b2c-card td.nm{font-weight:600;color:var(--text);white-space:nowrap;}
 #market-section .b2c-card td.pr{font-weight:700;white-space:nowrap;}
-#market-section .b2c-card td.cd{color:var(--muted);font-size:11px;}
+#market-section .b2c-card td.ct{color:var(--muted);font-size:11px;}
 #market-section .b2c-card tr:last-child td{border-bottom:none;}
 #market-section .chg-up{color:var(--up);font-weight:700;}
 #market-section .chg-dn{color:var(--down);font-weight:700;}
@@ -7206,132 +7196,23 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
 #market-section .b2c-empty{padding:30px;text-align:center;color:var(--muted);}
 #market-section .b2c-note{font-size:11px;color:var(--muted);margin-top:14px;line-height:1.7;}
 </style>
-<script>window.SCRAP_BATTERY_REGIONS = {"generated_at": "2026-11-19 09:12:25", "date": "2026-11-06", "source": "废通通(数据源自SMM废锂电系统)", "summary": "2026-11-06 全国分地区废旧电池回收报价, 46家(↑2/↓0/持平39)", "url": "http://mp.weixin.qq.com/s?__biz=MzcwODQ5NDQ2OA==&mid=2247483930&idx=1&sn=65f6144f3302c044ae5c97efb5975002&chksm=f4b92b01339209f8d5b0012c42d20beb96323e2df1232eab15e898a5569e6fffd2e2cc384a6c#rd", "regions": [{"region": "华东", "companies": [{"name": "安徽华铂", "料型": "磷酸铁锂电池粉", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "安徽奕晗", "料型": "磷酸铁锂铝壳", "报价": "11000元/吨", "条件": "仅报价；含税；报价仅供参考，欢迎带货询价；可来料加工", "change": "持平", "prev_quote": "11000元/吨"}, {"name": "安徽锂晟", "料型": "磷酸铁锂方形铝壳", "报价": "15000元/吨", "条件": "持平；按原单", "change": "持平", "prev_quote": "15000元/吨"}, {"name": "山东丰融", "料型": "三元软包", "报价": "31000元/吨", "条件": "持平；含税；具体价格电议", "change": "持平", "prev_quote": "31000元/吨"}, {"name": "山东太古", "料型": "三元软包", "报价": "30000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "30000元/吨"}, {"name": "山东美多", "料型": "铁锂电池粉", "报价": "4000元/吨", "条件": "仅报价；含税货到；视货量、货品、距离等具体商谈", "change": "持平", "prev_quote": "4000元/吨"}, {"name": "德州环锂", "料型": "铁锂软包", "报价": "9000元/吨", "条件": "持平；含税；未泡水未火烧，清一色", "change": "持平", "prev_quote": "9000元/吨"}, {"name": "杭州危安宝", "料型": "磷酸铁锂铝壳", "报价": "14000元/吨", "条件": "持平；含税；具体价格电议", "change": "持平", "prev_quote": "14000元/吨"}, {"name": "江苏维锂", "料型": "磷酸铁锂未注液卷芯", "报价": "16000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "16000元/吨"}, {"name": "江西花兰田", "料型": "三元软包", "报价": "42000元/吨", "条件": "持平；不含税", "change": "持平", "prev_quote": "42000元/吨"}, {"name": "江西金铜", "料型": "大三元软包", "报价": "28000元/吨", "条件": "上涨；不含税", "change": "↑", "prev_quote": "21000元/吨"}, {"name": "福建常青", "料型": "三元圆柱电芯", "报价": "35000元/吨", "条件": "持平；5系及以上；含13%增值税；货量30吨以上带货询价", "change": "持平", "prev_quote": "35000元/吨"}, {"name": "赣州腾远", "料型": "纯钴电池粉钴系数", "报价": "62折", "条件": "持平；含税到厂", "change": "持平", "prev_quote": "62折"}]}, {"region": "华北", "companies": [{"name": "山西亚鑫", "料型": "三元软包电池", "报价": "33000元/吨", "条件": "持平；含税；电池自提，黑粉送到", "change": "持平", "prev_quote": "33000元/吨"}, {"name": "山西迪诺思", "料型": "铁锂铝壳", "报价": "14500元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "14500元/吨"}, {"name": "通辽中发", "料型": "三元电池", "报价": "43000元/吨", "条件": "持平；不含税", "change": "持平", "prev_quote": "43000元/吨"}]}, {"region": "华中", "companies": [{"name": "安阳锂池", "料型": "三元软包", "报价": "34000元/吨", "条件": "仅报价；含税", "change": "持平", "prev_quote": "34000元/吨"}, {"name": "武汉瑞科美", "料型": "磷酸铁锂极片", "报价": "18000元/吨", "条件": "持平；未注液，含13%税；以现场实际看货确认为准", "change": "持平", "prev_quote": "18000元/吨"}, {"name": "河南嵘慷", "料型": "磷酸铁锂极片粉锂电", "报价": "6500元/吨", "条件": "持平；含锂量3.85%以上；含税", "change": "持平", "prev_quote": "6500元/吨"}, {"name": "河南福鑫", "料型": "磷酸铁锂极片粉", "报价": "4000元/锂点", "条件": "持平；含税到厂", "change": "持平", "prev_quote": "4000元/锂点"}, {"name": "湖南宏杉", "料型": "磷酸铁锂正极片", "报价": "21000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "21000元/吨"}, {"name": "湖南犇牛", "料型": "磷酸铁锂极片粉锂点", "报价": "4200元/吨", "条件": "持平；锂含量＞3.85%；含税", "change": "持平", "prev_quote": "4200元/吨"}, {"name": "湖南裕能循环", "料型": "铁锂正极片粉", "报价": "3900元/吨", "条件": "持平；含税；报价仅供参考，欢迎带货询价；直接代加工等战略合作业务", "change": "持平", "prev_quote": "3900元/吨"}, {"name": "湖南顺华", "料型": "磷酸铁锂正极片粉", "报价": "2600元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "2600元/吨"}, {"name": "立元高科", "料型": "废旧磷酸铁锂铝壳", "报价": "16700元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "16700元/吨"}, {"name": "郑州杰瑞", "料型": "磷酸铁锂圆柱", "报价": "9450元/吨", "条件": "仅报价；含13%税；以现场看货、双方协商为准", "change": "持平", "prev_quote": "9450元/吨"}, {"name": "骆驼集团", "料型": "三元软包电池", "报价": "24000元/吨", "条件": "持平；含税；本周限收200吨；具体价格电议", "change": "持平", "prev_quote": "24000元/吨"}]}, {"region": "华南", "companies": [{"name": "广东卓延", "料型": "三元软包", "报价": "34000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "34000元/吨"}, {"name": "广东登润", "料型": "铁锂电池", "报价": "14500元/吨", "条件": "持平；不含税；不泡水不火烧", "change": "持平", "prev_quote": "14500元/吨"}, {"name": "广东粤宏", "料型": "铁锂铝壳", "报价": "11500～12000元/吨", "条件": "仅报价；不含税", "change": "持平", "prev_quote": "11500～12000元/吨"}, {"name": "广东粤茂", "料型": "三元软包", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "广东马内", "料型": "石墨粉", "报价": "3400元/吨", "条件": "持平；含税；石墨粉出售", "change": "持平", "prev_quote": "3400元/吨"}, {"name": "广州优美", "料型": "铁锂铝壳", "报价": "16000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "16000元/吨"}, {"name": "广州融捷", "料型": "三元电池粉镍钴折扣", "报价": "68折", "条件": "仅报价；到厂含税；Ni＋Co≥23%，Fe＋Al＜3%；同项锂折扣68", "change": "持平", "prev_quote": "68折"}, {"name": "广西智亮", "料型": "三元软包", "报价": "21000元/吨", "条件": "持平；不含税，含税另算；视货量、货品、距离等具体商谈", "change": "—", "prev_quote": "见本厂调价原文"}, {"name": "惠州彬导", "料型": "纯钴极片", "报价": "150000元/吨", "条件": "持平；不含税", "change": "持平", "prev_quote": "150000元/吨"}, {"name": "杰成镍钴", "料型": "三元极片粉镍钴系数", "报价": "73折", "条件": "仅报价；含税到厂；不计铝价", "change": "持平", "prev_quote": "73折"}, {"name": "深圳洪兴", "料型": "磷酸铁锂正极", "报价": "30000元/吨", "条件": "持平；含税；极片均未注液", "change": "持平", "prev_quote": "30000元/吨"}, {"name": "深圳金涞", "料型": "大三元铝壳", "报价": "26000～30000元/吨", "条件": "持平；含税", "change": "持平", "prev_quote": "26000～30000元/吨"}, {"name": "深圳鑫茂", "料型": "铁锂极片", "报价": "17500元/吨", "条件": "上涨；含税；具体看料后再定价", "change": "↑", "prev_quote": "16500元/吨"}, {"name": "绿循新能源", "料型": "523／111铝壳", "报价": "25000～27000元/吨", "条件": "持平；含税；最终以实际报价为准", "change": "持平", "prev_quote": "25000～27000元/吨"}]}, {"region": "西南", "companies": [{"name": "华西能源（成都）", "料型": "未循环铁锂汽车底盘", "报价": "250～350元/度电", "条件": "持平；不含税", "change": "持平", "prev_quote": "250～350元/度电"}, {"name": "四川正宏", "料型": "铁锂电池粉", "报价": "8300元/吨", "条件": "仅报价；含税到货；具体看料后再定价", "change": "持平", "prev_quote": "8300元/吨"}]}, {"region": "跨地区及其他企业", "companies": [{"name": "中联锂电", "料型": "纯钴极片", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}, {"name": "恒创睿能", "料型": "纯钴极片", "报价": "205000元/吨", "条件": "持平；含13%增值税；报价仅供参考，欢迎带货询价；双白名单企业，支持代加工等战略合作服务", "change": "持平", "prev_quote": "205000元/吨"}, {"name": "蜀道集团", "料型": "大三元钢壳、塑壳", "报价": "—", "条件": "持平；按原单", "change": "—", "prev_quote": "—"}]}]}</script>
-<style>
-#market-section .fg-meta{font-size:12px;color:var(--muted);margin:4px 0 8px;}
-#market-section .fg-table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;background:var(--card);}
-#market-section .fg-table{width:100%;border-collapse:collapse;min-width:560px;}
-#market-section .fg-table th{font-size:11px;color:var(--muted);font-weight:600;text-align:left;padding:8px 12px;background:#fafbfc;border-bottom:1px solid var(--border);}
-#market-section .fg-table td{font-size:13px;padding:9px 12px;border-bottom:1px solid #eef1f5;}
-#market-section .fg-table td.pr{font-weight:700;white-space:nowrap;}
-#market-section .fg-table tr:last-child td{border-bottom:none;}
-#market-section .fg-note{font-size:11px;color:var(--muted);margin-top:8px;line-height:1.7;}
-</style>
-<script>window.FEIGANG_CAT = {"date": "2026-11-19", "source": "废钢网·再生电池价格行情", "url": "https://www.feigang.net/detail/38_967402.html", "generated_at": "2026-11-19 09:43:47", "count": 10, "items": [{"cat": "再生电池", "spec": "碳酸锂铁锂粉（Li＞3.8%）", "price": 29000, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "碳酸锂铁锂粉（Li＞2.5%）", "price": 17200, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "三元极片粉（混合）", "price": 104900, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "三元电池粉（混合）", "price": 58400, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "废三元材料电池-圆柱（钢壳）", "price": 34400, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "废三元材料电池-软包（聚合物）", "price": 40400, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "废三元材料电池-方壳（铝壳）", "price": 40300, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "废磷酸铁锂电池-圆柱（钢壳）", "price": 10600, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "废磷酸铁锂电池-软包（聚合物）", "price": 13700, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}, {"cat": "再生电池", "spec": "废磷酸铁锂电池-方壳（铝壳）", "price": 14400, "unit": "元/吨不含税", "trend": "up", "trend_raw": "涨"}]};</script>
+<script>window.SMMNN_REGIONS = {"date": "2026-11-18", "source": "smmnn.com 废锂电分地区报价（SMM 数据）", "url": "https://www.smmnn.com/fei-jiu-shu-ju-ye-mian?wd_cat=%E5%BA%9F%E9%94%82%E7%94%B5&wd_date=2026-11-18&wd_layout=2&wd_theme=editorial-light&wd_view=fluctuation", "unit": "元/吨", "generated_at": "2026-11-19 10:22:10", "count": 56, "provinces": [{"prov": "湖北", "specs": [{"name": "纯钴纯钴正极片", "price": 200000.0, "min": null, "max": null, "firms": null}, {"name": "纯钴极片", "price": 150000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元正极片", "price": 105000.0, "min": null, "max": null, "firms": null}, {"name": "高钴极片(70钴20镍)", "price": 100000.0, "min": null, "max": null, "firms": null}, {"name": "纯钴苹果聚合物", "price": 82000.0, "min": null, "max": null, "firms": null}, {"name": "三元极片(622)", "price": 82000.0, "min": null, "max": null, "firms": null}, {"name": "纯钴手机电池", "price": 80000.0, "min": null, "max": null, "firms": null}, {"name": "三元极片(523)", "price": 80000.0, "min": null, "max": null, "firms": null}, {"name": "纯钴电子烟、小聚", "price": 70000.0, "min": null, "max": null, "firms": null}, {"name": "纯钴纯钴极片", "price": 65000.0, "min": null, "max": null, "firms": null}], "count": 10}, {"prov": "广东", "specs": [{"name": "磷酸铁锂铁锂铝壳", "price": 14450.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂软包", "price": 13563.0, "min": null, "max": null, "firms": null}, {"name": "纯钴纯钴极片", "price": 173000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元极片", "price": 65000.0, "min": null, "max": null, "firms": null}, {"name": "3C类3C苹果条", "price": 65000.0, "min": null, "max": null, "firms": null}, {"name": "3C类手机电池", "price": 44000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂~铁锂未注液铝壳", "price": 35000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元软包", "price": 34000.0, "min": null, "max": null, "firms": null}, {"name": "三元类523/111软包", "price": 32000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元铝壳", "price": 32000.0, "min": null, "max": null, "firms": null}], "count": 10}, {"prov": "四川", "specs": [{"name": "钴酸锂钴酸锂纯钴", "price": 90700.0, "min": null, "max": null, "firms": null}, {"name": "钴酸锂钴酸锂高钴", "price": 69500.0, "min": null, "max": null, "firms": null}, {"name": "钴酸锂~钴酸锂杂电", "price": 49000.0, "min": null, "max": null, "firms": null}, {"name": "三元类大三元软包", "price": 35000.0, "min": null, "max": null, "firms": null}, {"name": "三元类大三元铝壳", "price": 34600.0, "min": null, "max": null, "firms": null}, {"name": "三元类大三元钢壳/塑壳", "price": 31800.0, "min": null, "max": null, "firms": null}, {"name": "三元类小三元软包", "price": 22000.0, "min": null, "max": null, "firms": null}, {"name": "三元类小三元铝壳", "price": 21800.0, "min": null, "max": null, "firms": null}, {"name": "三元类小三元钢壳/塑壳", "price": 18500.0, "min": null, "max": null, "firms": null}, {"name": "铁锂极片粉", "price": 9000.0, "min": null, "max": null, "firms": null}], "count": 10}, {"prov": "河南", "specs": [{"name": "三元类~三元电池", "price": 43000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元软包", "price": 34000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元铝壳", "price": 34000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂磷酸铁锂极片", "price": 16500.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂未注液铁锂电池", "price": 15000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂磷酸铁锂铝壳", "price": 14600.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂磷酸铁锂软包", "price": 13200.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂铝壳电池", "price": 13000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂软包", "price": 12000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂铝壳", "price": 12000.0, "min": null, "max": null, "firms": null}], "count": 10}, {"prov": "浙江", "specs": [{"name": "三元铝壳", "price": 35000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铝壳", "price": 14000.0, "min": null, "max": null, "firms": null}], "count": 2}, {"prov": "山西", "specs": [{"name": "三元类三元软包电池", "price": 33000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元铝壳", "price": 32000.0, "min": null, "max": null, "firms": null}], "count": 2}, {"prov": "山东", "specs": [{"name": "三元类三元软包", "price": 29750.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元铝壳", "price": 29000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元圆柱", "price": 22500.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂铝壳", "price": 12000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂软包", "price": 11000.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂圆柱", "price": 7800.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂极片粉", "price": 4500.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂铁锂电池粉", "price": 4000.0, "min": null, "max": null, "firms": null}], "count": 8}, {"prov": "广西", "specs": [{"name": "三元类三元软包", "price": 21000.0, "min": null, "max": null, "firms": null}, {"name": "三元类三元铝壳", "price": 20000.0, "min": null, "max": null, "firms": null}], "count": 2}, {"prov": "湖南", "specs": [{"name": "磷酸铁锂磷酸铁锂正极片粉", "price": 2600.0, "min": null, "max": null, "firms": null}, {"name": "磷酸铁锂电池粉(锂2.3以上/铜铝1.5以内)", "price": 2300.0, "min": null, "max": null, "firms": null}], "count": 2}], "summary": "覆盖 9 省 × 56 项规格均价（元/吨），数据来自 smmnn.com 废锂电数据看板（SMM）。价格为各省回收企业废旧电池类料型报价均价，含最低-最高区间；每日更新，历史可回溯。"};</script>
 <script>
 (function(){
-  var D = window.FEIGANG_CAT || null;
+  var DATA = window.SMMNN_REGIONS || null;
+  var provs = (DATA && DATA.provinces) || [];
+  var curIdx = -1, bodyOpen = false, b2cDone = false;
   function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
-  function trendBadge(t){
-    if(t==="up") return '<span class="chg-up">▲涨</span>';
-    if(t==="dn") return '<span class="chg-dn">▼跌</span>';
-    if(t==="flat") return '<span class="chg-flat">持平</span>';
-    return '<span class="chg-flat">—</span>';
+  function fmt(n){ if(n==null||isNaN(n)) return "—"; return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,","); }
+  function rangeHTML(s){
+    if(s.min!=null && s.max!=null && s.min!==s.max) return s.min+" ~ "+s.max+" 元/吨";
+    return (s.price!=null) ? fmt(s.price)+" 元/吨" : "—";
   }
-  function renderFG(){
-    var tb=document.getElementById("fgTable");
-    if(!tb){ return; }
-    if(!D || !D.items || !D.items.length){
-      document.getElementById("fgMeta").textContent = "尚无数据";
-      return;
-    }
-    var head='<tr><th>品类</th><th>规格</th><th>价格</th><th>单位</th><th>涨跌</th></tr>';
-    var rows="";
-    D.items.forEach(function(it){
-      var pr = (it.price!=null) ? String(it.price).replace(/\B(?=(\d{3})+(?!\d))/g,",") : "—";
-      rows += '<tr><td>'+esc(it.cat)+'</td><td>'+esc(it.spec)+'</td><td class="pr">'+pr+'</td><td>'+esc(it.unit)+'</td><td>'+trendBadge(it.trend)+'</td></tr>';
-    });
-    tb.innerHTML = head+rows;
-    var m=document.getElementById("fgMeta");
-    m.textContent = "数据日期："+(D.date||"")+"｜来源："+(D.source||"");
-    var n=document.getElementById("fgNote");
-    n.textContent = "注："+D.count+"个品类规格均价（"+D.source+"），价格均为含税/不含税对应单位标注，用于行情参考。";
-  }
-  if(document.readyState==="loading"){
-    document.addEventListener("DOMContentLoaded", renderFG);
-  } else {
-    renderFG();
-  }
-  // 监听 B2C 切换(SwitchMarketMode 触发 renderB2C 时顺带渲染品类行情)
-  var _hook = window.renderFG;
-  window.renderFG = renderFG;
-  document.addEventListener("b2cSwitched", renderFG);
-  var _dis = window.dispatchEvent;
-  var w=window;
-  var p=setInterval(function(){
-    if(w.switchMarketMode && !w.__fgHooked){
-      var orig=w.switchMarketMode;
-      w.__fgHooked=true;
-      try{
-        w.switchMarketMode=function(mode){ orig.apply(this,arguments); if(mode==="b2c") renderFG(); };
-      }catch(e){}
-    }
-  },300);
-  setTimeout(function(){ clearInterval(p); }, 5000);
-})();
-</script>
-
-<script>
-(function(){
-  var DATA = window.SCRAP_BATTERY_REGIONS || null;
-  var regions = (DATA && DATA.regions) || [];
-  var curIdx = -1, bodyOpen = false;
-  var b2cDone = false;
-  function esc(s){ return String(s==null?"":s).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}); }
-  function chg(cls,txt){ return '<span class="'+cls+'">'+txt+'</span>'; }
-  function dailyOf(f){
-    var c = (f && f["条件"]) || "";
-    if(c.indexOf("涨")>=0) return "涨";
-    if(c.indexOf("跌")>=0) return "跌";
-    if(c.indexOf("持平")>=0) return "持平";
-    return "—";
-  }
-  function fmtChange(f){
-    var ch = dailyOf(f);
-    if(ch === "涨") return chg("chg-up","▲涨");
-    if(ch === "跌") return chg("chg-dn","▼跌");
-    if(ch === "持平") return chg("chg-flat","持平");
-    return chg("chg-flat","—") + '<span class="b2c-badge">未标方向</span>';
-  }
-  // 主流品种价格统计：料型匹配 + 报价为纯元/吨数字(排除区间/折/锂点/度)
-  function toYuanNum(q){
-    if(!q || q==="—") return null;
-    if(q.indexOf("～")>=0 || q.indexOf("~")>=0) return null;
-    if(q.indexOf("折")>=0 || q.indexOf("锂点")>=0 || q.indexOf("度")>=0) return null;
-    var m = q.match(/\d+(?:\.\d+)?/);
-    return m ? parseFloat(m[0]) : null;
-  }
-  function isKind(mt, sel){
-    if(sel==="sanyuan") return mt==="三元软包";
-    if(sel==="lfpal") return mt.indexOf("磷酸铁锂")>=0 && mt.indexOf("铝壳")>=0;
-    return false;
-  }
-  function priceStats(sel){
-    var vals=[];
-    regions.forEach(function(rg){ rg.companies.forEach(function(f){
-      if(isKind(f["料型"], sel)){ var v=toYuanNum(f["报价"]); if(v!=null) vals.push(v); }
-    }); });
-    if(!vals.length) return null;
-    var sum=0; vals.forEach(function(v){sum+=v;});
-    return {n:vals.length, avg:Math.round(sum/vals.length), min:Math.min.apply(null,vals), max:Math.max.apply(null,vals)};
-  }
-  function kindCard(label, st){
-    if(!st) return '<div class="b2c-kpi"><div class="l">'+label+'</div><div class="v">—</div><div class="s">暂无数据</div></div>';
-    return '<div class="b2c-kpi"><div class="l">'+label+'</div><div class="v">'+st.avg+'<span class="u">元/吨</span></div><div class="s">最低'+st.min+' / 最高'+st.max+'（'+st.n+'家）</div></div>';
-  }
-  function regionCounts(rg){
-    var firms = rg.companies||[]; var sU=0,sD=0,sF=0;
-    firms.forEach(function(f){ var ch=dailyOf(f); if(ch==="涨")sU++; else if(ch==="跌")sD++; else if(ch==="持平")sF++; });
-    return {t:firms.length, up:sU, dn:sD, flat:sF};
-  }
-  function regionTableHTML(rg){
-    var firms = rg.companies||[];
-    var cnt = regionCounts(rg);
-    var h = '<div class="b2c-card"><div class="b2c-card-h"><span class="r">'+esc(rg.region)+'</span><span class="cnt">'+cnt.t+'家</span><span class="sum">涨跌：<span class="chg-up">▲</span>'+cnt.up+' <span class="chg-dn">▼</span>'+cnt.dn+' <span class="chg-flat">─</span>'+cnt.flat+'</span><span class="car">▲收起</span></div>';
-    h += '<table><tr><th>回收企业</th><th>料型</th><th>报价</th><th>当日涨跌</th><th>条件</th></tr>';
-    firms.forEach(function(f){
-      var pr = (f&&f["报价"] && f["报价"]!=="—") ? esc(f["报价"]) : '<span class="chg-flat">—</span>';
-      h += '<tr><td class="nm">'+esc(f.name)+'</td><td>'+esc(f["料型"]||"")+'</td><td class="pr">'+pr+'</td><td>'+fmtChange(f)+'</td><td class="cd">'+esc(f["条件"]||"").slice(0,42)+'</td></tr>';
+  function provTableHTML(p){
+    var specs = p.specs||[];
+    var h = '<div class="b2c-card"><div class="b2c-card-h"><span class="r">'+esc(p.prov)+'</span><span class="cnt">'+p.count+'项规格</span><span class="car">▲收起</span></div><table><tr><th>规格</th><th>均价</th><th>低-高区间</th><th>报价企数</th></tr>';
+    (specs||[]).forEach(function(s){
+      h += '<tr><td class="nm">'+esc(s.name)+'</td><td class="pr">'+fmt(s.price)+' 元/吨</td><td class="ct">'+rangeHTML(s)+'</td><td class="ct">'+(s.firms!=null?(s.firms+" 家"):"—")+'</td></tr>';
     });
     h += '</table></div>';
     return h;
@@ -7339,48 +7220,49 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
   function renderRegions(){
     var root = document.getElementById("b2cRegions");
     if(!root) return;
-    if(!regions.length){ root.innerHTML='<div class="b2c-empty">尚无数据</div>'; return; }
+    if(!provs.length){ root.innerHTML='<div class="b2c-empty">尚无数据</div>'; return; }
     var tabs = '<div class="b2c-tabs">';
-    regions.forEach(function(rg,i){
-      var cnt = regionCounts(rg);
+    provs.forEach(function(p,i){
       var active = (i===curIdx) ? ' active' : '';
       var arrow = (i===curIdx && bodyOpen) ? "▴" : "▾";
-      tabs += '<div class="b2c-tab'+active+'" data-i="'+i+'" onclick="window.selB2cRegion('+i+')"><span>'+esc(rg.region)+'</span><span class="cnt">'+cnt.t+'家</span><span class="car">'+arrow+'</span></div>';
+      tabs += '<div class="b2c-tab'+active+'" data-i="'+i+'" onclick="window.selB2cProv('+i+')"><span>'+esc(p.prov)+'</span><span class="cnt">'+p.count+'项</span><span class="car">'+arrow+'</span></div>';
     });
     tabs += '</div>';
-    var pager = '<div class="b2c-pager"><button id="b2cPrev" onclick="window.selB2cRegion('+(curIdx-1)+')">上一页</button><span>第'+(curIdx+1)+'/'+regions.length+'区</span><button id="b2cNext" onclick="window.selB2cRegion('+(curIdx+1)+')">下一页</button></div>';
-    var body = (curIdx>=0 && bodyOpen) ? regionTableHTML(regions[curIdx]) : '<div class="b2c-empty" style="padding:18px;">点击上方区域标签查看该区企业报价</div>';
-    var legend = '<div class="b2c-legend"><b>当日涨跌</b><span class="chg-up">▲</span>上涨 <span class="chg-dn">▼</span>下跌 <span class="chg-flat">─</span>持平 <span class="chg-flat">—</span>未标方向</div>';
-    root.innerHTML = legend + tabs + pager + body;
+    var pager = '<div class="b2c-pager"><button id="b2cPrev" onclick="window.selB2cProv('+(curIdx-1)+')">上一省</button><span>第'+(curIdx+1)+'/'+provs.length+'省</span><button id="b2cNext" onclick="window.selB2cProv('+(curIdx+1)+')">下一省</button></div>';
+    var body = (curIdx>=0 && bodyOpen) ? provTableHTML(provs[curIdx]) : '<div class="b2c-empty" style="padding:18px;">点击上方省份标签查看该省各规格报价</div>';
+    root.innerHTML = tabs + pager + body;
     var p=document.getElementById("b2cPrev"), n=document.getElementById("b2cNext");
     if(p){ p.disabled = (curIdx<=0); }
-    if(n){ n.disabled = (curIdx>=regions.length-1); }
+    if(n){ n.disabled = (curIdx>=provs.length-1); }
   }
-  window.selB2cRegion = function(i){
-    if(i<0 || i>=regions.length) return;
+  window.selB2cProv = function(i){
+    if(i<0 || i>=provs.length) return;
     if(i===curIdx){ bodyOpen = !bodyOpen; } else { curIdx=i; bodyOpen=true; }
     renderRegions();
   };
+  function renderKpis(){
+    var total = DATA.count || 0;
+    var lo=null, hi=null;
+    provs.forEach(function(p){ (p.specs||[]).forEach(function(s){ if(s.price!=null){ if(lo==null||s.price<lo)lo=s.price; if(hi==null||s.price>hi)hi=s.price; } }); });
+    var k = document.getElementById("b2cKpis");
+    if(!k) return;
+    k.innerHTML =
+      '<div class="b2c-kpi"><div class="l">覆盖省份</div><div class="v">'+provs.length+'<span class="u">省</span></div><div class="s">各省摆放材旙报价</div></div>' +
+      '<div class="b2c-kpi"><div class="l">规格均价总数</div><div class="v">'+total+'<span class="u">项</span></div><div class="s">国内各地可报价规格</div></div>' +
+      '<div class="b2c-kpi"><div class="l">全国价格区间</div><div class="v">¥'+fmt(lo)+'</div><div class="s">至 ¥'+fmt(hi)+' 元/吨</div></div>' +
+      '<div class="b2c-kpi"><div class="l">数据卡源</div><div class="v" style="font-size:15px;">废锂电省份报价</div><div class="s">smmnn.com · 每日更新</div></div>';
+  }
   function renderB2C(){
     var root = document.getElementById("b2cRegions");
-    if(!root){ return; }
-    if(!DATA || !DATA.regions || !DATA.regions.length){ root.innerHTML='<div class="b2c-empty">尚无数据</div>'; return; }
-    var total = 0, up=0, dn=0, flat=0, na=0;
-    regions.forEach(function(rg){ rg.companies.forEach(function(f){ total++; var ch=dailyOf(f); if(ch==="涨")up++; else if(ch==="跌")dn++; else if(ch==="持平")flat++; else na++; }); });
-    var k = document.getElementById("b2cKpis");
-    var stSanyuan = priceStats("sanyuan");
-    var stLfpAl = priceStats("lfpal");
-    k.innerHTML =
-      kindCard("三元软包·均价", stSanyuan) +
-      kindCard("磷酸铁锂铝壳·均价", stLfpAl) +
-      '<div class="b2c-kpi"><div class="l">当日涨跌</div><div class="v"><span class="chg-up">▲</span>'+up+' <span class="chg-dn">▼</span>'+dn+' <span class="chg-flat">持平</span>'+flat+'</div><div class="s">全国'+total+'家企业</div></div>' +
-      '<div class="b2c-kpi"><div class="l">未标方向</div><div class="v">'+na+'</div><div class="s">仅报价未标方向</div></div>';
+    if(!root) return;
+    if(!DATA || !provs.length){ root.innerHTML='<div class="b2c-empty">尚无数据</div>'; return; }
+    renderKpis();
     var m = document.getElementById("b2cMeta");
-    m.textContent = "数据日期："+(DATA.date||"")+"｜来源："+(DATA.source||"");
+    if(m){ m.textContent = "数据日期："+(DATA.date||"")+"｜来源："+(DATA.source||""); }
     curIdx = 0; bodyOpen = true;
     renderRegions();
     var n = document.getElementById("b2cNote");
-    n.textContent = "注："+(DATA.summary||"")+"。含税/不含税口径已在各企业条件列注明；‘—’表示当日仅按原单持平未列新价，或为文字价无法比较。";
+    if(n){ n.textContent = "注："+(DATA.summary||"")+"。价格均为废钨电池收回报价均价 (元/吨），上方省份标签点击可展开该省各规格报价。"; }
   }
   window.switchMarketMode = function(mode){
     var b2c = document.getElementById("b2cView");
@@ -7401,6 +7283,7 @@ window.__SUBPAGE_MAP__ = {"analysis_hub.html": "./analysis_hub.html", "archive_v
   };
 })();
 </script>
+
 </style>
 
 </body>
