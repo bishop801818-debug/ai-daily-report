@@ -133,6 +133,7 @@ GATING_SCAN_EXCLUDES = ['debug_permission.html', 'archive.html']
 # 等带门禁语法的旧快照吸进来，baseline 一夜膨胀到 150 页。
 SCAN_EXCLUDE_DIRS = {
     '_archive',          # 历史归档（包含 ROOT__*/dist-miaoda-test__* 旧快照）
+    '_wb_snap*',         # 导航快照目录（_wb_snap/nav_*/ 内含带门禁的扁平副本，勿进基线；2026-11-13 修复误扫）
     'archive',           # 旧版归档目录（archive/20260625_2100/ 等）
     'dist-miaoda',       # 线上发布包（dist-miaoda-test 单独保留）
     'dist-miaoda*',      # 含 dist-miaoda-test.bak_*/dist-miaoda-test.<ts>.good/等
@@ -157,6 +158,7 @@ SCAN_EXCLUDE_DIRS = {
     '_bak_*',            # 历史备份（_bak_20260810_* 等）
     '_backup_*',
     '_all_*',            # 全量刷新日志目录
+    '_c2c_pilot',        # B2C 回收 smmnn 切换本地临时/演示页（_c2c_pilot/.tmp/ 内 head_v3/smmnn_*.html 非业务门禁页，勿进基线；2026-11-19 修复误扫导致发布 fail-closed）
     'backup',            # 临时备份目录
 }
 
@@ -174,6 +176,29 @@ def _is_excluded_dir(name):
         if fnmatch.fnmatch(name, pat):
             return True
     return False
+
+
+# 文件级「编辑备份变体」排除（2026-11-20 新增）：
+# 手动编辑工具（sortfix / zero_fix / 通用备份）会生成 "<原名>.sortfix_bak_<ts>.html"、
+# "<原名>.zero_fix_bak_<ts>.html"、".bak_<ts>.html"、"_backup*.html" 等副本——它们以
+# .html 结尾、且沿袭源页的门禁标记，但只要位于 ROOT 就会被 P0-C 以 ROOT 为源刷新时
+# 误登记进 gated_baseline.json；而这类备份文件从不进 dist-miaoda-test 发布包，
+# 随后 --reverse-fail 反查会误报「漏打包」并 fail-closed 阻断发布（2026-11-20 真实事故：
+# electrolyte_data_v2.html.sortfix_bak_/zero_fix_bak_ 与 felt_report_202609.bak_ 三页）。
+# 这些编辑备份不是业务门禁页，一律不得登记。本标记仅在文件名主干上匹配，避免误伤真实页面。
+_BACKUP_VARIANT_MARKERS = (
+    '.sortfix_bak_', '.zero_fix_bak_', '.bak_', '_bak_', '_backup',
+    '.backup', '.bak', '.orig', '.tmp',
+)
+
+
+def _is_backup_variant_html(name):
+    """文件名是否为「编辑备份/临时变体」html（如 xxx.html.sortfix_bak_<ts>.html）。"""
+    low = name.lower()
+    if not low.endswith('.html'):
+        return False
+    core = low[:-5]  # 去掉末尾 .html，在主干上匹配备份标记
+    return any(m in core for m in _BACKUP_VARIANT_MARKERS)
 
 
 def page_has_gating(p):
@@ -247,6 +272,8 @@ def gather_baseline_from_dir(baseline_dir):
         dirs[:] = [d for d in dirs if not _is_excluded_dir(d)]
         for f in files:
             if not f.endswith('.html'):
+                continue
+            if _is_backup_variant_html(f):
                 continue
             if _is_build_excluded(f):
                 continue
@@ -417,6 +444,8 @@ def main():
         dirs[:] = [d for d in dirs if not _is_excluded_dir(d)]
         for f in files:
             if not f.endswith('.html'):
+                continue
+            if _is_backup_variant_html(f):
                 continue
             fp = os.path.join(root, f)
             rel = os.path.relpath(fp, pkg).replace(os.sep, '/')
