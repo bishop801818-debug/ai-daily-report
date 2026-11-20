@@ -1237,11 +1237,16 @@
                 for (let i = 0; i < headers.length; i++) {
                     const h = headers[i];
                     let jsonKey = localMap[h] || h;
-                    let val = row[jsonKey] || row[' ' + jsonKey + ' '] || row[' ' + jsonKey] || row[jsonKey + ' '];
-                    // 空格变体 fallback（JSON 字段常有前后空格）
-                    if (val === null || val === undefined) {
-                        val = row[' ' + jsonKey + ' '] || row[' ' + jsonKey] || row[jsonKey + ' '];
-                    }
+                    // 🔴 2026-11-20 修复：不能用 `||`（会把数值0当falsy吞掉，环比/同比为0%时误显'-'）
+                    //   → 统一用 null/undefined 判断取值，兼容含前后空格字段
+                    const pickVal = (key) => {
+                        if (row[key] === null || row[key] === undefined) return undefined;
+                        return row[key];
+                    };
+                    let val = pickVal(jsonKey) !== undefined ? pickVal(jsonKey)
+                            : (pickVal(' ' + jsonKey + ' ') !== undefined ? pickVal(' ' + jsonKey + ' ')
+                                : (pickVal(' ' + jsonKey) !== undefined ? pickVal(' ' + jsonKey)
+                                    : pickVal(jsonKey + ' ')));
 
                     if (h === '序号') {
                         // 生成排名徽章
