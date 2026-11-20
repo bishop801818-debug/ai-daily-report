@@ -1,0 +1,79 @@
+{
+  "bu": "bych",
+  "bu_name": "铂源催化事业部",
+  "window": {"from": "2026-11-13", "to": "2026-11-20", "cutoff": "12:00", "label": "2026-11-13（周五）12:00 至 2026-11-20（周五）12:00"},
+  "generated_at": "2026-11-20",
+  "sources": [
+    {"name": "共享上下文", "path": "_weekly_ctx_20261120.md", "status": "ok", "coverage": "全窗口规则与数据源清单", "latest": "2026-11-20", "window_candidates": 0, "note": "时间铁律：窗口前已公开本周仅转载=旧闻可作背景；周五仅日期无法确认12:00前披露=截止前可用性待核"},
+    {"name": "competitor_feed_bych", "path": "competitor_feed_bych.json", "status": "partial", "coverage": "窗口事件8条，最新date 11-17", "latest": "2026-11-17", "window_candidates": 8, "note": "generated 11-18 08:47；缺11-18~11-20，已用日报+hot_news+web补全"},
+    {"name": "上期周报", "path": "weekly_summary_bych_20261113.js", "status": "ok", "coverage": "render()/容器原样保留", "latest": "2026-11-13", "window_candidates": 0, "note": "只替换report数据，容器id=bychWeeklyContent"},
+    {"name": "日报11-18", "path": "reports/2026-11-18-bych.json", "status": "ok", "coverage": "氢能入法转运、电解槽价格、铂钯11-17", "latest": "2026-11-18", "window_candidates": 6, "note": ""},
+    {"name": "日报11-19", "path": "reports/2026-11-19-bych.json", "status": "ok", "coverage": "储运装备突破、铂钯持平", "latest": "2026-11-19", "window_candidates": 7, "note": ""},
+    {"name": "日报11-20", "path": "reports/2026-11-20-bych.json", "status": "ok", "coverage": "电解槽背景、储运装备、铂钯11-18", "latest": "2026-11-20", "window_candidates": 8, "note": ""},
+    {"name": "日报11-17", "path": "reports/2026-11-17-bych.json", "status": "missing", "coverage": "文件不存在", "latest": "-", "window_candidates": 0, "note": "reports目录无2026-11-17-bych.json；11-17事件仅由feed覆盖"},
+    {"name": "hot_news_data", "path": "hot_news_data.json", "status": "ok", "coverage": "生成11-20 12:00，bych一条：电解槽产能利用率<10%、价格两年半跌近六成(界面新闻)", "latest": "2026-11-20", "window_candidates": 1, "note": "url=https://www.jiemian.com/article/15341593.html"},
+    {"name": "化学行情", "path": "chemical_data.js", "status": "ok", "coverage": "11-19", "latest": "2026-11-19", "window_candidates": 0, "note": "仅硫酸/双氧水，与bych铂钯/电解槽无直接关联"},
+    {"name": "宏观行情", "path": "macro_data.js", "status": "ok", "coverage": "11-20", "latest": "2026-11-20", "window_candidates": 0, "note": "锂电/储能导向，无铂钯催化直接条目"},
+    {"name": "内部经营看板", "path": "strategy_dashboard_expand_bych.html", "status": "partial", "coverage": "竞品监测台架构；财务对标门禁；无本期经营量化更新", "latest": "-", "window_candidates": 0, "note": "未取得铂源事业部本期经营数据，承接上期口径标待核"},
+    {"name": "web_search核验", "path": "web", "status": "ok", "coverage": "2026-11-20访问：能建176套、可再生能源法、铂钯行情、贵研铂业、PEM招标、考克利尔", "latest": "2026-11-20", "window_candidates": 5, "note": "来源+访问日期=2026-11-20"}
+  ],
+  "candidates": [
+    {"subject": "电解槽产能利用率不足10%、碱性中标价两年半跌近六成", "event": "行业报告2026数据+界面新闻11-20发布", "category": "行业/价格", "peer_biz": "制氢装备（碱性/AEM为主，PEM间接）", "actual_date": "2026-11-20发布（底层为2025/2026报告数据）", "first_disclose": "界面新闻2026-11-20", "zhongtai_date": "2026-11-20", "cutoff_status": "11-20 hot_news 12:00收录", "source": "https://www.jiemian.com/article/15341593.html", "url": "https://www.jiemian.com/article/15341593.html", "stage": "本周重点背景", "disposition": "纳入-本周重要行业背景（hot_news收录），对铂源需求端传导间接"},
+    {"subject": "氢能纳入《可再生能源法（修订草案）》", "event": "修订草案11-02提审、11-06征求意见，氢能适用本法", "category": "政策", "peer_biz": "绿氢及铂基催化剂政策空间", "actual_date": "2026-11-06公开", "first_disclose": "中国人大网11-06", "zhongtai_date": "2026-11-18（电池网按bych转载）", "cutoff_status": "窗口前已公开，本周转载=背景", "source": "http://www.npc.gov.cn/c2/c30834/202611/t20261103_458250.html", "url": "http://www.npc.gov.cn/c2/c30834/202611/t20261103_458250.html", "stage": "政策背景", "disposition": "纳入为背景（窗口前公开，明确写历史时间），不按本周新增处理"},
+    {"subject": "中国能建176套ALK+PEM集采中标候选人公示", "event": "ALK 13家/PEM 8家入围，中车株洲ALK最低7.36亿、鹭岛氢能PEM最低6246.976万", "category": "招标", "peer_biz": "电解槽装备（考克利尔竞立/派瑞/大陆制氢未入围）", "actual_date": "2025-11-11公示", "first_disclose": "2025-11-11", "zhongtai_date": "feed标2026-11-13（素材为3天前）", "cutoff_status": "经web核对外部原始公示为2025-11-11，判定旧闻再传", "source": "https://www.chanlnews.com/detail/article/2120733628009836545.html", "url": "https://www.chanlnews.com/detail/article/2120733628009836545.html", "stage": "排除为本周新增，按背景/旧闻处理", "disposition": "排除新增-旧闻再传；引用作背景提示集采门槛与竞品格局"},
+    {"subject": "内蒙古察右前旗风光制氢PEM项目（兴燃科技1.44亿）", "event": "36套250Nm³/h PEM中标", "category": "招标", "peer_biz": "PEM电解槽", "actual_date": "2025-11-04公示", "first_disclose": "2025-11-04", "zhongtai_date": "-", "cutoff_status": "窗口前旧闻", "source": "https://www.gessey.com/cn/h-nd-51937.html", "url": "https://www.gessey.com/cn/h-nd-51937.html", "stage": "排除-旧闻", "disposition": "排除新增-窗口前（2025-11-04）；佐证窗口内无新增PEM中标"},
+    {"subject": "隆基氢能收缩订单、不参与亏损项目竞争", "event": "朱海峰表态+内蒙古1GW电解槽备案(2025-10)", "category": "企业动态", "peer_biz": "制氢装备（竞品）", "actual_date": "表态近期，备案2025-10", "first_disclose": "feed 11-16/日报11-17", "zhongtai_date": "2026-11-16/17", "cutoff_status": "窗口内披露", "source": "feed公众号·氢能江湖", "url": "", "stage": "周内次要-竞品动态", "disposition": "纳入-与电解槽价格崩塌相印证；产能备案为旧闻"},
+    {"subject": "贵研铂业无窗口内新增催化剂/电解槽订单", "event": "窗口内仅机构调研/概念/互动，无新增订单产能", "category": "竞品", "peer_biz": "贵金属催化（核心竞品）", "actual_date": "10-29三季报（窗口前）", "first_disclose": "2026-11-13调研记录等", "zhongtai_date": "2026-11-13/-17", "cutoff_status": "窗口内无相关新增", "source": "http://f10.eastmoney.com/f10_v2/NewsBulletin.aspx?code=sh600459", "url": "http://f10.eastmoney.com/f10_v2/NewsBulletin.aspx?code=sh600459", "stage": "待核/无新增", "disposition": "纳入-确认无窗口内新增订单，与上期一致；三季报为窗口前背景"},
+    {"subject": "铂/钯价格窗口内大幅回落", "event": "铂~376→319元/克、钯~246→211元/克（窗口内）", "category": "成本（贵金属）", "peer_biz": "铂源核心原料", "actual_date": "11-13至11-20", "first_disclose": "日报11-17/11-20数据+格隆汇11-20", "zhongtai_date": "2026-11-20", "cutoff_status": "11-20格隆汇快讯是否12:00前披露待核", "source": "https://www.gelonghui.com/live/2770898", "url": "https://www.gelonghui.com/live/2770898", "stage": "本周关键成本信号", "disposition": "纳入-本周最直接成本变量，直接改善成本端但压低套保/库存收益"},
+    {"subject": "氢能储运装备与技术集中突破", "event": "石化机械90MPa、中集安瑞科30MPa、包钢抗氢脆管、包头固态储氢、北方股份136吨矿用车、输氢管道等", "category": "行业/装备", "peer_biz": "氢能中下游（间接拉动铂族催化剂）", "actual_date": "11-18~11-19", "first_disclose": "日报11-18~20（新华财经/包头新闻网）", "zhongtai_date": "2026-11-18/19", "cutoff_status": "窗口内新增", "source": "内部日报", "url": "", "stage": "周内次要-行业动态", "disposition": "纳入-窗口内新增储运/装备突破，牵引绿氢应用与铂族需求（日报口径）"},
+    {"subject": "中国石化绿氢及输氢管道项目启动、武汉入选国家氢能综合应用试点", "event": "绿氢基础设施投资提速、试点扩面", "category": "政策/项目", "peer_biz": "绿氢需求端", "actual_date": "11-18", "first_disclose": "日报11-18/19", "zhongtai_date": "2026-11-18", "cutoff_status": "窗口内新增", "source": "内部日报（电池网/武汉发改委）", "url": "", "stage": "周内次要-政策/项目", "disposition": "纳入-并入储运/政策动态条目"},
+    {"subject": "铂源前三季度收入/净利率（口径待核）", "event": "约902.8万元收入、-28.44%净利率", "category": "经营", "peer_biz": "铂源自身", "actual_date": "-", "first_disclose": "上期看板摘录", "zhongtai_date": "-", "cutoff_status": "本期无更新，待核", "source": "内部看板（上期）", "url": "", "stage": "待核", "disposition": "承接上期标待核，本期无新数据"}
+  ],
+  "dedup_notes": [
+    "能建176套在feed以「今日关注」「项目/招标」两条重复收录，且经web核对外部公示为2025-11-11旧闻，合并为一条背景并排除本周新增",
+    "电解槽价格/产能利用率在日报11-18/11-19/11-20反复出现，合并为一条核心背景（界面11-20为主源）",
+    "隆基氢能「收缩订单」与「内蒙古1GW备案」在feed/日报多处出现，合并为一条竞品动态，备案标为2025-10旧闻",
+    "内蒙古隆基备案与能建集采分属不同主体，不合并，分别处理"
+  ],
+  "included": [
+    "电解槽产能利用率不足10%、价格两年半跌近六成（本周背景）",
+    "氢能纳入《可再生能源法（修订草案）》（背景，窗口前公开）",
+    "能建176套ALK+PEM集采公示（背景/旧闻，佐证集采门槛）",
+    "隆基氢能收缩订单（竞品动态）",
+    "贵研铂业无窗口内新增催化剂订单（核真结论）",
+    "铂钯价格窗口内大幅回落（关键成本信号）",
+    "氢能储运装备与政策试点突破（行业动态）"
+  ],
+  "excluded": [
+    "内蒙古察右前旗PEM项目1.44亿中标（2025-11-04旧闻，窗口前）",
+    "能建176套作为本周新增订单（实为2025-11-11公示旧闻）",
+    "加氢站工作原理、汽车类等与铂源催化无直接关联或纯科普条目",
+    "宏观/锂电导向事件（虚拟电厂、折叠方向盘等）——与铂源催化业务无直接关系"
+  ],
+  "pending": [
+    "11-20铂钯格隆汇快讯（铂319.5/钯211.15）是否在12:00截止前披露——待核",
+    "11-18至11-20 feed数据缺口（feed仅到11-17）——已用日报/web补，遗漏风险存在",
+    "铂源前三季度902.8万元收入/-28.44%净利率原始口径——待核",
+    "考克利尔竞立、阳光氢能、三一氢能等PEM/催化剂真实采购转化——本期无直接证据"
+  ],
+  "key_original_links": [
+    "https://www.jiemian.com/article/15341593.html（电解槽产能利用率/价格-界面11-20）",
+    "http://www.npc.gov.cn/c2/c30834/202611/t20261103_458250.html（可再生能源法修订草案-中国人大网）",
+    "https://www.chanlnews.com/detail/article/2120733628009836545.html（能建176套公示-产联社）",
+    "https://news.bjx.com.cn/html/20261112/1519891.shtml（能建176套-北极星）",
+    "https://www.gelonghui.com/live/2770898（11-20铂钯大跌-格隆汇）",
+    "https://02fx.com/gold/market/pt9995.html（SGE Pt99.95行情）",
+    "http://f10.eastmoney.com/f10_v2/NewsBulletin.aspx?code=sh600459（贵研铂业公告）",
+    "https://www.gessey.com/cn/h-nd-51937.html（内蒙古PEM 36套中标-盖锡）",
+    "https://hxny.com/nd-136610-0-8.html（全球电解槽利用率约7%-华夏能源网）"
+  ],
+  "internal_data_status": "内部经营看板本期无铂源事业部经营数据更新；铂源2026年1-9月累计营收约902.8万元、净利率约-28.44%（口径待核，承接上期）；铂/钯期货为AkShare-广期所，11-17 Pt357.85/Pd232.4、11-18 Pt342.4/Pd225.9，与外部SGE/格隆汇量级一致但单位/时点需注意。",
+  "unresolved": [
+    "窗口内PEM/燃料电池催化剂新增采购订单的直接证据缺失，属客观缺口，未以旧闻顶替",
+    "feed仅更新至11-17（generated 11-18 08:47），11-18至11-20主要靠日报+hot_news+web拼补，存在遗漏窗口事件风险",
+    "能建176套集采的公示年份存在feed(date 2026-11-13)与外部(2025-11-11)不一致，以外部原文为准判定旧闻，若有后续2026年度的新集采需复核",
+    "11-20铂钯大跌快讯的截止前可用性未定",
+    "考克利尔竞立等是否参与近期集采及PEM催化采购无公开直接证据",
+    "铂源自身经营财务口径（收入902.8万/净利率-28.44%）未获本期核实"
+  ]
+}

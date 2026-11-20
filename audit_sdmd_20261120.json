@@ -1,0 +1,88 @@
+{
+  "bu": "sdmd",
+  "window": { "from": "2026-11-13", "to": "2026-11-20", "cutoff": "12:00" },
+  "generated_at": "2026-11-20",
+  "sources": [
+    { "name": "共享上下文", "path": "_weekly_ctx_20261120.md", "status": "ok", "coverage": "全窗口规则与补数指引", "latest": "2026-11-20", "window_candidates": null, "note": "提供铁律、数据源清单、输出格式。sdmd 属 8-BU IIFE 自渲染格式；feed 缺 11-17~11-20，须重点用日报+web 补。" },
+    { "name": "上期输出", "path": "weekly_summary_sdmd_20261113.js", "status": "ok", "coverage": "render() 与 sdmdWeeklyContent 容器逐字保留源", "latest": "2026-11-13", "window_candidates": null, "note": "已原样复制 element/appendText/render/DOMContentLoaded，仅替换 report 数据。" },
+    { "name": "竞品主源", "path": "competitor_feed_sdmd.json", "status": "partial", "coverage": "窗口事件 5 条（11-13 两条、11-16 三条），最新 11-16", "latest": "2026-11-16", "window_candidates": 5, "note": "generated 11-18 10:05，缺 11-17~11-20。仅提供北矿资环53亿(11-13)、贵州铜仁技改(11-16)、韩法印回收(11-16)、宁德时代H股关联交易上限修订公告(11-16, 相关度低)。" },
+    { "name": "经营上下文", "path": "strategy_dashboard_expand_sdmd.html", "status": "partial", "coverage": "信息架构展示；数据层多处标‘待接入/待配置’", "latest": "null", "window_candidates": null, "note": "peers=格林美/天奇股份/赣锋锂业/宁德时代；无本期内部经营数字，经营摘录继承上期‘待核’。未发现美多10月产销率/周转等量化口径可更新。" },
+    { "name": "日报(BU)", "path": "reports/2026-11-13-sdmd.json", "status": "ok", "coverage": "覆盖[11-12,11-13]", "latest": "2026-11-13", "window_candidates": "窗口边缘(11-13 12:00前为主)", "note": "威孚高科收购上海西恩、赣锋四川投产、北矿53亿等多为11-12素材，主要落在窗口前；北矿53亿在11-13报列为P2、feed标记11-13/11-16，作为窗口边界事件处以‘新披露/时间待核’处理，未列为主证据。" },
+    { "name": "日报(BU)", "path": "reports/2026-11-16-sdmd.json", "status": "ok", "coverage": "覆盖[11-12,11-15]，含窗口期===11-13后的2天(周末无报)", "latest": "2026-11-16", "window_candidates": "部分", "note": "潼南/工信部办法/万德斯等多为11-14素材；价格为11-13档。关键新信息有限。" },
+    { "name": "日报(BU)", "path": "reports/2026-11-17-sdmd.json", "status": "missing", "coverage": "不存在（目录无 2026-11-17 sdmd 报）", "latest": null, "window_candidates": 0, "note": "11-17 无 sdmd 日报；当天核心事件（9部门《意见》发布、格林美互动、天奇数据）由 11-18 日报与 web 补全。" },
+    { "name": "日报(BU)", "path": "reports/2026-11-18-sdmd.json", "status": "ok", "coverage": "覆盖[11-17,11-18]", "latest": "2026-11-18", "window_candidates": "11 条(P0 多条)", "note": "含 9部门《意见》、格林美5.01万吨、天奇上半年5.37亿、超越科技惠宏1万吨产线、潼南10万吨、新湖期货产能利用率调研、信达证券千亿级、工信部白名单出清。" },
+    { "name": "日报(BU)", "path": "reports/2026-11-19-sdmd.json", "status": "ok", "coverage": "覆盖[11-18,11-19]", "latest": "2026-11-19", "window_candidates": "多条", "note": "政策续报、《意见》专章细节、华友欧州布局背景、格林美2025拆解量(续)、价格碳酸锂9.1万。" },
+    { "name": "日报(BU)", "path": "reports/2026-11-20-sdmd.json", "status": "ok", "coverage": "覆盖[11-19,11-20]", "latest": "2026-11-20", "window_candidates": "多条(P0)", "note": "华友循环×Tozero、10月动力/储能电池销量230.4GWh(+38.8%)、11-19锂钴双涨废料回暖、碳酸锂9.15万+2700、国网南京退役储能、云南曲靖华祥8万余吨。" },
+    { "name": "主报", "path": "reports/2026-11-20.json", "status": "ok", "coverage": "主报(未逐条展开)", "latest": "2026-11-20", "window_candidates": null, "note": "过大未全读，以其提供 10月电池销量等交叉佐证；sdmd兼容内容以 BU 报为准。" },
+    { "name": "今日热闻", "path": "hot_news_data.json", "status": "ok", "coverage": "已更 11-20 12:00", "latest": "2026-11-20", "window_candidates": 1, "note": "sdmd=‘商务部等9部门：推动车电一体报废回收拆解’(11-20,eastmoney)。即 9部门《意见》的今日转载，并入主证据，不重复计数。" },
+    { "name": "回收上游行情", "path": "recycling_upstream_data.js", "status": "ok", "coverage": "至 2026-11-19（含11-19数据点）", "latest": "2026-11-19", "window_candidates": null, "note": "碳酸锂工业级8.85万、钴27.33万(+500)、镍12.0633万(持平)、铁锂/三元正极片价格持平。佐证价格证据。" },
+    { "name": "回收品种历史", "path": "reports/rc_*_history.json", "status": "partial", "coverage": "历史序列至2026-11-19", "latest": "2026-11-19", "window_candidates": null, "note": "位于 reports/ 下（三元黑粉/铁锂黑粉/三元回收等11个文件，SMM口径）。元数据字段被截断为‘-19’类占位，未直接取数，仅作价格背景；窗口价格信号以日报+web 为准。任务提示的‘rc_*_history.json’实际在 reports/ 子目录。" },
+    { "name": "web 核验", "path": "WebSearch（访问日期2026-11-20）", "status": "ok", "coverage": "补全并核验 11-17~11-20 关键事件与原文链接", "latest": "2026-11-20", "window_candidates": null, "note": "核验：①9部门《意见》11-17发布原文(mofcom/经济日报/证券时报/界面)；②华友循环×Tozero(我的钢铁11-19,Tozero首批交付11-05中新社)；③11-19锂电再生回收价格回暖(金融界/和讯)；④格林美5.01万吨/天奇8.54亿/资质出清156→63家(腾讯新闻11-17,证券日报)；⑤未检索到窗口内独立的‘回收利用专项行动’，政策锚点为9部门《意见》。" }
+  ],
+  "candidates": [
+    { "subject": "商务部等9部门", "event": "发布《关于深入推进再生资源回收体系建设促进回收行业高质量发展的意见》,推车电一体报废、数字身份证、修订综合利用规范条件", "category": "政策", "peer_biz": "全行业", "actual_date": "2026-11-17", "first_disclose": "2026-11-17(原件)/11-18(见报)", "zhongtai_date": "2026-11-18", "cutoff_status": "截止前已披露", "source": "商务部官网、经济日报、证券时报、财联社(本地)", "url": "https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_72d1146585b84058a5b609ed0af70da9.html", "stage": "已发布(政策)", "disposition": "纳入·本周最重磅政策" },
+    { "subject": "华友循环/Tozero", "event": "达成欧洲电池回收合作,Tozero示范工厂交付回收碳酸锂", "category": "竞品动态", "peer_biz": "湿法回收/材料一体化", "actual_date": "2026-11-19(合作披露);Tozero交付2026-11-05", "first_disclose": "2026-11-19", "zhongtai_date": "2026-11-19", "cutoff_status": "截止前已披露", "source": "我的钢铁网、green shift/中新社", "url": "https://nie.mysteel.com/a/26111914/4ABB1B904D1AA347.html", "stage": "合作落地+示范交付", "disposition": "纳入·龙头出海背景" },
+    { "subject": "锂电再生回收价格", "event": "11-19碳酸锂+2700元/吨、硫酸钴+500,废料价格重心上移,锂钴双涨", "category": "行情", "peer_biz": "全行业", "actual_date": "2026-11-19", "first_disclose": "2026-11-19", "zhongtai_date": "2026-11-19", "cutoff_status": "截止前已披露", "source": "金融界/和讯、金投价格网、100ppi", "url": "https://futures.jrj.com.cn/2026/11/19060059203981.shtml", "stage": "行情(窗口内)", "disposition": "纳入·价格证据" },
+    { "subject": "工信部资质出清/天奇", "event": "白名单156→63家、车电一体报废利好持双资质者,竞争转向技术合规", "category": "行业范式", "peer_biz": "第三方回收", "actual_date": "出清2026-07-30；点评2026-11-17/18", "first_disclose": "2026-11-17/18(媒体分析)", "zhongtai_date": "2026-11-18", "cutoff_status": "资质出清为旧闻,点评为新披露", "source": "腾讯新闻、中国能源网、证券日报", "url": "https://news.qq.com/rain/a/20261117A0AQG800", "stage": "分析/背景", "disposition": "纳入·竞争范式；资质出清不作为周内新增,标注7-30" },
+    { "subject": "天奇股份", "event": "前三季度锂电循环收入8.54亿、毛利率15.34%同比+近10pct", "category": "竞品业绩", "peer_biz": "湿法再生/拆解", "actual_date": "2026-11-17/18", "first_disclose": "2026-11-17", "zhongtai_date": "2026-11-18", "cutoff_status": "截止前已披露", "source": "上海证券报、腾讯新闻", "url": "https://news.qq.com/rain/a/20261117A0AQG800", "stage": "业绩披露", "disposition": "纳入·直接竞品业绩" },
+    { "subject": "格林美", "event": "前三季回收拆解5.01万吨(+36%)、回收持续盈利", "category": "竞品业绩", "peer_biz": "回收+材料一体化", "actual_date": "2026-11-17(互动)", "first_disclose": "2026-11-17(互动);上期11-06已报5万余吨", "zhongtai_date": "2026-11-18", "cutoff_status": "截止前已披露", "source": "证券日报、网易", "url": "http://www.senn.com.cn/ny/2026/11/18/26130.html", "stage": "数据精确化/续报", "disposition": "纳入·但标注为上期续报,不重复计数" },
+    { "subject": "天奇/超越/潼南/江苏/云南等项目", "event": "超越科技惠宏1万吨产线投产；潼南10万吨；江苏2026退役10-12万吨；云南曲靖华祥8万余吨", "category": "产能/区域", "peer_biz": "第三方回收", "actual_date": "潼南2026-11-09发布会；其余11-18/19/20", "first_disclose": "2026-11-18/19/20", "zhongtai_date": "2026-11-18/19/20", "cutoff_status": "潼南为窗口前发布、本期见报(背景)", "source": "证券日报、索比光伏网、微信公众号", "url": "http://www.senn.com.cn/ny/2026/11/18/26130.html", "stage": "建成/规划/披露", "disposition": "归入行业背景证据；超越/云南等为次要点不单列" },
+    { "subject": "信达证券/车百智库", "event": "千亿级回收市场、2030锂钴镍回收占比8/25/21%", "category": "行业研报", "peer_biz": "全行业", "actual_date": "2026-11-18", "first_disclose": "2026-11-18", "zhongtai_date": "2026-11-18", "cutoff_status": "截止前已披露", "source": "财联社(本地)", "url": "", "stage": "研报测算", "disposition": "纳入·背景证据" },
+    { "subject": "新湖期货调研", "event": "回收企业产能利用率50%-60%,锂价跌破8万将停采", "category": "行业经营风险", "peer_biz": "全行业", "actual_date": "2026-11-17", "first_disclose": "2026-11-17", "zhongtai_date": "2026-11-18", "cutoff_status": "截止前已披露", "source": "新湖期货(本地)", "url": "", "stage": "调研", "disposition": "纳入影响风险段(剪刀差/停采容忍线),非独立证据项" },
+    { "subject": "北矿资环", "event": "总投资超53亿元动力电池回收项目落地徐州", "category": "产能项目", "peer_biz": "第三方回收", "actual_date": "2026-11-13前后(素材标注3天前,时间待核)", "first_disclose": "2026-11-13/16", "zhongtai_date": "2026-11-13", "cutoff_status": "窗口边缘,时间待核", "source": "微信公众号·第一氢能与燃料电池(本地)", "url": "", "stage": "项目落地(规划量级待核)", "disposition": "排除·时间跨窗口边界、素材时间标注‘3天前’不可靠、与上期扩产主线同质，证据可靠性不足" },
+    { "subject": "赣锋锂业", "event": "四川退役锂电池回收项目竣工投产", "category": "竞品产能", "peer_biz": "回收/锂盐", "actual_date": "2026-11-12", "first_disclose": "2026-11-12(互动)", "zhongtai_date": "2026-11-13", "cutoff_status": "窗口前", "source": "网易(本地)", "url": "", "stage": "投产", "disposition": "排除·窗口前事件(11-12),非周内新增" },
+    { "subject": "威孚高科/上海西恩", "event": "收购33.83%股权切入锂电回收", "category": "资本并购", "peer_biz": "新进入者", "actual_date": "2026-11-12", "first_disclose": "2026-11-12", "zhongtai_date": "2026-11-13", "cutoff_status": "窗口前", "source": "中国银河(本地)", "url": "", "stage": "收购", "disposition": "排除·窗口前(11-12)" },
+    { "subject": "印度/黑粉出口", "event": "印度禁止出口锂电池回收黑粉", "category": "海外政策", "peer_biz": "黑粉贸易", "actual_date": "2026-11-11/12", "first_disclose": "2026-11-16", "zhongtai_date": "2026-11-16", "cutoff_status": "事件11-11发生,本期转载", "source": "微信公众号(本地)", "url": "", "stage": "出口管制", "disposition": "排除·事件11-12为窗口前、本期仅转载；其对美多(以国内原料为主)传导不直接" },
+    { "subject": "宁德时代", "event": "H股公告修订采购框架协议持续关联交易年度上限", "category": "公告", "peer_biz": "电池厂/料源下游", "actual_date": "2026-11-16", "first_disclose": "2026-11-16", "zhongtai_date": "2026-11-16", "cutoff_status": "截止前已披露", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-11-16/1225672489.PDF", "stage": "公告", "disposition": "排除·内部关联交易上限修订，与美多回收竞争无直接关联" },
+    { "subject": "10月动力/储能电池销量", "event": "销量230.4GWh、同比+38.8%", "category": "需求面", "peer_biz": "全行业", "actual_date": "2026-11-20", "first_disclose": "2026-11-20", "zhongtai_date": "2026-11-20", "cutoff_status": "截止前已披露(12:00前可用性待微差核)", "source": "中国汽车动力电池产业创新联盟/每日经济新闻(本地)", "url": "", "stage": "数据", "disposition": "归入背景(退役/需求叙事),非独立证据项" }
+  ],
+  "dedup_notes": [
+    "格林美‘5.01万吨/50105吨+36%’与上期(11-06第一财经‘5万余吨+36%’)同口径，本期为精确化续报，合并并标注续报，不重复计数。",
+    "9部门《意见》在11-18/11-19/11-20多份日报与hot_news重复出现，合并为单一政策证据，取11-17发布/11-18见报为首披三时间。",
+    "数字身份证制度：11-05(上期已纳入征求意见稿)+11-17《意见》再提，合并进政策证据作为延续进展，不单列为新事件。",
+    "工信部白名单/资质出清(156→63家)为7-30旧闻，本期仅以媒体分析引用，作为竞争范式背景，不做周内新增。",
+    "锂电再生回收价格回暖(11-19)与11-13(上期)的金融界日度报告为不同日期、不同涨跌(11-13碳酸锂+900/硫酸钴+450；11-19碳酸锂+2700/硫酸钴+500)，区分处理，本期取11-19。",
+    "北矿资环53亿与赣锋投产、威孚收购均为11-12~11-13窗口前事件或时间不可靠，归排除，避免把历史写成周内新增。"
+  ],
+  "included": [
+    "9部门《意见》(政策,11-17)",
+    "华友循环×Tozero出海(竞品动态,11-19)",
+    "11-19锂电再生回收价格回暖(行情,窗口内)",
+    "资质出清+车电一体报废→竞争转向技术合规(行业范式,观点为窗口内)",
+    "天奇股份锂电循环业绩(直接竞品,11-17/18)",
+    "格林美5.01万吨(续报,11-17)",
+    "千亿级市场/2030回收占比(背景,11-18)"
+  ],
+  "excluded": [
+    "北矿资环53亿徐州(时间窗口边缘且素材时间标注‘3天前’不可靠,排除)",
+    "赣锋锂业四川项目投产(11-12,窗口前)",
+    "威孚高科收购上海西恩(11-12,窗口前)",
+    "印度禁止黑粉出口(事件11-11/12窗口前,本期转载,且传导不直接)",
+    "宁德时代H股采购框架关联交易上限修订公告(与美多回收竞争无直接关联)",
+    "欧盟电池法规、生态环境法典、工信部六部门办法等(旧闻背景,已在往期或本期背景提及)"
+  ],
+  "pending": [
+    "9部门《意见》实施细则、数字身份证正式文本、废旧动力电池综合利用规范条件修订、报废机动车回收细则——生效时间与具体条款待virgin发布后核验。",
+    "‘车电一体报废’对美多实际料源渠道的影响量化——需内部核对资质与采购区域/品类。",
+    "新湖期货调研样本企业身份未披露，产能利用率50%-60%为第三方单一样本，不可直接外推至美多。",
+    "天奇/格林美是否争夺美多同一批料源——现有公开证据不足以对应，留待采购比对。"
+  ],
+  "key_original_links": [
+    "商务部官网 9部门《意见》: https://www.mofcom.gov.cn/zwgk/zcfb/art/2026/art_72d1146585b84058a5b609ed0af70da9.html",
+    "商务部国新办发布会(政策解读): https://www.mofcom.gov.cn/zcjd/gnmy/art/2026/art_2953c1ed55bf4a179b2466543a13abad.html",
+    "经济日报《意见》报道: http://paper.ce.cn/pad/content/202611/18/content_342061.html",
+    "华友循环×Tozero(我的钢铁网): https://nie.mysteel.com/a/26111914/4ABB1B904D1AA347.html",
+    "tozero首批交付(green shift): http://greenshift.earth/battery-technology/battery-recycling/tozero-delivers-recycled-lithium-carbonate-to-german-industrial-customer-batteries-news",
+    "11-19锂电再生回收价格(金融界): https://futures.jrj.com.cn/2026/11/19060059203981.shtml",
+    "动力电池回收大变局/天奇/资质出清(腾讯新闻): https://news.qq.com/rain/a/20261117A0AQG800",
+    "格林美5.01万吨(证券日报): http://www.senn.com.cn/ny/2026/11/18/26130.html"
+  ],
+  "internal_data_status": "本期经营上下文(strategy_dashboard_expand_sdmd.html)为信息架构模板，数据层多处标‘待接入/待配置’，未提供美多本期内部经营数字；经营动态/业绩/应对等内部摘录无本期更新，继承上期‘10月产销率与周转天数口径待核’。美多自身业务背景（湿法冶炼产硫酸镍/碳酸锂）来自dashboard配置与任务说明，非本期外部来源。",
+  "unresolved": [
+    "9部门《意见》对第三方回收企业(含美多)的具体合规与资质要求，需等实施细则/正式文本。",
+    "美多当前是否持有动力电池综合利用白名单资质/报废汽车拆解资质——无公开数据可查证，直接决定‘车电一体报废’渠道重构对美多是利好还是挤压。",
+    "11-19废料价格上涨的持续性及对美多当批在制/库存原料的估值影响，需内部核算。",
+    "华友循环×Tozero合作规模与对国内料源分流的影响暂无量化数据。正值数据、单一批次经济性等内部口径无法从公开来源核实。",
+    "北矿资环53亿徐州项目的实际投资/产能进度及其报道时间(素材标‘3天前’)无法确证，故未纳入。"
+  ]
+}
