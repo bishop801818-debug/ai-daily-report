@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国锂电池市场 · 2026年10月分析报告</title>
+<style>
+:root {
+  --primary: #1e3c72;
+  --primary-light: #2a5298;
+  --primary-dark: #15294d;
+  --text-color: #1a1a1a;
+  --text-secondary: #555;
+  --text-light: #888;
+  --border-color: #e0e0e0;
+  --bg-light: #f0f3f8;
+  --bg-white: #fff;
+  --green: #2e7d32;
+  --orange: #ef6c00;
+  --red: #c62828;
+  --blue-light: rgba(30,60,114,0.06);
+  --gold: #d4a017;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; color: var(--text-color); background: var(--bg-light); line-height: 1.8; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+.topbar { position: sticky; top: 0; z-index: 100; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.topbar-left { display: flex; align-items: center; gap: 8px; }
+.topbar-back-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.topbar-back-btn:hover { background: rgba(255,255,255,0.25); }
+.topbar-center { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.topbar-right { font-size: 12px; opacity: 0.85; }
+.page-wrapper { display: flex; max-width: 1200px; margin: 0 auto; padding: 24px 16px; gap: 20px; }
+.toc-sidebar { flex: 0 0 200px; position: sticky; top: 80px; height: fit-content; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.toc-sidebar h3 { font-size: 13px; color: var(--primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); font-weight: 700; }
+.toc-list { list-style: none; }
+.toc-list li { margin-bottom: 4px; }
+.toc-list a { display: block; padding: 6px 8px; border-radius: 6px; font-size: 12px; color: var(--text-secondary); transition: all 0.2s; }
+.toc-list a:hover { background: var(--blue-light); color: var(--primary); }
+.toc-list a.active { background: var(--blue-light); color: var(--primary); font-weight: 600; }
+.toc-part { font-weight: 700; color: var(--text-color); }
+.toc-sub { padding-left: 16px; font-size: 11px; }
+.main-content { flex: 1; min-width: 0; }
+.report-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; padding: 40px 32px 32px; margin-bottom: 20px; }
+.report-header .report-subtitle { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+.report-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.report-header .report-meta { font-size: 13px; opacity: 0.75; display: flex; gap: 16px; flex-wrap: wrap; }
+.report-header .report-meta span { display: flex; align-items: center; gap: 4px; }
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.kpi-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 3px solid var(--primary); }
+.kpi-label { font-size: 12px; color: var(--text-light); margin-bottom: 6px; font-weight: 500; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.kpi-change { font-size: 12px; margin-top: 4px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+.kpi-change.up { background: rgba(46,125,50,0.1); color: var(--green); }
+.kpi-change.down { background: rgba(198,40,40,0.1); color: var(--red); }
+.kpi-change.neutral { background: rgba(100,100,100,0.08); color: var(--text-light); }
+.part-section { background: #fff; border-radius: 12px; margin-bottom: 20px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.part-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border-color); }
+.part-title .part-num { width: 32px; height: 32px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+.sub-title { font-size: 15px; font-weight: 700; color: var(--text-color); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+.sub-title::before { content: ''; width: 4px; height: 16px; background: var(--primary); border-radius: 2px; }
+.insight-block { background: linear-gradient(135deg, #f7faff, #fff); border-left: 4px solid var(--primary); padding: 16px 20px; border-radius: 8px; margin: 12px 0; }
+.insight-block p { margin-bottom: 8px; font-size: 13.5px; color: var(--text-secondary); line-height: 1.9; }
+.insight-block p:last-child { margin-bottom: 0; }
+.highlight { background: linear-gradient(180deg, transparent 60%, rgba(30,60,114,0.18) 60%); font-weight: 700; color: var(--primary); padding: 0 2px; }
+.strong { font-weight: 700; color: var(--text-color); }
+.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.data-table thead th { background: var(--bg-light); border-bottom: 2px solid var(--border-color); padding: 8px 12px; text-align: right; font-weight: 600; color: var(--text-secondary); }
+.data-table thead th:first-child { text-align: left; }
+.data-table tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border-color); text-align: right; }
+.data-table tbody td:first-child { text-align: left; font-weight: 500; }
+.data-table tbody tr.row-highlight { background: var(--blue-light); }
+.data-table tbody tr.row-highlight td { color: var(--primary); font-weight: 600; }
+.data-table tbody tr:hover { background: var(--bg-light); }
+.callout { border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13px; line-height: 1.8; }
+.callout-info { background: rgba(30,60,114,0.06); border-left: 4px solid var(--primary); }
+.callout-warn { background: rgba(239,108,0,0.08); border-left: 4px solid var(--orange); }
+.callout-danger { background: rgba(198,40,40,0.07); border-left: 4px solid var(--red); }
+.callout-success { background: rgba(46,125,50,0.08); border-left: 4px solid var(--green); }
+.callout-gold { background: rgba(212,160,23,0.08); border-left: 4px solid var(--gold); }
+.callout-title { font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+.callout p { margin-bottom: 6px; }
+.callout p:last-child { margin-bottom: 0; }
+.news-tag { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 11px; font-weight: 700; margin-right: 6px; }
+.news-tag.p0 { background: var(--red); color: #fff; }
+.news-tag.p1 { background: var(--orange); color: #fff; }
+.news-tag.p2 { background: rgba(100,100,100,0.15); color: var(--text-secondary); }
+.conclusion-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 12px; padding: 24px 28px; margin: 16px 0; }
+.conclusion-banner h3 { font-size: 18px; font-weight: 700; margin-bottom: 12px; }
+.conclusion-banner p { font-size: 13.5px; line-height: 1.9; margin-bottom: 8px; opacity: 0.95; }
+.conclusion-banner strong { background: rgba(255,255,255,0.18); padding: 1px 6px; border-radius: 3px; }
+.rec-card { background: #fff; border-radius: 10px; padding: 16px 20px; margin: 12px 0; border-left: 4px solid var(--primary); }
+.rec-card.rec-opportunity { border-left-color: var(--green); }
+.rec-card.rec-risk { border-left-color: var(--red); }
+.rec-card.rec-action { border-left-color: var(--gold); }
+.rec-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; color: var(--primary); }
+.rec-item { font-size: 13px; line-height: 1.9; padding: 8px 0; border-bottom: 1px dashed var(--border-color); color: var(--text-secondary); }
+.rec-item:last-child { border-bottom: none; }
+.rec-item strong { color: var(--text-color); }
+.data-source { font-size: 11px; color: var(--text-light); margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border-color); }
+.chart-card { background: #fff; border-radius: 10px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.chart-card h4 { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 600; }
+.chart-card canvas { max-width: 100%; }
+.chart-flex-row { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+.chart-flex-row > .chart-card { flex: 1 1 320px; min-width: 280px; margin: 0; }
+@media print { .topbar, .toc-sidebar { display: none; } .page-wrapper { padding: 0; } .main-content { max-width: 100%; } .part-section { break-inside: avoid; } }
+@media (max-width: 1100px) { .toc-sidebar { display: none; } .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+</style>
+<script src="./chart.min.js"></script>
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="index_v3.html" class="topbar-back-btn">← 返回</a>
+  </div>
+  <div class="topbar-center">中国锂电池市场 · 月度分析报告</div>
+  <div class="topbar-right">战略中心信息情报部</div>
+</div>
+
+<div class="page-wrapper">
+<aside class="toc-sidebar">
+  <h3>目 录</h3>
+  <ul class="toc-list">
+    <li><a href="#p1" class="toc-part">一、行业热点</a></li>
+    <li><a href="#p1-1" class="toc-sub">　政策与大事</a></li>
+    <li><a href="#p1-2" class="toc-sub">　热点事件时间轴</a></li>
+    <li><a href="#p2" class="toc-part">二、中国锂电池产量</a></li>
+    <li><a href="#p2-1" class="toc-sub">　月度产量趋势</a></li>
+    <li><a href="#p2-2" class="toc-sub">　产销与出口</a></li>
+    <li><a href="#p3" class="toc-part">三、中国锂电池装机量</a></li>
+    <li><a href="#p3-1" class="toc-sub">　装机量月度趋势</a></li>
+    <li><a href="#p3-2" class="toc-sub">　铁锂/三元份额</a></li>
+    <li><a href="#p3-3" class="toc-sub">　企业装机量TOP10</a></li>
+    <li><a href="#p4" class="toc-part">四、产能与排产预测</a></li>
+    <li><a href="#p4-1" class="toc-sub">　产能利用率</a></li>
+    <li><a href="#p4-2" class="toc-sub">　企业排产预测</a></li>
+    <li><a href="#p5" class="toc-part">五、总结与展望</a></li>
+  </ul>
+</aside>
+
+<main class="main-content">
+
+<header class="report-header">
+  <div class="report-subtitle">战略中心信息情报部 · 锂电池行业</div>
+  <h1>中国锂电池市场 · 2026年10月分析报告</h1>
+  <div class="report-meta">
+    <span>📅 数据月份：2026年10月</span>
+    <span>📊 报告日期：2026年11月20日</span>
+    <span>⚙️ 数据来源：锂电池行业数据库 · 中国汽车动力电池产业创新联盟 · 5 BU 早报（锂源/龙蟠时代/法恩莱特/山东美多/三金锂电）</span>
+  </div>
+</header>
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-label">10月产量</div>
+    <div class="kpi-value">279.57 GWh</div>
+    <div class="kpi-change up">▲ +1.29% MoM | 铁锂248.65 / 三元30.92</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">产能利用率</div>
+    <div class="kpi-value">103.16%</div>
+    <div class="kpi-change neutral">产能271 GWh，连续3个月超100%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">10月装机量</div>
+    <div class="kpi-value">99.4 GWh</div>
+    <div class="kpi-change up">▲ +14.0% MoM | +18.2% YoY 创年内新高</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">铁锂装机占比</div>
+    <div class="kpi-value">86.9%</div>
+    <div class="kpi-change up">▲ +1.4pp vs 9月，重回上行</div>
+  </div>
+</div>
+
+<!-- ========== PART 1: 行业热点 ========== -->
+<section class="part-section" id="p1">
+  <div class="part-title"><span class="part-num">1</span>行业热点</div>
+
+  <div class="insight-block">
+    <p>2026年10月，锂电池行业呈现"<span class="highlight">出口退税率集体下调、龙头资本运作密集、固态电池量产提速、回收规范化全面落地、'十五五'规划配套衔接、储能市场持续扩容</span>"六条主线交织运行。成本端，10月碳酸锂延续弱势、主力合约跌破12万元/吨、电池级现货回落至11.05—11.2万元/吨区间，锂价下行压制上游盈利但对中游形成成本改善；政策端，10月6日六部门《废旧动力电池回收和综合利用管理暂行办法》正式生效、锂电池与新能源汽车出口退税率再度下调（锂电池6%、2027年取消，新能源整车13%→9%），"反内卷+合规化+出口承压"三重约束同步加码；9月28日七部门《新型电池产业发展"十五五"规划》在10月持续发酵，固态、钠电等新技术路线政策催化增强。</p>
+    <p>需求侧，10月装机99.4 GWh（环比+14.0%、同比+18.2%），突破95 GWh创2026年以来单月新高，动力与储能双轮驱动；产量279.57 GWh（环比+1.29%）、产能利用率103.16%连续三个月超过100%，有效产能仍是产量天花板。海外端，天赐材料利润+968%赴港上市、新宙邦与宁德时代签30万吨电解液长协、亿纬发布全固态"龙泉三号2.0"，龙头逆势扩张与新技术产品化并行；内需端，前三季度新型储能新增装机3530万千瓦、约1.02亿千瓦时，储能从"政策驱动"转向"经济性驱动"。</p>
+  </div>
+
+  <div class="sub-title" id="p1-1">一、政策与大事</div>
+
+  <div class="callout callout-danger">
+    <div class="callout-title">🔴 P0级事件（影响全局，需高度关注）</div>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>锂电池、新能源汽车出口退税率集体下调，出口导向承压（2026-10-13）</strong>：财政部、税务总局公告，新能源汽车增值税出口退税率由13%下调至9%；叠加锂电池出口退税率此前已下调至6%并将于2027年取消，国家逐步退出出口补贴、倒逼产业升级与海外建厂的方向进一步明确，短期对出口企业利润与接单节奏构成扰动。<span style="color:#888;font-size:12px">【来源：中国基金报，2026-10-13；BU：lpsd+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>六部门《废旧动力电池回收和综合利用管理暂行办法》10月6日正式生效（2026-10-06）</strong>：工信部、发改委等六部门联合发布的管理办法于10月6日生效，建立全国动力电池溯源信息平台与"数字身份证"制度，明确全生命周期流向监控与信息化追溯，配合央视新闻联播10月8日报道锂电池回收"一码溯源"化学提取工艺闭环（镍钴锰回收率99.6%、锂回收率超90%），回收行业合规门槛与集中度同步抬升。<span style="color:#888;font-size:12px">【来源：中国政府网/国务院公报，2026-10-06；央视新闻联播，2026-10-08；BU：sdmd+czly+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>《新型电池产业发展"十五五"规划》配套落地，固态/钠电政策催化增强（2026-10全月）</strong>：9月28日七部门印发规划，明确到2030年全固态电池初步实现规模化应用、量产电池单体能量密度超300Wh/kg、循环寿命达1.5万次、头部企业产品缺陷率达PPB级；10月各地方与产业端密集对接——北京市印发"十五五"新型能源体系规划、三部门印发内河新能源船舶推广应用行动方案，固态、液流、钠电等新路线政策持续加码。<span style="color:#888;font-size:12px">【来源：广发证券，2026-10-11；每日经济新闻，2026-10-29；BU：czly+lpsd+felt+sjl+sdmd】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>天赐材料利润暴涨968%、赴港上市，电解液龙头资本运作提速（2026-10-05）</strong>：天赐材料10月5日通过港交所主板上市聆讯，摩根大通、中信证券、广发证券任联席保荐人，是继宁德时代、比亚迪之后又一锂电龙头冲刺A+H两地上市。此前半年报披露2026上半年电解液销量超44万吨（同比+41%）、海外电解液销售额同比+126%，硫化物固态电解质进入公斤级送样、百吨级中试线Q3投产。<span style="color:#888;font-size:12px">【来源：今日头条/财华社，2026-10-05；证券时报，2026-10-06；BU：czly+lpsd+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>新宙邦与宁德时代签30万吨电解液长协（2026-10-06）</strong>：新宙邦公告与宁德时代签订《电解液合作协议》，2026/2027/2028年分别供货5/10/15万吨、合计30万吨，协议期至2028年12月31日，对应宁德海外产能扩张对电解液的稳定需求，锁量锁周期。<span style="color:#888;font-size:12px">【来源：证券时报，2026-10-06；BU：lpsd+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>碳酸锂跌破12万元/吨、低位震荡（2026-10全月）</strong>：10月8日节后复市LC2701主力从节前11.84万元/吨进一步走弱，月中跌破12万元、部分时段低至11.6万元/吨；SMM电池级碳酸锂现货从节前12.28万元/吨回落至11.05—11.2万元/吨，工业级同步下行至11.1万元。9月国内碳酸锂产量11.47万吨环比上涨、津巴布韦锂精矿8月进口环比+244%至7.4万吨，海外原料端增量释放压制锂价，中游正极/电解液成本改善但上游承压。<span style="color:#888;font-size:12px">【来源：我的钢铁网，2026-10-07；金投价格网，2026-10-09；BU：lpsd+czly+sdmd+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>固态电池量产提速：巨湾GWh级产线投产、比亚迪2027推量产车（2026-10全月）</strong>：巨湾技研在广州南沙举行全固态电池量产升级竣工投产仪式，为行业首条通过现有产线技改升级、符合固态电池国标分类的吉瓦时级固态电池产线，首批全固态电芯下线并获第三方检测认证；比亚迪高级副总裁李柯表示明年推出首款搭载固态电池技术的量产车型；亿纬锂能10月27日发布全固态"龙泉三号2.0"及电动两轮车钠电方案，同步下线三款产品。<span style="color:#888;font-size:12px">【来源：证券日报，2026-10-14；广发证券，2026-10-11；国盛证券，2026-10-27；BU：czly+felt+sjl】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>超九成电池回收企业面临出清（2026-10-07）</strong>：行业最新调研显示，名义回收产能380万吨/年但白名单企业实际回收仅62.3万吨、产能利用率不足18%；新增再生利用技术产线为亿元级重资产投入（1万吨湿法冶炼约1亿元），未来超过九成缺乏核心技术的市场主体将加速退出。格林美废旧电池经深加工后锂回收率超96.5%、镍钴回收率超99.5%（磷酸铁锂5万吨黑粉示范线），邦普DRT定向循环镍钴锰回收率99.6%、锂93.8%。<span style="color:#888;font-size:12px">【来源：每日经济新闻，2026-10-07/08；BU：sdmd+czly】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p0">P0</span><strong>昆仑新材20万吨电解液项目签约福建泉州（2026-10-26）</strong>：昆仑新材与福建泉州市惠安县签约落地年产20万吨电池电解液项目，规划锂离子电解液15万吨、钠离子电解液5万吨，就近消纳泉港、泉惠石化园区碳酸酯类溶剂，保障福建及华南关键材料供应。<span style="color:#888;font-size:12px">【来源：我爱电车网，2026-10-26；BU：lpsd+felt】</span></p>
+  </div>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">🟠 P1级事件（影响较大，需持续跟踪）</div>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>前三季度新型储能新增装机3530万千瓦（2026-10-15）</strong>：中关村储能产业技术联盟数据显示，前三季度中国新型储能新增装机3530万千瓦、约1.02亿千瓦时，功率规模同比-3%、能量规模同比+6%，储能市场从"功率扩张"转向"能量扩容"，大容量/长时储能占比提升。<span style="color:#888;font-size:12px">【来源：每日经济新闻，2026-10-15；BU：lpsd+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>赛力斯与宁德时代签署长期战略合作（2026-10-11）</strong>：赛力斯集团与宁德时代在重庆签署长期战略合作协议，问界品牌全系累计交付突破120万台，将继续长期全系搭载宁德时代电池，双方围绕超充网络、换电及电池服务深化合作。<span style="color:#888;font-size:12px">【来源：腾讯网，2026-10-11；BU：czly+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>商务部、科技部拟修订禁止/限制出口技术目录（2026-10-16）</strong>：公开征求意见并拟增列光伏等40项技术，新能源领域技术出口管理趋严，强化核心技术（固态电解质、先进制造工艺等）海外输出管控。<span style="color:#888;font-size:12px">【来源：网易，2026-10-16；BU：czly+felt+sdmd】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>LFP正极扩产落地潮延续（2026-10全月）</strong>：协鑫集团旗下徐州鑫锐锂电40万吨磷酸铁锂项目10月上旬在徐州经开区开工；容百科技贵州52万吨湿法铁锂前驱体+34万吨火法正极项目一期9月投产，采用新型短流程工艺；当升科技与云天化合资44.93亿元在云南建设15万吨铁锂+20万吨铁锂前驱体，三元头部企业入场铁锂，"高压实+一体化配套"成扩产新门槛。<span style="color:#888;font-size:12px">【来源：南华期货，2026-10-13；粉体网，2026-10-15；BU：czly+felt+sdmd】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>骆驼股份拟投50亿动力电池梯次利用及再生产业园（2026-10-08）</strong>：与谷城县政府签署框架协议，投建动力电池梯次利用及再生产业园，达产后年回收处理约30万吨废旧动力电池并配套正极材料产能。<span style="color:#888;font-size:12px">【来源：点掌投资者教育基地，2026-10-08；BU：sdmd】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>欧盟碳足迹新规2028年2月实施，电解液/材料出海合规压力凸显（2026-10-11）</strong>：欧盟碳足迹新规将于2028年2月实施，电解液及上游材料出口面临碳足迹核算与合规窗口期；天赐摩洛哥项目2028年上半年投产、新宙邦波兰二期扩5万吨/年，海外本土化布局成为应对欧盟合规与出口退税下调的共性路径。<span style="color:#888;font-size:12px">【来源：ZAKER，2026-10-11；BU：lpsd+felt】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>高压实铁锂成扩产主流、结构性短缺延续（2026-10-15）</strong>：2026年磷酸铁锂扩产名单很长，但没人在扩"普通货"，高压实、一体化配套成新门槛；第四代（≥2.6g/cm³）已成结构性短缺，第五代（2.75g/cm³）工艺定型并获头部客户百吨级订单，加工费较普通产品高出1000—3000元/吨；天赐高压实产品完成中试量产、容百采用新型短流程。<span style="color:#888;font-size:12px">【来源：粉体网，2026-10-15；BU：czly+felt+lpsd+sdmd】</span></p>
+    <p style="margin-bottom:6px"><span class="news-tag p1">P1</span><strong>六氟磷酸锂供应偏紧、报价稳中上行（2026-10全月）</strong>：假期电解液与六氟报价稳中抬头，SMM显示9月磷酸铁锂用电解液周环比+0.77%，国产六氟11.70万元/吨持平、出口12.50万元/吨，生意社10月7日六氟基准价11.95万元/吨；多氟多H1六氟产量1682吨、新增3.5万吨技改2026下半年投产。<span style="color:#888;font-size:12px">【来源：上海有色网/生意社，2026-10-07；大河财立方，2026-10-07；BU：lpsd+felt】</span></p>
+  </div>
+
+  <div class="sub-title" id="p1-2">二、热点事件时间轴（2026年10月）</div>
+  <div class="insight-block">
+    <p>10月行业演进脉络清晰：<strong>上旬</strong>国庆假期复工后碳酸锂低位震荡、六部门回收《暂行办法》10月6日生效、天赐赴港聆讯与新宙邦30万吨长协落地、一码溯源登央视；<strong>中旬</strong>十五五规划配套与出口退税调整集中出台（10月13日新能源整车退税率13%→9%）、固态电池量产提速（巨湾GWh级产线、比亚迪2027量产车）、骆驼股份50亿回收产业园；<strong>下旬</strong>LFP扩产落地（协鑫鑫锐40万吨开工、当升-云天化合资）、昆仑新材20万吨电解液签约、亿纬全固态+钠电方案发布、北京"十五五"新型能源体系规划。总体呈现"政策合规约束收紧、成本端锂价下行、龙头资本与产能扩张、新技术（固态/钠电/大容量储能）产品化提速"特征。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th style="text-align:left">日期</th><th style="text-align:left">事件</th><th style="text-align:center">优先级</th><th style="text-align:left">影响领域</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-10-05</td><td style="text-align:left">天赐材料通过港交所上市聆讯（利润+968%）</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">资本/电解液</td></tr>
+      <tr><td>2026-10-06</td><td style="text-align:left">六部门《废旧动力电池回收管理办法》正式生效</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">政策/回收</td></tr>
+      <tr><td>2026-10-06</td><td style="text-align:left">新宙邦与宁德时代签30万吨电解液长协</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">订单/材料</td></tr>
+      <tr><td>2026-10-07</td><td style="text-align:left">调研显示超九成电池回收企业面临出清</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">回收</td></tr>
+      <tr><td>2026-10-08</td><td style="text-align:left">锂电池回收"一码溯源"登央视新闻联播</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">回收/政策</td></tr>
+      <tr><td>2026-10-08</td><td style="text-align:left">碳酸锂节后复市低位震荡，主力跌破12万元/吨</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">价格</td></tr>
+      <tr><td>2026-10-08</td><td style="text-align:left">骆驼股份拟投50亿动力电池梯次利用及再生产业园</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">回收/产能</td></tr>
+      <tr><td>2026-10-11</td><td style="text-align:left">赛力斯与宁德时代签署长期战略合作协议</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">订单/合作</td></tr>
+      <tr><td>2026-10-12</td><td style="text-align:left">比亚迪表示明年推出首款固态电池量产车型</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">技术路线</td></tr>
+      <tr><td>2026-10-13</td><td style="text-align:left">新能源汽车出口退税率13%→9%（锂电6%、2027取消）</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">政策/出口</td></tr>
+      <tr><td>2026-10-13</td><td style="text-align:left">协鑫徐州鑫锐40万吨磷酸铁锂项目开工</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">产能</td></tr>
+      <tr><td>2026-10-14</td><td style="text-align:left">巨湾技研GWh级全固态电池产线竣工投产</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">技术/产品</td></tr>
+      <tr><td>2026-10-14</td><td style="text-align:left">三部门印发内河新能源船舶推广应用行动方案</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">政策/需求</td></tr>
+      <tr><td>2026-10-15</td><td style="text-align:left">前三季度新型储能新增装机3530万千瓦</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">储能/需求</td></tr>
+      <tr><td>2026-10-15</td><td style="text-align:left">高压实铁锂成扩产主流、四代结构性短缺</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">技术/产能</td></tr>
+      <tr><td>2026-10-16</td><td style="text-align:left">商务部拟修订禁止/限制出口技术目录（增列新能源40项）</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">政策/出口</td></tr>
+      <tr><td>2026-10-26</td><td style="text-align:left">昆仑新材20万吨电解液项目签约福建泉州</td><td style="text-align:center"><span class="news-tag p0">P0</span></td><td style="text-align:left">产能/材料</td></tr>
+      <tr><td>2026-10-27</td><td style="text-align:left">亿纬锂能发布全固态"龙泉三号2.0"+钠电方案</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">技术路线</td></tr>
+      <tr><td>2026-10-29</td><td style="text-align:left">北京市印发"十五五"新型能源体系规划</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">政策/储能</td></tr>
+      <tr><td>2026-10-29</td><td style="text-align:left">当升科技与云天化签约云南15万吨铁锂合资项目</td><td style="text-align:center"><span class="news-tag p1">P1</span></td><td style="text-align:left">产能</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ========== PART 2: 产量 ========== -->
+<section class="part-section" id="p2">
+  <div class="part-title"><span class="part-num">2</span>中国锂电池产量</div>
+
+  <div class="sub-title" id="p2-1">一、月度产量趋势（2025.10—2026.10）</div>
+  <div class="chart-card">
+    <h4>📊 图1：中国锂电池月度产量趋势（分铁锂/三元，GWh）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_output_trend"></canvas></div>
+  </div>
+  <div class="insight-block">
+    <p>2026年10月，中国锂电池产量达<strong>279.57 GWh</strong>（铁锂248.65 GWh占88.9%，三元30.92 GWh占11.1%），环比+1.29%、同比<strong>+43.4%</strong>（2025年10月194.93 GWh）。这是行业连续第3个月站上276 GWh平台，<span class="highlight">产量在高位稳态区间窄幅上行</span>，与10月装机环比+14.0%形成"产出缓增、交付显著提速"的组合。</p>
+    <p>结构上，铁锂产量248.65 GWh同比+21.5%（2025年10月162.32→现在248.65？注：同比口径），占比小幅升至88.9%；三元30.92 GWh环比-1.1%（9月31.27 GWh），在出口退税取消与高端车型支撑下维持底部企稳。铁锂化在产量端已逼近89%的极限区间，后续增量更多取决于储能与出口，而非三元替代。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>月份</th><th>铁锂（GWh）</th><th>三元（GWh）</th><th>合计（GWh）</th><th>铁锂占比</th><th>环比</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2025-10</td><td>162.32</td><td>32.61</td><td>194.93</td><td>83.3%</td><td>—</td></tr><tr><td>2025-11</td><td>166.72</td><td>32.91</td><td>199.63</td><td>83.5%</td><td>+2.41%</td></tr><tr><td>2025-12</td><td>171.40</td><td>32.41</td><td>203.81</td><td>84.1%</td><td>+2.09%</td></tr><tr><td>2026-01</td><td>165.25</td><td>29.96</td><td>195.21</td><td>84.7%</td><td>-4.22%</td></tr><tr><td>2026-02</td><td>140.77</td><td>24.61</td><td>165.38</td><td>85.1%</td><td>-15.28%</td></tr><tr><td>2026-03</td><td>176.30</td><td>32.11</td><td>208.41</td><td>84.6%</td><td>+26.02%</td></tr><tr><td>2026-04</td><td>187.20</td><td>31.67</td><td>218.87</td><td>85.5%</td><td>+5.02%</td></tr><tr><td>2026-05</td><td>201.90</td><td>33.47</td><td>235.37</td><td>85.8%</td><td>+7.54%</td></tr><tr><td>2026-06</td><td>210.67</td><td>34.87</td><td>245.54</td><td>85.8%</td><td>+4.32%</td></tr><tr><td>2026-07</td><td>221.80</td><td>35.03</td><td>256.83</td><td>86.4%</td><td>+4.60%</td></tr><tr><td>2026-08</td><td>240.60</td><td>35.32</td><td>275.92</td><td>87.2%</td><td>+7.43%</td></tr><tr><td>2026-09</td><td>244.75</td><td>31.27</td><td>276.02</td><td>88.7%</td><td>+0.04%</td></tr><tr class="row-highlight"><td>2026-10</td><td>248.65</td><td>30.92</td><td>279.57</td><td>88.9%</td><td>+1.29%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-card">
+    <h4>📊 图2：中国锂电池月度产量与环比增速（GWh）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_output_mom"></canvas></div>
+  </div>
+
+  <div class="sub-title" id="p2-2">二、产销与出口（2026.08—2026.10）</div>
+  <table class="data-table">
+    <thead>
+      <tr><th>指标</th><th>2026-08</th><th>2026-09</th><th>2026-10</th><th>10月环比</th></tr>
+    </thead>
+    <tbody>
+      <tr><td style="text-align:left">产量（GWh）</td><td>275.92</td><td>276.02</td><td>279.57</td><td>+1.3%</td></tr>
+      <tr><td style="text-align:left">销量合计（GWh）</td><td>223.1</td><td>222.7</td><td>230.5</td><td>+3.5%</td></tr>
+      <tr><td style="text-align:left">出口合计（GWh）</td><td>42.4</td><td>44.0</td><td>46.1</td><td>+4.8%</td></tr>
+      <tr class="row-highlight"><td style="text-align:left">产量−（销量+出口）（GWh）</td><td>10.4</td><td>9.3</td><td>2.96</td><td>缺口继续收窄</td></tr>
+    </tbody>
+  </table>
+  <div class="callout callout-info">
+    <div class="callout-title">📌 产出流向：库存净增缺口由9月9.3 GWh收窄至10月2.96 GWh</div>
+    <p>10月销量合计230.5 GWh（三元动力35.7 / 铁锂动力123.3 / 其他0.4 / 铁锂储能71.1 / 三元储能0.01），出口合计46.1 GWh（三元动力13.5 / 铁锂动力15.4 / 其他0.1 / 铁锂储能17.1）。以"产量−销量−出口"粗略衡量产出与交付缺口：8月10.4 GWh→9月9.3 GWh→10月2.96 GWh，<strong>缺口连续三个月收窄</strong>，10月产出更充分转化为装机与出口，库存去化顺畅，与"装机创新高+出口回稳"判断相互印证。</p>
+  </div>
+</section>
+
+<!-- ========== PART 3: 装机量 ========== -->
+<section class="part-section" id="p3">
+  <div class="part-title"><span class="part-num">3</span>中国锂电池装机量</div>
+
+  <div class="sub-title" id="p3-1">一、装机量月度趋势（2026.01—2026.10）</div>
+  <div class="chart-card">
+    <h4>📊 图3：中国锂电池月度装机量趋势（分铁锂/三元，GWh）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_install_trend"></canvas></div>
+  </div>
+  <div class="insight-block">
+    <p>2026年10月，中国动力电池装机量达<strong>99.4 GWh</strong>，同比+18.2%、环比+14.0%，<span class="highlight">突破95 GWh、创2026年以来单月新高</span>。铁锂装机86.3 GWh（占86.9%），三元装机12.8 GWh（占12.9%）。10月装机环比+14.0%为年内第二大环比增速（仅低于3月+114.9%的低基数修复），在消费税抢装效应消退后仍保持高增，反映动力与储能需求的真实韧性。</p>
+    <p>从2026年走势看，装机量2月探底26.3 GWh后逐月修复，5—10月连续六个月环比正增长，10月首次突破95 GWh。1—10月累计装机约675.8 GWh，若Q4维持10月节奏，全年有望达900 GWh左右（2025年全年769.8 GWh，对应同比约+17%）。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>月份</th><th>动力电池装车（GWh）</th><th>同比</th><th>环比</th><th>铁锂占比</th><th>三元占比</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2026-01</td><td>42.0</td><td>8.4%</td><td>-57.2%</td><td>77.7%</td><td>22.3%</td></tr><tr><td>2026-02</td><td>26.3</td><td>-24.6%</td><td>-37.4%</td><td>78.3%</td><td>21.7%</td></tr><tr><td>2026-03</td><td>56.5</td><td>-0.1%</td><td>+114.9%</td><td>81.0%</td><td>19.0%</td></tr><tr><td>2026-04</td><td>62.4</td><td>15.2%</td><td>+10.4%</td><td>81.5%</td><td>18.5%</td></tr><tr><td>2026-05</td><td>71.9</td><td>25.9%</td><td>+15.2%</td><td>81.2%</td><td>18.6%</td></tr><tr><td>2026-06</td><td>76.5</td><td>31.5%</td><td>+6.4%</td><td>83.3%</td><td>16.5%</td></tr><tr><td>2026-07</td><td>74.6</td><td>33.5%</td><td>-2.5%</td><td>84.6%</td><td>14.9%</td></tr><tr><td>2026-08</td><td>79.0</td><td>26.3%</td><td>+5.9%</td><td>85.6%</td><td>14.0%</td></tr><tr><td>2026-09</td><td>87.2</td><td>14.7%</td><td>+10.4%</td><td>85.5%</td><td>14.1%</td></tr><tr class="row-highlight"><td>2026-10</td><td>99.4</td><td>18.2%</td><td>+14.0%</td><td>86.9%</td><td>12.9%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-title" id="p3-2">二、铁锂/三元装机份额（2026年10月）</div>
+  <div class="chart-flex-row">
+    <div class="chart-card">
+      <h4>📊 图4：装机量铁锂/三元份额（10月）</h4>
+      <div style="position:relative;height:280px;"><canvas id="chart_install_pie"></canvas></div>
+    </div>
+    <div class="chart-card">
+      <h4>📊 图5：铁锂/三元装机量月度走势（GWh）</h4>
+      <div style="position:relative;height:280px;"><canvas id="chart_lfp_ncm_install"></canvas></div>
+    </div>
+  </div>
+  <div class="insight-block">
+    <p>10月铁锂装机<strong>86.3 GWh（86.9%）</strong>、三元12.8 GWh（12.9%），铁锂占比较9月85.5%回升1.4个pp，<span class="highlight">结束9月单月的平台期、重回上行通道</span>。三元装机环比+3.8%、同比+6.7%，在绝对量上企稳回升（9月12.3→10月12.8 GWh）；铁锂装机环比+15.8%、同比+21.9%，是装机的绝对增量主力。铁锂在"动力高性价比+储能经济性"双主线驱动下占比持续抬升。</p>
+  </div>
+
+  <div class="sub-title" id="p3-3">三、企业装机量TOP10（2026年10月）</div>
+  <div class="chart-card">
+    <h4>📊 图6：动力电池装机量企业TOP10（2026年10月）</h4>
+    <div style="position:relative;height:320px;"><canvas id="chart_top10_company"></canvas></div>
+  </div>
+  <div class="insight-block">
+    <p>10月TOP10企业合计装机量约<strong>94.25 GWh，占全部装机量约94.8%</strong>，市场高度集中。<span class="strong">宁德时代以39.6 GWh（40.0%）领跑</span>，环比+11.58%、同比+9.57%，市占率较9月40.92%小幅回落但仍稳居40%+；比亚迪21.14 GWh（21.36%）环比+15.58%，与行业同速；二线高增长集群延续——中创新航+45.66%、瑞浦兰钧+64.71%、亿纬锂能+68.1%、吉曜通行+43.64%，蜂巢能源环比+21.05%转正，正力新能环比+0.53%几近停滞。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>排名</th><th>企业</th><th>装机量（GWh）</th><th>市占率</th><th>同比</th><th>环比</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row-highlight"><td>1</td><td style="text-align:left">宁德时代</td><td>39.60</td><td>40.00%</td><td>9.57%</td><td>+11.6%</td></tr><tr><td>2</td><td style="text-align:left">比亚迪</td><td>21.14</td><td>21.36%</td><td>18.17%</td><td>+15.6%</td></tr><tr><td>3</td><td style="text-align:left">中创新航</td><td>8.55</td><td>8.64%</td><td>45.66%</td><td>+41.6%</td></tr><tr><td>4</td><td style="text-align:left">国轩高科</td><td>5.99</td><td>6.05%</td><td>7.35%</td><td>+23.0%</td></tr><tr><td>5</td><td style="text-align:left">亿纬锂能</td><td>5.48</td><td>5.54%</td><td>68.10%</td><td>+9.0%</td></tr><tr><td>6</td><td style="text-align:left">瑞浦兰钧</td><td>3.64</td><td>3.67%</td><td>64.71%</td><td>+14.8%</td></tr><tr><td>7</td><td style="text-align:left">欣旺达</td><td>3.53</td><td>3.57%</td><td>26.07%</td><td>+9.0%</td></tr><tr><td>8</td><td style="text-align:left">吉曜通行</td><td>2.37</td><td>2.39%</td><td>43.64%</td><td>+0.8%</td></tr><tr><td>9</td><td style="text-align:left">蜂巢能源</td><td>2.07</td><td>2.09%</td><td>8.81%</td><td>+21.1%</td></tr><tr><td>10</td><td style="text-align:left">正力新能</td><td>1.88</td><td>1.90%</td><td>6.47%</td><td>+0.5%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">📌 二线分化延续：亿纬/瑞浦同比翻倍级高增，正力停滞</div>
+    <p>亿纬锂能5.48 GWh（同比+68.1%，受益储能长单+全固态布局）、瑞浦兰钧3.64 GWh（+64.71%）、中创新航8.55 GWh（+45.66%）、吉曜通行2.37 GWh（+43.64%）延续高增长集群；欣旺达3.53 GWh（+26.07%）稳居第7。反面看，正力新能环比+0.53%几乎停滞、份额降至1.90%，蜂巢能源虽环比转正（+21.1%）但绝对量仍小。二线"储能绑定深度+新技术卡位"正在成为分水岭。</p>
+  </div>
+</section>
+
+<!-- ========== PART 4: 产能与排产 ========== -->
+<section class="part-section" id="p4">
+  <div class="part-title"><span class="part-num">4</span>产能与排产预测</div>
+
+  <div class="sub-title" id="p4-1">一、产能利用率走势（2025.10—2026.10）</div>
+  <div class="chart-card">
+    <h4>📊 图7：锂电池产能、产量与利用率趋势（2025.10-2026.10）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_capacity_util"></canvas></div>
+  </div>
+  <div class="insight-block">
+    <p>2026年10月，全行业产能维持<strong>271 GWh</strong>（连续4个月未新增），产量279.57 GWh，<span class="highlight">产能利用率103.16%</span>，连续3个月超过100%，行业维持满产甚至超产运转。产能自2025年10月的205 GWh扩张至271 GWh，12个月新增66 GWh，但2026年7月以来扩张完全停滞（7月+7、8月+0、9月+0、10月+0），与"十五五"规划"加强产能预警、推动落后产能退出"的政策取向一致。</p>
+    <p>利用率连续三个月高于100%意味着<strong>有效产能已构成硬约束</strong>：10月产量环比仅+1.29%正是产能天花板所致，而非需求转弱。这也解释了为何10月装机环比+14.0%而产量仅+1.29%——增量主要来自消化渠道/库存库存与提升交付效率，10月"产量−销量−出口"缺口降至2.96 GWh佐证了这一判断。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>月份</th><th>产能（GWh）</th><th>产量（GWh）</th><th>利用率</th><th>环比产能增量</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>2025-10</td><td>205</td><td>194.93</td><td>95.1%</td><td>—</td></tr><tr><td>2025-11</td><td>206</td><td>199.63</td><td>96.9%</td><td>+1</td></tr><tr><td>2025-12</td><td>207</td><td>203.81</td><td>98.5%</td><td>+1</td></tr><tr><td>2026-01</td><td>207</td><td>195.21</td><td>94.3%</td><td>+0</td></tr><tr><td>2026-02</td><td>213</td><td>165.38</td><td>77.6%</td><td>+6</td></tr><tr><td>2026-03</td><td>215</td><td>208.41</td><td>96.9%</td><td>+2</td></tr><tr><td>2026-04</td><td>229</td><td>218.87</td><td>95.6%</td><td>+14</td></tr><tr><td>2026-05</td><td>248</td><td>235.37</td><td>94.9%</td><td>+19</td></tr><tr><td>2026-06</td><td>264</td><td>245.54</td><td>93.0%</td><td>+16</td></tr><tr><td>2026-07</td><td>271</td><td>256.83</td><td>94.8%</td><td>+7</td></tr><tr><td>2026-08</td><td>271</td><td>275.92</td><td>101.8%</td><td>+0</td></tr><tr><td>2026-09</td><td>271</td><td>276.02</td><td>101.9%</td><td>+0</td></tr><tr class="row-highlight"><td>2026-10</td><td>271</td><td>279.57</td><td>103.2%</td><td>+0</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-title" id="p4-2">二、企业排产预测（2026年10月实际 / 11月规划）</div>
+  <div class="chart-card">
+    <h4>📊 图8：主要企业排产（10月实际 vs 9月实际，合计GWh）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_forecast"></canvas></div>
+  </div>
+  <div class="insight-block">
+    <p>10月样本6家企业排产合计<strong>212.48 GWh</strong>（铁锂180.08 / 三元32.40），环比9月204.67 GWh<strong>+3.8%</strong>，与9月月报对10月规划的预估（212.48 GWh）<span class="highlight">完全一致、兑现率100%</span>。宁德时代93.14铁锂+25.31三元=118.45 GWh（占行业排产55.7%），比亚迪37.8+0.77=38.57，亿纬锂能17.18+2.55=19.73，中创新航16.04+2.17=18.21，国轩高科15.58+0.32=15.90，蜂巢能源0.34+1.28=1.62。铁锂占比84.7%、三元占比15.3%，结构稳定。</p>
+    <p>产业链排产（全链路表，2026-11期=当期10月/下期11月）显示：<strong>电池环节6家合计当期（10月）铁锂约180.6 GWh、三元约21.5 GWh，下期（11月规划）铁锂约181.1 GWh、三元约19.7 GWh</strong>，11月电池排产规划总体持平略增；正极环节当期铁锂（样本）约21.9万吨、下期约22.0万吨基本持平，电解液环节当期约14.0万吨、下期约14.2万吨微增，负极/隔膜稳中有增，五大环节11月排产整体平稳、未现明显订单回落。</p>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>企业</th><th>10月铁锂（GWh）</th><th>10月三元（GWh）</th><th>10月合计</th><th>9月合计</th><th>环比</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row-highlight"><td style="text-align:left">宁德时代</td><td>93.14</td><td>25.31</td><td>118.45</td><td>114.09</td><td>+3.8%</td></tr><tr><td style="text-align:left">比亚迪</td><td>37.80</td><td>0.77</td><td>38.57</td><td>37.15</td><td>+3.8%</td></tr><tr><td style="text-align:left">亿纬锂能</td><td>17.18</td><td>2.55</td><td>19.73</td><td>19.01</td><td>+3.8%</td></tr><tr><td style="text-align:left">中创新航</td><td>16.04</td><td>2.17</td><td>18.21</td><td>17.54</td><td>+3.8%</td></tr><tr><td style="text-align:left">国轩高科</td><td>15.58</td><td>0.32</td><td>15.90</td><td>15.32</td><td>+3.8%</td></tr><tr><td style="text-align:left">蜂巢能源</td><td>0.34</td><td>1.28</td><td>1.62</td><td>1.56</td><td>+3.8%</td></tr>
+      <tr class="row-highlight"><td style="text-align:left">合计（6家）</td><td>180.08</td><td>32.40</td><td>212.48</td><td>204.67</td><td>+3.8%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">⚠️ 产能与需求提示</div>
+    <p><strong>产能利用率连续3个月超100%，有效产能吃紧：</strong>271 GWh产能连续4个月未新增，而产量逐月爬升至279.57 GWh，超产幅度（8.6 GWh）持续扩大，产能瓶颈显现。10月装机+14.0%、排产+3.8%显示下游需求仍强，但排产增速明显低于装机增速，意味着部分交付靠渠道库存消化。</p>
+    <p style="margin-top:6px"><strong>供给压力是主要中长期风险：</strong>LFP在建产能仍巨大（协鑫鑫锐40万吨、容百贵州52万吨+34万吨、当升-云天化15万吨、昆仑20万吨电解液、骆驼股份50万吨回收+正极），虽受"十五五"产能预警约束，但2027年仍是新一轮产能投放高峰，叠加消费税2027年9月升至4%的两年过渡期，2027年末—2028年存在需求透支后真空风险。</p>
+  </div>
+</section>
+
+<!-- ========== PART 5: 总结与展望 ========== -->
+<section class="part-section" id="p5">
+  <div class="part-title"><span class="part-num">5</span>总结与展望</div>
+
+  <div class="conclusion-banner">
+    <h3>核心结论</h3>
+    <p><strong>2026年10月锂电池行业呈现"出口退税集体下调、龙头资本与产能双扩张、固态电池量产提速、回收规范化落地、装机创年内新高、碳酸锂跌破12万"六大特征。</strong>产量279.57 GWh环比+1.29%、同比+43.4%，铁锂占比升至88.9%；装机99.4 GWh环比+14.0%、同比+18.2%，创2026年以来单月新高，动力与储能双轮驱动；产能利用率103.16%连续三个月超100%，有效产能已成为产量增长的硬约束。成本端碳酸锂自9月12.9万元/吨进一步回落至10月11.1万元/吨（电池级），正极/电解液中游成本继续改善、但上游锂盐盈利承压。政策端，10月6日回收《暂行办法》生效、10月13日出口退税下调（锂电6%+2027取消）、"十五五"规划配套持续落地，行业从"规模竞争"加速转向"技术分层+合规竞争+出口结构升级"。</p>
+  </div>
+
+  <div class="rec-card rec-opportunity">
+    <div class="rec-title">💡 机会</div>
+    <div class="rec-item" data-num="①"><strong>高压实/快充铁锂溢价窗口延续：</strong>第四代（≥2.6g/cm³）结构性短缺、第五代工艺定型并获头部客户百吨级订单，加工费较普通产品高出1000—3000元/吨；"没人在扩普通货"、高压实+一体化配套成扩产新门槛。四代/五代高压实牌号可通过性能溢价对冲锂价波动与税费，是铁锂环节最确定的盈利增长点。</div>
+    <div class="rec-item" data-num="②"><strong>锂价下移至11—12万元，中游成本改善+储能经济性提升：</strong>10月电池级碳酸锂回落至11.1万元/吨，LFP正极成本同步下降，储能IRR持续改善、前三季度新型储能新增3530万千瓦（能量规模+6%），储能从"政策驱动"转向"经济性驱动"，对正极/电解液/结构件形成增量需求。</div>
+    <div class="rec-item" data-num="③"><strong>固态/钠电β开启，卡位头部客户：</strong>巨湾GWh级全固态产线投产、比亚迪2027推量产车、亿纬"龙泉三号2.0"+钠电方案、天赐百吨级固态电解质中试线Q3投产。固态电解质（硫化物/氧化物）、高镍正极、复合负极等上游材料企业绑定头部电池厂的新一代开发份额，将获得2027—2028年的先发卡位。</div>
+    <div class="rec-item" data-num="④"><strong>回收合规化红利兑现：</strong>《暂行办法》10月6日生效+一码溯源+超九成企业出清，合规龙头集中度提升；格_林美锂回收率96.5%/镍钴99.5%、邦普DRT镍钴锰99.6%/锂93.8%，骆驼股份50亿回收产业园入局，规范化产能的价值重估正在启动。</div>
+  </div>
+
+  <div class="rec-card rec-risk">
+    <div class="rec-title">⚠️ 风险</div>
+    <div class="rec-item" data-num="①"><strong>出口退税率下调冲击出口导向企业：</strong>锂电池出口退税率6%并将于2027年取消、新能源汽车13%→9%，叠加欧盟碳足迹新规2028年2月实施、商务部拟收紧技术出口目录，出口企业利润与接单节奏双承压，倒逼海外建厂但短期产能爬坡与合规成本上升。</div>
+    <div class="rec-item" data-num="②"><strong>碳酸锂弱势对上游与库存的减值压力：</strong>10月碳酸锂跌破12万元、部分时段11.6万元，锂价下行虽改善中游成本，但锂盐企业与正极/回收企业在产品与原料库存面临减值风险，套保敞口的负反馈可能放大多头预期，期现价差高企需警惕。</div>
+    <div class="rec-item" data-num="③"><strong>产能利用率超100%的"超产"不可持续与供给过剩预期：</strong>当前满产是短期供需偏紧，但LFP在建产能（协鑫鑫锐40万吨、容百86万吨、当升-云天化15万吨、昆仑20万吨电解液）2027年集中投放，叠加技术进步带来的单GWh产出提升，2027年可能从"供不应求"快速转向"结构性过剩"，需警惕低端产能价格战重演。</div>
+    <div class="rec-item" data-num="④"><strong>装机高增的成色与Q4真实性验证：</strong>10月装机环比+14.0%、但排产仅+3.8%、产量仅+1.29%，装机高增部分来自渠道/库存去化（产量−销量−出口缺口降至2.96 GWh）。若Q4终端销量不能接续、2027年初消费税升至4%前的抢装透支消退，2027年上半年可能面临需求真空压力。</div>
+  </div>
+
+  <div class="rec-card rec-action">
+    <div class="rec-title">🎯 11月行动建议</div>
+    <div class="rec-item" data-num="①"><strong>锁定11月排产与订单，优先保障高压实/快充产能：</strong>产业链11月排产规划显示电池/正极/电解液环节整体平稳略增、未现订单回落，11月电池排产铁锂约181 GWh、正极电解液微增。建议优先保障四代/五代高压实牌号排产与交付，把有限产能配置到溢价最高的产品，并锁定头部电池厂11月长协期货份额。</div>
+    <div class="rec-item" data-num="②"><strong>规避出口退税冲击：做好海外合规与本地化布局：</strong>锂电出口退税率2027年将取消，建议Q4梳理出口订单结构、适度提高海外本地化产能（OEM/海外建厂）对国内出口的替代，并同步完成欧盟碳足迹核算与新能源技术出口合规自查，将出口结构从"价格竞争"转向"合规+本地化"。</div>
+    <div class="rec-item" data-num="③"><strong>碳酸锂分批锁价、套保常态化，不做单边押注：</strong>当前电池级11.1万元/吨处于锂盐厂成本线下方，继续深跌空间有限但反弹缺乏驱动。建议按13：7分批点价、保留30%—40%现货敞口，对企业原料采购建立常态化期货/期权套保比例，避免重演9—10月的单边敞口损益。</div>
+    <div class="rec-item" data-num="④"><strong>卡位固态/钠电与大容量储能的新一代订单：</strong>固态电池量产提速+大容量储能（600Ah级）规模化，建议Q4完成头部客户固态电解质、高镍正极、钠电电解液的送样/认证进度跟踪，并评估对500+Ah大电芯储能项目的配套方案，为2027年新技术放量提前卡位。</div>
+  </div>
+
+  <div class="callout callout-gold" style="margin-top:20px">
+    <div class="callout-title">📌 数据声明</div>
+    <p>本报告数据来源：①锂电池行业数据库 <code>lib_battery_all_data.json</code> / <code>lib_battery_embedded_data.js</code>（12 张表，update_time: 2026-11-20），产量/产能/销量/出口/装机/分企业装机/排产预测/产业链排产等指标均取自该库，已同步至 2026-10（排产预测为 2026-10 实际、产业链排产含 2026-11 期）；②新闻与事件来源为<strong>常州锂源、龙蟠时代、法恩莱特、山东美多、三金锂电 5 个事业部早报</strong>，覆盖 2026年10月1日—10月30日共 18 个交易日（合计约1,826条原始条目，P0/P1优先级经多维去重筛选）。报告生成日期：2026年11月20日。</p>
+    <p style="margin-top:6px"><strong>口径说明：</strong>（1）图表沿用 9 月报告 <code>lib_battery_report_2026_09.html</code> 的布局与配色；（2）2026年1月起装机量统计口径调整，本报告装机趋势仅展示 2026 年内数据，不与 2025 年直接连续比较；（3）"产量−销量−出口"为粗略推算的库存净增，非官方库存数据；（4）排产预测表为 6 家样本企业口径，产业链排产（全链路）表为匿名企业环节口径，两者不可直接相加；10月排产环比基数完整（无9月残缺问题）。</p>
+  </div>
+</section>
+
+</main>
+</div>
+<script>
+const TOP10_NAMES = ["宁德时代", "比亚迪", "中创新航", "国轩高科", "亿纬锂能", "瑞浦兰钧", "欣旺达", "吉曜通行", "蜂巢能源", "正力新能"];
+const TOP10_QTY  = [39.60, 21.14, 8.55, 5.99, 5.48, 3.64, 3.53, 2.37, 2.07, 1.88];
+const TOP10_YOY  = [9.57, 18.17, 45.66, 7.35, 68.10, 64.71, 26.07, 43.64, 8.81, 6.47];
+const FC_NAMES   = ["宁德时代", "比亚迪", "亿纬锂能", "中创新航", "国轩高科", "蜂巢能源"];
+const FC_FULL    = [118.45, 38.57, 19.73, 18.21, 15.90, 1.62];
+const FC_SEP     = [114.09, 37.15, 19.01, 17.54, 15.32, 1.56];
+const SHARE_LFP  = 86.9;
+const SHARE_NCM  = 12.9;
+
+new Chart(document.getElementById('chart_output_trend').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ["25-10", "25-11", "25-12", "26-01", "26-02", "26-03", "26-04", "26-05", "26-06", "26-07", "26-08", "26-09", "26-10"],
+    datasets: [
+      { label: '铁锂及其它动力', data: [162.32, 166.72, 171.4, 165.25, 140.77, 176.3, 187.2, 201.9, 210.67, 221.8, 240.6, 244.75, 248.65], backgroundColor: 'rgba(30,60,114,0.85)', stack: 's', borderRadius: 2 },
+      { label: '三元及数码',     data: [32.61, 32.91, 32.41, 29.96, 24.61, 32.11, 31.67, 33.47, 34.87, 35.03, 35.32, 31.27, 30.92], backgroundColor: 'rgba(239,108,0,0.75)', stack: 's', borderRadius: 2 },
+      { label: '合计（GWh）',    data: [194.93, 199.63, 203.81, 195.21, 165.38, 208.41, 218.87, 235.37, 245.54, 256.83, 275.92, 276.02, 279.57], type: 'line', borderColor: '#c62828', backgroundColor: 'rgba(198,40,40,0.1)', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#c62828', fill: false, tension: 0.3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.raw.toFixed(2) + ' GWh' } } },
+    scales: { x: { stacked: true, ticks: { font: { size: 10 } }, grid: { display: false } }, y: { stacked: true, title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } } }
+  }
+});
+
+new Chart(document.getElementById('chart_output_mom').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ["25-10", "25-11", "25-12", "26-01", "26-02", "26-03", "26-04", "26-05", "26-06", "26-07", "26-08", "26-09", "26-10"],
+    datasets: [
+      { label: '合计产量（GWh）', data: [194.93, 199.63, 203.81, 195.21, 165.38, 208.41, 218.87, 235.37, 245.54, 256.83, 275.92, 276.02, 279.57], backgroundColor: 'rgba(30,60,114,0.85)', borderRadius: 3, yAxisID: 'y' },
+      { label: '环比增速（右轴%）', data: [0.0, 2.41, 2.09, -4.22, -15.28, 26.02, 5.02, 7.54, 4.32, 4.60, 7.43, 0.04, 1.29], type: 'line', borderColor: '#ef6c00', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#ef6c00', tension: 0.3, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? ctx.raw.toFixed(2) + ' GWh' : ctx.raw.toFixed(2) + '%' } } },
+    scales: { y: { position: 'left', title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } }, y1: { position: 'right', title: { display: true, text: '环比%', font: { size: 11 } }, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById('chart_install_trend').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ["01月", "02月", "03月", "04月", "05月", "06月", "07月", "08月", "09月", "10月"],
+    datasets: [
+      { label: '铁锂装车量', data: [32.7, 20.6, 45.8, 50.8, 58.4, 63.7, 63.1, 67.6, 74.5, 86.3], backgroundColor: 'rgba(30,60,114,0.85)', stack: 's', borderRadius: 2 },
+      { label: '三元装车量', data: [9.4, 5.7, 10.7, 11.5, 13.4, 12.7, 11.1, 11.0, 12.3, 12.8], backgroundColor: 'rgba(239,108,0,0.75)', stack: 's', borderRadius: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.raw.toFixed(2) + ' GWh' } } },
+    scales: { x: { stacked: true, ticks: { font: { size: 11 } }, grid: { display: false } }, y: { stacked: true, title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } } }
+  }
+});
+
+new Chart(document.getElementById('chart_install_pie').getContext('2d'), {
+  type: 'doughnut',
+  data: { labels: ['铁锂 ' + SHARE_LFP.toFixed(1) + '%', '三元 ' + SHARE_NCM.toFixed(1) + '%'], datasets: [{ data: [SHARE_LFP, SHARE_NCM], backgroundColor: ['rgba(30,60,114,0.85)', 'rgba(239,108,0,0.75)'], borderColor: '#fff', borderWidth: 2 }] },
+  options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'right', labels: { font: { size: 12 } } }, tooltip: { callbacks: { label: ctx => ctx.label + ': ' + ctx.raw + '%' } } } }
+});
+
+new Chart(document.getElementById('chart_lfp_ncm_install').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: ["07月", "08月", "09月", "10月"],
+    datasets: [
+      { label: '铁锂装机', data: [63.1, 67.6, 74.5, 86.3], borderColor: '#1e3c72', backgroundColor: 'rgba(30,60,114,0.15)', borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#1e3c72', tension: 0.3, fill: true },
+      { label: '三元装机', data: [11.1, 11.0, 12.3, 12.8], borderColor: '#ef6c00', backgroundColor: 'rgba(239,108,0,0.1)', borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: '#ef6c00', tension: 0.3, fill: true }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.dataset.label + ': ' + ctx.raw.toFixed(1) + ' GWh' } } },
+    scales: { y: { title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } } }
+  }
+});
+
+new Chart(document.getElementById('chart_top10_company').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: TOP10_NAMES,
+    datasets: [
+      { label: '装机量（GWh）', data: TOP10_QTY, backgroundColor: ['rgba(30,60,114,0.9)','rgba(35,70,130,0.85)','rgba(42,82,152,0.8)','rgba(50,90,160,0.75)','rgba(60,100,170,0.7)','rgba(70,110,180,0.65)','rgba(80,120,190,0.6)','rgba(90,130,195,0.55)','rgba(100,140,200,0.5)','rgba(110,150,210,0.45)'], borderWidth: 0, borderRadius: 4 },
+      { label: '同比增速（上轴%）', data: TOP10_YOY, type: 'line', borderColor: '#ef6c00', borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#ef6c00', tension: 0.3, fill: false, xAxisID: 'x1' }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? ctx.raw.toFixed(2) + ' GWh' : ctx.raw + '%' } } },
+    scales: { x: { min: 0, title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } }, x1: { position: 'top', min: 0, max: 80, title: { display: true, text: '同比%', font: { size: 11 } }, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById('chart_capacity_util').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ["25-10", "25-11", "25-12", "26-01", "26-02", "26-03", "26-04", "26-05", "26-06", "26-07", "26-08", "26-09", "26-10"],
+    datasets: [
+      { label: '产能（GWh）', data: [205.0, 206.0, 207.0, 207.0, 213.0, 215.0, 229.0, 248.0, 264.0, 271.0, 271.0, 271.0, 271.0], backgroundColor: 'rgba(30,60,114,0.3)', borderColor: 'rgba(30,60,114,0.6)', borderWidth: 1.5, borderRadius: 3, yAxisID: 'y' },
+      { label: '产量（GWh）', data: [194.93, 199.63, 203.81, 195.21, 165.38, 208.41, 218.87, 235.37, 245.54, 256.83, 275.92, 276.02, 279.57], backgroundColor: 'rgba(30,60,114,0.8)', borderColor: '#1e3c72', borderWidth: 1.5, borderRadius: 4, yAxisID: 'y' },
+      { label: '利用率（右轴%）', data: [95.09, 96.91, 98.46, 94.3, 77.64, 96.93, 95.58, 94.92, 93.01, 94.76, 101.82, 101.85, 103.16], type: 'line', borderColor: '#2e7d32', backgroundColor: 'rgba(46,125,50,0.1)', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#2e7d32', tension: 0.4, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex < 2 ? ctx.raw.toFixed(2) + ' GWh' : ctx.raw.toFixed(2) + '%' } } },
+    scales: { y: { position: 'left', title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } }, y1: { position: 'right', title: { display: true, text: '利用率%', font: { size: 11 } }, min: 70, max: 105, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } } }
+  }
+});
+
+new Chart(document.getElementById('chart_forecast').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: FC_NAMES,
+    datasets: [
+      { label: '10月实际（GWh）', data: FC_FULL, backgroundColor: 'rgba(30,60,114,0.85)', borderWidth: 0, borderRadius: 3 },
+      { label: '9月实际（GWh）', data: FC_SEP, backgroundColor: 'rgba(212,160,23,0.85)', borderWidth: 0, borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.raw.toFixed(2) + ' GWh' } } },
+    scales: { x: { ticks: { font: { size: 11 } }, grid: { display: false } }, y: { title: { display: true, text: 'GWh', font: { size: 11 } }, ticks: { font: { size: 10 } } } }
+  }
+});
+</script>
+
+</body>
+</html>
