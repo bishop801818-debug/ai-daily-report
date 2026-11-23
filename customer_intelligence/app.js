@@ -83,12 +83,36 @@ function home(){
     '</div>';
   var sourceCount=(state.data.sources||[]).length, catalogCount=(window.CUSTOMER_SOURCE_GROUPS||[]).reduce(function(n,g){return n+g.items.length},0);
   app.innerHTML=scope+mt+
+    '<div class="metrics-mkt" id="mkt-panel"></div>'+
     '<div class="decision-grid">'+
       '<section class="panel"><div class="head"><h2>客户 × 主题 活跃度</h2><span class="tag">Top '+topCust.length+' 客户</span></div><div class="body"><p class="muted" style="margin-top:0">颜色越深表示该客户该主题的公开动态越多，用于快速定位"谁在动、动在哪"。</p>'+matrix+'</div></section>'+
       '<section class="panel"><div class="head"><h2>变化雷达</h2><span class="tag">近7天 vs 前7天</span></div><div class="body">'+radar+'<div class="quick-block"><h4>快捷入口</h4>'+quick+'</div></div></section>'+
     '</div>'+
     panel('待我处理（待核验 / P0-P1 预警）','<div class="todo-list">'+todoHTML+'</div>','<button class="secondary" data-view="demand">进入需求监控 →</button>')+
     panel((fallback?(fallbackDays?('最近'+fallbackDays+'天重点情报'):'最近已录入动态'):'本周重点情报'),'<div class="overview-signals">'+cards+'</div>','<button class="secondary" data-view="ledger">全部动态 →</button>');
+  homeMarket();
+}
+function homeMarket(){
+  var host=document.getElementById('mkt-panel');if(!host)return;
+  host.innerHTML='<div class="metric-loading">加载行情…</div>';
+  fetch('customer_intelligence/data/customer_market.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
+    var h='<section class="panel mkt-panel"><div class="head"><h2>市场行情参考（'+(d.sourceType||'数据平台/行情')+'）</h2><span class="tag">'+d.generatedAt+'</span></div><div class="body"><div class="mkt-note">行业级价格信号，供研判客户需求的原料/产品环境参考；非单一客户专属。</div><div class="mkt-grid">';
+    var order=['carbonate','electrolyte','recycling'];
+    order.forEach(function(cat){
+      var b=(d.categories||{})[cat];if(!b)return;
+      var items=(b.items||[]).slice(0,8);
+      h+='<div class="mkt-cat"><div class="mkt-cat-head">'+esc(b.title)+'</div>'+
+        items.map(function(it){
+          var name=esc(it.name||it.spec||'');var val=it.price!=null?it.price:(it.avgPrice!=null?it.avgPrice:(it.value!=null?it.value:null));
+          var chg=it.changePct;var vsPrev='';
+          if(chg!=null&&it.changePct!==0){var up=chg>=0;vsPrev='<span class="mkt-chg '+(up?'mkt-up':'mkt-dn')+'">'+(up?'▲ +':'▼ ')+chg+'%</span>'}
+          var d2=it.changePct!=null?'':'<span class="mkt-date">'+esc(it.date||'')+'</span>';
+          return '<div class="mkt-item"><div class="mkt-name" title="'+name+'">'+name+'</div><div class="mkt-val">'+esc(val!=null?val:'—')+esc(it.unit||'')+'</div>'+vsPrev+d2+'</div>';
+        }).join('')+'</div>';
+    });
+    h+='</div></div></section>';
+    host.innerHTML=h;
+  }).catch(function(e){host.innerHTML='<div class="empty">行情数据未加载：'+esc(e.message)+'</div>'});
 }
 function sourceNetwork(){
   var groups=window.CUSTOMER_SOURCE_GROUPS||[],known=state.data.sources||[],q=(state.sourceQuery||'').trim().toLowerCase(),selected=state.sourceGroup||'all';
