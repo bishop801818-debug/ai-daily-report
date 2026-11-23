@@ -121,3 +121,10 @@
 - **真实数据稀缺**：当升/贝特瑞/多氟多作为材料/上游企业，财经通讯社直接曝光少（GN RSS 30天内仅1-2条），其主源是互动易/巨潮/垂直媒体而非财经媒体——符合真实，非采集缺失。
 - 产出：`data/client_media.json`（独立媒体快照：title/pubdate_iso/source/url/lang/signal/matchedKeywords）；sourcePlan ⑤ 已对核心客户标记"已接入"。
 - 海外合资（ABF/ACC/FAAM/Verkor/Fixx/Ultium等）因缩写歧义大、GN RSS 召回大量无关新闻（如 OBITUARY 讣告），**不作主动监控**，从 CLIENTS 剔除。
+
+## 2026-11-23：客户情报 C 政府监管公示（未上市客户环评打样，含受限探测）
+- 新建 `fetch_customer_regulatory.py`（*.py 在 gitignore 未跟踪），产出 client_regulatory.json，sourcePlan ② 对楚能/蜂巢标记"已接入(部分受限)"。
+- **实测通道矩阵**（诚实口径，不伪造）：✅武汉环保局(hbj.wuhan.gov.cn)详情可抓、列表为 JS 动态渲染需逆向接口、近期环评批复无楚能/锂电命中；⚠️湖北省级 sthjt.hubei.gov.cn=412、孝感 sthjj.xiaogan.gov.cn=000(不可达)、常州 sthjj.changzhou.gov.cn=302、宜昌项目栏目=404；🔴专利 CNIPA pss-system.cponline.cnipa.gov.cn=412(反爬)、全网搜索(Tavily432/博查停用/Bing反爬)不可用。
+- **结论**：未上市客户（楚能/蜂巢）的政府环评公示可抓通道大幅受限——省级/多数地市反爬或不可达，能抓的武汉需逆向动态接口且环评属窗口期低频事件。C 已建武汉环保局常驻通道 + 如实记录受限站点，sourcePlan ② 标记部分接入。
+- 环评=产能新建领先指标、处罚=风险信号，价值真实；但通道建设投入产出比低，是否继续深挖（逆武汉接口/适配更多县市局/等搜索通道恢复）待与用户定。
+- 提交：待（本次 C 打样 + 受限探测结论）。
