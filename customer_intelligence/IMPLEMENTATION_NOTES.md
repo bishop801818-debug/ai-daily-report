@@ -46,6 +46,78 @@
   - 集团全景：点击事业部节点 → 联动回主页并自动选中该 BU 事业部筛选；提示文案更新。
   - 分级配色/大小逻辑与 CUSTOMER_BU_GROUPS 同源；页内其余分级标签展示不变。
 
+## 第五期：其余 BU（sdmd/lpsd/felt/lhy）全部铺开（2026-11-12）
+- 按铂源/czly/sjld/dhx/kls 样板，补齐剩余 4 事业部（山东美多 sdmd、龙蟠时代 lpsd、法恩莱特 felt、润滑油 lhy）的客户档案铺开：
+  - 权威来源新增 7 条：龙蟠官网车用润滑油产业板块（30+国际/50+国内车企 OEM 认证）、龙蟠官网龙蟠×奇瑞合作（SN 级发动机油）、海融网 2026 电解液竞争力榜单（法恩莱特）、法恩莱特官网、龙蟠官网美多科技页（回收）、中国证券报收购山东美多公告、龙蟠官网"非常7+1"战略（龙蟠时代与宁德合资锂冶炼）。
+  - aliases 补 56 家正式全称/品牌（ACC→Automotive Cells Company、SK On、三星SDI、Verkor、PowerCo、UC→Ultium Cells、Stellantis-CATL、Fixx Energy、FAAM，及宝马/大众/戴姆勒/一汽/解放/东风/宇通/徐工/吉利/长安等整车厂），有别名企业 57→113。
+  - 主体核验：本轮按公开来源新增 26 家 verified（lhy 润滑油 OEM 来源 20 家、felt 电解液客户 6 家），verified 57→83。
+  - 新增 4 条真实事件：龙蟠润滑油获国际车企 OEM 认证并配套奇瑞、法恩莱特电解液客户与产能（2026H1 出货约2.9万吨/32万吨产能）、山东美多锂电池回收一期 2.5 万吨达满产、龙蟠时代与宁德合资锂冶炼（战略口径, pending）；sources 17→24、events 13→17。
+  - 诚实口径同前：OEM 认证/上榜≠已批量采购供货，供货与采购关系未证实者保持 pending 并在 counterEvidence 明示。
+- 数据校验（data_provider.validate）0 错误；真渲染验证：六家详情（瑞浦/鹏辉/蜂巢等）已核验+别名+分级齐全，关系图 canvas/分级统计/搜索过滤正常，lhy/felt/sdmd 三 BU 事件均显示，pageerror=0；dist 副本 md5 一致。
+- 提交：`7e4b8e0c0`（仅 customer_intelligence/data/public.json，路径限定）。
+
+## 方向D第一步：市场行情趋势面板（D1 采集 + D2 可视化）（2026-11-12）
+- 用户拍板从方向 D 五条子轨优先切入 **D1+D2（采集 → 趋势）**：复用已在定时更新的采集成果，让直通客户页从静态档案变为有时间维度的活数据。
+- **架构决策**：`observations` 结构强绑定 `companyId`（单客户专属披露指标），电解液/碳酸锂是**行业级价格**，硬塞会误导，故另设独立「市场行情」视图，不占 observations；observations 留给未来客户专属指标。
+- **实现**：
+  - customer_hub.html 引入 `electrolyte_data.js`（npm 顶层 `const`，不进 window，须直接引用标识符而不能用 `window.ELECTROLYTE_DATA`），app.js 升到 `v=8`。
+  - 首页 vswitch 新增「◉ 市场行情」入口（data-act="market"），新增 `market()` 视图 + crumbs/render/state(`mktKey`)/事件绑定分支。
+  - 前端 fetch `carbonate_spot_price_merged.json`，用已引入 echarts 画日频折线：下拉可选 9 条电解液序列（电解液动力/储能/三元、LiFSI、VC/FEC、EC/DMC/EMC）+ 碳酸锂电池级/工业级，默认全部合并。
+  - 口径明确：`行业公开现货行情（SMM 电解液 / cngold 碳酸锂），由定时采集自动更新；仅为产业链景气背景，不代表单一客户专属披露指标`。
+- **验证**：node --check 语法通过；Playwright 真渲染：入口出现、12 序列选项、canvas 折线绘制、碳酸锂/电解液切换均正常、pageerror=0；ROOT 与 dist 四副本 md5 一致。
+- 提交：`8c1a2a004`（仅 customer_hub.html + app.js，路径限定，pre-commit 门禁全过）。
+
+## 方向D第二步：项目价值管理（D4 projects）（2026-11-12）
+- 用户继续方向 D，拍板做 **D4 项目价值管理**：把现有已披露、带来源的产能/投资/回收/冶炼项目沉淀为 `projects` 结构化记录。
+- **架构决策**：`projects` 强绑定项目主体 `companyId`。这些项目主体多为龙蟠旗下运营实体，而观察池 companies 原只有「常州锂源」一家龙蟠实体 → 补 4 家龙蟠运营实体 company：法恩莱特(felt)/山东美多(sdmd)/三金锂电(sjld)/龙蟠时代(lpsd)，再把项目绑定到正确主体（避免绑错外部客户 ID 导致语义失真）；companies 133→137。
+- **沉淀 5 条真实项目**（状态管线 announced/planned/signed/construction/commissioning/operating/ramping/stable 已在前端 home「战略与项目」+ detail「战略布局」渲染，第四期已实现只差数据）：
+  1. prj-czly-g5-24w 常州锂源第五代LFP工厂 24万吨/年在建（2026-01-01 签约金坛，construction）→ 常州市政府
+  2. prj-sjld-g5-5w 三金锂电高镍前驱体一期 5万吨/年投产（2023-07-30，operating，投资15亿）→ 中证网
+  3. prj-sdmd-recycle-2.5w 山东美多锂电池回收一期 2.5万吨/年达产（2024-12，stable）→ 中国证券报
+  4. prj-felt-electrolyte-32w 法恩莱特电解液多基地 32万吨/年（operating，2026H1出货2.9万吨）→ 法恩莱特官网/海融网
+  5. prj-lpsd-lithium-smelt 龙蟠时代锂冶炼（与宁德合资，planned，战略口径 pending，产能未披露 capacityValue=null）→ 龙蟠官网
+- **诚实口径**：设计产能与状态以公开来源为准；供货类大单（宁德60亿/亿纬/楚能）本质为供货协议，归 events 不归建设类 projects；达产需爬坡、采购份额未披露等以 note 明示。
+- **验证**：data_provider.validate 0 错；Playwright 真渲染 12 项通过（首页项目动态分组/项目名、三金锂电与常州锂源详情战略布局、设计产能、pageerror=0）；dist 副本 md5 一致。
+- 提交：`4478dfbc8`（仅 public.json，路径限定，pre-commit 门禁全过）。
+
+## 方向D第三步：客户专属 observations（D2b 趋势指标）（2026-11-12）
+- 用户继续方向 D，做 **D2b 客户专属 observations**：为头部客户录入可核验的披露指标（装车量/市占率/销量等随时间序列），前端「经营表现」标签（第四期已实现只差数据）渲染。
+- **数据源与口径**（真实、可核验）：
+  - 中国汽车动力电池产业创新联盟 2024/2025 年度国内动力电池装车量与市占率两年序列（新增来源 `src-dcb-2025`）。
+  - 宁德时代 2025 年年度报告（复用 `src-catl-2025`）7 项深度指标。
+- **录入 39 条 observations**：
+  - 8 家头部电池厂（宁德/比亚迪/中创新航/国轩/亿纬/欣旺达/蜂巢/瑞浦）× 装车量(GWh) + 市占率(%) × 2024/2025 两年 = 32 条。
+  - 宁德时代年报 7 条：锂电池销量 661GWh、动力 541GWh、储能 121GWh、全球动力使用量市占 39.2%(SNE)、储能出货全球市占 30.4%(SNE)、营收 4237 亿、归母净利 722 亿。
+- 前端 `metricCode`/`value`/`unit`/`periodStart`/`periodEnd`/`reportScope`/`verifiedAt`/`sourceIds` 结构完整，符合 data_provider 校验（value 数字带 unit、disclosed 必绑 source）。
+- **验证**：validate 0 错；Playwright 真渲染 25 项全过（宁德 7 指标+数值、两年序列、比亚迪装车量/市占，pageerror=0）；dist md5 一致。
+- 提交：`a70630beb`（仅 public.json，路径限定，pre-commit 全过）。
+
+## 方向D第四步：预警 + 情景测算（D5）（2026-11-12）
+- 用户继续方向 D，做 **D5 预警/情景测算**。复用在市场行情页（D1 已接入的实时行情序列），新增两块：
+  - **价格预警表**：逐条行情序列（电解液 9 条 + 碳酸锂电池级/工业级 2 条，共 11 序列）计算近 5/20/60 日涨跌幅，红涨绿跌（alert-up 红/al-arm-dn 绿）标记。箭头 ▲红=涨、▼绿=跌（中国口径）。用于快速扫出近期异动序列，非投资建议。
+  - **情景测算**：碳酸锂 → 磷酸铁锂正极成本敏感性。假设 1 吨 LFP 正极约耗 0.24 吨碳酸锂（单耗取行业经验区间 0.22~0.25 中值，非企业披露），列出低位（现价×0.8）/当前/高位（现价×1.2）三情景下碳酸锂价、单耗对应正极原料成本（万元/吨）、较当前变动。
+- **口径**：预警为价格走势提示、情景为单耗假设下的敏感性参考，均非企业披露数据、非价格预测；hint 已明示。
+- 版本：customer_hub.html app.js?v=8→v=9；style.css 新增 .mkt-scen/.alert-up/.alert-dn。
+- **验证**：node --check 语法通过；Playwright 真渲染 17 项全过（预警表 11 序列/红涨绿跌标记 up=7+dn=21/情景三行/切换序列后驻留，pageerror=0）；ROOT 与 dist 三副本 md5 一致。
+- 提交：`986002879`（customer_hub.html + app.js + style.css，路径限定，pre-commit 全过）。
+
 ## 未实现（后续路线）
-- 高级能力（方向 D）：地图（项目/客户地理分布，已有 customer_map_live_demo 可复用，但 regions 为文本标签坐标不可信需先补坐标）、时间趋势（多期指标折线）、自动采集与定时抓取（当前依赖人工录入）、可解释情景测算、自动预警、项目历史版本与审核发布工作流、CSV 导入，均未实现；需后端共享数据库与身份访问控制后方可支撑。
-- 其余铂源客户（拟不再逐家展开的观察类）与其余 4+ 事业部（czly/lpsd/felt/sjld/kls/lhy/dhx）深度事件/项目/指标，可按铂源样板模式继续铺开，但需逐家以公开资料核实，勿批量伪造。
+- 高级能力（方向 D）：地图（项目/客户地理分布，已有 customer_map_live_demo 可复用，但 regions 为文本标签坐标不可信需先补坐标）、定时自动采集与抓取（当前依赖人工录入）、自动预警推送（当前仅站内表，未做阈值持久化/推送/邮件）、项目历史版本与审核发布工作流、CSV 导入，均未实现；需后端共享数据库与身份访问控制后方可支撑。
+- 其余铂源/海外观察类客户（ABF 等未补别名、未核验主体者）与各 BU 存量较浅客户，可按样板继续逐家核实铺开，但需公开资料核实，勿批量伪造。
+
+
+## 2026-11-19：主测试页嵌入客户项目地图演示
+- customer_hub_test.html 增加“客户项目地图”视图，嵌入 customer_integrated_map.html；地图演示可查看全部事业部的示例项目。
+- 嵌入视图保留独立演示数据和项目筛选，并明确标记与客户情报台账不联动。客户和城市坐标为虚构示例；真实项目地理分布仍需逐项核验坐标后再接入。
+- 正式入口 customer_hub.html 未改动。
+
+## 2026-11-23：客户情报 B 财经媒体/韩媒采集器（sourcePlan ⑤）
+- 新建 `fetch_customer_media.py`（*.py 在 gitignore 未跟踪，符合惯例）。
+- **通道选型**：BusinessKorea / TheElec 站内 sc_word 搜索参数实测不生效（返回全站新闻非过滤结果）；改用 **Google News RSS**（news.google.com/rss/search?q=...&hl=zh-CN/en-US/ko）——无需 token、XML 稳定可解析、三语覆盖财联社/新华社/路透/彭博/韩媒电子新闻/朝鲜日报等全球财经媒体。
+- 关键词编码：中文必须 URL 编码（urllib.parse.quote），否则召回乱码无关内容；pubDate 用 `email.utils.parsedate_to_datetime` 解析（strptime 的 %Z 在 Windows 解析 GMT 会抛异常）。
+- **采集策略**：客户全名别名单查 + 软信号分类（不硬过滤 OR 信号词，避免当升/贝特瑞等材料企业因新间稀疏漏采）；按窗口(默认30天)过滤+去重+日期倒序，每客户取 top30。
+- 信号归类：需求/风险/进展/一般（中文按"订单/中标/签约/供货/出货/装车/投产/量产"→需求，"召回/停产/处罚/整改"→风险；英文对应词）。
+- 10 家核心客户全覆盖：宁德25/比亚迪30/亿纬15/LG30/楚能3/瑞浦4/蜂巢2/当升2/贝特瑞1/多氟多1，另含韩系关联 LG化学15/SK On5/POSCO30，窗口30天共 164 条。
+- **真实数据稀缺**：当升/贝特瑞/多氟多作为材料/上游企业，财经通讯社直接曝光少（GN RSS 30天内仅1-2条），其主源是互动易/巨潮/垂直媒体而非财经媒体——符合真实，非采集缺失。
+- 产出：`data/client_media.json`（独立媒体快照：title/pubdate_iso/source/url/lang/signal/matchedKeywords）；sourcePlan ⑤ 已对核心客户标记"已接入"。
+- 海外合资（ABF/ACC/FAAM/Verkor/Fixx/Ultium等）因缩写歧义大、GN RSS 召回大量无关新闻（如 OBITUARY 讣告），**不作主动监控**，从 CLIENTS 剔除。
