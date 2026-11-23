@@ -138,3 +138,12 @@
   - 高工储能(MjM5NDIyMTU4NA / weixin-gg-ess)：高工咨询储能垂直平台。高工系与⑥垂直媒体重叠。
 - config_sources.json：sourceTypes 新增第 8 类 `⑧微信公众号(...)`；sourcePlan.gzhSources 新增 4 公众号详表(wechat_biz/定位/采集通道)；10 家客户适用源全部标注 `⑧=已配置-通道受限`。ver 0.2→0.3。
 - **采集通道约束（诚实口径）**：搜狗微信搜索(wechat-article-search，weixin.sogou.com) 无人值守请求持续触发验证码反爬(脚本已带UA轮换+Cookie+验证码检测仍受限)。数据源本身可达(WebSearch 可检索到 4 公众号文章 mp.weixin.qq.com 链接)，但自动采集管线当前无法跑通。待验证码缓解/换通道后建 fetch_customer_gzh.py。
+
+## 2026-11-23：⑧ 公众号源类 → 已接入(半自动) 方案B
+- 用户问"是不是不可爬取公众号文章内容"，澄清后选方案B(直接抓公众号文章)。
+- **实测结论**：正文抓取 ✅ 直接请求 mp.weixin.qq.com 文章链接 HTTP200 可取完整正文；
+  链接发现 ⚠️ 免费自动通道(搜狗验证码/Bing动态JS/360 302)均不稳 → 无法全自动发现新文。
+- 落地半自动：新建 `fetch_customer_gzh.py`(正文抓取解析) + `data/gzh_links.json`(发现产物: 公众号→近期文章URL) → 产出 `data/client_gzh.json`。
+- 第一轮演示抓到 8 篇真实正文(高工锂电5/高工储能1/车市拾年2)，标题/日期/来源全部解析正确；创新联盟官方号本轮未取得链接待补。
+- 运维模式：每轮我(检索)补充 gzh_links.json 新链接 → 跑采集器 → 更新 client_gzh。非全自动，如实标注 sourcePlan ⑧=已接入(半自动)。
+- 后续待做：创新联盟公众号补链接；把 client_gzh 接入客户页展示。
