@@ -1,8 +1,8 @@
 {
  "_meta": {
   "name": "客户情报信源配置(config_sources)",
-  "ver": "0.4",
-  "generated": "2026-11-23 19:07:26",
+  "ver": "0.5",
+  "generated": "2026-11-23 19:26:09",
   "history": [
    {
     "at": "2026-11-23 17:37:45",
@@ -15,6 +15,10 @@
    {
     "at": "2026-11-23 19:07:26",
     "action": "⑧公众号源类升级为已接入(半自动): fetch_customer_gzh.py正文抓取跑通8篇, 发现链接经检索半自动补充"
+   },
+   {
+    "at": "2026-11-23 19:26:09",
+    "action": "⑧公众号原文全自动实测不可行(搜狗验证码+无镜像), 用户选定「行业门户全自动」: ⑥升级为已接入(全自动) fetch_customer_portal.py→client_portal.json; ⑧标注原文受限-全自动替代已就位"
    }
   ]
  },
@@ -345,13 +349,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -362,14 +368,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -435,13 +441,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -452,14 +460,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -524,13 +532,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -541,14 +551,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -613,13 +623,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -630,14 +642,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -702,13 +714,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -719,14 +733,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -791,13 +805,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -808,14 +824,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -880,13 +896,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -897,14 +915,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -970,13 +988,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -987,14 +1007,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -1059,13 +1079,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -1076,14 +1098,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -1149,13 +1171,15 @@
       "note": "财经/韩媒经 Google News RSS(zh-CN/en-US/ko)聚合(client_media.json)"
      },
      "⑥行业垂直媒体(高工锂电/电池网/北极星)": {
-      "status": "待补充",
+      "status": "已接入(全自动)",
       "candidates": [
        "高工锂电",
        "电池网(它能源)",
        "北极星储能",
        "鑫椤资讯/真锂研究"
-      ]
+      ],
+      "note": "北极星储能网/中国储能网等稳定门户(均实测HTTP200)按客户词+时间窗口无人值守抓取; 北极星URL源自带日期精确窗口/中国储能标近期。产出 client_portal.json。说明: 门户内容偏储能/电池行业新闻(与高工/创新联盟公众号关注方向一致), 非公众号深度原文。",
+      "实现": "customer_intelligence/fetch_customer_portal.py → client_portal.json"
      },
      "⑦发现层全网搜索(Tavily/博查/百度)": {
       "status": "待补充",
@@ -1166,14 +1190,14 @@
       ]
      },
      "⑧微信公众号(车市拾年/动力电池创新联盟/高工锂电/高工储能)": {
-      "status": "已接入(半自动)",
+      "status": "原文受限-全自动替代已就位",
       "candidates": [
        "车市拾年",
        "中国汽车动力电池产业创新联盟",
        "高工锂电",
        "高工储能"
       ],
-      "note": "正文抓取已跑通(直接请求mp.weixin.qq.com, 8篇实测含标题/日期/正文); 发现链接经检索半自动补充(gzh_links.json→fetch_customer_gzh.py→client_gzh.json); 搜狗微信搜索自动发现仍受验证码限制,故为半自动非全自动",
+      "note": "公众号原文全自动获取实测不可行: 搜狗微信搜索验证码(Playwright有头也过不去)+无可用同源镜像(高工官网gg-ii.com SSL失败/创新联盟官网globat.com 502/车市拾年付费无镜像)。已按用户决策改用「⑥行业门户全自动」作为全自动替代通道(fetch_customer_portal.py→client_portal.json); 保留已抓8篇公众号原文(client_gzh.json)。",
       "实现": "customer_intelligence/fetch_customer_gzh.py → client_gzh.json"
      }
     },
@@ -1199,8 +1223,8 @@
      "出海"
     ],
     "采集通道": "搜狗微信搜索(wechat-article-search)",
-    "status": "已接入(半自动)",
-    "note": "正文抓取已验证可用(半自动, 见上方note)"
+    "status": "原文受限-全自动替代已就位",
+    "note": "原文全自动不可行(搜狗验证码+无镜像), 替代=⑥行业门户全自动(client_portal.json)"
    },
    {
     "name": "中国汽车动力电池产业创新联盟",
@@ -1213,8 +1237,8 @@
      "规格标准"
     ],
     "采集通道": "搜狗微信搜索(wechat-article-search)",
-    "status": "已接入(半自动)",
-    "note": "正文抓取已验证可用(半自动, 见上方note)"
+    "status": "原文受限-全自动替代已就位",
+    "note": "原文全自动不可行(搜狗验证码+无镜像), 替代=⑥行业门户全自动(client_portal.json)"
    },
    {
     "name": "高工锂电",
@@ -1227,8 +1251,8 @@
      "企业动态"
     ],
     "采集通道": "搜狗微信搜索(wechat-article-search)",
-    "status": "已接入(半自动)",
-    "note": "正文抓取已验证可用(半自动, 见上方note)"
+    "status": "原文受限-全自动替代已就位",
+    "note": "原文全自动不可行(搜狗验证码+无镜像), 替代=⑥行业门户全自动(client_portal.json)"
    },
    {
     "name": "高工储能",
@@ -1241,8 +1265,8 @@
      "技术"
     ],
     "采集通道": "搜狗微信搜索(wechat-article-search)",
-    "status": "已接入(半自动)",
-    "note": "正文抓取已验证可用(半自动, 见上方note)"
+    "status": "原文受限-全自动替代已就位",
+    "note": "原文全自动不可行(搜狗验证码+无镜像), 替代=⑥行业门户全自动(client_portal.json)"
    }
   ]
  }
