@@ -77,7 +77,6 @@ function home(){
   var todo=events.filter(function(e){return e.evidenceStatus!=='verified'||e.alertPriority==='P0'||e.alertPriority==='P1'}).sort(function(a,b){var pa=a.alertPriority||'P9',pb=b.alertPriority||'P9';if(pa!==pb)return pa<pb?-1:1;return String(published(b)||'').localeCompare(String(published(a)||''))}).slice(0,6);
   var todoHTML=todo.length?todo.map(function(e){return '<button class="todo-item" data-event="'+esc(e.id)+'"><span class="todo-prio md-ap-'+(e.alertPriority||'P2')+'">'+(e.alertPriority||'待核')+'</span><span class="todo-title">'+esc(e.title)+'</span><span class="todo-cust">'+esc((e.companyIds||[]).map(companyName).join('、'))+'</span></button>'}).join(''):'<div class="empty">当前筛选下没有待处理事项</div>';
   var quick='<div class="quick-grid">'+
-    '<button class="quick-card" data-view="ledger"><b>客户动态</b><span>按主题浏览公开披露与来源</span></button>'+
     '<button class="quick-card" data-view="demand"><b>需求监控</b><span>需求矩阵 · 预警分级 · 待确认候选</span></button>'+
     '<button class="quick-card" data-view="map"><b>客户项目地图</b><span>项目地理分布与阶段分层</span></button>'+
     '</div>';
@@ -89,7 +88,7 @@ function home(){
       '<section class="panel"><div class="head"><h2>变化雷达</h2><span class="tag">近7天 vs 前7天</span></div><div class="body">'+radar+'<div class="quick-block"><h4>快捷入口</h4>'+quick+'</div></div></section>'+
     '</div>'+
     panel('待我处理（待核验 / P0-P1 预警）','<div class="todo-list">'+todoHTML+'</div>','<button class="secondary" data-view="demand">进入需求监控 →</button>')+
-    panel((fallback?(fallbackDays?('最近'+fallbackDays+'天重点情报'):'最近已录入动态'):'本周重点情报'),'<div class="overview-signals">'+cards+'</div>','<button class="secondary" data-view="ledger">全部动态 →</button>');
+    panel((fallback?(fallbackDays?('最近'+fallbackDays+'天重点情报'):'最近已录入动态'):'本周重点情报'),'<div class="overview-signals">'+cards+'</div>','');
   homeMarket();
 }
 function homeMarket(){
@@ -148,7 +147,7 @@ function detail(){
   var counts={'战略与项目':projects.length,'产品与技术':ev.filter(function(e){return e.category==='technology'}).length,'需求与风险':ev.filter(function(e){return e.category==='risk'}).length,'供应链与合作':ev.filter(function(e){return e.category==='supply_chain'}).length,'机会与行动':ev.filter(function(e){return e.followUpStatus==='tracking'||(e.actionStatus&&e.actionStatus!=='closed')||e.nextAction||e.actionOwner||e.dueAt}).length,'全部动态':ev.length};
   var nav='<div class="tabs">'+tabs.map(function(t){return '<button class="'+(t===state.tab?'on':'')+'" data-tab="'+esc(t)+'">'+esc(t)+' <span class="tab-count">'+counts[t]+'</span></button>'}).join('')+'</div>';
   var basics='<div class="customer-summary"><span>'+esc(c.industry||'行业待核')+'</span><span>产品：'+esc((c.products||[]).join('、')||'待补')+'</span><span>区域：'+esc((c.regions||[]).join('、')||'待补')+'</span>'+gradeTags(c,getFilters().division)+'<span>'+esc(c.status==='verified'?'主体已核验':'主体待核验')+'</span></div>';
-  app.innerHTML='<section class="panel detail"><div class="head customer-head"><div><h2>'+esc(c.name)+'</h2><div class="meta">'+esc(relationshipLabel(c,getFilters().division))+' · 名单/主体核验不等于已确认采购或供货关系</div></div><button class="secondary" data-view="ledger">查看全局动态</button></div>'+basics+nav+'<div class="body customer-section">'+body+'</div></section>'
+  app.innerHTML='<section class="panel detail"><div class="head customer-head"><div><h2>'+esc(c.name)+'</h2><div class="meta">'+esc(relationshipLabel(c,getFilters().division))+' · 名单/主体核验不等于已确认采购或供货关系</div></div><button class="secondary" data-view="home">返回情报总览</button></div>'+basics+nav+'<div class="body customer-section">'+body+'</div></section>'
 }
 function eventDetail(){var e=state.data.events.find(function(x){return x.id===state.event});if(!e){state.view='home';render();return}
   var cnames=(e.companyIds||[]).map(companyName).join('、');
@@ -159,7 +158,7 @@ function eventDetail(){var e=state.data.events.find(function(x){return x.id===st
   var inf='<div class="event-sec"><h3>④ 推断（研究判断）</h3><p>'+esc(e.impactHypothesis||'尚未形成判断')+'</p><div class="meta">结论强度：'+esc({direct_fact:'直接事实',supported_inference:'可支持推断',hypothesis:'假设',not_enough_evidence:'证据不足'}[e.claimStrength]||'待核')+'</div></div>';
   var cou='<div class="event-sec"><h3>⑤ 反证与限制</h3><p>'+esc(e.counterEvidence||'待补充')+'</p></div>';
   app.innerHTML=panel(e.title,'<div class="event-company">客户：'+esc(cnames||'关联客户待核')+' '+tag(labels[e.category]||'其他')+'</div>'+axes+orig+parse+diff+inf+cou,'<button class="secondary" data-event-close>← 返回</button>')
-  var close=app.querySelector('[data-event-close]');if(close)close.addEventListener('click',function(){if(state.sourceReturn===state.view)state.view=state.sourceReturn;else state.view='ledger';render()})}
+  var close=app.querySelector('[data-event-close]');if(close)close.addEventListener('click',function(){if(state.sourceReturn===state.view)state.view=state.sourceReturn;else state.view='home';render()})}
 function demandView(){
   var f=getFilters(),ids=companyIds(),dem=[];
   (state.data.demand||[]).forEach(function(dm){var c=state.data.companies.find(function(x){return x.id===dm.companyId});if(!c||!ids.has(dm.companyId))return;if(f.division&&(c.divisions||[]).length&&!(c.divisions||[]).includes(f.division))return;dem.push(dm)});
