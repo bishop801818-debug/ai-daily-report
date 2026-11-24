@@ -126,6 +126,15 @@ OUTPUT_FILE = "D:/trae/AI Daily report/hot_news_data.json"
 P0_THRESHOLD = 5
 P0_MAX_REDRAW_ATTEMPTS = 5  # 方案 A：最多重抽 5 次，避免无意义消耗兜底链 API
 
+# 【2026-11-24 P0 新增】EastMoney Top-N 候选缓存
+# 用途：EastMoney 一次返回多条候选，但原实现只认 Top1 且粗排阈值(0.25)一刀切。
+#   Tavily 配额长期耗尽(432)时 EastMoney 是唯一稳定产出真实财经直链的通道，
+#   一刀切会误杀真源（如 rel=0.24 的真匹配被 0.25 阈值砍掉）。
+#   ⇒ 缓存排序后的候选列表，Top1 被页面级收口校验否决时按序回退，
+#      最终采用与否交由 _verify_final_url 权威裁决。
+_EM_CANDIDATE_CACHE = {}
+_EM_CANDIDATE_TOPN = 5   # 每个标题保留前 N 条候选
+
 # Unsplash API配置（用于预绑定图片）
 UNSPLASH_ACCESS_KEY = os.environ.get('UNSPLASH_ACCESS_KEY', '')
 UNSPLASH_API_URL = "https://api.unsplash.com/search/photos"
@@ -843,7 +852,35 @@ def _fetch_page_head(url, max_bytes=80000, tries=3):
             with _req.urlopen(_r, timeout=15, context=_ctx) as resp:
                 if not (200 <= getattr(resp, 'status', 200) < 400):
                     return None
-                return resp.read(max_bytes).decode('utf-8', 'ignore')
+                raw = resp.read(max_bytes)
+                # 【2026-11-24 P0 修复】按页面声明的 charset 解码，不能硬编码 utf-8。
+                #   实测：新浪财经研报页是 GB2312（meta charset=gb2312），
+                #   按 utf-8 解码会得到「ڻܱ-URƫ ؼ۸̽」这类乱码，
+                #   导致 <title>/og:title 签名全部失效 → 收口校验相关度算成 0 → 真源被误杀。
+                #   ⇒ 优先读 HTTP 头 Content-Type，再读 meta charset，最后回退 utf-8。
+                _enc = None
+                try:
+                    _ct = resp.headers.get('Content-Type', '') or ''
+                    _m = re.search(r'charset=["\']?([\w\-]+)', _ct, re.I)
+                    if _m:
+                        _enc = _m.group(1)
+                except Exception:
+                    _enc = None
+                if not _enc:
+                    try:
+                        _head = raw[:4096].decode('latin-1', 'ignore')
+                        _m = re.search(r'<meta[^>]+charset=["\']?([\w\-]+)', _head, re.I)
+                        if _m:
+                            _enc = _m.group(1)
+                    except Exception:
+                        _enc = None
+                _enc = (_enc or 'utf-8').lower().strip()
+                if _enc in ('gb2312', 'gbk', 'gb-2312', 'x-gbk'):
+                    _enc = 'gb18030'  # gb18030 是 gbk/gb2312 的超集，避免个别字解码失败
+                try:
+                    return raw.decode(_enc, 'ignore')
+                except (LookupError, UnicodeDecodeError):
+                    return raw.decode('utf-8', 'ignore')
         except Exception:
             if i == tries - 1:
                 return None
@@ -1415,7 +1452,8 @@ def search_with_eastmoney(title, max_results=5):
                 'searchScope': 'default',
                 'sort': 'default',
                 'pageIndex': 1,
-                'pageSize': max_results,
+                # 【2026-11-24 P0】取更多候选供 Top-N 回退（EastMoney 单页最多 10）
+                'pageSize': max(max_results, 10),
             }
         },
     }
@@ -1495,9 +1533,24 @@ def search_with_eastmoney(title, max_results=5):
     best_rel, best_title, url, best_date = scored[0]
     print(f"    [EastMoney] 找到链接(相关度 {best_rel:.2f}, {best_date}): {best_title[:44]}")
 
+    # 【2026-11-24 P0 修复】Top-N 候选回退：不再只认 Top1。
+    # 背景：Tavily 配额长期耗尽(432) ⇒ EastMoney 成为唯一稳定产出真实财经直链的通道。
+    #   实测（11-24 探针）：EastMoney 一次返回 10 条候选，Top1 常因「相关度<0.25」被直接放弃，
+    #   而 Top1/Top2 本身可能是完全匹配的真源（如「昆仑新材港股聆讯」rel=0.24 被 0.25 阈值差 0.01 砍掉，
+    #   但页面级收口校验 _verify_final_url 判定通过）。
+    #   ⇒ 把「搜索期粗排」与「页面级精算」职责分开：粗排只负责排序，
+    #      最终是否采用交由权威的 _verify_final_url（页面自述标题 Dice + 可达性 + 新鲜度）裁决。
+    #   本函数返回 Top1 作为首选，同时把完整候选列表写入全局 _EM_CANDIDATE_CACHE，
+    #   由 enrich_news_with_urls 在 Top1 被收口校验否决时按序回退。
+    global _EM_CANDIDATE_CACHE
+    _EM_CANDIDATE_CACHE[title] = [
+        {'url': u, 'title': ct, 'rel': rel, 'date': dt}
+        for rel, ct, u, dt in scored[:_EM_CANDIDATE_TOPN]
+    ]
+
     # 相关度过低（<0.25）视为不匹配（同 Tavily 阈值）
     if best_rel < 0.25:
-        print(f"    [EastMoney] 相关度过低({best_rel:.2f})，放弃: {best_title[:40]}")
+        print(f"    [EastMoney] 相关度过低({best_rel:.2f})，放弃 Top1（保留候选供 Top-N 回退）: {best_title[:40]}")
         return None, None, None
 
     return url, 'eastmoney.com', None
@@ -2517,6 +2570,39 @@ def deduplicate_news(selected_items, all_items, target_count=5, similarity_thres
     return result
 
 
+def _try_topn_candidates(title, used_urls=None):
+    """
+    【2026-11-24 P0 新增】EastMoney Top-N 候选回退。
+
+    背景：Tavily 配额长期耗尽(432) ⇒ EastMoney 成为唯一稳定产出真实财经直链的通道。
+      但原实现只认 Top1，且搜索期粗排含 0.25 硬阈值，一刀切会误杀真源。
+      实测（11-24 探针）：
+        - 「昆仑新材港股聆讯…」rel=0.24 被 0.25 阈值差 0.01 砍掉，
+          但页面级四重校验 _verify_final_url 判定通过（真源）。
+        - 「宜源新能源…1万吨磷酸铁锂」Top1 是「奕境新能源…宁德时代磷酸铁锂电池」（错源），
+          Top3「磷酸铁锂高端需求攀升」才是真源且校验通过。
+
+    职责划分：搜索期粗排只负责【排序】，最终采用与否一律由权威的
+      _verify_final_url（可达性 + 非404 + 新鲜度≤7天 + 页面自述标题 Dice≥0.30）裁决。
+    本函数按粗排顺序遍历候选，每条都过同一套四重校验，命中即返回。
+    返回 (url, source)；无候选可用时返回 (None, None)。
+    """
+    if used_urls is None:
+        used_urls = set()
+    for cand in _EM_CANDIDATE_CACHE.get(title, []):
+        c_url = cand.get('url', '')
+        if not c_url or c_url in used_urls:
+            continue
+        if is_old_url(c_url, max_days=7):
+            continue
+        print(f"    [TopN回退] 尝试候选(rel={cand.get('rel', 0):.2f}): {c_url[:70]}...")
+        if _verify_final_url(c_url, title, max_days=7, sim_threshold=0.30):
+            print(f"    [TopN回退] ✅ 候选通过四重校验，采用: {c_url[:70]}")
+            return c_url, 'eastmoney.com'
+        print(f"    [TopN回退] ❌ 候选未通过，继续下一个")
+    return None, None
+
+
 def enrich_news_with_urls(selected_items, inheritance_map=None, used_urls=None):
     """
     为每条新闻搜索URL，返回带url、url_source、image_url字段的新列表
@@ -2588,6 +2674,13 @@ def enrich_news_with_urls(selected_items, inheritance_map=None, used_urls=None):
                 else:
                     print(f"    [继承] 模糊匹配，使用旧数据的URL: {source} - {url[:60]}...")
 
+        # 【2026-11-24 P0 新增】搜索期粗排即被拒（EastMoney Top1 rel<0.25）时的 Top-N 回退入口
+        if not url:
+            _c_url, _c_src = _try_topn_candidates(title, used_urls)
+            if _c_url:
+                url = _c_url
+                source = _c_src
+
         # 【2026-11-06 P0→P1 收口】最终 URL 统一四重校验（任何来源写入前必须通过）
         # P0 只验「可达性(HTTP能打开)」→ 仍可能放行"能打开但内容不相干/旧闻"页
         #    （内容相关性此前只在 Tavily 主源内部做，兜底源/继承来源无校验。
@@ -2596,11 +2689,22 @@ def enrich_news_with_urls(selected_items, inheritance_map=None, used_urls=None):
         # P1 升级为四重：可达性 + 非404软页 + 最新性(发布时间≤7天) + 内容相关性
         #    （页面自述标题 vs 早报标题 Dice≥0.30）。任何一项确证失败即丢弃，
         #    杜绝"过渡页/404/旧闻/完全不相干"任何一类错误的 URL 进入 JSON。
+        #
+        # 【2026-11-24 P0 新增】Top-N 回退：Top1 被收口校验否决时，
+        #   按 EastMoney 粗排顺序回退到候选 #2..#N，每条都过同一套四重校验。
+        #   理由：EastMoney 的搜索期粗排（含 0.25 硬阈值）远不如页面级校验权威，
+        #   实测 rel=0.24 的真匹配会被粗排误杀而页面级校验判定通过。
+        #   ⇒ 粗排只负责排序，采用与否一律由 _verify_final_url 裁决。
         if url:
             if not _verify_final_url(url, title, max_days=7, sim_threshold=0.30):
                 print(f"    [收口校验] 最终URL未通过四重校验，丢弃: {source} - {url[:70]}...")
                 url = None
                 source = None
+                # ---- Top-N 回退（EastMoney 候选） ----
+                _c_url, _c_src = _try_topn_candidates(title, used_urls)
+                if _c_url:
+                    url = _c_url
+                    source = _c_src
 
         # 【P2-2】记录本轮已用的 URL（去重用）
         if url:
@@ -3151,11 +3255,28 @@ def main():
         last_attempt_trusted = attempt_trusted
 
         # 【2026-11-10 P0 修复】成功条目跨轮累积保留；失败条目才移出候选池
+        # 【2026-11-24 P0 修复】累积计数必须与 _select_final_five 的跨轮去重口径一致：
+        #   不同 BU 的标题可能描述同一事件（如「商务部等9部门发文…」vs「商务部等九部门发文…」，
+        #   相似度约 0.98）。这类条目在 _select_final_five 中会被相似度阈值丢弃，
+        #   但此前却被当作两条独立成果计入 accumulated，导致「✅ 达标 5/5」虚高、
+        #   最终择优后只剩 4 条，被 Gate 以「仅 4/5 条带 URL」拦下（保留上一版数据）。
+        #   ⇒ 累积时即做相似度守卫：与已累积条目近似者视为重复事件，不计数、不再消耗配额。
+        import difflib as _dl
         for it in attempt_enriched:
             if it.get('url'):
                 if it['title'] not in accumulated:
-                    accumulated[it['title']] = it
-                    accumulated_order.append(it['title'])
+                    dup_of = None
+                    for exist_title in accumulated:
+                        if _dl.SequenceMatcher(None, it['title'], exist_title).ratio() > 0.45:
+                            dup_of = exist_title
+                            break
+                    if dup_of:
+                        print(f"    [跨轮去重] 与已累积条目重复(相似度>0.45)，不计数: "
+                              f"{it['title'][:30]}... ≈ {dup_of[:30]}...")
+                        failed_titles.add(it['title'])
+                    else:
+                        accumulated[it['title']] = it
+                        accumulated_order.append(it['title'])
             else:
                 failed_titles.add(it['title'])
 
