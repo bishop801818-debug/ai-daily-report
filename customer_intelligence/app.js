@@ -13,7 +13,7 @@ function allMatching(except){var f=getFilters();if(except)f[except]='';return st
 function options(id,values,placeholder){var el=$(id),old=el.value;el.innerHTML='<option value="">'+placeholder+'</option>'+values.map(function(v){return '<option value="'+esc(v[0])+'">'+esc(v[1])+'</option>'}).join('');if(old&&values.some(function(v){return String(v[0])===old}))el.value=old;else if(old)$('messages').textContent='部分筛选条件不适用于当前范围，已清除失效项。'}
 function updateOptions(){var ds=state.data;options('division',ds.divisions.map(function(d){return[d.id,d.name]}),'全部事业部');var c=allMatching('industry');options('industry',Array.from(new Set(c.map(function(x){return x.industry}).filter(Boolean))).sort().map(function(x){return[x,x]}),'全部行业');c=allMatching('product');options('product',Array.from(new Set(c.flatMap(function(x){return x.products||[]}))).sort().map(function(x){return[x,x]}),'全部产品');c=allMatching('region');options('region',Array.from(new Set(c.flatMap(function(x){return x.regions||[]}))).sort().map(function(x){return[x,x]}),'全部区域');c=allMatching('company');options('company',c.map(function(x){return[x.id,x.name]}).sort(function(a,b){return a[1].localeCompare(b[1],'zh-CN')}),'全部企业')}
 function companyIds(){return new Set(allMatching().filter(function(c){return !state.query||c.name.toLowerCase().includes(state.query.toLowerCase())}).map(function(c){return c.id}))}function dateKey(v){if(!v)return null;var d=asLocal(v);if(!d||isNaN(d.getTime()))return String(v).slice(0,10);return new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(d).reduce(function(o,x){o[x.type]=x.value;return o},{}).year+'-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',month:'2-digit'}).format(d)+'-'+new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Shanghai',day:'2-digit'}).format(d)}function within(v,f){if(!f.from&&!f.to)return true;var k=dateKey(v);if(!k)return false;return(!f.from||k>=f.from)&&(!f.to||k<=f.to)}function eventList(dateBasis){var f=getFilters(),ids=companyIds();return state.data.events.filter(function(e){var linked=(e.companyIds||[]).filter(function(id){return ids.has(id)});if(!linked.length)return false;if(f.division){var divs=e.divisionIds||[];if(divs.length&&!divs.includes(f.division))return false;if(!divs.length&&!linked.some(function(id){var c=state.data.companies.find(function(x){return x.id===id});return c&&(c.divisions||[]).includes(f.division)}))return false}return within(dateBasis==='published'?published(e):(e.eventDate||e.publishedAt),f)}).sort(function(a,b){var av=dateBasis==='published'?published(a):(a.eventDate||a.publishedAt||''),bv=dateBasis==='published'?published(b):(b.eventDate||b.publishedAt||'');return String(bv||'').localeCompare(String(av||''))})}function projectList(){var f=getFilters(),ids=companyIds();return state.data.projects.filter(function(p){var c=state.data.companies.find(function(x){return x.id===p.companyId});return ids.has(p.companyId)&&(!f.division||((p.divisionIds||[]).length?p.divisionIds.includes(f.division):c&&(c.divisions||[]).includes(f.division)))&&within(p.statusAsOf,f)})}
-function crumbs(){var x='<button data-act="home">综合主页</button>';if(state.view==='map')x+=' / 客户项目地图';if(state.view==='customer')x+=' / '+esc(companyName(state.customer));if(state.view==='event')x+=' / 事件与证据';if(state.view==='manage')x+=' / 数据管理';$('breadcrumbs').innerHTML=x}
+function crumbs(){var x='';if(state.view==='map')x='客户项目地图';if(state.view==='customer')x=esc(companyName(state.customer));if(state.view==='event')x='事件与证据';if(state.view==='manage')x='数据管理';var el=$('breadcrumbs');el.innerHTML=x;el.hidden=!x}
 function mapView(){
   app.innerHTML='<div class="map-view-note"><b>地图交互演示</b><span>客户、项目和城市点位为虚构示例，与本页客户情报、筛选条件及真实项目台账未联动。真实地理分布需完成坐标核验后再接入。</span></div><iframe class="customer-map-frame" title="客户项目动态地图演示" loading="lazy" src="customer_integrated_map.html?division=all&amp;data=demo"></iframe>';
   var frame=app.querySelector('.customer-map-frame');
@@ -26,16 +26,11 @@ function ledger(){
   var cats=[['all','全部主题'],['operation','经营与产能'],['investment','投资与项目'],['technology','技术与产品'],['supply_chain','供应链与合作'],['risk','市场与需求'],['finance','财务与资本'],['other','其他动向']];
   function catOf(e){var c=String(e.category||'').toLowerCase();if(cats.some(function(x){return x[0]===c&&c!=='all'&&c!=='other'}))return c;if(/financ|financial|capital/.test(c))return'finance';return'other'}
   var counts={};all.forEach(function(e){var k=catOf(e);counts[k]=(counts[k]||0)+1});
-  var selected=state.ledgerCategory||'all', list=selected==='all'?all:all.filter(function(e){return catOf(e)===selected}), latest=list[0]||all[0];
+  var selected=state.ledgerCategory||'all', list=selected==='all'?all:all.filter(function(e){return catOf(e)===selected});
   function eventCard(e){var k=catOf(e), cfg=cats.find(function(x){return x[0]===k})||cats[cats.length-1],names=(e.companyIds||[]).map(companyName).join('、');var ap=e.alertPriority?'<span class="mc-ap mc-ap-'+esc(e.alertPriority)+'">'+esc(e.alertPriority)+'</span>':'';var es=e.evidenceStrength?'<span class="mc-es">证据 '+esc(e.evidenceStrength)+'</span>':'';var axes='';if(e.demandDirection)axes+='<span class="mc-axis">需求·'+esc(e.demandDirection)+'</span>';if(e.realizationStage)axes+='<span class="mc-axis">兑现·'+esc(e.realizationStage)+'</span>';if(e.longpanRelation)axes+='<span class="mc-axis mc-rel">关联·'+esc(e.longpanRelation)+'</span>';var sum=e.factualSummary||'';var full=sum.length>150?sum.slice(0,150)+'…':sum;return '<article class="movement-card"><div class="movement-card-top"><span class="movement-tag movement-'+esc(k)+'">'+esc(cfg[1])+'</span>'+ap+es+'<time>披露 '+esc(date(published(e)))+'</time></div><h3><button class="link" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3><p>'+esc(full||'事实摘要待补充')+'</p>'+(axes?'<div class="mc-axes">'+axes+'</div>':'')+'<div class="movement-card-foot"><span>客户：'+esc(names||'关联客户待核')+'</span><button class="source-detail-link" data-event="'+esc(e.id)+'">来源与研判 →</button></div></article>'}
-  var scopeNames=Array.from(new Set(all.reduce(function(a,e){return a.concat((e.companyIds||[]).map(companyName))},[])));
-  var dates=all.map(function(e){return published(e)}).filter(Boolean).sort();
-  var span=dates.length?dates[0]+' 至 '+dates[dates.length-1]:'无';
-  var catDist=cats.filter(function(x){return x[0]!=='all'&&(counts[x[0]]||0)>0}).map(function(x){return x[1]+' '+(counts[x[0]]||0)}).join(' · ');
-  var feature='<section class="movement-scope"><div class="movement-scope-row"><span class="movement-scope-k">当前对象</span><b>'+esc(scopeNames.length===1?scopeNames[0]:(scopeNames.slice(0,3).join('、')+(scopeNames.length>3?' 等 '+scopeNames.length+' 家':'')))+'</b></div><div class="movement-scope-row"><span class="movement-scope-k">动态条数</span><b>'+list.length+' 条'+(selected==='all'?'（全部主题）':'')+'</b></div><div class="movement-scope-row"><span class="movement-scope-k">时间跨度</span><b>'+esc(span)+'</b></div><div class="movement-scope-row"><span class="movement-scope-k">主题分布</span><b>'+esc(catDist||'无')+'</b></div>'+(latest?'<div class="movement-scope-latest"><span class="movement-scope-k">最新一条</span><button class="link" data-event="'+esc(latest.id)+'">'+esc(latest.title||'')+'</button><span>披露 '+esc(date(published(latest)))+' · '+esc((latest.companyIds||[]).map(companyName).join('、'))+'</span></div>':'')+'</section>';
   var select='<div class="movement-toolbar"><div><h3>按主题浏览</h3><p>分类整理客户公开披露的近期变化</p></div><button id="ledger-lg-toggle" class="lg-toggle'+(state.lgOnly?' on':'')+'">'+(state.lgOnly?'✓ 已只看 LG':'只看 LG')+'</button><label>主题 <select id="ledger-category-select">'+cats.map(function(x){return '<option value="'+x[0]+'" '+(selected===x[0]?'selected':'')+'>'+x[1]+'（'+(x[0]==='all'?all.length:(counts[x[0]]||0))+'）</option>'}).join('')+'</select></label><span>'+list.length+' 条动态</span></div>';
   var groups=(selected==='all'?cats.filter(function(x){return x[0]!=='all'&&(counts[x[0]]||0)>0}):cats.filter(function(x){return x[0]===selected})).map(function(x){var items=list.filter(function(e){return catOf(e)===x[0]});return '<section class="movement-group"><div class="movement-group-head"><div><span class="movement-group-mark movement-'+esc(x[0])+'"></span><h3>'+esc(x[1])+'</h3><small>'+esc(({operation:'经营表现、产能与组织变化',investment:'投资计划、项目建设与投产进度',technology:'技术研发、产品发布与客户验证',supply_chain:'采购供货、合作伙伴与上下游关系',risk:'客户需求、市场变化与经营风险',finance:'财报、融资、债务、现金流与资本运作',other:'暂未归入其他主题的公开信息'})[x[0]]||'')+'</small></div><b>'+items.length+' 条</b></div><div class="movement-grid">'+items.map(eventCard).join('')+'</div></section>'}).join('');
-  app.innerHTML='<div class="view-heading"><div><h2>客户动态</h2><p>按主题分组展示客户公开披露动态；每条含事实摘要、需求/兑现/关联研判轴，点击标题查看来源原文与完整研判。</p></div><span>当前范围 '+list.length+' / '+all.length+' 条</span></div>'+feature+select+(groups||'<div class="empty">当前主题暂无已录入动态</div>')+'<p class="archive-note">内容按披露日期倒序展示；点击动态可查看来源、事实摘要与研判。客户、事业部及披露日期均沿用页面上方筛选。</p>';
+  app.innerHTML='<div class="view-heading"><div><h2>客户动态</h2><p>按主题分组展示客户公开披露动态；每条含事实摘要、需求/兑现/关联研判轴，点击标题查看来源原文与完整研判。</p></div><span>当前范围 '+list.length+' / '+all.length+' 条</span></div>'+select+(groups||'<div class="empty">当前主题暂无已录入动态</div>')+'<p class="archive-note">内容按披露日期倒序展示；点击动态可查看来源、事实摘要与研判。客户、事业部及披露日期均沿用页面上方筛选。</p>';
   var categorySelect=document.getElementById('ledger-category-select');categorySelect.addEventListener('change',function(){state.ledgerCategory=this.value==='all'?'':this.value;render()});
   var lgToggle=document.getElementById('ledger-lg-toggle');if(lgToggle)lgToggle.addEventListener('click',function(){state.lgOnly=!state.lgOnly;render()});
 }
@@ -83,36 +78,12 @@ function home(){
     '</div>';
   var sourceCount=(state.data.sources||[]).length, catalogCount=(window.CUSTOMER_SOURCE_GROUPS||[]).reduce(function(n,g){return n+g.items.length},0);
   app.innerHTML=scope+mt+
-    '<div class="metrics-mkt" id="mkt-panel"></div>'+
-    '<div class="decision-grid">'+
+'<div class="decision-grid">'+
       '<section class="panel"><div class="head"><h2>客户 × 主题 活跃度</h2><span class="tag">Top '+topCust.length+' 客户</span></div><div class="body"><p class="muted" style="margin-top:0">颜色越深表示该客户该主题的公开动态越多，用于快速定位"谁在动、动在哪"。</p>'+matrix+'</div></section>'+
       '<section class="panel"><div class="head"><h2>变化雷达</h2><span class="tag">近7天 vs 前7天</span></div><div class="body">'+radar+'<div class="quick-block"><h4>快捷入口</h4>'+quick+'</div></div></section>'+
     '</div>'+
     panel('待我处理（待核验 / P0-P1 预警）','<div class="todo-list">'+todoHTML+'</div>','<button class="secondary" data-view="demand">进入需求监控 →</button>')+
     panel((fallback?(fallbackDays?('最近'+fallbackDays+'天重点情报'):'最近已录入动态'):'本周重点情报'),'<div class="overview-signals">'+cards+'</div>','<button class="secondary" data-view="ledger">全部动态 →</button>');
-  homeMarket();
-}
-function homeMarket(){
-  var host=document.getElementById('mkt-panel');if(!host)return;
-  host.innerHTML='<div class="metric-loading">加载行情…</div>';
-  fetch('customer_intelligence/data/customer_market.json',{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(function(d){
-    var h='<section class="panel mkt-panel"><div class="head"><h2>市场行情参考（'+(d.sourceType||'数据平台/行情')+'）</h2><span class="tag">'+d.generatedAt+'</span></div><div class="body"><div class="mkt-note">行业级价格信号，供研判客户需求的原料/产品环境参考；非单一客户专属。</div><div class="mkt-grid">';
-    var order=['carbonate','electrolyte','recycling'];
-    order.forEach(function(cat){
-      var b=(d.categories||{})[cat];if(!b)return;
-      var items=(b.items||[]).slice(0,8);
-      h+='<div class="mkt-cat"><div class="mkt-cat-head">'+esc(b.title)+'</div>'+
-        items.map(function(it){
-          var name=esc(it.name||it.spec||'');var val=it.price!=null?it.price:(it.avgPrice!=null?it.avgPrice:(it.value!=null?it.value:null));
-          var chg=it.changePct;var vsPrev='';
-          if(chg!=null&&it.changePct!==0){var up=chg>=0;vsPrev='<span class="mkt-chg '+(up?'mkt-up':'mkt-dn')+'">'+(up?'▲ +':'▼ ')+chg+'%</span>'}
-          var d2=it.changePct!=null?'':'<span class="mkt-date">'+esc(it.date||'')+'</span>';
-          return '<div class="mkt-item"><div class="mkt-name" title="'+name+'">'+name+'</div><div class="mkt-val">'+esc(val!=null?val:'—')+esc(it.unit||'')+'</div>'+vsPrev+d2+'</div>';
-        }).join('')+'</div>';
-    });
-    h+='</div></div></section>';
-    host.innerHTML=h;
-  }).catch(function(e){host.innerHTML='<div class="empty">行情数据未加载：'+esc(e.message)+'</div>'});
 }
 function sourceNetwork(){
   var groups=window.CUSTOMER_SOURCE_GROUPS||[],known=state.data.sources||[],q=(state.sourceQuery||'').trim().toLowerCase(),selected=state.sourceGroup||'all';
