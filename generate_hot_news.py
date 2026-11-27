@@ -853,6 +853,13 @@ def _fetch_page_head(url, max_bytes=80000, tries=3):
                 if not (200 <= getattr(resp, 'status', 200) < 400):
                     return None
                 raw = resp.read(max_bytes)
+                # 【2026-11-27 P0 修复】东方财富反爬限流会返回「HTTP 200 + 0 字节正文」。
+                #   原实现不校验长度 ⇒ 空串被当成正常页面返回 ⇒ 后续签名提取必然落空
+                #   ⇒ 走「无页面可提取标题(信息不足，按形态/待达放行)」的宽松分支
+                #   ⇒ 坏链接被放行（11-27 第3条即因此被挂上标题完全不相干的页面）。
+                #   ⇒ 现将 <512 字节响应判为抓取失败（重试后返回 None = 坏链/不可达）。
+                if not raw or len(raw) < 512:
+                    raise ValueError('空响应(%d bytes)：反爬限流' % len(raw))
                 # 【2026-11-24 P0 修复】按页面声明的 charset 解码，不能硬编码 utf-8。
                 #   实测：新浪财经研报页是 GB2312（meta charset=gb2312），
                 #   按 utf-8 解码会得到「ڻܱ-URƫ ؼ۸̽」这类乱码，
