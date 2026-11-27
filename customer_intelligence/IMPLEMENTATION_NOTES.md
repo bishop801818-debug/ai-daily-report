@@ -165,3 +165,18 @@
 - **验证**：node data_provider.validate 落库后 0 错误；Playwright 真渲染 10 家核心客户目录全在，资料条数上升（瑞浦5→10/LG11→14/宁德25/亿纬12等），最新动态刷新为采集事件（宁德"锂资源双线"/LG"英伟达DSX"），多氟多 3 条采集事件详情渲染齐，pageerror=0。
 - 局限（诚实）：28 条发现层均命中已有档案的头部客户 → "有情报"计数保持 48 未增（深度增厚非新增覆盖）；portal APEC 一条因无明确日期保真跳过。
 - 提交：本次仅 public.json（路径限定）。
+
+## 2026-11-27：客户情报正式 URL 接入 — customer_hub.html 替换占位页为 overview
+- 用户要求把 overview 客户情报测试页接入正式 URL `http://localhost:8888/customer_hub.html`，**沿用原 URL**（原 customer_hub.html 为"模块搭建中"占位页）。
+- **做法**：将 customer_hub_overview_test.html 的壳内容写入 customer_hub.html，仅把命名改为正式（title=看客户｜客户战略情报，导航"直通客户"激活）。两页同根目录，相对路径引用（style.css/overview.css/app.js/echarts/各 config）完全一致，无需改路径。
+- **验证**：app.js 无文件名依赖（仅读 URL query: company/view/category/lgOnly；无 overviewDemo 时默认 changeDataset('public') → public.json 真实库），customer_hub.html 行为与测试页一致。
+- **Playwright 真渲染验证通过**（pageerror=0/consoleerr=0）：home 周期内动态32条(含采集事件：宁德浦项长单/楚能入围甘肃定西800MWh/比亚迪InfoLink排名)、ledger 有情报48/全部137(瑞浦10/宁德25/LG14/亿纬12)、demand 9外部+355内部督办、map 仍为iframe演示(待修，已知)。
+- 占位页备份：`_archive/versions/customer_hub_20261127_pre_overview_placeholder.html`（未跟踪，归档策略）。
+- customer_hub.html 为 git 跟踪文件，仅提交该文件（路径限定）。原 customer_hub_overview_test.html 保留作测试页。
+
+## 2026-11-27：采集范围扩展 → 全量137家铺满情报（第一阶段：⑥门户全量）
+- 用户要求"所有客户都铺满情报"，当前仅10家核心有采集。
+- **⑥门户采集器 fetch_customer_portal.py 全量化改造**：CLIENTS 由 hardcode 13 家 → `build_clients()` 从 data/public.json 的 companies 动态构建 **全部137家**（kws=[name]+aliases，aliases 含中英文全称/缩写 FAW/CALB/Sinopec 等；EXTRA_ALIASES 保留核心客户别名强度）。
+- 全量跑一轮(window14)落库 client_portal.json：**137家全部入过滤，命中11家25条**（中创新航/亿纬/国轩/宁德/欣旺达/比亚迪/海辰/阳光电源等储能电池头部），其余大量0命中——**门户仅覆盖储能/电池行业**，对整车厂/化工/海外天然0命中。
+- **结论（诚实）**：仅门户无法铺满137家；真正能铺满是 **⑦发现层 WebSearch 全网逐家检索**。转换器 _merge_disc_portal_events.py 已通用（遍历快照所有cid，凡在companies即纳入），门户/发现层新增客户无需改转换器。
+- 待定：发现层137家逐家检索的执行方式（批次/定时）待用户确认。
