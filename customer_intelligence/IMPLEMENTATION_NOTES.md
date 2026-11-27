@@ -155,3 +155,13 @@
 - 新建 `fetch_customer_portal.py`：抓稳定可抓门户(北极星储能网chuneng.bjx.com.cn HTTP200 / 中国储能网escn.com.cn HTTP200)，按客户词(10家+韩系关联)+时间窗口(默认14天)无人值守筛选，产出 `data/client_portal.json`。北极星URL含YYYYMMDD可精确窗口、中国储能标近期。首跑: 108+59条列表→命中5家客户10条(宁德/比亚迪/亿纬储能、多氟多钠电、楚能招标)。
 - config_sources ver 0.4→0.5：⑥行业垂直媒体升级为「已接入(全自动)」；⑧公众号标注「原文受限-全自动替代已就位」，保留已抓8篇原文(client_gzh.json)。
 - 局限：门户内容是行业新闻(储能/电池)，非公众号深度原文/纪要；材料上游客户(当升贝特瑞等)命中偏少。
+
+## 2026-11-27：客户动态(ledger)真实数据接入 — 采集快照转 events（精选两源）
+- 用户选 C.客户动态(ledger) 作为首个真实数据接入 tab；再经 AskUserQuestion 定接入口径为「A. 精选两源」。
+- **架构**：ledger 的"有情报"与客户详情由 `events` 数组驱动。新建 `_merge_disc_portal_events.py` 把发现层+门户快照转为 events/sources 追加进 public.json（纯增量，现有人工 28 条保留）。
+- **数据**：client_discovery.json(精选28条, 带signal/summary) + client_portal.json(核实,按url聚合多客户,去重后5条,跳过无日期) → **events 28→61、sources 28→61**。
+- **口径**：evidenceStatus 一律 pending（财经媒体/全网检索非官方披露，不标 verified）；evidenceStrength=B(发现层)/C(门户)；counterEvidence 明示"供货关系未证实"。每 URL 补建 source（web_search/industry_portal）。
+- **category 映射**：需求→supply_chain、进展→operation、风险→risk、财务→finance、调整→operation。
+- **验证**：node data_provider.validate 落库后 0 错误；Playwright 真渲染 10 家核心客户目录全在，资料条数上升（瑞浦5→10/LG11→14/宁德25/亿纬12等），最新动态刷新为采集事件（宁德"锂资源双线"/LG"英伟达DSX"），多氟多 3 条采集事件详情渲染齐，pageerror=0。
+- 局限（诚实）：28 条发现层均命中已有档案的头部客户 → "有情报"计数保持 48 未增（深度增厚非新增覆盖）；portal APEC 一条因无明确日期保真跳过。
+- 提交：本次仅 public.json（路径限定）。
