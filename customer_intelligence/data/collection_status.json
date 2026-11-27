@@ -1,0 +1,163 @@
+{
+  "generatedAt": "2026-11-27 16:43:56",
+  "_note": "采集与更新状态契约, tab1(情报总览概览) 与 tab2(采集中心) 共用; 由 _gen_collection_status.py 幂等生成, 勿手改",
+  "coverage": {
+    "total": 137,
+    "covered": 65,
+    "zero": 72,
+    "byIndustry": {
+      "电池": 21,
+      "锂资源": 2,
+      "商用车": 5,
+      "汽车": 13,
+      "石化": 3,
+      "科技": 1,
+      "正极材料": 4,
+      "储能": 6,
+      "电解液": 1,
+      "工程机械": 1,
+      "氢能": 4,
+      "动力": 1,
+      "半导体": 1,
+      "负极材料": 1,
+      "电池回收": 1
+    }
+  },
+  "qualityGate": {
+    "events": 151,
+    "pending": 141,
+    "verified": 10,
+    "partially_verified": 0,
+    "conflicted": 0
+  },
+  "channels": [
+    {
+      "id": "official",
+      "plan": "①一手官方披露",
+      "name": "官方披露(官网/互动易/公告/业绩会)",
+      "status": "active",
+      "statusLabel": "已接入",
+      "coverage": 1,
+      "items": 1082,
+      "eventsInPub": 45,
+      "lastRun": "2026-11-23 17:20:57",
+      "windowDays": null,
+      "script": "fetch_irm_interaction.py / fetch_cninfo_announcements.py",
+      "snapshot": "irm_qa.json / cninfo_announcements.json",
+      "note": "互动易官方问答精选并入 public(B-1); 巨潮公告为模板文件未并入"
+    },
+    {
+      "id": "gov",
+      "plan": "②政府/监管公示",
+      "name": "监管公示(环评/公共资源/专利)",
+      "status": "partial",
+      "statusLabel": "部分受限",
+      "coverage": 1,
+      "items": 0,
+      "eventsInPub": 1,
+      "lastRun": "2026-11-23 18:52:40",
+      "windowDays": null,
+      "script": "fetch_customer_regulatory.py",
+      "snapshot": "client_regulatory.json",
+      "note": "武汉/宜昌/常州环保局部分可用; 公共资源交易受限/专利CNIPA 412"
+    },
+    {
+      "id": "industry",
+      "plan": "③行业协会统计",
+      "name": "行业协会统计(创新联盟/中汽协/CNESA)",
+      "status": "todo",
+      "statusLabel": "待补充",
+      "coverage": 0,
+      "items": 0,
+      "eventsInPub": 0,
+      "lastRun": null,
+      "windowDays": null,
+      "script": "—",
+      "snapshot": "—",
+      "note": "装机量/产量/价格指数等高密度行业源, 尚未接入(最大提密度增量)"
+    },
+    {
+      "id": "market",
+      "plan": "④数据平台/行情",
+      "name": "数据/行情(SMM/Mysteel/生意社/同花顺/cngold)",
+      "status": "active",
+      "statusLabel": "已接入",
+      "coverage": 0,
+      "items": 21,
+      "eventsInPub": 0,
+      "lastRun": "2026-11-23 18:29:34",
+      "windowDays": null,
+      "script": "fetch_customer_market.py",
+      "snapshot": "customer_market.json",
+      "note": "价格时序数据, 属行情面板非客户事件, 不并入 ledger"
+    },
+    {
+      "id": "media",
+      "plan": "⑤财经媒体/通讯社",
+      "name": "财经媒体(财联社/新华社/路透/韩媒)",
+      "status": "partial",
+      "statusLabel": "未并入(缺摘要)",
+      "coverage": 1,
+      "items": 164,
+      "eventsInPub": 7,
+      "lastRun": "2026-11-23 18:45:23",
+      "windowDays": 30,
+      "script": "fetch_customer_media.py",
+      "snapshot": "client_media.json",
+      "note": "RSS 164条仅30条高信号且0摘要, 按质量门槛未并入 public"
+    },
+    {
+      "id": "portal",
+      "plan": "⑥行业垂直媒体",
+      "name": "行业门户(北极星储能/中国储能)",
+      "status": "active",
+      "statusLabel": "已接入(全自动)",
+      "coverage": 11,
+      "items": 25,
+      "eventsInPub": 11,
+      "lastRun": "2026-11-27 11:58:37",
+      "windowDays": 14,
+      "script": "fetch_customer_portal.py",
+      "snapshot": "client_portal.json",
+      "note": "137家全量扫描; ⑧公众号原文替代通道"
+    },
+    {
+      "id": "discovery",
+      "plan": "⑦发现层全网搜索",
+      "name": "发现层全网搜索(WebSearch内建)",
+      "status": "active",
+      "statusLabel": "已接入(主力)",
+      "coverage": 41,
+      "items": 89,
+      "eventsInPub": 87,
+      "lastRun": "2026-11-27 16:10:39",
+      "windowDays": 14,
+      "script": "fetch_customer_discovery.py(WebSearch内建工具)",
+      "snapshot": "client_discovery.json",
+      "note": "定时任务 fde8be08(工作日一三五16:00)自动分批铺满"
+    },
+    {
+      "id": "gzh",
+      "plan": "⑧微信公众号",
+      "name": "微信公众号(车市拾年/创新联盟/高工锂电/高工储能)",
+      "status": "limited",
+      "statusLabel": "原文受限",
+      "coverage": 0,
+      "items": 0,
+      "eventsInPub": 0,
+      "lastRun": "2026-11-23 19:07:05",
+      "windowDays": null,
+      "script": "fetch_customer_gzh.py(半自动)",
+      "snapshot": "client_gzh.json",
+      "note": "搜狗验证码+无镜像, 已由⑥行业门户全自动替代"
+    }
+  ],
+  "automation": {
+    "discovery": {
+      "id": "fde8be08-2ca6-4d08-8062-e803749d196d",
+      "name": "发现层定时铺满(一三五16:00)",
+      "schedule": "工作日 一/三/五 16:00",
+      "note": "剩余未覆盖客户逐批 WebSearch, 落 client_discovery.json 后并入 public"
+    }
+  }
+}
