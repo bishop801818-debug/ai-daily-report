@@ -169,6 +169,44 @@ function ledger(){
   var more=$('customer-load-more');if(more)more.addEventListener('click',function(){state.ledgerPageSize+=24;ledger()});
 }
 function customerList(){var cs=allMatching().slice().sort(function(a,b){return a.name.localeCompare(b.name,'zh-CN')});function mdAgg(c){var evs=state.data.events.filter(function(e){return(e.companyIds||[]).includes(c.id)});if(!evs.length)return'<span class="mdax md-pend">无事件</span>';var ap=evs.map(function(e){return e.alertPriority}).filter(Boolean);var top=ap.indexOf('P0')>-1?'P0':ap.indexOf('P1')>-1?'P1':ap.length?'P2':'';var dirs=evs.map(function(e){return e.demandDirection}).filter(Boolean);var d=dirs.length?Array.from(new Set(dirs)).slice(0,2).map(function(x){return mdAxis('A','需求',x)}).join(''):'<span class="mdax md-pend">需求待核</span>';var a=top?'<span class="mdax md-ap md-ap-'+top+'">'+top+'</span>':'';return d+a}app.innerHTML='<div class="view-heading"><div><h2>客户专题</h2><p>选择观察对象，查看企业信息、项目进展、产品技术、需求与供应链动态。需求方向/预警为按研究模式聚合，无实证时显示待核。</p></div><span>'+cs.length+' 家</span></div><div class="tablewrap"><table class="table"><thead><tr><th>观察对象</th><th>需求方向/预警</th><th>行业</th><th>产品</th><th>区域</th><th>事业部/规划分级</th><th>主体核验</th></tr></thead><tbody>'+cs.map(function(c){return '<tr><td><button class="link" data-customer="'+esc(c.id)+'">'+esc(c.name)+'</button></td><td>'+mdAgg(c)+'</td><td>'+esc(c.industry||'待核')+'</td><td>'+esc((c.products||[]).join('、')||'待核')+'</td><td>'+esc((c.regions||[]).join('、')||'待核')+'</td><td>'+esc(relationshipLabel(c,getFilters().division))+'</td><td>'+esc(c.status==='verified'?'主体已核验':'主体待核验')+'</td></tr>'}).join('')+'</tbody></table></div>'}
+function buildOverviewBrief(events,days,scopeLabel){
+  if(!events.length) return '当前观察周期内暂无可用客户动态，请调整周期或筛选条件。';
+  var catName={operation:'经营与产能',investment:'投资与项目',technology:'技术与产品',supply_chain:'供应链与合作',risk:'市场与需求',finance:'财务与资本',other:'其他动向'};
+  var byCat={},byCo={};
+  events.forEach(function(e){
+    var k=catName[e.category]||'其他动向';byCat[k]=(byCat[k]||0)+1;
+    (e.companyIds||[]).forEach(function(id){var c=state.data.companies.find(function(x){return x.id===id});if(c)byCo[c.name]=(byCo[c.name]||0)+1});
+  });
+  var catTop=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
+  var coTop=Object.keys(byCo).sort(function(a,b){return byCo[b]-byCo[a]});
+  var urgent=events.filter(function(e){return e.alertPriority==='P0'||e.alertPriority==='P1'});
+  var pending=events.filter(function(e){return e.evidenceStatus!=='verified'}).length;
+  // 标题本身即"主体+事实"，直接引用；仅在语义标点处安全截断
+  function clip(t,max){t=String(t||'').trim();if(!t)return '';if(t.length<=max)return t;
+    // 优先切在逗号/分号/括号（保持主谓完整），其次切在冒号（避免"名单：XX列表"断裂）
+    var cut=-1,i;
+    for(i=Math.min(t.length-1,max);i>=Math.floor(max*0.45);i--){if(/[，,；;）)]/.test(t[i])){cut=i;break}}
+    if(cut<0) for(i=Math.min(t.length-1,max);i>=Math.floor(max*0.45);i--){if(/[：:]/.test(t[i])){cut=i;break}}
+    if(cut<0) cut=max;
+    return (cut>0?t.slice(0,cut):t.slice(0,max))+'…'}
+  function link(e,text){return '<button class="link" data-event="'+esc(e.id)+'">'+esc(text)+'</button>'}
+  var parts=[];
+  parts.push('近'+days+'天'+(scopeLabel||'')+'共记录 <b>'+events.length+'</b> 条客户动态，覆盖 <b>'+coTop.length+'</b> 家企业');
+  if(catTop.length) parts.push('以「'+catTop[0]+'」为主线（'+byCat[catTop[0]]+' 条）'+(catTop[1]?'，「'+catTop[1]+'」次之（'+byCat[catTop[1]]+' 条）':''));
+  if(coTop.length&&byCo[coTop[0]]>=2) parts.push('动态最密集的是 <b>'+esc(coTop[0])+'</b>（'+byCo[coTop[0]]+' 条）'+(coTop[1]&&byCo[coTop[1]]>=2?'，其次 <b>'+esc(coTop[1])+'</b>（'+byCo[coTop[1]]+' 条）':''));
+  var pool=urgent.length?urgent:events;
+  var used={},picks=[];
+  pool.forEach(function(e){
+    if(picks.length>=2)return;
+    var key=(e.companyIds||[])[0]||e.id;
+    if(used[key])return;
+    var t=clip(e.title,34);if(!t)return;
+    used[key]=1;picks.push(link(e,t));
+  });
+  if(picks.length) parts.push((urgent.length?'需优先跟进：':'最新动向：')+picks.join('；'));
+  if(pending) parts.push('其中 <b>'+pending+'</b> 条为采集线索，尚未完成官方来源核验');
+  return parts.join('，')+'。';
+}
 function home(){
   var catName={operation:'经营与产能',investment:'投资与项目',technology:'技术与产品',supply_chain:'供应链与合作',risk:'市场与需求',finance:'财务与资本',other:'其他动向'};
   var roles=['电池厂','整车厂','储能集成商','其他产业伙伴'];
@@ -187,7 +225,7 @@ function home(){
   var cards=shown.slice(0,12).map(function(e){var cs=(e.companyIds||[]).map(function(id){return state.data.companies.find(function(c){return c.id===id})}).filter(function(c){return c&&(!role||role==='全部客户'||roleOf(c)===role)});if(!cs.length)cs=(e.companyIds||[]).map(function(id){return state.data.companies.find(function(c){return c.id===id})}).filter(Boolean);var divs=Array.from(new Set(cs.flatMap(function(c){return(c.divisions||[]).map(function(id){var d=state.data.divisions.find(function(x){return x.id===id});return d?d.name:id})}))).slice(0,3);return '<article class="ov-event"><div class="ov-event-main"><div class="ov-meta"><time class="ov-date">'+esc(date(published(e)))+'</time>'+tag(catName[e.category]||'其他动向','ov-tag')+tag(Array.from(new Set(cs.map(roleOf))).join(' · ')||'客户待识别','ov-role')+'</div><h3><button class="link" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3><div class="ov-companies">'+cs.map(function(c){return '<span>'+esc(c.name)+'</span>'}).join('')+'</div><p>'+esc(e.factualSummary||'事实摘要待补充')+'</p>'+(e.impactHypothesis?'<div class="ov-interpret"><b>观察</b>'+esc(e.impactHypothesis)+'</div>':'')+'<div class="ov-bottom"><span>关联事业部：'+esc(divs.join('、')||'待关联')+'</span><button class="ov-open" data-event="'+esc(e.id)+'">查看事件与来源 →</button></div></div></article>'}).join('');
   var topTopics=topics.map(function(t){return{n:t,v:recent.filter(function(e){return(catName[e.category]||'其他动向')===t}).length}}).filter(function(x){return x.v}).sort(function(a,b){return b.v-a.v}).slice(0,5);
   var topicBars=topTopics.map(function(x,i){return '<div class="ov-bar-row"><span>'+esc(x.n)+'</span><div><i style="width:'+Math.max(7,Math.round(x.v/Math.max(1,topTopics[0].v)*100))+'%"></i></div><b>'+x.v+'</b></div>'}).join('')||empty('当前周期暂无分类数据');
-  app.innerHTML='<section class="ov-hero"><div><span class="ov-kicker">CUSTOMER INTELLIGENCE / 情报总览</span><h2>客户最近发生了什么</h2><p>近 '+days+' 天锁定 <b>'+shown.length+'</b> 条客户动态、<b>'+Object.keys(unique).length+'</b> 家客户；其中 <b>'+urgent+'</b> 条为 P0/P1 重点信号需优先关注，<b>'+pending+'</b> 条证据待核需补来源。</p></div><label class="ov-period">观察周期<select id="ov-days"><option value="7" '+(days===7?'selected':'')+'>近 7 天</option><option value="30" '+(days===30?'selected':'')+'>近 30 天</option><option value="90" '+(days===90?'selected':'')+'>近 90 天</option></select></label></section>'+
+  app.innerHTML='<section class="ov-hero"><div><span class="ov-kicker">CUSTOMER INTELLIGENCE / 情报总览</span><p class="ov-brief">'+buildOverviewBrief(shown,days,role==='全部客户'?'内':role+'类')+'</p></div><label class="ov-period">观察周期<select id="ov-days"><option value="7" '+(days===7?'selected':'')+'>近 7 天</option><option value="30" '+(days===30?'selected':'')+'>近 30 天</option><option value="90" '+(days===90?'selected':'')+'>近 90 天</option></select></label></section>'+
   '<div class="ov-layout"><section class="ov-main"><div class="ov-section-head"><div><span>01 / CUSTOMER TYPE</span><h3>按客户类型浏览</h3></div><small>'+(fallback?'近期无披露，当前展示最近已录入的30条动态':'按披露日期统计')+'</small></div><div class="ov-role-filters">'+roleButtons+'</div><div class="ov-section-head ov-stream-head"><div><span>02 / EVENT STREAM</span><h3>最新客户动态</h3></div><small>'+shown.length+' 条匹配</small></div><div class="ov-event-list">'+(cards||empty('当前筛选下暂无客户动态'))+'</div><button class="ov-all" data-view="ledger">查看全部客户动态 →</button></section><aside class="ov-side"><div class="ov-section-head"><div><span>03 / TOPIC MAP</span><h3>事件主题</h3></div><small>点击联动筛选</small></div><div class="ov-topic-list">'+topicButtons+'</div><section class="ov-side-card"><div class="ov-section-head"><div><span>THIS PERIOD</span><h3>动态分布</h3></div></div><div class="ov-bars">'+topicBars+'</div></section><div class="ov-side-note"><b>本期观察</b><p>当前动态最集中的主题是「'+esc(topTopics.length?topTopics[0].n:'暂无')+'」，共 '+(topTopics.length?topTopics[0].v:0)+' 条；'+Array.from(new Set(shown.flatMap(function(e){return(e.companyIds||[]).map(function(id){var c=state.data.companies.find(function(x){return x.id===id});return c&&roleOf(c)})}))).filter(Boolean).length+' 类客户构成本期情报主体。</p></div></aside></div>';
   var daySelect=$('ov-days');if(daySelect)daySelect.addEventListener('change',function(){state.overviewDays=Number(this.value);home()});
   app.querySelectorAll('[data-overview-role]').forEach(function(b){b.addEventListener('click',function(){state.overviewRole=this.dataset.overviewRole;home()})});
