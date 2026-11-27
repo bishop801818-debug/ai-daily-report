@@ -1,0 +1,56 @@
+{
+  "bu": "lhy",
+  "bu_name": "润滑油事业部",
+  "date": "2026-11-27",
+  "window": {"from": "2026-11-20", "to": "2026-11-27", "cutoff": "12:00"},
+  "sources": [
+    {"name": "feed_lhy.json", "path": "D:/trae/AI Daily report/_weekly_ctx_20261127/feed_lhy.json", "status": "ok", "coverage": "window_events 至 11-24 + pre_window_tail；含peers/by_category/by_month", "last_update": "2026-11-24T14:10:09", "window_candidates": 18, "note": "feed生成于11-24，window至11-24；11-25~11-27尾段用日报+hot_news补"},
+    {"name": "daily_lhy.txt", "path": "D:/trae/AI Daily report/_weekly_ctx_20261127/daily_lhy.txt", "status": "ok", "coverage": "11-20~11-27 全部条目（含11-21/11-22缺失标注）", "last_update": "2026-11-27", "window_candidates": 12, "note": "11-21、11-22日报缺失；hot_news 11-27 'WTI破85/布伦特站上92'与11-27日报topnews直接相关"},
+    {"name": "hot_news_data.json", "path": "D:/trae/AI Daily report/hot_news_data.json", "status": "ok", "coverage": "2026-11-27 13:16全集团热点5条", "last_update": "2026-11-27", "window_candidates": 1, "note": "润滑油条目：国际油价WTI破85/布伦特站上92，纳入成本evidence"},
+    {"name": "weekly_summary_lhy_20261120.js", "path": "D:/trae/AI Daily report/weekly_summary_lhy_20261120.js", "status": "ok", "coverage": "上期格式参考", "last_update": "2026-11-20", "window_candidates": 0, "note": "render()逐字保留"},
+    {"name": "latest_data.js", "path": "D:/trae/AI Daily report/latest_data.js", "status": "ok", "coverage": "11-27，本期含lhy数据（CL-4/废油/免税政策）", "last_update": "2026-11-27", "window_candidates": 4, "note": "本期 latest_data.js 含 lhy 润滑油条目（对比上期audit称无lhy数据，本期有更新）"},
+    {"name": "chemical_data.js", "path": "D:/trae/AI Daily report/chemical_data.js", "status": "partial", "coverage": "化工品价格", "last_update": "-", "window_candidates": 0, "note": "仅含硫酸/双氧水等，无lhy基础油/润滑油价格，行情以日报(我的钢铁网/隆众)为准"},
+    {"name": "macro_data.js", "path": "D:/trae/AI Daily report/macro_data.js", "status": "partial", "coverage": "宏观要闻", "last_update": "-", "window_candidates": 0, "note": "纯宏观，无lhy润滑油事件"},
+    {"name": "strategy_dashboard_expand_lhy.html", "path": "D:/trae/AI Daily report/strategy_dashboard_expand_lhy.html", "status": "partial", "coverage": "监测中心壳（含lhyWeeklyContent容器与lhy_weekly.css引入）", "last_update": "-", "window_candidates": 0, "note": "为div容器承载页，内部量化口径未在窗口内提供新版本，经营摘录标'待核'"}
+  ],
+  "candidates": [
+    {"company": "统一股份", "event": "统一石化增资4亿(引入绍兴柯桥丰厚领途,持股21.91%)投新能源液冷油液/特种油液，推动力电池材料产线润滑方案", "relation": "直接竞品", "category": "企业动态+项目+技术", "happened": "2026-11-22", "disclosed": "2026-11-22", "recorded": "2026-11-23/24", "stage": "项目披露", "cutoff_status": "窗口内披露", "source": "证券时报网经feed/日报", "url": "", "decision": "纳入-重点", "reason": "直接竞品新能源液冷/特种油液战略卡位，feed 11-23/11-24多篇重复去重合并"},
+    {"company": "统一股份", "event": "控股股东拟公开征集转让28.09%股份，尚未获财政部批准、未进正式挂牌", "relation": "直接竞品", "category": "公告/披露", "happened": "2026-11-22", "disclosed": "2026-11-22", "recorded": "2026-11-24", "stage": "股权转让未获批", "cutoff_status": "窗口内披露", "source": "证券时报网经feed/日报", "url": "", "decision": "纳入-与统一增资并案", "reason": "统一股份股权/资本动态，并入统一evidence"},
+    {"company": "中石油润滑油公司", "event": "在行业内率先完成新一代CL-4重柴油机油产品开发", "relation": "直接竞品(央企润滑油)", "category": "技术/产品+企业动态", "happened": "2026-11-26", "disclosed": "2026-11-26", "recorded": "2026-11-26/27", "stage": "产品开发完成", "cutoff_status": "窗口内披露", "source": "中国石油和石化工程研究会", "url": "", "decision": "纳入-重点", "reason": "重柴机油规格升级先发，latest_data.js/日报均含，商用车主/工程机械重负荷高端油竞争前置"},
+    {"company": "国际油价", "event": "11-24 WTI 80.17(-3.88%)跌破80，11-26 WTI涨1.80%报85.185/布伦特涨1.51%报92.008，创近期新高", "relation": "上游成本", "category": "市场/价格", "happened": "2026-11-24~11-26", "disclosed": "2026-11-24~11-26", "recorded": "2026-11-27", "stage": "行情", "cutoff_status": "窗口内", "source": "财联社/中国基金报/hot_news", "url": "http://finance.eastmoney.com/a/202611263940524179.html", "decision": "纳入-成本", "reason": "窗口内剧烈波动，11-27 hot_news直接相关，成本端支撑转强"},
+    {"company": "基础油市场", "event": "浙江60N/150N/350N持稳(9200/10710/9475)；华南150N单日跌1250元/吨；茂名350N跌200", "relation": "上游成本", "category": "市场/价格", "happened": "2026-11-24~11-25", "disclosed": "2026-11-24/25/26", "recorded": "2026-11-27", "stage": "行情", "cutoff_status": "窗口内", "source": "我的钢铁网经日报", "url": "", "decision": "纳入-成本", "reason": "基础油报价区域分化，成本信号"},
+    {"company": "废润滑油市场", "event": "11-20到厂4300-4500元/吨大幅下行，11-24稳中上涨4350-4800，11-26持稳4500-4600", "relation": "上游/再生油成本", "category": "市场/价格", "happened": "2026-11-20~11-26", "disclosed": "2026-11-23/26/27", "recorded": "2026-11-27", "stage": "行情", "cutoff_status": "窗口内", "source": "我的钢铁网经日报", "url": "", "decision": "纳入-成本", "reason": "废油价格先跌后稳中上涨，再生油链"},
+    {"company": "国务院税则委", "event": "废矿物油生产润滑油基础油免征消费税政策延续并纳入《减轻企业负担政策汇编(2026)》", "relation": "政策", "category": "政策/税收", "happened": "2026-11-26披露", "disclosed": "2026-11-26", "recorded": "2026-11-27", "stage": "政策发布", "cutoff_status": "窗口内披露", "source": "西安市人民政府/税则委公告", "url": "", "decision": "纳入-政策利好", "reason": "废油免税利好再生油/基础油环节"},
+    {"company": "汽车换油补贴", "event": "换油补贴推动环保型润滑油普及，乘用车500/商用车800元/吨", "relation": "政策/需求", "category": "政策/行业", "happened": "2026-11-25", "disclosed": "2026-11-25", "recorded": "2026-11-25", "stage": "政策/趋势", "cutoff_status": "窗口内", "source": "北京新闻网", "url": "", "decision": "纳入-政策利好", "reason": "利好环保型/合成油需求"},
+    {"company": "中国石化茂名", "event": "冷却液生产线扩能改造项目环评公示(纯物理混合,不新增土地面积)", "relation": "直接竞品(中石化)", "category": "企业动态+项目", "happened": "2026-11-23", "disclosed": "2026-11-23", "recorded": "2026-11-26", "stage": "环评公示", "cutoff_status": "窗口内", "source": "茂南区人民政府", "url": "", "decision": "纳入-龙头动态", "reason": "冷却液/新能源配套扩能"},
+    {"company": "昆仑润滑", "event": "水泥行业系统化润滑方案'配系统'、顶驱齿轮油攻克低速大扭矩、KR9系列TGDI防护、蜗轮蜗杆油价格快讯", "relation": "直接竞品", "category": "企业动态+技术+市场", "happened": "2026-11-20~11-25", "disclosed": "2026-11-20~11-25", "recorded": "2026-11-25/26", "stage": "产品/方案/价格", "cutoff_status": "窗口内", "source": "百家号/我的钢铁网/太平洋汽车", "url": "", "decision": "纳入-龙头动态(合并)", "reason": "昆仑水泥/工业润滑服务化+高端齿轮油卡位，多条目合并"},
+    {"company": "废润滑油/基础油(上期)", "event": "上期白油上调、油价回落、基础油紧张等主线", "relation": "背景", "category": "背景延续", "happened": "窗口前", "disclosed": "上期", "recorded": "上期", "stage": "背景", "cutoff_status": "窗口前", "source": "上期output", "url": "", "decision": "排除-作背景", "reason": "窗口前旧闻，pred概述延续"},
+    {"company": "快准车服×路博润×统一", "event": "「S计划」3万公里抗衰减配方与司托克未来高端油", "relation": "统一关联", "category": "品牌/配方", "happened": "2026-11-20(上期边界)", "disclosed": "2026-11-20", "recorded": "11-20/23", "stage": "品牌发布", "cutoff_status": "上期已纳入", "source": "商业新知", "url": "", "decision": "排除-上期重点已叙", "reason": "11-20披露属上期窗口边界，上期已作为重点纳入，本期作背景提及不重复列入evidence"}
+  ],
+  "dedup": {
+    "note": "统一增资4亿投液冷油液在feed 11-23/11-24多篇(今日关注/企业动态/项目/技术)重复，去重合并为单一evidence；统一控股股东股份转让并入统一同条。中石油CL-4在11-26日报(今日关注/企业动态/技术)与latest_data.js重复，合并为单一evidence。昆仑水泥方案/顶驱齿轮油/KR9/价格快讯多条目合并为'昆仑龙头动态'一条。国际油价在11-24/11-25/11-26/11-27日报及hot_news多条目重复，合并为成本evidence并保留11-27 hot_news标注。废润滑油11-20/11-24/11-26多条重复合并。",
+    "groups": [
+      {"key": "统一股份新能源液冷/特种油液增资4亿", "items": ["统一增资4亿投液冷油液(P0/P1/P1多篇)", "统一动力电池材料产线润滑方案(P1)", "统一石化增资项目(P0)", "统一股份抢滩热管理(enterprise/P1)"]},
+      {"key": "中石油CL-4重柴油机油", "items": ["润滑油公司率先完成CL-4(P0/P0)", "CL-4技术全面升级(tech/P1)", "latest_data.js CL-4条目"]},
+      {"key": "国际油价窗口内波动", "items": ["11-24 WTI跌破80(P0)", "11-25地缘推涨(P1)", "11-26 WTI破85/布伦特92(P1/P2)", "hot_news 11-27条目", "财联社/中基金/每经/金投多口径"]},
+      {"key": "废润滑油行情", "items": ["11-20大幅下行(P2)", "11-24稳中上涨(P1)", "11-26持稳(P1)"]},
+      {"key": "昆仑润滑龙头动态", "items": ["水泥系统化方案(P1)", "顶驱齿轮油(P2)", "KR9系列(P2)", "蜗轮蜗杆油价格快讯(P2)"]},
+      {"key": "废油/环保政策", "items": ["废矿物油免税(P1)", "《减轻企业负担政策汇编》涉免税(P2)"]}
+    ]
+  },
+  "internal_data": {"status": "待核", "note": "strategy_dashboard_expand_lhy.html 为监测中心承载页(容器lhyWeeklyContent+lhy_weekly.css引入)，未在窗口内提供新的经营量化口径/版本，内部经营摘录标'口径待核'", "source_page": "strategy_dashboard_expand_lhy.html"},
+  "unresolved": [
+    "11-21、11-22 两日润滑油日报缺失，无法确认是否有错漏事件",
+    "统一石化增资4亿液冷油液项目的投产进度、量价、对龙蟠具体客户重叠未见数据",
+    "中石油CL-4重柴油机油是否已量产终端销售、对龙蟠重负荷柴机油客户施加的具体影响未见数据",
+    "各日报价格/事件快照(我的钢铁网/隆众/财联社等)具体URL缺失(源字段空)",
+    "废矿物油免税与换油补贴的具体申报/落地执行及对龙蟠再生油/环保油的边际收益未量化",
+    "国际油价窗口内剧烈波动(降至80又升至85+)对未来基础油/成品定价的传导存在方向不确定性",
+    "昆仑水泥'配系统'服务化、中石化茂名冷却液扩能与龙蟠在水泥/冷却液环节的具体重叠度未覆盖"
+  ],
+  "sources_alerts": [
+    "latest_data.js 本期已含lhy润滑油条目(CL-4/废油/免税政策)，与上期audit'无lhy数据'记录不同，本期判定为ok并引用，需注意版本差异",
+    "11-25、11-26日报中部分报价(华南150N跌1250元/吨)波动剧烈，跨条目口径需以原始源最终复核，本期按日报快照引用",
+    "11-27 hot_news收录'WTI破85/布伦特站上92'，与11-26财联社结算价(85.185/92.008)为同源行情，均已标注，避免重复计为两个独立事件"
+  ]
+}

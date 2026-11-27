@@ -1,0 +1,57 @@
+{
+ "bu": "lpsd",
+ "date": "2026-11-27",
+ "window": {"from": "2026-11-20", "to": "2026-11-27", "cutoff": "12:00"},
+ "sources": [
+  {"name": "MASTER.md", "path": "_weekly_ctx_20261127/MASTER.md", "status": "ok", "coverage": "任务规则/时间规则/输出结构", "last_update": "2026-11-27", "window_candidates": 0, "note": "通用规则已遵守"},
+  {"name": "feed_lpsd.json", "path": "_weekly_ctx_20261127/feed_lpsd.json", "status": "ok", "coverage": "window_events+pre_window_tail+peers；feed生成至11-26", "last_update": "2026-11-26 13:31", "window_candidates": 8, "note": "含量价重挫、天齐收购、Finniss装船、欧盟配额、氢氧化锂期货规则等"},
+  {"name": "daily_lpsd.txt", "path": "_weekly_ctx_20261127/daily_lpsd.txt", "status": "ok", "coverage": "11-20~11-27全部条目(含11-27早晨，11-21/22缺失)", "last_update": "2026-11-27", "window_candidates": 8, "note": "11-27早晨报告用于补feed尾部"},
+  {"name": "weekly_summary_lpsd_20261120.js", "path": "weekly_summary_lpsd_20261120.js", "status": "ok", "coverage": "render()及report结构逐字参考", "last_update": "2026-11-20", "window_candidates": 0, "note": "render()逐字保留，只改report与period/title"},
+  {"name": "hot_news_data.json", "path": "hot_news_data.json", "status": "ok", "coverage": "全集团热点5条；lpsd相关为Core Lithium Finniss复产首批装船、天齐68.72亿收购、氢氧化锂期货交割规则(归三金锂电BU)", "last_update": "2026-11-27 13:16", "window_candidates": 2, "note": "Finniss/天齐列为证据；氢氧化锂期货规则对lpsd作为行业基础设施采纳"},
+  {"name": "macro_data.js", "path": "macro_data.js", "status": "partial", "coverage": "宏观行业要闻(白银/燃煤/换电等)，非lpsd专项", "last_update": "2026-11-27 10:27", "window_candidates": 0, "note": "无lpsd直接相关新增，仅泛化背景"},
+  {"name": "latest_data.js", "path": "latest_data.js", "status": "partial", "coverage": "window全局嵌入，无法require直接解析，未作为本轮独家来源", "last_update": "2026-11-27", "window_candidates": 0, "note": "行情口径以feed/daily内嵌的五矿/光大/海证/金投/华宝为准"},
+  {"name": "recycling_upstream_data.js / chemical_data.js / electrolyte_data.js / policy_center_data.js", "path": "数据源(jS)", "status": "partial", "coverage": "相关政策/回收/化工行情泛化支撑", "last_update": "2026-11-27", "window_candidates": 0, "note": "未发现lpsd专项新增可信事件，未单独采信其数字"},
+  {"name": "_radar_scoring_config.js / radar_data/*.json / strategy_insights.json", "path": "雷达与战略数据", "status": "partial", "coverage": "strategy_insights.json为2026-05旧版本(电解液口径)非本周", "last_update": "2026-05-21", "window_candidates": 0, "note": "与本周lpsd窗口无强关联，未采信"},
+  {"name": "carbonate_all_data.json / lfp_all_data.json / mining_eia_data.js", "path": "数据库", "status": "partial", "coverage": "历史价格/产量/牌照库", "last_update": "2026-11", "window_candidates": 0, "note": "用于背景校验，未发现本周新增"},
+  {"name": "strategy_dashboard_expand_lpsd.html", "path": "strategy_dashboard_expand_lpsd.html", "status": "partial", "coverage": "经营业绩列标注'待接入'，未见具体经营json数字", "last_update": "2026-11", "window_candidates": 0, "note": "内部经营数据本期无新增，标'口径待核'，承接上期10月产量/利用率/亏损背景"}
+ ],
+ "candidates": [
+  {"company": "全行业/行情", "event": "碳酸锂期货单日重挫、三个月近乎腰斩，现货跌破9万元/吨", "relation": "核心价格变量", "category": "价格行情", "happened": "2026-11-25(盘中82620)/11-26(收盘口径)", "disclosed": "2026-11-25证券时报/11-26光大", "recorded": "2026-11-26~/27", "stage": "已发生并持续", "cutoff_status": "截止前可用性待核(同日收盘口径分歧88940vs82620)", "source": "证券时报/光大/五矿/海证/金投/华宝", "url": "", "decision": "纳入", "reason": "窗口内最重大事件，直接定价变量"},
+  {"company": "天齐锂业", "event": "拟68.72亿元收购关联方润丰矿业/天齐兴宇/上都布锂矿资源", "relation": "直接竞品(peers)", "category": "资本并购/上游加码", "happened": "2026-11-25", "disclosed": "2026-11-25", "recorded": "2026-11-25", "stage": "拟收购(需评估/交割)", "cutoff_status": "公告已出，定价公允性待核", "source": "中国证券报/东财/cninfo评估报告", "url": "http://finance.eastmoney.com/a/202611243938710758.html", "decision": "纳入", "reason": "直接竞品本周最重要资本动作"},
+  {"company": "Core Lithium", "event": "Finniss锂矿复产首批约1万湿吨锂辉石精矿开始装船", "relation": "海外矿端供给", "category": "供给端/矿端", "happened": "2026-11-25公告", "disclosed": "2026-11-25/26收录", "recorded": "2026-11-26/27", "stage": "已装船，12月中旬收款", "cutoff_status": "可核验", "source": "光大期货/东财/hot_news", "url": "http://futures.eastmoney.com/a/202611263940400197.html", "decision": "纳入", "reason": "供给回归先行实物流信号"},
+  {"company": "全行业/需求", "event": "欧盟混动配额落地，下游排产走弱", "relation": "需求端", "category": "需求政策", "happened": "2026-11-25研判", "disclosed": "2026-11-25", "recorded": "2026-11-26", "stage": "政策落地，影响待实证", "cutoff_status": "机构研判口径，非成交实证", "source": "华宝期货/海证", "url": "", "decision": "纳入", "reason": "需求端关键变量，标注为研判口径"},
+  {"company": "全行业/基础设施", "event": "氢氧化锂期货合约规则公布，交割单位10吨，2027年5月1日起交割", "relation": "行业定价基础设施", "category": "行业规则", "happened": "2026-11-20(原始链接)", "disclosed": "2026-11-20", "recorded": "2026-11-27", "stage": "规则公布，2027交割", "cutoff_status": "本周收录，原披露11-20", "source": "东财/hot_news(bu=三金锂电)", "url": "http://finance.eastmoney.com/a/202611203936116572.html", "decision": "纳入", "reason": "对lpsd锂盐定价/套保工具为中长期基础设施变量"},
+  {"company": "津巴布韦/华友钴业", "event": "津巴布韦调整锂精矿出口计税(按硫酸锂价值)，华友Arcadia 5万吨硫酸锂工厂投产", "relation": "海外矿端政策/供给", "category": "供给政策", "happened": "2026-11-22", "disclosed": "2026-11-22/收录11-25", "recorded": "2026-11-25", "stage": "计税规则调整，华友已投产", "cutoff_status": "周内新披露", "source": "热点搜索/华友公告", "url": "", "decision": "纳入", "reason": "远端供给与矿端成本结构政策变量"},
+  {"company": "全行业/政策(旧闻)", "event": "电池出口退税下调/取消、消费税阶梯上调、出口管制暂停实施", "relation": "出口/成本政策", "category": "政策(既定)", "happened": "2026-4-1~2027-9-1各节点/2026-11-11管制暂停", "disclosed": "此前", "recorded": "2026-11-23/24/26转载", "stage": "既定时间表", "cutoff_status": "周内转载旧闻，不计新增", "source": "海证/华联/方正/华宝", "url": "", "decision": "排除新增，作为背景提及", "reason": "窗口前已公告/已实施，本轮仅转载"},
+  {"company": "紫金矿业", "event": "被指通过收购藏格矿业成为全球第七大锂资源持有者(Bloomberg)", "relation": "全球资源并购", "category": "资本并购", "happened": "2026-11-26", "disclosed": "2026-11-26", "recorded": "2026-11-27", "stage": "转述评级机构观点", "cutoff_status": "二手观点，非一手公告", "source": "Bloomberg Intelligence", "url": "", "decision": "待核", "reason": "为第三方研报观点，且与藏格(非直接lpsd peer)关联；作为背景在impact中有条件提及"},
+  {"company": "龙蟠集团(lpsd母体)", "event": "召开Q3业绩说明会公告、第六次临时股东会决议、第五届董事会第二十二次会议决议", "relation": "集团治理(非lpsd直接)", "category": "公告/治理", "happened": "2026-11-20~26", "disclosed": "2026-11-20/26", "recorded": "2026-11-26", "stage": "已披露", "cutoff_status": "本周披露，属集团非BU业务", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-11-26/1225688199.PDF", "decision": "作为背景提及", "reason": "集团治理事项，非lpsd锂盐业务直接变化"}
+ ],
+ "dedup": {
+  "note": "天齐收购(中国证券报+东财+cninfo多份评估报告+hot_news)按同一原始并购主体去重为1事件；Finniss装船(光大+东财+hot_news)去重为1事件；出口退税/消费税各源(海证/华联/方正/华宝)转载同一政策归1事件；津巴布韦计税与华友Arcadia属同一地区供给政策线索归1；行情价格口径以合集方式处理。公众号技术类/整车/储能系统等泛化条目非锂盐直接相关，未纳入evidence。",
+  "groups": [
+   {"key": "天齐68.72亿收购关联锂矿", "items": ["中国证券报(11-25)", "东财(202611243938710758)", "cninfo润丰/天齐兴宇/上都布评估报告(11-25)", "hot_news#2"]},
+   {"key": "Finniss复产首批精矿装船", "items": ["光大期货(11-26)", "东财期货(202611263940400197)", "hot_news#3(lpsd)"]},
+   {"key": "出口退税/消费税/管制政策", "items": ["海证(11-20)", "华联(11-23)", "方正中期(11-23)", "华宝(11-26)"]},
+   {"key": "津巴布韦计税+华友Arcadia", "items": ["热点搜索(11-22)", "华友钴业Arcadia(11-22)"]}
+  ]
+ },
+ "internal_data": {
+  "status": "待核",
+  "note": "strategy_dashboard_expand_lpsd.html中'经营业绩'列标注'待接入'，未见具体经营json数字；本期lpsd无新增内部经营数据，承接上期10月产量1,564吨/利用率47.05%/净利-4,824万背景，原始月报与本财报诞生数据待核",
+  "source_page": "strategy_dashboard_expand_lpsd.html"
+ },
+ "unresolved": [
+  "同日碳酸锂收盘/现货口径存在分歧(期货88940 vs 82620；现货8.59/8.8/9.03万)，精确价格待交易所/官方结算确认",
+  "天齐68.72亿收购的资产评估定价公允性及标的在产储量/品位需以公告原文核实",
+  "津巴布韦计税细则对精矿出口成本的具体抬升幅度未量化",
+  "欧盟混动配额对国内锂盐实际需求的具体传导量未实证",
+  "龙蟠时代11月最新产量/利用率/盈亏数据未获，内部经营口径待核"
+ ],
+ "sources_alerts": [
+  "行情口径冲突：五矿报11-25主力88940(-1.72%)，光大/证券时报报同一窗口82620(-7.11%)，疑存在素材日期错位(82620或为11-26收盘)，以截止前官方结算为准",
+  "现货电池级11-25~26存在8.59万(海证)/8.8万(金投)/9.03万(SMM/华宝)多口径差异，跨度逾4000元/吨，需统一报价基准后再作定价判断",
+  "latest_data.js为window全局嵌入，无法require直接解析，行情以feed/daily内嵌自研口径为准",
+  "feed生成至11-26，11-27早晨以daily_lpsd.txt(11-27 report)补足",
+  "内部经营数据沿用上期(10月)背景且源页标注'待接入'，本期无法确认新增经营数字"
+ ]
+}

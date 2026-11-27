@@ -1,0 +1,562 @@
+{
+  "bu": "czly",
+  "date": "2026-11-27",
+  "window": {
+    "from": "2026-11-20",
+    "to": "2026-11-27",
+    "cutoff": "12:00"
+  },
+  "sources": [
+    {
+      "name": "竞品feed窗口事件",
+      "path": "_weekly_ctx_20261127/feed_czly.json",
+      "status": "ok",
+      "coverage": "window_events(11-20~11-26)+pre_window_tail(11-17~11-19)，feed生成至11-26",
+      "last_update": "2026-11-26T13:02:04",
+      "window_candidates": 12,
+      "note": "11-27早晨以日报topnews+hot_news补"
+    },
+    {
+      "name": "日报全窗口",
+      "path": "_weekly_ctx_20261127/daily_czly.txt",
+      "status": "ok",
+      "coverage": "11-20~11-27全部条目；11-21/11-22缺失",
+      "last_update": "2026-11-27",
+      "window_candidates": 8,
+      "note": "11-27早晨以日报topnews补feed缺口并标记时效"
+    },
+    {
+      "name": "全集团热点",
+      "path": "hot_news_data.json",
+      "status": "ok",
+      "coverage": "11-27更新，5条（氢氧化锂期货/天齐收购/Core Lithium复产/WTI/电解液产量）",
+      "last_update": "2026-11-27T13:16",
+      "window_candidates": 1,
+      "note": "czly相关仅天齐收购；Core Lithium复产属龙蟠时代、WTI属润滑油、电解液属法恩莱特、氢氧化锂期货属三金"
+    },
+    {
+      "name": "宏观行情",
+      "path": "macro_data.js",
+      "status": "ok",
+      "coverage": "宏观数据",
+      "last_update": "2026-11-27 10:27",
+      "window_candidates": 0,
+      "note": "宏观背景，未产生czly专属候选"
+    },
+    {
+      "name": "最新日报数据",
+      "path": "latest_data.js",
+      "status": "ok",
+      "coverage": "各事业部11-27日报；czly含天齐/topnews+市场价格",
+      "last_update": "2026-11-27 08:52",
+      "window_candidates": 3,
+      "note": "czly动力型39900元/吨、碳酸锂8.8万、双碳政策等"
+    },
+    {
+      "name": "回收上游数据",
+      "path": "recycling_upstream_data.js",
+      "status": "ok",
+      "coverage": "回收/上游数据",
+      "last_update": "2026-11-26 17:05",
+      "window_candidates": 0,
+      "note": "弱相关背景，与回收政策呼应但未见czly专属增量；recycling_prices_*为历史快照"
+    },
+    {
+      "name": "化工数据",
+      "path": "chemical_data.js",
+      "status": "ok",
+      "coverage": "化工/磷化工上游",
+      "last_update": "2026-11-26 17:06",
+      "window_candidates": 0,
+      "note": "磷/磷酸盐背景支撑湖北宜化跨界判断，无独立czly事件"
+    },
+    {
+      "name": "电解液数据",
+      "path": "electrolyte_data.js",
+      "status": "ok",
+      "coverage": "电解液相关",
+      "last_update": "2026-11-26 16:01",
+      "window_candidates": 0,
+      "note": "电解液产量+50%属法恩莱特口径，非czly直接竞争"
+    },
+    {
+      "name": "政策中心",
+      "path": "policy_center_data.js",
+      "status": "ok",
+      "coverage": "政策事件",
+      "last_update": "2026-11-25 12:31",
+      "window_candidates": 2,
+      "note": "回收'全品类收'/车电一体报废、双碳能耗限额收紧10%等"
+    },
+    {
+      "name": "战略洞察",
+      "path": "strategy_insights.json",
+      "status": "ok",
+      "coverage": "战略洞察",
+      "last_update": "2026-07-06 17:56",
+      "window_candidates": 0,
+      "note": "更新陈旧且为离线洞察，未产生本周候选"
+    },
+    {
+      "name": "战略情报feed",
+      "path": "strategy_intel_feed.json",
+      "status": "ok",
+      "coverage": "战略情报feed（大）",
+      "last_update": "2026-11-26 12:31",
+      "window_candidates": 0,
+      "note": "与feed_czly有重叠；未识别出超出feed/daily的新czly重磅事件另行详核"
+    },
+    {
+      "name": "雷达评分配置",
+      "path": "_radar_scoring_config.js",
+      "status": "ok",
+      "coverage": "雷达评分配置",
+      "last_update": "2026-11-14 18:18",
+      "window_candidates": 0,
+      "note": "属性评分配置，非事件源"
+    },
+    {
+      "name": "雷达数据目录",
+      "path": "radar_data/*.json",
+      "status": "fail",
+      "coverage": "目录为空/无json",
+      "last_update": "-",
+      "window_candidates": 0,
+      "note": "radar_data/目录无*.json文件，读不到，记failed"
+    },
+    {
+      "name": "LFP全量数据库",
+      "path": "lfp_all_data.json",
+      "status": "ok",
+      "coverage": "13表（产量/销量/出口/现货价等）",
+      "last_update": "2026-10-29 09:23",
+      "window_candidates": 0,
+      "note": "研究归档库，现货价最新至2026-10-08，陈旧，不作本周行情主口径"
+    },
+    {
+      "name": "碳酸锂全量数据库",
+      "path": "carbonate_all_data.json",
+      "status": "ok",
+      "coverage": "碳酸锂数据",
+      "last_update": "2026-11-23 09:17",
+      "window_candidates": 0,
+      "note": "归档/区间数据，行情以cngold日报口径为本周主参考"
+    },
+    {
+      "name": "汽车全量数据库",
+      "path": "automotive_all_data.json",
+      "status": "ok",
+      "coverage": "汽车数据",
+      "last_update": "2026-11-03 08:49",
+      "window_candidates": 0,
+      "note": "归档，最近更新偏早"
+    },
+    {
+      "name": "锂电池全量数据库",
+      "path": "lib_battery_all_data.json",
+      "status": "ok",
+      "coverage": "锂电池数据",
+      "last_update": "2026-11-20 10:16",
+      "window_candidates": 0,
+      "note": "参考背景"
+    },
+    {
+      "name": "回收全量数据库",
+      "path": "recycling_*.json",
+      "status": "ok",
+      "coverage": "recycling_all_data.json+recycling_upstream_latest.json+历史recycling_prices_*",
+      "last_update": "recycling_all_data/upstream数据见recycling_upstream_data.js(11-26)",
+      "window_candidates": 0,
+      "note": "历史快照recycling_prices_2026*.json不计本周，回收上游以11-26 js为准"
+    },
+    {
+      "name": "锂矿环评/监管",
+      "path": "mining_eia_data.js",
+      "status": "ok",
+      "coverage": "15条锂矿/锂盐环评事件（含宜春天赐2万吨LFP技改等）",
+      "last_update": "2026-11-27 10:28",
+      "window_candidates": 2,
+      "note": "本周候选：宜春天赐2万吨LFP技改环评拟批准(11-20)、阿坝李家沟锂矿储量核实(11-25)"
+    },
+    {
+      "name": "BU内部经营看板",
+      "path": "strategy_dashboard_expand_czly.html",
+      "status": "partial",
+      "coverage": "看板为信息架构/交互模板，未见真实经营json数值（无毛利率/净利/产能/GWh/亿元具体数据）",
+      "last_update": "2026-11-10 16:31",
+      "window_candidates": 0,
+      "note": "口径待核/不可核：无法从该html提取常州锂源经营json，内部10月摘录沿用上期看板数据、原始月报口径待核"
+    }
+  ],
+  "candidates": [
+    {
+      "company": "天齐锂业",
+      "event": "拟68.72亿元收购关联方润丰矿业76.5269%股权、天齐兴宇100%股权及上都布探矿权",
+      "relation": "上游锂矿/碳酸锂资源整合（非直接竞品，但上游供给格局）",
+      "category": "公告/上游资源",
+      "happened": "2026-11-24晚",
+      "disclosed": "2026-11-24晚",
+      "recorded": "2026-11-25/11-27（feed+hotnews+日报）",
+      "stage": "公告/收购意向",
+      "cutoff_status": "已披露",
+      "source": "中国证券报/eastmoney",
+      "url": "http://finance.eastmoney.com/a/202611243938710758.html",
+      "decision": "纳入（周内重点）",
+      "reason": "本周真实新增、公开性强、影响上游锂资源与锂价预期；与czly上游成本相关"
+    },
+    {
+      "company": "湖北宜化",
+      "event": "'矿-化-材'一体化布局磷酸铁锂，1-9月磷化工跨界约6笔/150亿（宜化约2笔）",
+      "relation": "跨界新进入者（磷化工一体化，具备磷酸铁成本纵深）",
+      "category": "企业动态/跨界扩产",
+      "happened": "2026-11-24披露（项目为年度布局）",
+      "disclosed": "2026-11-24",
+      "recorded": "2026-11-25/26",
+      "stage": "布局初期/投资意向",
+      "cutoff_status": "已披露",
+      "source": "全景网",
+      "url": "",
+      "decision": "纳入（周内重点）",
+      "reason": "新进入者+一体化成本优势，对LFP竞争格局为中期实质威胁；公开线索明确"
+    },
+    {
+      "company": "万润新能",
+      "event": "已投产磷酸铁锂产能超46万吨/年，高压实产品加速放量、四代扩容、送样测试",
+      "relation": "直接竞品（LFP出货前列）",
+      "category": "企业动态/产品放量",
+      "happened": "2026-11-24披露",
+      "disclosed": "2026-11-24",
+      "recorded": "2026-11-25/26/27",
+      "stage": "规模化量产/送样推广",
+      "cutoff_status": "已披露",
+      "source": "证券时报网",
+      "url": "",
+      "decision": "纳入（周内重点）",
+      "reason": "直接竞品高压实+四代扩容在窗口内披露，与czly四代/高压实主线直接相关"
+    },
+    {
+      "company": "湖南裕能",
+      "event": "六期20万吨纳米级磷酸铁锂项目环评公示（总投资≤20亿）",
+      "relation": "直接竞品（LFP龙头）扩产",
+      "category": "项目进展/环评",
+      "happened": "约2026-11-20（素材3天前）",
+      "disclosed": "feed 2026-11-23",
+      "recorded": "2026-11-26",
+      "stage": "环评公示（项目2026-10-19/20已公告）",
+      "cutoff_status": "已披露（素材3天前，实际披露时间待核）",
+      "source": "中国钒荣网",
+      "url": "",
+      "decision": "纳入（周内进展）",
+      "reason": "项目本身为10月旧闻，但环评为本周新节点，头部持续聚焦高端扩产"
+    },
+    {
+      "company": "行业市场",
+      "event": "LFP动力型报39900元/吨跌破4万创年内低位（-2.33%）；碳酸锂电池级88000元/吨续降",
+      "relation": "行情面（自身定价/盈利环境）",
+      "category": "市场行情",
+      "happened": "2026-11-24/25",
+      "disclosed": "2026-11-25",
+      "recorded": "2026-11-25/26/27",
+      "stage": "现货行情",
+      "cutoff_status": "已披露",
+      "source": "我的钢铁网/金投价格网/长城证券",
+      "url": "",
+      "decision": "纳入（周内重点）",
+      "reason": "价格续创新低为本周核心行情变化，承压盈利、影响价差补差"
+    },
+    {
+      "company": "万华化学",
+      "event": "莱州65万吨基地一期32万吨投产冲刺；四代量产导入客户、五代获头部认可，订单排期锁定2027H1",
+      "relation": "跨界新进入者（化工一体化资本实力）产品/技术进展",
+      "category": "技术/产品+项目",
+      "happened": "约2026-11-23（素材3天前）",
+      "disclosed": "feed 2026-11-23",
+      "recorded": "2026-11-26",
+      "stage": "投产冲刺/产品定级",
+      "cutoff_status": "截止前可用性待核（3天前素材，实际披露日期待核）",
+      "source": "中国钒荣网",
+      "url": "",
+      "decision": "纳入（次要/背景）",
+      "reason": "新进入者一期投产冲刺+四代/五代产品进展，为高端LFP供给中期压力；素材待核且客户未披露"
+    },
+    {
+      "company": "容百科技",
+      "event": "毕节一期34万吨LFP项目首批产品下线（火法固相短流程）",
+      "relation": "直接竞品扩产/技术",
+      "category": "项目投产",
+      "happened": "实际投产2026-09-22",
+      "disclosed": "feed 2026-11-20~23（转载）",
+      "recorded": "2026-11-23/26",
+      "stage": "已投产/首批下线",
+      "cutoff_status": "周内转载旧闻（实际9-22，非本周新增）",
+      "source": "粉体网/中国钒荣网",
+      "url": "",
+      "decision": "纳入（周内转载旧闻/背景）",
+      "reason": "投产实际9-22，本周为转载，不以本周新增计；czly日报11-18标注存疑另核"
+    },
+    {
+      "company": "福特定向LFP",
+      "event": "福特首批宁德时代技术授权LFP电池下线（BlueOval Battery Park）",
+      "relation": "海外LFP产能落地（技术授权模式）",
+      "category": "项目/海外产能",
+      "happened": "福特宣布2026-11-18",
+      "disclosed": "feed 2026-11-23（转载）",
+      "recorded": "2026-11-23/24",
+      "stage": "首批下线",
+      "cutoff_status": "窗口前旧闻（11-18宣布，11-20前）",
+      "source": "光大证券",
+      "url": "",
+      "decision": "排除（窗口前旧闻）",
+      "reason": "福特11-18宣布、不在本周窗口内；海外授权模式为行业背景"
+    },
+    {
+      "company": "中国政府",
+      "event": "商务部等9部门强化废旧动力电池回收，车电一体报废拆解、'全品类收'",
+      "relation": "政策（锂电回收链，LFP回收再利用）",
+      "category": "政策",
+      "happened": "约2026-11-23",
+      "disclosed": "2026-11-23",
+      "recorded": "2026-11-23/24/26",
+      "stage": "政策发布",
+      "cutoff_status": "已披露",
+      "source": "光大证券/中国证券报",
+      "url": "",
+      "decision": "纳入（次要/背景）",
+      "reason": "回收policy主要利好回收再利用链，对czly成品正极为间接背景；与回收'全品类收'信息去重计1事件"
+    },
+    {
+      "company": "行业数据",
+      "event": "10月LFP装车67.5GWh占80.3%，纯LFP储能新增招标46.99GWh占89.5%",
+      "relation": "需求侧行业数据（LFP为动力+储能主材）",
+      "category": "行业数据/需求",
+      "happened": "10月数据",
+      "disclosed": "素材约2026-11-23",
+      "recorded": "2026-11-26",
+      "stage": "月度数据",
+      "cutoff_status": "已披露（本月行业数据，周内转引）",
+      "source": "中国钒荣网",
+      "url": "",
+      "decision": "纳入（背景）",
+      "reason": "储能LFP高增为需求侧结构性利好背景，不作czly订单的直接证据"
+    },
+    {
+      "company": "天赐材料",
+      "event": "宜春年产2万吨磷酸铁锂技改项目环境影响报告表拟批准公示",
+      "relation": "上游/电解液+磷酸铁锂（跨界）扩产",
+      "category": "项目环评",
+      "happened": "2026-11-20",
+      "disclosed": "2026-11-20（拟批准公示）",
+      "recorded": "mining_eia_data.js 2026-11-27",
+      "stage": "环评拟批准",
+      "cutoff_status": "已披露（周内新增）",
+      "source": "宜春市生态环境局（mining_eia_data.js）",
+      "url": "",
+      "decision": "纳入（次要）",
+      "reason": "天赐LFP技改2万吨为上游/跨界扩产，规模小、属次要跟踪；与feed'天赐50万吨电解液'为不同项目"
+    },
+    {
+      "company": "天奇股份",
+      "event": "募投'年处理15万吨磷酸铁锂电池环保项目（二期）'延期至2026年11月",
+      "relation": "回收/环保项目（弱相关）",
+      "category": "项目延期",
+      "happened": "2026-11-25公告",
+      "disclosed": "2026-11-25",
+      "recorded": "2026-11-26/27",
+      "stage": "项目延期",
+      "cutoff_status": "已披露",
+      "source": "天奇股份公告",
+      "url": "",
+      "decision": "排除（弱相关）",
+      "reason": "回收环保项目延期，非LFP成品正极直接竞争，仅回收链弱相关背景"
+    },
+    {
+      "company": "紫金矿业/兴发集团/厦钨新能/万华化学",
+      "event": "回购/增持股份（首次回购/董事长提议回购/控股股东增持）",
+      "relation": "财务/资本面（股价维护）",
+      "category": "公告/资本运作",
+      "happened": "2026-11-20~25",
+      "disclosed": "2026-11-20~25",
+      "recorded": "2026-11-21~25",
+      "stage": "已公告",
+      "cutoff_status": "已披露",
+      "source": "cninfo",
+      "url": "",
+      "decision": "排除（非LFP竞争逻辑）",
+      "reason": "回购/增持为股价维护的资本面动作，不构成产品/产能/订单竞争变化，归为多主体资本事件群去重"
+    },
+    {
+      "company": "万华化学(宁波)",
+      "event": "MDI二期装置停产检修公告",
+      "relation": "万华主业（MDI，非LFP环节）",
+      "category": "公告",
+      "happened": "2026-11-25",
+      "disclosed": "2026-11-25",
+      "recorded": "2026-11-25",
+      "stage": "检修公告",
+      "cutoff_status": "已披露",
+      "source": "cninfo",
+      "url": "http://static.cninfo.com.cn/finalpage/2026-11-25/1225686083.PDF",
+      "decision": "排除（与czly无关）",
+      "reason": "MDI检修属万华聚氨酯主业，与磷酸铁锂正极竞争无关"
+    },
+    {
+      "company": "盟固利",
+      "event": "2025年度向特定对象发行股票并在创业板上市（定增上市）",
+      "relation": "直接竞品再融资",
+      "category": "公告/再融资",
+      "happened": "2026-11-23",
+      "disclosed": "2026-11-23",
+      "recorded": "2026-11-23",
+      "stage": "定增上市",
+      "cutoff_status": "已披露",
+      "source": "cninfo",
+      "url": "http://static.cninfo.com.cn/finalpage/2026-11-23/1225684671.pdf",
+      "decision": "排除（次要）",
+      "reason": "竞品再融资，对czly无直接产品/订单竞争影响，列入候选记录但不入周报重点"
+    },
+    {
+      "company": "锡林郭勒太仆寺旗",
+      "event": "2.5万吨磷酸铁锂项目投产（点火仪式）",
+      "relation": "行业产能投放（区域小型项目）",
+      "category": "项目投产",
+      "happened": "2026-10-28点火",
+      "disclosed": "feed 2026-11-20（转载）",
+      "recorded": "2026-11-23",
+      "stage": "已投产",
+      "cutoff_status": "窗口前旧闻（10-28点火，11-20前）",
+      "source": "粉体网",
+      "url": "",
+      "decision": "排除（窗口前旧闻）",
+      "reason": "点火于10-28、不在本周窗口内，区域小型项目仅行业产能背景"
+    },
+    {
+      "company": "阿坝/四川",
+      "event": "金川县李家沟锂矿资源储量核实项目环评拟批准",
+      "relation": "上游锂矿资源（储量核实）",
+      "category": "上游环评",
+      "happened": "2026-11-25",
+      "disclosed": "2026-11-25",
+      "recorded": "mining_eia_data.js 2026-11-27",
+      "stage": "环评拟批准",
+      "cutoff_status": "已披露（周内新增）",
+      "source": "阿坝州生态环境局（mining_eia_data.js）",
+      "url": "https://www.abazhou.gov.cn/abazhou/c109551/202611/aa264fcb5e9b47fb8a5a09756f8ed17d.shtml",
+      "decision": "排除（上游弱相关背景）",
+      "reason": "锂矿储量核实为上游长期背景，对本周czly竞争无直接增量证据，归入上游散户候选不逐一纳入周报"
+    },
+    {
+      "company": "Core Lithium",
+      "event": "Finniss锂矿复产首批锂辉石精矿开始装船",
+      "relation": "上游锂矿供给放量（属龙蟠时代/上游）",
+      "category": "上游供给",
+      "happened": "2026-11-26前后",
+      "disclosed": "hot_news 2026-11-27",
+      "recorded": "2026-11-27",
+      "stage": "复产装船",
+      "cutoff_status": "截止前可用性待核（hot_news 13:16更新，接近/略晚于12:00截止）",
+      "source": "东方财富期货",
+      "url": "http://futures.eastmoney.com/a/202611263940400197.html",
+      "decision": "排除（弱相关/上游）",
+      "reason": "其BU归属为龙蟠时代事业部，对czly正极为上游锂资源供给背景，且hot_news 13:16更新晚于12:00截止，未纳入czly周报重点"
+    },
+    {
+      "company": "政府政策",
+      "event": "2026年国内'双碳'细化、磷酸铁锂单位产品能耗限额收紧10%，欧盟《新电池法》实施",
+      "relation": "政策（生产成本约束/出口合规）",
+      "category": "政策",
+      "happened": "2026-11-26",
+      "disclosed": "2026-11-26",
+      "recorded": "2026-11-27（日报topnews补）",
+      "stage": "政策细化/实施",
+      "cutoff_status": "截止前可用性待核（11-27日报补充，实际执行细则待核）",
+      "source": "全球环保研究网",
+      "url": "",
+      "decision": "排除（次要/待核）",
+      "reason": "能耗限额收紧与《新电池法》属中长期生产成本与出口合规约束，非本周czly单一竞争事件，列入候选记录待核"
+    }
+  ],
+  "dedup": {
+    "note": "同一原始信息多页转载仅计1个事件。天齐收购在feed(11-25)、hotnews(11-27)、日报(11-25/27)、latest_data均出现，合并为1事件；湖北宜化一体化在feed(11-24)、日报(11-25/26)合并为1；万润高压实在feed(11-24)、日报(11-25/26/27)合并为1；裕能六期环评与'项目密集投产'报道中裕能内容去重；回收政策'九部门'与'全品类收'为同一政策事件去重为1；容百毕节'首批下线'与feed 11-20/23多条及火法工艺报道归并为1个容百事件；紫金/兴发/厦钨/万华回购增持归入'资本面'群，非LFP竞争不计重点。碳酸锂多日行情（11-23 9.0万/11-24 9.05万/11-25 8.8万）按周度趋势计，不作单日多条。",
+    "groups": [
+      {
+        "key": "天齐收购锂矿(68.72亿)",
+        "items": [
+          "feed 11-25 天齐68.72亿收购关联方锂矿(中国证券报)",
+          "hot_news_data 11-27 天齐收购(czly热讯)",
+          "daily 11-25/11-27 topnews 天齐收购",
+          "latest_data czly topnews 天齐收购"
+        ]
+      },
+      {
+        "key": "湖北宜化一体化跨界(150亿)",
+        "items": [
+          "feed 11-24 湖北宜化'矿-化-材'一体化落子(全景网)",
+          "daily 11-25/11-26 湖北宜化跨界磷酸铁锂"
+        ]
+      },
+      {
+        "key": "万润高压实放量(46万吨/年)",
+        "items": [
+          "feed 11-24 万润高压实加速放量(证券时报)",
+          "daily 11-25/11-26/11-27 万润高压实"
+        ]
+      },
+      {
+        "key": "湖南裕能六期20万吨环评",
+        "items": [
+          "feed 11-23 裕能六期20万吨纳米级环评公示",
+          "'项目密集投产兑现期'报道中裕能六期信息"
+        ]
+      },
+      {
+        "key": "回收政策(车电一体/全品类收)",
+        "items": [
+          "feed 11-23 商务部九部门强化废旧动力电池回收(光大)",
+          "daily 11-24/11-26 动力电池回收'全品类收'政策(中国证券报)"
+        ]
+      },
+      {
+        "key": "容百毕节一期34万吨首批下线(9-22投产)",
+        "items": [
+          "feed 11-20 容百毕节项目首批产品下线(P0)",
+          "feed 11-20 容百火法固相短流程规模化(粉体网)",
+          "feed 11-23 容百毕节首批下线",
+          "daily 11-23 容百毕节首批下线/火法工艺",
+          "feed 11-26 容百毕节火法工艺(钒荣)"
+        ]
+      },
+      {
+        "key": "资本面回购/增持(多主体)",
+        "items": [
+          "紫金矿业首次回购A股(11-21)",
+          "兴发集团控股股东子公司增持(11-21)",
+          "厦钨新能董事长提议回购(11-21)",
+          "万华化学董事长提议回购(11-25)"
+        ]
+      }
+    ]
+  },
+  "internal_data": {
+    "status": "待核",
+    "note": "strategy_dashboard_expand_czly.html为信息架构/交互模板，未内含真实经营json数值（无毛利率/净利/产能/亿元/GWh具体数据，高压实1处为文案、margin均为CSS属性）。无法从该看板提取常州锂源10月经营摘录；上期涉及的10月价差未补差、净利为负等内部口径沿用上期看板数据，原始月报口径待核。",
+    "source_page": "strategy_dashboard_expand_czly.html"
+  },
+  "unresolved": [
+    "常州锂源是否供货国轩高科体系及占比尚未确认（需客户测试记录/采购计划佐证）。",
+    "常州锂源四代/高压实验证是否与湖南裕能、万润新能、厦钨新能、万华化学在相同客户与规格重叠尚未确认。",
+    "LG价差补差：10月与本周价格下行下的应补差额、调价生效日与实际结算待核（需合同结算单/月报原文）。",
+    "市场当日公告天齐收购的关联交易定价（润丰矿业76.5269%、天齐兴宇）内部估值与交割时点未披露。",
+    "万华莱州'四代量产导入/五代获头部认可、订单排期锁定2027H1'为3天前素材、无客户与量级，实际披露日期待核。",
+    "湖南裕能六期20万吨环评公示的实际披露日期（feed标11-23'素材3天前'）待核。",
+    "容百毕节投产日期：czly日报标11-18 vs 官方9-22，需再核对毕节政府口径。",
+    "Hot_news_data.json 11-27 13:16 更新晚于12:00截止时间，相关11-27 morning补充条目（双碳/回收/Core Lithium）的12:00前可用性待核。"
+  ],
+  "sources_alerts": [
+    "radar_data/ 目录为空、无*.json文件，radar_data/*.json 读不到，记 failed。",
+    "lfp_all_data.json 现货市场价最新仅至2026-10-08，陈旧，不作本周行情主口径；行情以daily/Mysteel/金投/长城证券为本周参考。",
+    "strategy_dashboard_expand_czly.html 为模板、无真实经营json，内部口径待核，无法据此做BU内部经营交叉验证。",
+    "daily_czly.txt 缺 2026-11-21（周六）、2026-11-22（周日）条目；feed仅生成至11-26，11-27早晨以日报topnews补并标记时效。",
+    "碳酸锂/磷酸铁锂多机构报价口径（Mysteel/金投/长城/百川/中原）存在基差，绝对水平不完全一致但方向一致，使用时以最新口径及源注明。",
+    "hot_news_data.json 更新于11-27 13:16，晚于本周12:00截止时间，其新增（氢氧化锂期货/Core Lithium/WTI/电解液）多属其他BU或上游，czly相关仅天齐收购，其余未纳入czly周报重点。"
+  ]
+}

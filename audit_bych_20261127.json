@@ -1,0 +1,64 @@
+{
+  "bu": "bych",
+  "bu_name": "铂源催化事业部",
+  "date": "2026-11-27",
+  "window": {"from": "2026-11-20", "to": "2026-11-27", "cutoff": "12:00", "label": "2026-11-20（周五）12:00 至 2026-11-27（周五）12:00"},
+  "generated_at": "2026-11-27",
+  "sources": [
+    {"name": "MASTER任务说明", "path": "_weekly_ctx_20261127/MASTER.md", "status": "ok", "coverage": "通用规则与audit结构", "last_update": "2026-11-27", "window_candidates": 0, "note": "时间三要素/旧闻规则/影响写法均遵守"},
+    {"name": "bych竞品feed", "path": "_weekly_ctx_20261127/feed_bych.json", "status": "partial", "coverage": "window_events 12条(11-20~11-24)+pre_window_tail", "last_update": "2026-11-24 15:02", "window_candidates": 12, "note": "feed仅生成至11-24；11-25~11-27尾段已用日报+latest_data+hot_news补全"},
+    {"name": "bych日报全窗口", "path": "_weekly_ctx_20261127/daily_bych.txt", "status": "ok", "coverage": "11-20~11-27全部条目(11-21/22缺失)", "last_update": "2026-11-27", "window_candidates": 30, "note": "11-21/22缺失，11-23~11-27覆盖；重点topnews全部纳入"},
+    {"name": "上期周报(格式参考)", "path": "weekly_summary_bych_20261120.js", "status": "ok", "coverage": "render()/容器/CSS前缀原样保留", "last_update": "2026-11-20", "window_candidates": 0, "note": "只替换report数据，容器id=bychWeeklyContent，CSS前缀bych-w-*"},
+    {"name": "全集团热点", "path": "hot_news_data.json", "status": "ok", "coverage": "bych相关1条：国际油价WTI破85美元", "last_update": "2026-11-27 13:16", "window_candidates": 1, "note": "仅油价条目与bych氢能经济性相关；其余为锂电/电解液导向"},
+    {"name": "每日最新数据", "path": "latest_data.js", "status": "ok", "coverage": "bych 11-25~11-27铂/钯/PEM成本/油价/电堆系统", "last_update": "2026-11-27", "window_candidates": 15, "note": "用于补feed缺失尾段，铂/钯11-25数据为窗口内最新"},
+    {"name": "宏观行情", "path": "macro_data.js", "status": "ok", "coverage": "11-26汇丰评论铂族金属/贸易关税", "last_update": "2026-11-27 10:27", "window_candidates": 1, "note": "汇丰对白银/铂族金属关税评论与bych相关，作成本/贸易端背景"},
+    {"name": "化学/回收/电解液/政策行情", "path": "chemical_data.js / recycling_upstream_data.js / electrolyte_data.js / policy_center_data.js", "status": "ok", "coverage": "与bych铂钯/催化剂无直接量化条目", "last_update": "2026-11-27", "window_candidates": 0, "note": "以锂电/回收/电解液导向为主，无铂族催化直接数据"},
+    {"name": "战略情报", "path": "strategy_insights.json / strategy_intel_feed.json / _radar_scoring_config.js / radar_data/*.json", "status": "ok", "coverage": "intel_feed收录bych feed同源事件；insights无铂催化量化洞见", "last_update": "2026-11-27", "window_candidates": 6, "note": "intel_feed事件与feed同源，去重后并入对应条目，不重复计"},
+    {"name": "内部经营看板", "path": "strategy_dashboard_expand_bych.html", "status": "partial", "coverage": "竞品监测台架构；财务对标页设权限门禁", "last_update": "-", "window_candidates": 0, "note": "本期未取得铂源经营量化更新，承接上期标'待核'"}
+  ],
+  "candidates": [
+    {"company": "市场/铂族金属", "event": "铂钯价格窗口内持续下行（铂约330→302、钯约223→198元/克）", "relation": "铂源核心原料成本", "category": "成本/贵金属", "happened": "2026-11-20至11-25", "disclosed": "内部日报11-23/25（AkShare广期所）", "recorded": "2026-11-23~11-27", "stage": "本周最直接成本信号", "cutoff_status": "11-25为窗口内可得，周五12:00前可用（日报11-27含11-25数据）", "source": "AkShare-广期所（内部日报）", "url": "", "decision": "纳入-本周最直接成本变量", "reason": "铂钯持续下行直接改善采购成本端但压低套保/库存估值，需财务逐单核算"},
+    {"company": "广东济平/鸿基创能", "event": "国产化催化剂市占超95%、鸿基膜电极年产能500万片+AEM高精度涂布", "relation": "催化剂/膜电极国产化提速（行业主线）", "category": "技术/产品", "happened": "2026-11-23/25/26", "disclosed": "网易/佛山新闻网/今日头条", "recorded": "2026-11-23~11-27", "stage": "行业主线·最贴近铂源业务", "cutoff_status": "窗口内披露", "source": "日报/latest_data（网易、今日头条）", "url": "", "decision": "纳入-行业主线", "reason": "催化剂与膜电极国产化全面提速，若电堆放量将拉动铂族催化剂需求，铂源需差异化定位"},
+    {"company": "云韬氢能/重塑能源/清能股份", "event": "云韬上车量破2000辆、重塑九江一期2000套系统、清能400kW电堆下线", "relation": "燃料电池系统/电堆下游放量", "category": "下游需求", "happened": "2026-11-26", "disclosed": "氢能促进会/中国经营报/今日头条", "recorded": "2026-11-27", "stage": "下游需求侧牵引", "cutoff_status": "11-26~27披露", "source": "日报/latest_data", "url": "", "decision": "纳入-下游放量背景", "reason": "系统与电堆放量构成催化剂中长期需求牵引，传导需以实际采购主体与载量验证"},
+    {"company": "贵研铂业(600459)", "event": "变更会计师事务所签字项目合伙人公告（例行）", "relation": "核心贵金属催化竞品", "category": "公告/披露", "happened": "2026-11-21", "disclosed": "cninfo 2026-11-21", "recorded": "2026-11-21", "stage": "例行披露·无新增订单/产能", "cutoff_status": "窗口内披露", "source": "cninfo（feed收录）", "url": "http://static.cninfo.com.cn/finalpage/2026-11-21/1225681642.PDF", "decision": "纳入核真-无新增经营事件", "reason": "仅例行审计公告，无窗口内新增催化剂订单/产能，与上期结论一致"},
+    {"company": "中触媒", "event": "原实际控制人股份过户完成，控制权变更正式落地", "relation": "贵金属/分子筛催化竞品（结构性）", "category": "企业动态", "happened": "2026-11-20", "disclosed": "cninfo 2026-11-20", "recorded": "2026-11-20/23", "stage": "竞品结构性事件", "cutoff_status": "窗口内公告落地", "source": "cninfo（feed/日报已收录）", "url": "http://static.cninfo.com.cn/finalpage/2026-11-20/1225678843.PDF", "decision": "纳入-竞品结构事件", "reason": "实控人变更落地，后续战略方向（是否涉氢能/催化材料）需跟踪"},
+    {"company": "政策/国家层面", "event": "氢能第三次写入政府工作报告列新增长点、设低碳转型基金、2030年绿氢200万吨", "relation": "政策/中长期需求背景", "category": "政策", "happened": "2026-03(政府工作报告)", "disclosed": "报告网2026-11-25(受访转载)", "recorded": "2026-11-25/26/27", "stage": "旧闻再传/背景", "cutoff_status": "窗口前已公开，本周按bych P0转载", "source": "报告网（日报收录）", "url": "", "decision": "纳入为背景-旧闻再传", "reason": "底层为3月政府工作报告/十五五规划背景，明确写历史属性，非窗口内新增采购"},
+    {"company": "行业/电解槽", "event": "2025年国内电解槽订单4.6GW同比+170%、加氢站574座", "relation": "制氢装备需求背景", "category": "行业/招标", "happened": "2026-11-21(报告发布)", "disclosed": "大象IPO", "recorded": "2026-11-21/24", "stage": "需求放量背景", "cutoff_status": "窗口内发布(素材为3天前报告数据)", "source": "大象研究院（feed/日报）", "url": "", "decision": "纳入-背景", "reason": "反映制氢装备需求放量，伴产能过剩价格崩塌，对PEM催化剂订单拉动滞后"},
+    {"company": "国际油价", "event": "WTI突破85美元/桶、布伦特92", "relation": "氢能经济性/成本", "category": "市场/宏观", "happened": "2026-11-26", "disclosed": "财联社/hot_news", "recorded": "2026-11-26/27", "stage": "需求经济性背景", "cutoff_status": "11-26~27披露", "source": "财联社（日报/hot_news）", "url": "", "decision": "纳入-背景", "reason": "油价上行提升氢能相对经济性，属需求端背景，非直接催化剂订单"},
+    {"company": "清能股份/隆深氢能", "event": "清能5MW AEM电解槽、隆深专精特新小巨人+布局SOFC/SOEC", "relation": "氢能装备竞品动态", "category": "企业/技术", "happened": "2026-11-23/24", "disclosed": "网易/同花顺/长沙雨花经开区", "recorded": "2026-11-23/24/25/26", "stage": "周内次要-背景", "cutoff_status": "窗口内披露", "source": "日报/latest_data", "url": "", "decision": "纳入为次要背景", "reason": "反映氢能装备与SOFC/SOEC布局，属长期需求背景，非铂源直接订单事件，并入国产化/背景描述"},
+    {"company": "佛山", "event": "国家级氢能大会将启幕、佛山氢能产业生态（企业超200家/检测平台）", "relation": "区域氢能产业背景", "category": "政策/区域", "happened": "2026-11-23", "disclosed": "网易/佛山新闻网", "recorded": "2026-11-23/25/26", "stage": "背景", "cutoff_status": "窗口内披露", "source": "日报（网易/佛山新闻网）", "url": "", "decision": "纳入为背景", "reason": "佛山氢能生态与大会为区域产业背景，与催化剂国产化主线同源，不单列重点"},
+    {"company": "汇丰/贸易关税", "event": "汇丰：拟议关税或影响白银和铂族金属密集型产业", "relation": "铂族金属成本/贸易端", "category": "宏观/贸易", "happened": "2026-11-26", "disclosed": "新浪财经（macro_data）", "recorded": "2026-11-27", "stage": "背景-成本/贸易端", "cutoff_status": "窗口内披露", "source": "macro_data.js(新浪财经)", "url": "", "decision": "纳入为背景参考", "reason": "关税若落地或抬升铂族金属价格，与铂源成本端相关，作风险背景，未作重点"}
+  ],
+  "dedup": {
+    "note": "同一原始信息多页/多日转载只算1个事件，纳入以最原始披露为准",
+    "groups": [
+      {"key": "国产化催化剂市占>95%/膜电极500万片", "items": ["feed 11-23广东济平", "feed 11-24实测", "daily 11-23/24/25广东济平", "latest_data 11-27", "intel_feed广东济平"], "resolution": "合并为1条行业主线，源以佛山氢能产业数据/网易11-23"},
+      {"key": "铂钯价格窗口内下行", "items": ["daily 11-23铂317.1/钯213.35", "daily 11-24/25铂312.65/208.1", "daily 11-26/27铂302.1/199.35", "latest_data 铂302.1钯198.35"], "resolution": "合并为1个成本信号，源AkShare广期所，11-25为窗口内最新"},
+      {"key": "云韬氢能(2000辆/加氢站/氢价)", "items": ["daily 11-27云韬2000辆", "daily 11-27加氢站18座超60座", "daily 11-27氢价25.9", "latest_data云韬"], "resolution": "合并为1个下游放量条目，源氢能促进会11-26"},
+      {"key": "氢能列新增长点/200万吨(旧闻)", "items": ["daily 11-25/26/27氢能列新增长点", "latest_data 11-27"], "resolution": "合并为1个政策背景，源报告网11-25，底层3月旧闻"},
+      {"key": "隆深专精特新小巨人/SOFC", "items": ["feed 11-23/24隆深", "daily 11-24/25/26隆深", "intel_feed隆深"], "resolution": "合并为1个次要背景，源同花顺/长沙雨花经开区"},
+      {"key": "清能(5MW AEM+400kW电堆)", "items": ["feed 11-23清能5MW", "daily 11-25/26清能", "daily 11-27清能400kW电堆"], "resolution": "400kW电堆并入下游放量，5MW AEM并入背景，分别归位不重复"},
+      {"key": "重朔/鸿基膜电极500万片", "items": ["daily 11-24鸿基500万片", "daily 11-27鸿基/AEM涂布", "daily 11-27重塑九江"], "resolution": "鸿基并入国产化主线，重朔九江并入下游放量，不重复"}
+    ]
+  },
+  "internal_data": {
+    "status": "待核",
+    "note": "本期未取得铂源事业部经营量化更新；看板财务对标页设权限门禁。承接上期口径：铂源2026年1-9月累计营收约902.8万元、净利率约-28.44%（口径待核），本期无新数据可更新。",
+    "source_page": "strategy_dashboard_expand_bych.html"
+  },
+  "unresolved": [
+    "窗口内PEM/燃料电池催化剂新增采购订单的直接证据缺失，属客观缺口，未以旧闻顶替",
+    "feed仅生成至11-24，11-25~11-27尾段靠日报+latest_data+hot_news拼补，存在遗漏窗口事件风险",
+    "铂钯广期所价日报标'元/吨'，按量级判定为元/克，单位与时点口径需复核",
+    "佛山国家级氢能大会具体开幕时间/项目签约结果截止前未确认，作背景不夸大",
+    "中触媒新实控人是否涉足氢能/催化材料尚不明确",
+    "铂源自身经营财务口径（收入902.8万/净利率-28.44%）未获本期核实"
+  ],
+  "sources_alerts": [
+    "feed_bych.json仅生成至2026-11-24，11-25~11-27用日报+latest_data+hot_news补全，11-21/22日报缺失",
+    "hot_news_data.json与bych直接相关仅油价1条，其余为锂电/电解液导向",
+    "铂钯价格日报单位标注与最新时点需在后台复核，避免口径误差",
+    "广东济平'市占超95%'为佛山氢能产业对外数据口径，缺独立第三方交叉验证",
+    "看板财务对标页设权限门禁，本期铂源经营数据未取得，运营口径待核"
+  ]
+}

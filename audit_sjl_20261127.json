@@ -1,0 +1,61 @@
+{
+  "bu": "sjl",
+  "name": "三金锂电事业部",
+  "date": "2026-11-27",
+  "window": { "from": "2026-11-20", "to": "2026-11-27", "cutoff": "12:00" },
+  "sources": [
+    { "name": "_weekly_ctx_20261127/feed_sjl.json", "path": "_weekly_ctx_20261127/feed_sjl.json", "status": "ok", "coverage": "2026-11-20~11-26 (window_events+pre_window_tail+peers)", "last_update": "2026-11-26T14:44:53", "window_candidates": 28, "note": "含氢氧化锂期货交割规则公布(11-25)、上市在即首日策略/全球三元产量下滑(11-25)、天齐收购(11-25)、厦钨产能调整(11-23)、盟固利NCA(11-23)、华友回购(11-23~25)、芳源多项公告(11-21)；峰值中容百76条、厦钨新能49条为历史存量feed，窗口内实质新增以topnews/tech为主" },
+    { "name": "_weekly_ctx_20261127/daily_sjl.txt", "path": "_weekly_ctx_20261127/daily_sjl.txt", "status": "partial", "coverage": "2026-11-20、11-23~11-27；11-21/11-22缺失", "last_update": "2026-11-27", "window_candidates": 20, "note": "11-27 06:xx早期日报补feed缺口：11-25 交割规则/中国氢氧化锂产能94万吨、天齐收购、LME期镍钴(11-27)；11-26 交割品粗颗粒、三元产量下滑；11-21/22 无日报（缺失），氢氧化锂期货上市(11-22披露/11-26上市)跨日报多次出现" },
+    { "name": "hot_news_data.json", "path": "hot_news_data.json", "status": "ok", "coverage": "2026-11-27 13:16", "last_update": "2026-11-27", "window_candidates": 1, "note": "含1条sjl专属热点：氢氧化锂期货合约规则公布(交割单位10吨、2027-05-01起交割)；其余天齐收购/钴酸锂前驱体相关跨BU" },
+    { "name": "recycling_upstream_data.js", "path": "recycling_upstream_data.js", "status": "ok", "coverage": "碳酸锂(工业级)/钴/镍/三元正极片废料/三元正极5系 更新至2026-11-26", "last_update": "2026-11-26", "window_candidates": 2, "note": "钴11-22 26.67→11-26 33.86(窗口尾端+27%)；镍11-22 11.825→11-26 11.74；碳酸锂(工业级)11-22 8.85→11-26 8.15；三元5系11-26 12.21持平；三元正极片废料11-26 5.01持平" },
+    { "name": "chemical_data.js", "path": "chemical_data.js", "status": "partial", "coverage": "仅硫酸-98%、双氧水-27.5%两序列", "last_update": "2026-11-26", "window_candidates": 0, "note": "无语三元前驱体/硫酸钴镍细分报价序列，前驱体价格主要依赖日报第三方(西部证券/中原/光大)口径" },
+    { "name": "macro_data.js / latest_data.js", "path": ".", "status": "ok", "coverage": "2026-11-27", "last_update": "2026-11-27", "window_candidates": 0, "note": "行情/宏观总览，与daily_sjl.txt行情一致(碳酸锂现货/期货、LME期镍钴)；无sjl专属新增经营事件" },
+    { "name": "company_profiles_sjl.json", "path": "company_profiles_sjl.json", "status": "partial", "coverage": "竞品档案(容百/当升/振华/长远/厦钨/芳源/帕瓦等)", "last_update": "-", "window_candidates": 0, "note": "含竞品档案与既往经营动态，无三金内部经营本期更新" },
+    { "name": "strategy_dashboard_expand_sjl.html", "path": "strategy_dashboard_expand_sjl.html", "status": "partial", "coverage": "-", "last_update": "-", "window_candidates": 0, "note": "sjl档案 industry=三元正极(镍钴锰酸锂/高镍/单晶/超高镍)；经营动态/业绩/应对模块为'待接入/待配置'占位，内部口径(三金10月经营摘录Ni93/Ni95/蜂巢/产能利用率5%)无本期更新，沿用上期待核" }
+  ],
+  "candidates": [
+    { "company": "行业/定价工具", "event": "氢氧化锂期货11-26上市交易、期权11-27上市；交割规则公布(交割单位10吨、电池级单水氢氧化锂粗颗粒、2027-05-01起办理交割)", "relation": "高镍三元核心原料定价/套保", "category": "重大事件·定价工具", "happened": "2026-11-26(上市)/11-25~26(规则披露)", "disclosed": "2026-11-22(上市时间)/11-25(规则)", "recorded": "feed 11-23~27 / 11-27日报", "stage": "本周重大事件", "cutoff_status": "已纳入", "source": "feed_sjl window_events + daily_sjl 11-25/26/27 + hot_news", "url": "http://finance.eastmoney.com/a/202611203936116572.html", "decision": "纳入", "reason": "sjl直接相关重大事件：上期'获批'主线本周落地为正式挂牌+交割规则明确，为高镍原料定价/套保基础设施成形" },
+    { "company": "全局价格", "event": "钴价窗口尾端大幅上行(回收口径11-22 26.67→11-26 33.86万元/吨，约+27%)；LME期钴11-27 46575美元/吨；硫酸钴跟涨；镍微降、工业级碳酸锂回落至8.15", "relation": "三元前驱体成本结构", "category": "价格成本", "happened": "2026-11-22~26", "disclosed": "回收11-26/LME 11-27", "recorded": "2026-11-27", "stage": "本周新变化", "cutoff_status": "已纳入", "source": "recycling_upstream_data.js + daily_sjl行情", "url": "", "decision": "纳入", "reason": "钴为前驱体主要成本项，窗口尾端急升构成成本压力与售价上行催化双面主线，多源交叉" },
+    { "company": "行业/需求", "event": "10月全球三元材料产量9.8万吨环降2%同降3%、三元前驱体10.06万吨环降4%同降4%，淡季排产下行；亿纬锂能21GWh大圆柱由三元转磷酸铁锂", "relation": "三元需求景气", "category": "需求/行业", "happened": "2026-11-21(亿纬)/11-25(产量)", "disclosed": "2026-11-25(泽言咨询)", "recorded": "feed 11-23/11-26, daily 11-23/26/27", "stage": "本周新增", "cutoff_status": "已纳入", "source": "feed_sjl window_events(亿纬,10月) + daily 11-26/27(泽言)", "url": "", "decision": "纳入", "reason": "三元需求端结构性压力，亿纬大圆柱转铁锂为直接需求收缩信号；产量为存量行业口径标注后纳入" },
+    { "company": "厦钨新能", "event": "三元产能结构重组：C车间三元产能由1万吨提升至1.9万吨/年，B车间由1万吨降至1000吨/年", "relation": "三元正极直接竞品", "category": "竞品产能", "happened": "2026-11-23(素材3天前)", "disclosed": "2026-11-23(厦门市生态环境局)", "recorded": "feed 11-26", "stage": "本周新增", "cutoff_status": "已纳入", "source": "feed_sjl window_events(厦钨新能P0,x3)", "url": "", "decision": "纳入", "reason": "直接竞品产能向高效线集中，结构与三金高镍/单晶/超高镍定位相关；feed重复x3合并为单一事项" },
+    { "company": "盟固利", "event": "拟募投'年产3万吨正极材料(一期)'项目，新增NCA产能1万吨/年(天津)，提示铁锂替代风险", "relation": "三元/高镍竞品", "category": "竞品扩产", "happened": "2026-11-23(素材3天前)", "disclosed": "2026-11-23(华泰联合)", "recorded": "feed 11-26", "stage": "本周新增", "cutoff_status": "已纳入", "source": "feed_sjl window_events(盟固利P2,x2)", "url": "", "decision": "纳入", "reason": "新增NCA/三元产能，拓展高镍路线竞争维度；feed重复x2合并" },
+    { "company": "天齐锂业", "event": "拟68.72亿元收购关联方润丰矿业/天齐兴宇/上都布探矿权，夯实上游锂资源", "relation": "上游锂盐", "category": "上游整合", "happened": "2026-11-25", "disclosed": "2026-11-25(中国证券报)", "recorded": "feed 11-25(x2) / daily 11-25/27", "stage": "本周新增(背景)", "cutoff_status": "已纳入(背景)", "source": "feed_sjl window_events(天齐P0,x2)", "url": "", "decision": "纳入", "reason": "上游锂资源整合，与三金无直接客户关系，利好中长期供应格局、短期不改供需，作背景；feed重复x2合并" },
+    { "company": "华友钴业", "event": "发布回购股份方案→回购报告书+获回购贷款承诺函；披露回购前十股东持股", "relation": "三元前驱体/钴一体化竞品", "category": "竞品资金面", "happened": "2026-11-23~25", "disclosed": "2026-11-23/24/25(cninfo)", "recorded": "feed 11-23~26", "stage": "本周新增(资金面)", "cutoff_status": "已纳入", "source": "feed_sjl window_events(华友回购x6)", "url": "", "decision": "纳入(合并)", "reason": "同一回购事项的多日报/多项公告合并为单一资金面事件；回购数量/金额/用途以公告为准" },
+    { "company": "芳源股份", "event": "发布2027年度日常关联交易预计、期货套期保值、对外担保、综合授信、续聘会计所、临时股东会等多项公告", "relation": "三元前驱体直接竞品", "category": "同业资金面", "happened": "2026-11-21", "disclosed": "2026-11-21(cninfo)", "recorded": "feed 11-21/11-24", "stage": "本周新增(程序性)", "cutoff_status": "已纳入(合并)", "source": "feed_sjl window_events(芳源多项公告)", "url": "http://static.cninfo.com.cn/finalpage/2026-11-21/1225680563.PDF", "decision": "纳入(合并)", "reason": "面向2027年的预算/程序性披露，多项合并为单一事件；其期货套保落地规模待核" },
+    { "company": "行业/需求背景", "event": "10月动力和储能电池销量230.4GWh同比+38.8%，储能+70.5%(电池联盟)", "relation": "行业需求景气", "category": "需求/行业(背景)", "happened": "2026-11-20", "disclosed": "2026-11-20(每日经济新闻)", "recorded": "feed 11-20/daily 11-20", "stage": "本周披露(背景)", "cutoff_status": "已纳入(背景)", "source": "feed_sjl window_events(P0)", "url": "", "decision": "纳入(背景)", "reason": "行业需求景气背景，与三元/前驱体需求相关联但非直接订单证据" },
+    { "company": "厦钨新材/厦门钨业", "event": "厦钨新能董事长提议回购、厦门钨业董事长提议Q3利润分配、闲置募集资金现金管理", "relation": "竞品/集团治理", "category": "治理/资金管理", "happened": "2026-11-21~26", "disclosed": "cninfo", "recorded": "feed 11-21/11-24/11-26", "stage": "本周程序性", "cutoff_status": "背景/不单列", "source": "feed_sjl window_events", "url": "http://static.cninfo.com.cn/finalpage/2026-11-26/1225688062.PDF", "decision": "排除(程序性)", "reason": "回购提议/Q3利润分配/现金管理为治理与资金管理程序性公告，无经营信息，不作证据卡单列" },
+    { "company": "远景能源/特斯拉等", "event": "远景50亿产业园(11-24)、特斯拉Powercore储能新品(11-24)、盟固利上市等跨BU", "relation": "跨BU行业事件", "category": "跨BU", "happened": "2026-11-22~24", "disclosed": "各源", "recorded": "feed 11-24/11-25", "stage": "本周跨BU事件", "cutoff_status": "排除(弱关联)", "source": "feed_sjl window_events(跨BU)", "url": "", "decision": "排除", "reason": "储能/电力设备等跨BU事件与三元前驱体弱关联，不作sjl专属证据卡" }
+  ],
+  "dedup": {
+    "note": "同一原始信息被多日报转载只算1个事件；跨日报重复以最早date为准、多日报重复合并。",
+    "groups": [
+      { "key": "氢氧化锂期货上市+交割规则", "items": ["feed P0 11-22~25(上市交易x4-5)", "feed 11-25(交割单位10吨)", "feed tech 11-26(交割品粗颗粒)", "hot_news 11-27", "daily 11-23/24/25/27"] },
+      { "key": "天齐锂业68.72亿收购", "items": ["feed 11-25 topnews P0", "feed 11-25 enterprise P0", "daily 11-25/11-27"] },
+      { "key": "厦钨新能三元产能重组", "items": ["feed topnews P0", "feed enterprise P0", "feed project P2"] },
+      { "key": "盟固利募投3万吨NCA", "items": ["feed topnews P2", "feed project P2"] },
+      { "key": "华友钴业回购", "items": ["feed 11-23 方案公告(P1/P2)", "feed 11-24 贷款承诺函/前十股东", "feed 11-25 回购报告书", "daily 11-23/24/25/26/27"] },
+      { "key": "芳源2027多项公告", "items": ["feed 关联交易/套保/担保/授信/续聘/股东会(11-21多PDF)", "daily 11-24"] },
+      { "key": "10月电池销量+38.8%", "items": ["feed 11-20 topnews P0", "daily 11-20 tips"] }
+    ]
+  },
+  "internal_data": {
+    "status": "待核",
+    "source_page": "strategy_dashboard_expand_sjl.html",
+    "note": "strategy_dashboard_expand_sjl.html中经营动态/经营业绩/经营应对模块均为'待接入/待配置'占位，无三金本期经营更新；sjl档案 industry=三元正极(镍钴锰酸锂/高镍/单晶/超高镍)。三金10月经营摘录(Ni93交付、Ni95订单、蜂巢认证、产能利用率5%)无本期更新，承接上期标'待核'，未伪造补齐。"
+  },
+  "unresolved": [
+    "氢氧化锂期货11-26上市首日成交/持仓、市场参与度及三金实际开户/套保落地情况，12:00前可用性待核。",
+    "回收口径钴11-26 33.86万元/吨与LME/第三方硫酸钴口径存在统计差异，各型号前驱体及硫酸镍钴细分报价的跨源一致核验待核。",
+    "亿纬大圆柱三元转铁锂、10月前驱体产量(泽言口径)对三金具体订单/排产的传导需内部核验。",
+    "芳源/帕瓦三季度业绩说明会及2027年度期货套保的实质经营内容未收录，待核。",
+    "华友回购、盟固利NCA、厦钨产能重组对三金订单与竞争格局的实际影响待内部对照核验。",
+    "三金内部10月经营摘录口径(Ni93/Ni95/蜂巢认证/产能利用率5%)无本期更新，持续待核。"
+  ],
+  "sources_alerts": [
+    "daily_sjl.txt 缺 11-21/11-22 两日条目，氢氧化锂期货上市(11-22披露/11-26上市)跨日报多次出现已去重合并。",
+    "chemical_data.js 仅含硫酸/双氧水两序列，无语三元前驱体细分报价，前驱体价格依赖日报第三方口径(西部/中原/光大)，多源存在时间差异。",
+    "feed_sjl.json 峰值中容百76条、厦钨新能49条等为历史存量feed，窗口内实质新增以topnews/tech为主，需靠date字段过滤。",
+    "钴价11-26回收口径33.86万元/吨为窗口尾端高位，日频/周频口径不一致，具体成交价待核。",
+    "11-27当日为周五、截止12:00前，氢氧化锂期货上市首日表现是否在截止前完整披露待核。"
+  ]
+}
