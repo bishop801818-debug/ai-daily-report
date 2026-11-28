@@ -176,41 +176,42 @@ function ledger(){
 function customerList(){var cs=allMatching().slice().sort(function(a,b){return a.name.localeCompare(b.name,'zh-CN')});function mdAgg(c){var evs=state.data.events.filter(function(e){return(e.companyIds||[]).includes(c.id)});if(!evs.length)return'<span class="mdax md-pend">无事件</span>';var ap=evs.map(function(e){return e.alertPriority}).filter(Boolean);var top=ap.indexOf('P0')>-1?'P0':ap.indexOf('P1')>-1?'P1':ap.length?'P2':'';var dirs=evs.map(function(e){return e.demandDirection}).filter(Boolean);var d=dirs.length?Array.from(new Set(dirs)).slice(0,2).map(function(x){return mdAxis('A','需求',x)}).join(''):'<span class="mdax md-pend">需求待核</span>';var a=top?'<span class="mdax md-ap md-ap-'+top+'">'+top+'</span>':'';return d+a}app.innerHTML='<div class="view-heading"><div><h2>客户专题</h2><p>选择观察对象，查看企业信息、项目进展、产品技术、需求与供应链动态。需求方向/预警为按研究模式聚合，无实证时显示待核。</p></div><span>'+cs.length+' 家</span></div><div class="tablewrap"><table class="table"><thead><tr><th>观察对象</th><th>需求方向/预警</th><th>行业</th><th>产品</th><th>区域</th><th>事业部/规划分级</th><th>主体核验</th></tr></thead><tbody>'+cs.map(function(c){return '<tr><td><button class="link" data-customer="'+esc(c.id)+'">'+esc(c.name)+'</button></td><td>'+mdAgg(c)+'</td><td>'+esc(c.industry||'待核')+'</td><td>'+esc((c.products||[]).join('、')||'待核')+'</td><td>'+esc((c.regions||[]).join('、')||'待核')+'</td><td>'+esc(relationshipLabel(c,getFilters().division))+'</td><td>'+esc(c.status==='verified'?'主体已核验':'主体待核验')+'</td></tr>'}).join('')+'</tbody></table></div>'}
 function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
   if(!events.length) return '当前观察周期内暂无可用客户动态，请调整周期或筛选条件。';
-  var catName={operation:'经营与产能',investment:'投资与项目',technology:'技术与产品',supply_chain:'供应链与合作',risk:'市场与需求',finance:'财务与资本',other:'其他动向'};
-  var byCat={},byCo={};
-  events.forEach(function(e){
-    var k=catName[e.category]||'其他动向';byCat[k]=(byCat[k]||0)+1;
-    (e.companyIds||[]).forEach(function(id){var c=state.data.companies.find(function(x){return x.id===id});if(c)byCo[c.name]=(byCo[c.name]||0)+1});
-  });
-  var catTop=Object.keys(byCat).sort(function(a,b){return byCat[b]-byCat[a]});
-  var coTop=Object.keys(byCo).sort(function(a,b){return byCo[b]-byCo[a]});
-  var urgent=events.filter(function(e){return e.alertPriority==='P0'||e.alertPriority==='P1'});
-  var pending=events.filter(function(e){return e.evidenceStatus!=='verified'}).length;
-  // 标题本身即"主体+事实"，直接引用；仅在语义标点处安全截断
-  function clip(t,max){t=String(t||'').trim();if(!t)return '';if(t.length<=max)return t;
-    // 优先切在逗号/分号/括号（保持主谓完整），其次切在冒号（避免"名单：XX列表"断裂）
-    var cut=-1,i;
-    for(i=Math.min(t.length-1,max);i>=Math.floor(max*0.45);i--){if(/[，,；;）)]/.test(t[i])){cut=i;break}}
-    if(cut<0) for(i=Math.min(t.length-1,max);i>=Math.floor(max*0.45);i--){if(/[：:]/.test(t[i])){cut=i;break}}
-    if(cut<0) cut=max;
-    return (cut>0?t.slice(0,cut):t.slice(0,max))+'…'}
+  function cocos(e){return(e.companyIds||[]).map(function(id){var c=state.data.companies.find(function(x){return x.id===id});return c?c.name:null}).filter(Boolean)}
+  function clipname(s,n){s=String(s||'').trim();if(!s)return'';if(s.length<=n)return s;var cut=-1,i;for(i=Math.min(s.length-1,n);i>=Math.floor(n*0.4);i--){if(/[，,；;）)]/.test(s[i])){cut=i;break}}if(cut<0)cut=n;return(cut>0?s.slice(0,cut):s.slice(0,n))+'…'}
   function link(e,text){return '<button class="link" data-event="'+esc(e.id)+'">'+esc(text)+'</button>'}
-  var parts=[];
-  parts.push('近'+days+'天'+(rangeLabel?'（'+rangeLabel+'）':'')+(scopeLabel||'')+'共记录 <b>'+events.length+'</b> 条客户动态，覆盖 <b>'+coTop.length+'</b> 家企业');
-  if(catTop.length) parts.push('以「'+catTop[0]+'」为主线（'+byCat[catTop[0]]+' 条）'+(catTop[1]?'，「'+catTop[1]+'」次之（'+byCat[catTop[1]]+' 条）':''));
-  if(coTop.length&&byCo[coTop[0]]>=2) parts.push('动态最密集的是 <b>'+esc(coTop[0])+'</b>（'+byCo[coTop[0]]+' 条）'+(coTop[1]&&byCo[coTop[1]]>=2?'，其次 <b>'+esc(coTop[1])+'</b>（'+byCo[coTop[1]]+' 条）':''));
-  var pool=urgent.length?urgent:events;
-  var used={},picks=[];
-  pool.forEach(function(e){
-    if(picks.length>=2)return;
-    var key=(e.companyIds||[])[0]||e.id;
-    if(used[key])return;
-    var t=clip(e.title,30);if(!t)return;
-    used[key]=1;picks.push(link(e,t));
-  });
-  if(picks.length) parts.push((urgent.length?'需优先跟进：':'最新动向：')+picks.join('；'));
-  if(pending) parts.push('其中 <b>'+pending+'</b> 条为采集线索，尚未完成官方来源核验');
-  return parts.join('，')+'。';
+  // 主题线索（关键词→主线名）
+  var THREADS=[['储能出海',['储能','光储','框采','GWh','出海','订单','签约','中标','海外','供货','ESS','电芯出货','电力基础设施']],['上游原料',['电解液','锂盐','长协','锁单','保供','六氟','隔膜','正极','负极','原料','碳酸锂','供应链','电池主材','锂']],['产能基地',['投产','产线','基地','产能','量产','扩产','工厂']],['固态/钠电',['固态','半固态','硫化物','能量密度','钠离子','钠电','硬碳']],['业绩资本',['营收','净利','净亏损','扭亏','增资','上市','财报','同比','利润','扣非']],['装车配套',['装机','装车','定点','配套','OEM','认证','大圆柱']]];
+  function threadOf(e){var tx=e.title||'';var best='',bs=0,i,j;for(i=0;i<THREADS.length;i++){var s=0;for(j=0;j<THREADS[i][1].length;j++)if(tx.indexOf(THREADS[i][1][j])>-1)s++;if(s>bs){bs=s;best=THREADS[i][0]}}return best}
+  // 1) 主线=线索内事件数最多
+  var evt={};
+  events.forEach(function(e){var t=threadOf(e);if(t){(evt[t]=evt[t]||[]).push(e)}});
+  var main='',mMax=0;
+  for(var t in evt){if(evt[t].length>mMax){mMax=evt[t].length;main=t}}
+  var mainEvs=evt[main]||[];
+  mainEvs.sort(function(a,b){var pa=a.alertPriority==='P1'?1:0,pb=b.alertPriority==='P1'?1:0;if(pa!==pb)return pb-pa;return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))});
+  var head=mainEvs[0]||events[0];
+  var hc=cocos(head).slice(0,2);
+  // 2) 纵向时间线：主线内各客户的事件数（同一客户多条=持续推进）
+  var byco={};
+  mainEvs.forEach(function(e){cocos(e).forEach(function(n){if(n)(byco[n]=byco[n]||[]).push(e)})});
+  var tl=[];for(var k in byco)if(byco[k].length>=2)tl.push([k,byco[k]]);
+  tl.sort(function(a,b){return b[1].length-a[1].length});
+  // 3) 横向并联：同日最多事件
+  var byd={};events.forEach(function(e){var k=(e.publishedAt||e.eventDate||'').slice(0,10);if(k)(byd[k]=byd[k]||[]).push(e)});
+  var hot='',hMax=0;for(var d2 in byd){if(byd[d2].length>hMax){hMax=byd[d2].length;hot=d2}}
+  var same=byd[hot]||[];same.sort(function(a,b){return(b.companyIds||[]).length-(a.companyIds||[]).length});
+  var seen={},conc=[];same.forEach(function(e){var key=JSON.stringify(cocos(e))||e.id;if(seen[key])return;seen[key]=1;if((e.companyIds||[]).length)conc.push(e)});
+  var conames=[];conc.forEach(function(e){var n=cocos(e)[0];if(n&&conames.indexOf(n)<0&&conames.length<3)conames.push(n)});
+  // 组装
+  var segs=[];
+  segs.push('本期主线「'+main+'」（'+mMax+'条）：'+link(head,clipname(head.title,22))+(hc.length?('（'+hc.join('、')+'）'):''));
+  if(tl.length){var cid=tl[0][0],l=tl[0][1];l.sort(function(a,b){return String(a.publishedAt||a.eventDate||'').localeCompare(String(b.publishedAt||b.eventDate||''))});var f=l[0],lst=l[l.length-1];segs.push('其中'+cid+'持续推进（'+l.length+'条）：'+link(f,clipname(f.title,13))+' → '+link(lst,clipname(lst.title,13)))}
+  if(conames.length)segs.push(hot+'多线并发：'+conames.join('、')+'同期动作');
+  var hyp=(head.impactHypothesis||'').trim();
+  var dense=tl.length;
+  if(hyp&&hyp.length>8)segs.push('综合看，'+link(head,'该事项')+'或'+hyp.slice(0,34)+'（待核）');
+  else segs.push('综合看，主线头部'+dense+'家推进集中，宜沿'+(conames.length?conames.slice(0,2).join('、'):'代表客户')+'动向持续跟踪');
+  return segs.join('；')+'。';
 }
 function home(){
   var catName={operation:'经营与产能',investment:'投资与项目',technology:'技术与产品',supply_chain:'供应链与合作',risk:'市场与需求',finance:'财务与资本',other:'其他动向'};
