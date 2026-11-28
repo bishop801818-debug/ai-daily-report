@@ -521,3 +521,16 @@
 .customer-index-row .ci-company-logo{box-sizing:border-box}
 .customer-index-row .ci-company-logo.logo-missing:after{content:'';display:block;width:20px;height:20px;border:1.5px solid #a8b9ae;border-radius:5px;background:linear-gradient(135deg,transparent 46%,#a8b9ae 48%,#a8b9ae 53%,transparent 55%);opacity:.7}
 .ci-company-logo img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}
+
+
+/* ---- 需求监控：板块收纳面板（Accordion） ---- */
+.tab-panel{border:1px solid #e2e8e4;border-radius:10px;background:#fff;margin-bottom:14px;overflow:hidden;box-shadow:0 1px 2px rgba(29,51,40,.04)}
+.tab-panel>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;padding:13px 18px;background:linear-gradient(180deg,#f7faf8,#eef4f0);border-bottom:1px solid #e9efec;user-select:none}
+.tab-panel>summary::-webkit-details-marker{display:none}
+.tab-panel>summary .tp-tit{font-size:15px;font-weight:700;color:#1d3328}
+.tab-panel>summary .tp-tag{margin-left:auto;font-size:12px;color:#4a6a58;background:#e6efe9;border:1px solid #d4e2da;border-radius:20px;padding:2px 11px;white-space:nowrap}
+.tab-panel>summary::after{content:'▾';font-size:12px;color:#4a6a58;transition:transform .2s;padding-left:2px}
+.tab-panel[open]>summary::after{transform:rotate(180deg)}
+.tab-panel>summary:hover{background:#e9f2ed}
+.tab-panel .tp-body{padding:16px 18px}
+.tab-panel .tp-body .fusion-list{gap:0}
