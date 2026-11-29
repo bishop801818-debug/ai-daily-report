@@ -6,6 +6,7 @@ var MD_AXIS={A:{'增长':['↑','up'],'收缩':['↓','down'],'结构转移':['�
 function mdAxis(k,label,val){if(!val)return'<span class="mdax md-pend" title="'+label+' 尚未覆盖/信息不足">'+label+' 待核</span>';var m=(MD_AXIS[k]||{});var arr=m[val];var cls=k==='A'?(arr&&arr[1]?'md-dir-'+arr[1]:'md-dir-unk'):(k==='B'?'md-stg':(m[val]?'md-rel-'+m[val]:'md-rel-unk'));return'<span class="mdax '+cls+'" title="'+label+'">'+label+' · '+esc(val)+'</span>'}
 function mdBadges(e){var h=mdAxis('A','需求方向',e.demandDirection)+mdAxis('B','兑现阶段',e.realizationStage)+mdAxis('C','龙蟠关联',e.longpanRelation);var ap=e.alertPriority?'<span class="mdax md-ap md-ap-'+esc(e.alertPriority)+'">'+esc(e.alertPriority)+' 预警</span>':'<span class="mdax md-ap md-pend">预警 待核</span>';var evd=e.evidenceStrength?'<span class="mdax md-es">证据强度 '+esc(e.evidenceStrength)+'</span>':'';var chem=e.chemistry?'<span class="mdax md-chem">体系 '+esc(e.chemistry)+'</span>':'';return h+ap+evd+chem}
 function mdAxisBadges(dm){var h=mdAxis('A','需求方向',dm.demandDirection)+mdAxis('B','兑现阶段',dm.realizationStage)+mdAxis('C','龙蟠关联',dm.longpanRelation);var ap=dm.alertPriority?'<span class="mdax md-ap md-ap-'+esc(dm.alertPriority)+'">'+esc(dm.alertPriority)+' 预警</span>':'';var evd=dm.evidenceStrength?'<span class="mdax md-es">证据 '+esc(dm.evidenceStrength)+'</span>':'';return h+ap+evd}
+function demandAxisBadges(dm){var axes=[['需求',dm.demandDirection],['阶段',dm.realizationStage],['关联',dm.longpanRelation]],hidden=['未知','暂无可见关联','证据不足'];return axes.filter(function(x){return x[1]&&hidden.indexOf(x[1])<0}).map(function(x){return '<span class="demand-chip"><em>'+x[0]+'</em>'+esc(x[1])+'</span>'}).join('')}
 function gradeOf(c){if(!window.CUSTOMER_BU_GROUPS)return[];var out=[];Object.keys(window.CUSTOMER_BU_GROUPS).forEach(function(bu){var g=window.CUSTOMER_BU_GROUPS[bu]||{};Object.keys(g).forEach(function(gr){if((g[gr]||[]).indexOf(c.name)>-1)out.push({bu:bu,grade:gr})})});return out}function gradeTags(c,bu){var m=gradeOf(c).filter(function(x){return !bu||x.bu===bu});if(!m.length)return'<span class="tag">暂未分级</span>';return m.map(function(x){var bn=(state.data.divisions.find(function(d){return d.id===x.bu})||{}).name||x.bu;return '<span class="tag g-'+esc(x.bu)+'">'+esc(bn)+' · '+esc(x.grade)+'</span>'}).join(' ')}function relationshipLabel(c,bu){var hasEvidence=(c.sourceIds||[]).length>0,relations=(c.buNatures||[]).filter(function(x){return !bu||x.bu===bu});return hasEvidence&&relations.length?relations.map(function(x){return x.nature}).join('、')+'（待逐项核对）':'观察/规划名单 · 客户关系待核'}
 function val(id){return $(id).value}function getFilters(){return {division:val('division'),industry:val('industry'),product:val('product'),region:val('region'),company:val('company'),query:state.query}}
 function matches(c,f){return (!f.division||(c.divisions||[]).includes(f.division))&&(!f.industry||c.industry===f.industry)&&(!f.product||(c.products||[]).includes(f.product))&&(!f.region||(c.regions||[]).includes(f.region))&&(!f.company||c.id===f.company)}
@@ -20,14 +21,13 @@ function projectQueryHit(q,p){if(!q)return true;var c=state.data.companies.find(
 function eventList(dateBasis){var f=getFilters(),ids=companyIds(),q=state.query;return state.data.events.filter(function(e){var linked=(e.companyIds||[]).filter(function(id){return ids.has(id)});if(!q&&!linked.length)return false;if(f.division){var divs=e.divisionIds||[];if(divs.length&&!divs.includes(f.division))return false;if(!divs.length&&!linked.some(function(id){var c=state.data.companies.find(function(x){return x.id===id});return c&&(c.divisions||[]).includes(f.division)}))return false}if(q&&!eventQueryHit(q,e))return false;return within(dateBasis==='published'?published(e):(e.eventDate||e.publishedAt),f)}).sort(function(a,b){var av=dateBasis==='published'?published(a):(a.eventDate||a.publishedAt||''),bv=dateBasis==='published'?published(b):(b.eventDate||b.publishedAt||'');return String(bv||'').localeCompare(String(av||''))})}function projectList(){var f=getFilters(),ids=companyIds(),q=state.query;return state.data.projects.filter(function(p){var c=state.data.companies.find(function(x){return x.id===p.companyId});if(!q&&!ids.has(p.companyId))return false;if(q&&!projectQueryHit(q,p))return false;if(f.division&&!((p.divisionIds||[]).length?p.divisionIds.includes(f.division):c&&(c.divisions||[]).includes(f.division)))return false;return within(p.statusAsOf,f)})}
 function crumbs(){var x='';if(state.view==='map')x='客户项目地图';if(state.view==='customer')x=esc(companyName(state.customer));if(state.view==='event')x='事件与证据';if(state.view==='manage')x='数据管理';var el=$('breadcrumbs');el.innerHTML=x;el.hidden=!x}
 function mapView(){
-  var f=getFilters(),div=f.division||'all',qs='customer_integrated_map.html?data=official&amp;division='+encodeURIComponent(div);
-  if(f.company)qs+='&amp;company='+encodeURIComponent(f.company);
-  app.innerHTML='<div class="map-view-note"><b>客户项目地图</b><span>项目来自真实台账与公开来源自动派生，坐标经核定的项目上图，坐标待核项目进入项目台账与进度甘特；筛选沿用本页事业部/客户条件。</span></div><iframe class="customer-map-frame" title="客户项目地图" loading="lazy" src="'+qs+'"></iframe>';
+  var f=getFilters(),qs='customer_integrated_map.html?division='+encodeURIComponent(f.division||'all')+'&amp;data=official';if(f.company)qs+='&amp;company='+encodeURIComponent(f.company);
+  app.innerHTML='<iframe class="customer-map-frame" title="客户项目动态地图" loading="lazy" src="'+qs+'"></iframe>';
   var frame=app.querySelector('.customer-map-frame');
   frame.addEventListener('load',function(){try{var doc=frame.contentDocument;function size(){frame.style.height=(doc.documentElement.scrollHeight+12)+'px'}size();if(frame._observer)frame._observer.disconnect();frame._observer=new ResizeObserver(size);frame._observer.observe(doc.body)}catch(e){frame.style.height='2200px'}});
 }
 
-function render(){document.body.classList.toggle('map-view-active',state.view==='map');document.body.classList.toggle('customer-ledger-active',state.view==='ledger');crumbs();document.querySelectorAll('.hub-nav [data-view]').forEach(function(b){b.classList.toggle('on',b.dataset.view===state.view)});if(state.view==='home')home();else if(state.view==='ledger')ledger();else if(state.view==='map')mapView();else if(state.view==='demand')demandView();else if(state.view==='customer')detail();else if(state.view==='event')eventDetail();else manage()}
+function render(){document.body.classList.toggle('map-view-active',state.view==='map');document.body.classList.toggle('customer-ledger-active',state.view==='ledger');document.body.classList.toggle('demand-analysis-active',state.view==='demand');crumbs();document.querySelectorAll('.hub-nav [data-view]').forEach(function(b){b.classList.toggle('on',b.dataset.view===state.view)});if(state.view==='home')home();else if(state.view==='ledger')ledger();else if(state.view==='map')mapView();else if(state.view==='demand')demandView();else if(state.view==='customer')detail();else if(state.view==='event')eventDetail();else manage()}
 function ledger(){
   var cats=[
     ['all','全部动态'],
@@ -219,6 +219,30 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
   return out;
 }
 function isPlanDate(e){var d=asLocal(published(e));if(!d)return false;var t=new Date();t.setHours(23,59,59,999);return d>t}// 超出今日即视为计划/预计日期事项（与窗口上界口径一致）
+function buildDemandBrief(dem,rangeLabel,mixN,pmoN){
+  if(!dem.length) return '当前观察周期内暂无带需求方向/兑现阶段标注的信号，请调整周期或筛选条件。';
+  var coMap={},dirs={},stages={},prio0=0,prio1=0;
+  dem.forEach(function(e){
+    (e.companyIds||[]).forEach(function(id){var c=state.data.companies.find(function(x){return x.id===id});if(c)coMap[c.name]=1});
+    var dd=e.demandDirection;if(dd)dirs[dd]=(dirs[dd]||0)+1;
+    var st=e.realizationStage;if(st&&st!=='未知')stages[st]=(stages[st]||0)+1;
+    if(e.alertPriority==='P0')prio0++;else if(e.alertPriority==='P1')prio1++;
+  });
+  var coN=Object.keys(coMap).length;
+  var topStage='',maxS=0;for(var k in stages)if(stages[k]>maxS){maxS=stages[k];topStage=k}
+  var topDir='',maxD=0;for(var k2 in dirs)if(dirs[k2]>maxD){maxD=dirs[k2];topDir=k2}
+  var segs=[];
+  segs.push('本期需求监控覆盖 '+coN+' 家客户、'+dem.length+' 条需求信号');
+  if(topStage)segs.push('兑现阶段多处于「'+topStage+'」（'+maxS+'条）');
+  if(topDir)segs.push('需求方向以「'+topDir+'」为主（'+maxD+'条）');
+  if(prio0+prio1)segs.push('高优先级(P0/P1) '+prio0+'/'+prio1+' 条');
+  if(mixN)segs.push('内外交融客户 '+mixN+' 家');
+  if(pmoN)segs.push('相关内部督办 '+pmoN+' 条');
+  var hyp=((dem[0]||{}).impactHypothesis||'').trim();
+  if(hyp&&hyp.length>8)segs.push('综合看，信号头部或'+hyp.slice(0,30)+'（待核）');
+  else segs.push('综合看，宜优先跟踪高优先级与多条信号叠加的客户动向');
+  return (rangeLabel?rangeLabel+' · ':'')+segs.join('；')+'。';
+}
 function home(){
   var catName={operation:'经营与产能',investment:'投资与项目',technology:'技术与产品',supply_chain:'供应链与合作',risk:'市场与需求',finance:'财务与资本',other:'其他动向'};
   var roles=['电池厂','整车厂','储能集成商','其他产业伙伴'];
@@ -290,19 +314,24 @@ function detail(){
 }
 function eventDetail(){var e=state.data.events.find(function(x){return x.id===state.event});if(!e){state.view='home';render();return}
   var cnames=(e.companyIds||[]).map(companyName).join('、');
-  var axes='<div class="mdaxes-block">'+mdBadges(e)+'</div>';
+  var axes='<div class="mdaxes-block">'+(state.sourceReturn==='demand'?demandAxisBadges(e):mdBadges(e))+'</div>';
   var orig='<div class="event-sec"><h3>① 原始证据</h3><p class="meta">事件发生：'+esc(date(e.eventDate))+' · 公开披露：'+esc(date(e.publishedAt))+' · 统计期间截至：'+esc(date(e.periodEnd))+'</p>'+sources(e.sourceIds)+'</div>';
   var parse='<div class="event-sec"><h3>② 结构化解析（事实）</h3><p>'+esc(e.factualSummary||'事实摘要待补充')+'</p></div>';
   var diff='<div class="event-sec"><h3>③ 历史差异 · 状态变化</h3><p>'+(e.historicalChange||'与既有历史相比的变化待补充（需同一实体、同一口径）')+'</p></div>';
-  var inf='<div class="event-sec"><h3>④ 推断（研究判断）</h3><p>'+esc(e.impactHypothesis||'尚未形成判断')+'</p><div class="meta">结论强度：'+esc({direct_fact:'直接事实',supported_inference:'可支持推断',hypothesis:'假设',not_enough_evidence:'证据不足'}[e.claimStrength]||'待核')+'</div></div>';
+  var inf='<div class="event-sec"><h3>④ 推断（研究判断）</h3><p>'+esc(e.impactHypothesis||'尚未形成判断')+'</p>'+(state.sourceReturn==='demand'?'':'<div class="meta">结论强度：'+esc({direct_fact:'直接事实',supported_inference:'可支持推断',hypothesis:'假设',not_enough_evidence:'证据不足'}[e.claimStrength]||'待核')+'</div>')+'</div>';
   var cou='<div class="event-sec"><h3>⑤ 反证与限制</h3><p>'+esc(e.counterEvidence||'待补充')+'</p></div>';
   app.innerHTML=panel(e.title,'<div class="event-company">客户：'+esc(cnames||'关联客户待核')+' '+tag(labels[e.category]||'其他')+'</div>'+axes+orig+parse+diff+inf+cou,'<button class="secondary" data-event-close>← 返回</button>')
-  var close=app.querySelector('[data-event-close]');if(close)close.addEventListener('click',function(){if(state.sourceReturn===state.view)state.view=state.sourceReturn;else state.view='ledger';render()})}
+  var close=app.querySelector('[data-event-close]');if(close)close.addEventListener('click',function(){state.view=state.sourceReturn||'ledger';state.sourceReturn='';render()})}
 function demandView(){
   var f=getFilters(),ids=companyIds();
-  var evs=state.data.events.filter(function(e){return(e.companyIds||[]).some(function(id){return ids.has(id)})});
+  var evs=state.data.events.filter(function(e){return(e.companyIds||[]).some(function(id){return ids.has(id)})&&(!state.query||eventQueryHit(state.query,e))});
   if(f.division&&evs.length)evs=evs.filter(function(e){var linked=(e.companyIds||[]).map(function(id){return state.data.companies.find(function(x){return x.id===id})}).filter(Boolean);return linked.every(function(c){return!((c.divisions||[]).length)||(c.divisions||[]).indexOf(f.division)>-1})});
   var dem=evs.filter(function(e){return e.demandDirection||e.realizationStage||e.longpanRelation});
+  // ---- 周期摘要：需求监控按近N天窗口聚合（与情报总览口径一致） ----
+  var demandDays=Number(state.demandDays||30),ddNow=new Date(),ddCut=new Date(ddNow.getTime()-demandDays*86400000);
+  function demInWin(e){var p=asLocal(published(e));return p?p>=ddCut:false}
+  var demWin=dem.filter(demInWin);
+  var ddRange=function(){var s=dateKey(ddCut)||'',en=dateKey(ddNow)||'';return(s&&en)?(s.slice(5)+' 至 '+en.slice(5)):''}();
   // ---- 由内向外通道：集团督办任务（PMO，dataKind=internal） ----
   var pmoAll=state.data.pmoTasks||[];
   var pmo=pmoAll.slice();
@@ -323,13 +352,12 @@ function demandView(){
   var BIZ_KEYS=['市场','销售','营销','采购','产能','项目','基地','成本','质量','产品','原料','电解液','磷酸铁锂','三元','碳酸锂','锂','电池','出口','海外','毛利','增量','落地','突破','投产','产线','尿素','润滑油','冷却液','六氟','份额','装机','供应链','价格','定价','合作','布局','商务','网点','渠道'];
   function hasAny(s,arr){for(var i=0;i<arr.length;i++)if(s.indexOf(arr[i])>-1)return true;return false}
   function pmoRelevant(t){if(pmoCompanyOf(t))return true;var tx=String(t.title||'')+' '+(t.category||'');if(hasAny(tx,STRONG_KEYS))return true;if(hasAny(tx,HYPER_KEYS))return false;if(hasAny(tx,MGMT_KEYS)&&!hasAny(tx,CORE_BIZ_KEYS))return false;if(hasAny(tx,BIZ_KEYS))return true;return false}
+  if(state.query)pmo=pmo.filter(function(t){var c=pmoCompanyOf(t);return queryHit(state.query,[c&&c.name,t.title,t.category,t.pmoTaskId,t.id,t.dueDate,t.taskMonth,t.pmoStatus])});
   var pmoRel=pmo.filter(pmoRelevant);
   var pmoMgmt=pmo.filter(function(t){return !pmoRelevant(t)});
   // ---- 来源筛选：all / external / internal ----
   var src=state.demandSrc||'all';
   var showExt=(src==='all'||src==='external'),showInt=(src==='all'||src==='internal');
-  var p0=dem.filter(function(a){return a.alertPriority==='P0'}).length,p1=dem.filter(function(a){return a.alertPriority==='P1'}).length;
-  function alertClass(p){return p==='P0'?'md-ap-P0':p==='P1'?'md-ap-P1':'md-ap-P2'}
   // ---- 交融客户集合：内外同时有数据者（含内部督办锚定 或 有外部需求信号） ----
   var fusedIds=new Set();
   pmoRel.forEach(function(t){var c=pmoCompanyOf(t);if(c)fusedIds.add(c.id)});
@@ -338,25 +366,25 @@ function demandView(){
   fused.sort(function(a,b){if(a.both!==b.both)return a.both?-1:1;return String(a.c.name||'').localeCompare(String(b.c.name||''),'zh-CN')});
   var fusedCount=fused.filter(function(x){return x.both}).length;
   // ---- 指标卡 ----
-  var stat=[['内外交融客户',fusedCount,'同一客户·内外都有数据'],['需求信号',dem.length,'外部新情报'],['内部督办·相关',pmoRel.length,'PMO 客户/市场相关'],['P0+P1 预警',p0+p1,'最高优先级']];
+  var stat=[['内外交融客户',fusedCount,'同一客户同时有外部与内部记录'],['需求信号',dem.length,'外部公开信息'],['内部督办·相关',pmoRel.length,'客户/订单/供货/市场相关']];
   var mt='<div class="metrics">'+stat.map(function(x){return '<div class="panel metric"><span>'+esc(x[0])+'</span><strong>'+esc(x[1])+'</strong><small>'+esc(x[2])+'</small></div>'}).join('')+'</div>';
-  function axisCell(dm){return mdAxisBadges(dm)||'<span class="mdax md-pend">待核</span>'}
+  function axisCell(dm){return demandAxisBadges(dm)}
   var psrc=state.data.sources||[];
-  function srcLinks(ids){return (ids||[]).map(function(id){var s=psrc.find(function(x){return x.id===id});if(!s)return'';return s.url?'<a class="tag" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name||s.title||s.publisher||'来源')+'</a>':'<span class="tag">'+esc(s.name||s.title||s.publisher||'来源')+'</span>'}).join(' ')}
+  function srcLinks(ids){return (ids||[]).map(function(id){var s=psrc.find(function(x){return x.id===id});if(!s)return'';return s.url?'<a class="demand-source-link" href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.name||s.title||s.publisher||'来源')+'</a>':'<span class="demand-source-name">'+esc(s.name||s.title||s.publisher||'来源')+'</span>'}).filter(Boolean).join('<span class="demand-source-sep">·</span>')}
   // ---- 主视图：客户内外对照·融合卡 ----
   // ---- 主视图：客户内外对照·交融密集表格（一行一客户） ----
   function fusionRow(x){
     var c=x.c,ins=x.ins,ext=x.ext,ev=x.ev;
-    var badge=x.both?'<span class="mdax md-es">双源锚定 ✓</span>':(ins.length?'<span class="mdax md-pend">仅内部推进</span>':'<span class="mdax md-pend">仅外部观测</span>');
+    var badge=x.both?'内外均有记录':(ins.length?'仅内部记录':'仅外部记录');
     var extIt=ext.length?ext:ev.slice();
     var le=extIt[0];
     var extCell=(showExt)?(le?'<button class="link" data-event="'+esc(le.id)+'" title="'+esc(le.title)+'">'+esc(le.title.length>26?le.title.slice(0,26)+'…':le.title)+'</button>':'<span class="mdax md-pend">—</span>'):'<span class="mdax md-pend">—</span>';
     var li=ins[0];
     var insCell=(showInt)?(li?'<span class="fusion-int-t">'+esc(li.title.length>22?li.title.slice(0,22)+'…':li.title)+'</span>':'<span class="mdax md-pend">—</span>'):'<span class="mdax md-pend">—</span>';
     var pmoTg=(li&&showInt)?'<span class="pmo-st pmo-st-'+esc(String(li.pmoStatus||'未知').replace(/[^\w\u4e00-\u9fa5]/g,''))+'">'+esc(li.pmoStatus||'未知')+'</span>':'';
-    return '<tr><td class="fusion-t-co"><button class="link" data-customer="'+esc(c.id)+'">'+esc(c.name)+'</button>'+(c.industry?'<i>'+esc(c.industry)+'</i>':'')+'</td><td>'+badge+'</td><td class="num">'+ext.length+'</td><td class="num">'+ins.length+'</td><td class="fusion-t-ext">'+extCell+'</td><td class="fusion-t-int">'+insCell+pmoTg+'</td></tr>';
+    return '<tr><td class="fusion-t-co"><button class="link" data-customer="'+esc(c.id)+'">'+esc(c.name)+'</button>'+(c.industry?'<i>'+esc(c.industry)+'</i>':'')+'</td><td>'+esc(badge)+'</td><td class="num">'+ext.length+'</td><td class="num">'+ins.length+'</td><td class="fusion-t-ext">'+extCell+'</td><td class="fusion-t-int">'+insCell+pmoTg+'</td></tr>';
   }
-  function fusionTable(list){var head='<thead><tr><th>客户</th><th>内外标注</th><th>外部</th><th>内部</th><th>最新外部动态</th><th>最近内部督办</th></tr></thead>';return '<div class="tablewrap"><table class="table fusion-tbl">'+head+'<tbody>'+list.map(fusionRow).join('')+'</tbody></table></div>'}
+  function fusionTable(list){var head='<thead><tr><th>客户</th><th>数据覆盖</th><th>外部</th><th>内部</th><th>最新外部动态</th><th>最近内部督办</th></tr></thead>';return '<div class="tablewrap"><table class="table fusion-tbl">'+head+'<tbody>'+list.map(fusionRow).join('')+'</tbody></table></div>'}
 
   // ---- 板块收纳容器（details 手风琴）：tab 各板块默认折叠，点击标题展开 ----
   function navFold(title,tag,note,inner,open){return '<details class="tab-panel"'+(open?' open':'')+' data-fold="'+title+'"><summary><span class="tp-tit">'+esc(title)+'</span><span class="tp-tag">'+tag+'</span></summary><div class="tp-body">'+(note?'<div class="demand-note">'+note+'</div>':'')+inner+'</div></details>'}
@@ -371,22 +399,30 @@ function demandView(){
       if(bothCards.length&&oneCards.length)fusionMarkup+='<details class="fusion-fold"><summary>仅单侧数据的客户（'+oneCards.length+' 家 · 数据待核补）</summary>'+fusionTable(oneCards)+'</details>';
     }else{fusionMarkup=empty('当前筛选下无客户内外对照（切换到全部查看）。')}
   }
-  var fusion=(fused.length&&(showExt||showInt))?navFold('客户内外对照 · 交融视图',fusedCount+' 家双源锚定 · 共 '+fused.length+' 家','以同一客户为锚点，把「外部公开披露（由外而内）」与「集团正对该客户推进的督办动作（由内向外）」并排交融：两者皆有=双源锚定✓（可信度最高）；仅一侧=数据不足待核。可与 tab1 摘要、tab2 客户动态互为印证。',fusionMarkup,true):'';
+  var fusion=(fused.length&&(showExt||showInt))?navFold('客户内外对照',fusedCount+' 家客户内外均有记录 · 共 '+fused.length+' 家','按客户名称归并外部公开动态、需求信号与集团督办事项，便于对照查看；同名归并仅用于线索比对，不代表供货或合作关系已确认。',fusionMarkup,true):'';
   // ---- 辅视图：需求信号矩阵（外部） ----
-  function pmoRow(t){var c=pmoCompanyOf(t);var n=t.divisionNames&&t.divisionNames.length?t.divisionNames.join('/'):'未标明';var st='<span class="pmo-st pmo-st-'+esc(String(t.pmoStatus||'未知').replace(/[^\w\u4e00-\u9fa5]/g,''))+'">'+esc(t.pmoStatus||'未知')+'</span>';var lv='<span class="mdax md-ap '+alertClass(t.alertPriority||'P2')+'">'+esc(t.level||'')+' / '+esc(t.alertPriority||'')+'</span>';var rel=c?'<span class="tag">'+esc(c.name)+'</span>':'';return '<tr><td><b>'+esc(t.pmoTaskId||t.id||'')+'</b></td><td><div class="pmo-title">'+esc(t.title||'')+'</div>'+(t.dueDate?'<small class="pmo-due">要求 '+esc(t.dueDate)+'</small>':'')+'</td><td>'+rel+' '+esc(t.category||'')+'</td><td>'+n+'</td><td>'+lv+'</td><td>'+st+'</td><td>'+esc(t.taskMonth||'')+'</td></tr>'}
-  var rows=dem.map(function(dm){var c=state.data.companies.find(function(x){return x.id===(dm.companyIds||[])[0]})||{};return '<tr><td>'+esc(c.name||'待核')+'</td><td>'+esc(dm.title||dm.category||'待核')+'</td><td>'+axisCell(dm)+'</td><td>'+(dm.alertPriority?'<span class="mdax md-ap '+alertClass(dm.alertPriority)+'">'+dm.alertPriority+'</span>':'<span class="mdax md-pend">待核</span>')+'</td><td>'+esc(dm.realizationStage||'待核')+'</td><td>'+esc(date(dm.publishedAt)?date(dm.publishedAt):'')+'</td><td>'+(dm.sourceIds&&dm.sourceIds.length?srcLinks(dm.sourceIds):'<span class="mdax md-pend">来源待补</span>')+'</td></tr>'}).join('');
-  var matrix=(showExt)?navFold('需求信号矩阵（外部 · 客户动态）','客户 × 需求方向','由客户情报动态（events，与客户动态视图同源）聚合而来，仅渲染带需求方向/兑现阶段/龙蟠关联三类字段的新增事件；三状态轴=需求方向 / 兑现阶段 / 龙蟠关联，只依据已披露事实。',(dem.length?'<div class="tablewrap"><table class="table"><thead><tr><th>客户</th><th>事件 / 需求要点</th><th>三状态轴</th><th>预警</th><th>兑现阶段</th><th>披露日期</th><th>来源</th></tr></thead><tbody>'+rows+'</tbody></table></div>':empty('当前筛选下暂无带需求信号的新增动态。')),false):'';
+  function pmoRow(t){var c=pmoCompanyOf(t);var n=t.divisionNames&&t.divisionNames.length?t.divisionNames.join('/'):'未标明';var st='<span class="pmo-st pmo-st-'+esc(String(t.pmoStatus||'未知').replace(/[^\w\u4e00-\u9fa5]/g,''))+'">'+esc(t.pmoStatus||'未知')+'</span>';var rel=c?'<span class="pmo-company-name">'+esc(c.name)+'</span>':'';return '<tr><td><b>'+esc(t.pmoTaskId||t.id||'')+'</b></td><td><div class="pmo-title">'+esc(t.title||'')+'</div>'+(t.dueDate?'<small class="pmo-due">要求 '+esc(t.dueDate)+'</small>':'')+'</td><td>'+rel+' '+esc(t.category||'')+'</td><td>'+esc(n)+'</td><td>'+st+'</td><td>'+esc(t.taskMonth||'')+'</td></tr>'}
+  var signalCards=dem.map(function(dm,index){var c=state.data.companies.find(function(x){return x.id===(dm.companyIds||[])[0]})||{};var title=dm.title||dm.category||'待核';var when=date(dm.publishedAt)||'披露日期待核';var axes=axisCell(dm);return '<article class="demand-signal-card"><div class="demand-signal-index"><span>'+String(index+1).padStart(2,'0')+'</span></div><div class="demand-signal-body"><div class="demand-signal-meta"><strong>'+esc(c.name||'待核')+'</strong><span>'+esc(labels[dm.category]||'需求信号')+'</span><time>'+esc(when)+'</time></div><h3><button class="link" data-event="'+esc(dm.id)+'">'+esc(title)+'</button></h3>'+(axes?'<div class="demand-signal-axes">'+axes+'</div>':'')+'<div class="demand-signal-sources">'+(dm.sourceIds&&dm.sourceIds.length?srcLinks(dm.sourceIds):'<span class="demand-source-empty">未附来源链接</span>')+'</div></div></article>'}).join('');
+  var matrix=dem.length?'<div class="demand-signal-stack">'+signalCards+'</div>':empty('当前筛选下暂无带需求信号的新增动态。');
   // ---- 辅视图：内部督办台账（客户/市场相关展开 + 纯内部管理折叠） ----
-  function ledgerRows(list){return list.map(pmoRow).join('')||'<tr><td colspan="7"><div class="empty">暂无内部督办任务。</div></td></tr>'}
+  function ledgerRows(list){return list.map(pmoRow).join('')||'<tr><td colspan="6"><div class="empty">暂无内部督办任务。</div></td></tr>'}
   var relRows=ledgerRows(pmoRel);
   var mgmtRows=pmoMgmt.map(pmoRow).join('');
-  var intLedger=(showInt)?navFold('内部督办台账（PMO · 由内向外）',pmoRel.length+' 条相关','集团督办任务清单中与客户/订单/供货/市场相关的经营动作，口径=内部主动行动（dataKind=internal）。每条保留多维表编号可下钻溯源；纯内部管理与制度类已折叠。','<div class="tablewrap"><table class="table"><thead><tr><th>督办编号</th><th>任务 / 要求</th><th>关联客户 · 品类</th><th>责任部门</th><th>等级</th><th>状态</th><th>下达</th></tr></thead><tbody>'+relRows+'</tbody></table></div>'+(pmoMgmt.length?'<details class="fusion-fold"><summary>纯内部管理与制度类（'+pmoMgmt.length+' 条）</summary><div class="tablewrap"><table class="table"><thead><tr><th>督办编号</th><th>任务 / 要求</th><th>关联客户 · 品类</th><th>责任部门</th><th>等级</th><th>状态</th><th>下达</th></tr></thead><tbody>'+mgmtRows+'</tbody></table></div></details>':''),false):'';
+  var intLedger=(showInt)?navFold('内部督办台账（PMO · 由内向外）',pmoRel.length+' 条相关','集团督办任务清单中与客户、订单、供货或市场相关的经营动作。按客户、责任部门、执行状态和下达时间查看；纯内部管理与制度类已折叠。','<div class="tablewrap"><table class="table"><thead><tr><th>督办编号</th><th>任务 / 要求</th><th>关联客户 · 品类</th><th>责任部门</th><th>执行状态</th><th>下达</th></tr></thead><tbody>'+relRows+'</tbody></table></div>'+(pmoMgmt.length?'<details class="fusion-fold"><summary>纯内部管理与制度类（'+pmoMgmt.length+' 条）</summary><div class="tablewrap"><table class="table"><thead><tr><th>督办编号</th><th>任务 / 要求</th><th>关联客户 · 品类</th><th>责任部门</th><th>执行状态</th><th>下达</th></tr></thead><tbody>'+mgmtRows+'</tbody></table></div></details>':''),false):'';
   // ---- 辅视图：事件时间轴（外部） ----
   var tlBody=evs.slice(0,15).map(function(e){return'<div class="project-card"><div class="project-card-top">'+tag(labels[e.category]||'其他')+(e.alertPriority?'<span class="mdax md-ap md-ap-'+e.alertPriority+'">'+e.alertPriority+'</span>':'')+'<span>披露 '+esc(date(e.publishedAt))+'</span></div><h3><button class="link" data-event="'+esc(e.id)+'">'+esc(e.title)+'</button></h3>'+(e.demandDirection||e.realizationStage?mdAxisBadges(e):'')+'</div>'}).join('')||empty('暂无事件');
   var tl=(showExt)?navFold('事件时间轴（外部）','近 '+Math.min(15,evs.length)+' 条','','<div class="project-gap">'+tlBody+'</div>',false):'';
-  var srcUI='<div class="demand-src-toggle">'+[['all','全部'],['external','仅外部'],['internal','仅内部']].map(function(o){return'<button class="demand-src'+(src===o[0]?' on':'')+'" data-demandsrc="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>';
-  app.innerHTML='<div class="view-heading"><div><h2>需求监控</h2><p>以同一客户为锚点，将外部公开披露（由外而内）与集团督办动作（由内向外）交融对照。各板块默认收纳，点击标题展开/收起。</p></div><span>'+dem.length+' 条需求信号 · '+evs.length+' 条客户动态 · '+pmoRel.length+' 条相关内部督办</span></div>'+srcUI+mt+fusion+matrix+intLedger+tl;
+  var srcUI='<div class="demand-src-toggle" role="group" aria-label="数据来源范围">'+[['all','全部'],['external','仅外部'],['internal','仅内部']].map(function(o){return'<button class="demand-src'+(src===o[0]?' on':'')+'" data-demandsrc="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>';
+  var panes={signals:{title:'需求信号',sub:'外部披露中与客户需求方向、推进阶段或龙蟠业务关联相关的记录。',count:dem.length,content:matrix,visible:showExt},customers:{title:'客户内外对照',sub:'按客户汇总需求信号、客户动态与内部督办记录。',count:fusedCount+' / '+fused.length,content:fusionMarkup,visible:true},internal:{title:'内部督办台账',sub:'集团督办清单中与客户、订单、供货或市场相关的经营动作。',count:pmoRel.length+' 条相关',content:'<div class="demand-note">按客户、责任部门、执行状态和下达时间查看集团督办事项；纯内部管理与制度类已折叠。</div><div class="tablewrap"><table class="table"><thead><tr><th>督办编号</th><th>任务 / 要求</th><th>关联客户 · 品类</th><th>责任部门</th><th>执行状态</th><th>下达</th></tr></thead><tbody>'+relRows+'</tbody></table></div>'+(pmoMgmt.length?'<details class="fusion-fold"><summary>纯内部管理与制度类（'+pmoMgmt.length+' 条）</summary><div class="tablewrap"><table class="table"><thead><tr><th>督办编号</th><th>任务 / 要求</th><th>关联客户 · 品类</th><th>责任部门</th><th>执行状态</th><th>下达</th></tr></thead><tbody>'+mgmtRows+'</tbody></table></div></details>':''),visible:showInt},events:{title:'客户动态依据',sub:'近 15 条客户公开动态；完整动态仍在“客户动态”中查看。',count:'近 '+Math.min(15,evs.length)+' / '+evs.length,content:'<div class="demand-event-flow">'+tlBody+'</div>',visible:showExt}};
+  var activePane=state.demandSection||'signals';if(!panes[activePane])activePane='signals';
+  var navItems=[['signals','01','需求信号',dem.length],['customers','02','客户内外对照',fusedCount+' / '+fused.length],['internal','03','内部督办',pmoRel.length],['events','04','客户动态依据',Math.min(15,evs.length)]];
+  var rail=navItems.map(function(item){return '<button class="demand-rail-item '+(activePane===item[0]?'on':'')+'" data-demand-pane="'+item[0]+'" aria-current="'+(activePane===item[0]?'page':'false')+'"><span class="demand-rail-no">'+item[1]+'</span><span class="demand-rail-label">'+item[2]+'<small>'+item[3]+' '+(item[0]==='customers'?'家客户':'条记录')+'</small></span><span class="demand-rail-arrow">↗</span></button>'}).join('');
+  var active=panes[activePane];
+  app.innerHTML='<section class="demand-hero"><div class="demand-hero-copy"><div class="demand-kicker"><span>客户需求 · 研判工作台</span><i>DEMAND INTELLIGENCE</i></div><h2>把信号放回客户语境</h2><p class="demand-brief">'+buildDemandBrief(demWin,ddRange,fusedCount,pmoRel.length)+'</p></div><div class="demand-hero-count"><b>'+dem.length+'</b><span>条需求信号</span><small>'+evs.length+' 条客户动态　·　'+pmoRel.length+' 条相关内部督办</small><label class="demand-period">观察周期<select id="demand-days"><option value="7" '+(demandDays===7?'selected':'')+'>近 7 天</option><option value="30" '+(demandDays===30?'selected':'')+'>近 30 天</option><option value="90" '+(demandDays===90?'selected':'')+'>近 90 天</option></select></label></div></section>'+mt+'<div class="demand-source-row"><span>查看范围</span>'+srcUI+'</div><section class="demand-workbench"><nav class="demand-rail" aria-label="需求监控内容视图">'+rail+'</nav><div class="demand-canvas"><header class="demand-canvas-head"><div><div class="demand-canvas-index">视图 / '+String(navItems.findIndex(function(x){return x[0]===activePane})+1).padStart(2,'0')+'</div><h3>'+active.title+'</h3><p>'+active.sub+'</p></div><strong>'+active.count+'</strong></header><div class="demand-canvas-body">'+(active.visible?active.content:'<div class="empty demand-pane-empty">当前范围下没有可显示的该类内容。</div>')+'</div></div></section>';
+  app.querySelectorAll('[data-demand-pane]').forEach(function(b){b.addEventListener('click',function(){state.demandSection=b.dataset.demandPane;render()})});
   var btns=app.querySelectorAll('.demand-src-toggle .demand-src');for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){state.demandSrc=this.getAttribute('data-demandsrc');render()})}
+  var ddSel=$('demand-days');if(ddSel)ddSel.addEventListener('change',function(){state.demandDays=Number(this.value);render()});
+  app.querySelectorAll('[data-event]').forEach(function(b){b.addEventListener('click',function(){var ev=(state.data.events||[]).find(function(x){return x.id===b.dataset.event});if(ev){state.sourceReturn=state.view;state.event=ev.id;state.view='event';render()}})});
 }
 function manage(){
   var d=state.data,sourcesList=d.sources||[],events=d.events||[],projects=d.projects||[],pending=events.filter(function(e){return e.evidenceStatus!=='verified'}).length;
