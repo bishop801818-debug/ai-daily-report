@@ -219,29 +219,24 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
   return out;
 }
 function isPlanDate(e){var d=asLocal(published(e));if(!d)return false;var t=new Date();t.setHours(23,59,59,999);return d>t}// 超出今日即视为计划/预计日期事项（与窗口上界口径一致）
-function buildDemandBrief(dem,rangeLabel,mixN,pmoN){
-  if(!dem.length) return '当前观察周期内暂无带需求方向/兑现阶段标注的信号，请调整周期或筛选条件。';
-  var coMap={},dirs={},stages={},prio0=0,prio1=0;
-  dem.forEach(function(e){
-    (e.companyIds||[]).forEach(function(id){var c=state.data.companies.find(function(x){return x.id===id});if(c)coMap[c.name]=1});
-    var dd=e.demandDirection;if(dd)dirs[dd]=(dirs[dd]||0)+1;
-    var st=e.realizationStage;if(st&&st!=='未知')stages[st]=(stages[st]||0)+1;
-    if(e.alertPriority==='P0')prio0++;else if(e.alertPriority==='P1')prio1++;
+function demandPriRank(p){return p==='P0'||p==='PP0'?0:(p==='P1'||p==='PP1'?1:2)}
+function buildDemandBrief(dem,rangeLabel){
+  if(!dem.length) return '当前观察周期内暂无带需求方向/兑现阶段标注的需求信号，请调整周期或筛选范围。';
+  var list=dem.slice().sort(function(a,b){
+    var ra=demandPriRank(a.alertPriority),rb=demandPriRank(b.alertPriority);
+    if(ra!==rb)return ra-rb;
+    return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''));
   });
-  var coN=Object.keys(coMap).length;
-  var topStage='',maxS=0;for(var k in stages)if(stages[k]>maxS){maxS=stages[k];topStage=k}
-  var topDir='',maxD=0;for(var k2 in dirs)if(dirs[k2]>maxD){maxD=dirs[k2];topDir=k2}
-  var segs=[];
-  segs.push('本期需求监控覆盖 '+coN+' 家客户、'+dem.length+' 条需求信号');
-  if(topStage)segs.push('兑现阶段多处于「'+topStage+'」（'+maxS+'条）');
-  if(topDir)segs.push('需求方向以「'+topDir+'」为主（'+maxD+'条）');
-  if(prio0+prio1)segs.push('高优先级(P0/P1) '+prio0+'/'+prio1+' 条');
-  if(mixN)segs.push('内外交融客户 '+mixN+' 家');
-  if(pmoN)segs.push('相关内部督办 '+pmoN+' 条');
-  var hyp=((dem[0]||{}).impactHypothesis||'').trim();
-  if(hyp&&hyp.length>8)segs.push('综合看，信号头部或'+hyp.slice(0,30)+'（待核）');
-  else segs.push('综合看，宜优先跟踪高优先级与多条信号叠加的客户动向');
-  return (rangeLabel?rangeLabel+' · ':'')+segs.join('；')+'。';
+  var MAX=8,shown=list.slice(0,MAX);
+  var items=shown.map(function(e,i){
+    var cn=(e.companyIds||[]).map(function(id){var c=state.data.companies.find(function(x){return x.id===id});return c?c.name:null}).filter(Boolean).join('、');
+    var pr=e.alertPriority?'<span class="md-ap md-ap-'+esc(String(e.alertPriority))+'">'+esc(String(e.alertPriority))+'</span>':'';
+    var stage=e.realizationStage&&e.realizationStage!=='未知'?' · '+esc(e.realizationStage):'';
+    var dir=e.demandDirection&&e.demandDirection!=='未知'?'<i class="demand-brief-dir">'+esc(e.demandDirection)+'</i>':'';
+    return '<div class="demand-brief-item">'+pr+'<span class="demand-brief-co">'+esc(cn||'待核客户')+'</span><button class="link" data-event="'+esc(e.id)+'">'+esc((e.title||'').slice(0,44))+'</button><time>'+esc(date(published(e)))+'</time>'+stage+dir+'</div>';
+  }).join('');
+  var head='<b>'+esc(rangeLabel||'本期')+' · '+dem.length+' 条需求信号</b>：';
+  return head+'<div class="demand-brief-list">'+items+'</div>';
 }
 function home(){
   var catName={operation:'经营与产能',investment:'投资与项目',technology:'技术与产品',supply_chain:'供应链与合作',risk:'市场与需求',finance:'财务与资本',other:'其他动向'};
@@ -418,7 +413,7 @@ function demandView(){
   var navItems=[['signals','01','需求信号',dem.length],['customers','02','客户内外对照',fusedCount+' / '+fused.length],['internal','03','内部督办',pmoRel.length],['events','04','客户动态依据',Math.min(15,evs.length)]];
   var rail=navItems.map(function(item){return '<button class="demand-rail-item '+(activePane===item[0]?'on':'')+'" data-demand-pane="'+item[0]+'" aria-current="'+(activePane===item[0]?'page':'false')+'"><span class="demand-rail-no">'+item[1]+'</span><span class="demand-rail-label">'+item[2]+'<small>'+item[3]+' '+(item[0]==='customers'?'家客户':'条记录')+'</small></span><span class="demand-rail-arrow">↗</span></button>'}).join('');
   var active=panes[activePane];
-  app.innerHTML='<section class="demand-hero"><div class="demand-hero-copy"><div class="demand-kicker"><span>客户需求 · 研判工作台</span><i>DEMAND INTELLIGENCE</i></div><h2>把信号放回客户语境</h2><p class="demand-brief">'+buildDemandBrief(demWin,ddRange,fusedCount,pmoRel.length)+'</p></div><div class="demand-hero-count"><b>'+dem.length+'</b><span>条需求信号</span><small>'+evs.length+' 条客户动态　·　'+pmoRel.length+' 条相关内部督办</small><label class="demand-period">观察周期<select id="demand-days"><option value="7" '+(demandDays===7?'selected':'')+'>近 7 天</option><option value="30" '+(demandDays===30?'selected':'')+'>近 30 天</option><option value="90" '+(demandDays===90?'selected':'')+'>近 90 天</option></select></label></div></section>'+mt+'<div class="demand-source-row"><span>查看范围</span>'+srcUI+'</div><section class="demand-workbench"><nav class="demand-rail" aria-label="需求监控内容视图">'+rail+'</nav><div class="demand-canvas"><header class="demand-canvas-head"><div><div class="demand-canvas-index">视图 / '+String(navItems.findIndex(function(x){return x[0]===activePane})+1).padStart(2,'0')+'</div><h3>'+active.title+'</h3><p>'+active.sub+'</p></div><strong>'+active.count+'</strong></header><div class="demand-canvas-body">'+(active.visible?active.content:'<div class="empty demand-pane-empty">当前范围下没有可显示的该类内容。</div>')+'</div></div></section>';
+  app.innerHTML='<section class="demand-hero"><div class="demand-hero-copy"><div class="demand-kicker"><span>客户需求 · 研判工作台</span><i>DEMAND INTELLIGENCE</i></div><h2>把信号放回客户语境</h2><div class="demand-brief">'+buildDemandBrief(demWin,ddRange)+'</div></div><div class="demand-hero-count"><b>'+dem.length+'</b><span>条需求信号</span><small>'+evs.length+' 条客户动态　·　'+pmoRel.length+' 条相关内部督办</small><label class="demand-period">观察周期<select id="demand-days"><option value="7" '+(demandDays===7?'selected':'')+'>近 7 天</option><option value="30" '+(demandDays===30?'selected':'')+'>近 30 天</option><option value="90" '+(demandDays===90?'selected':'')+'>近 90 天</option></select></label></div></section>'+mt+'<div class="demand-source-row"><span>查看范围</span>'+srcUI+'</div><section class="demand-workbench"><nav class="demand-rail" aria-label="需求监控内容视图">'+rail+'</nav><div class="demand-canvas"><header class="demand-canvas-head"><div><div class="demand-canvas-index">视图 / '+String(navItems.findIndex(function(x){return x[0]===activePane})+1).padStart(2,'0')+'</div><h3>'+active.title+'</h3><p>'+active.sub+'</p></div><strong>'+active.count+'</strong></header><div class="demand-canvas-body">'+(active.visible?active.content:'<div class="empty demand-pane-empty">当前范围下没有可显示的该类内容。</div>')+'</div></div></section>';
   app.querySelectorAll('[data-demand-pane]').forEach(function(b){b.addEventListener('click',function(){state.demandSection=b.dataset.demandPane;render()})});
   var btns=app.querySelectorAll('.demand-src-toggle .demand-src');for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){state.demandSrc=this.getAttribute('data-demandsrc');render()})}
   var ddSel=$('demand-days');if(ddSel)ddSel.addEventListener('change',function(){state.demandDays=Number(this.value);render()});
