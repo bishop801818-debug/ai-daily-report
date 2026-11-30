@@ -280,37 +280,65 @@ def check_competitor_data():
 #    check_competitor_data() 只校验竞品监测台承载页，strategy_intel 系列不在覆盖范围。
 # 防御：扫所有 .html 页面的 fetch('./xxx.json') 引用，逐一确认 dist 内文件存在且大小 > 0。
 # 与 4.37 节互为对偶：构建脚本显式登记 + 校验脚本全量兜底，杜绝「单引号 fetch 扫描盲点」再发。
+#
+# 【2026-11-30 根治风险 A】原实现【只扫 .html】，而 JS 脚本内 fetch('xxx.json') 的动态数据引用
+#   完全不被扫描 ⇒ 直通客户页 customer_intelligence/data/ 整目录漏包仍 114/114 全绿放行（11-30 事故）。
+#   现将扫描扩展为「.html + .js」双文件类型：js 内字面量 fetch('...json') 一律纳入"必须在包内存在"校验，
+#   从机制上堵住"JS 内动态 fetch 数据静默漏包"整类风险，而非再按路径打补丁。
+# 解析口径：fetch 在页面上下文以当前文档 URL（包根）为基准解析，故 js 引用按【包根相对】校验；
+#   另对“./”前缀引用尝试按【js 所在目录】兜底解析，避免误报。目标文件于两处任一存在即通过。
+# 豁免：JS 内“可动态生成/可优雅降级”的数据路径（缺失属设计允许，不判失败）：
+#   - customer_intelligence/data/client_logos/ ：logo 缺失回退为字母 monogram（onerror 自愈）
+#   - customer_intelligence/data/demo.json      ：demo 模式可选数据
 def check_all_fetched_json():
-    """遍历包内所有 .html 页面，提取 fetch('./xxx.json') 形式的根相对 JSON 引用，
+    """遍历包内所有 .html 与 .js，提取 fetch('...json')/load('...json') 形式的 JSON 引用，
     确认每个文件都存在于包内且非空。返回问题描述列表（非空=失败，禁止发布）。"""
     problems = []
-    _fetch_re = re.compile(r"""fetch\(\s*['"]\.?/?([^'"]+\.json)(?:\?[^'"]*)?['"]""")
+    _fetch_re = re.compile(r"""(?:fetch|load)\(\s*['"]\.?/?([^'"]+\.json)(?:\?[^'"]*)?['"]""")
+    _excludes = (
+        "customer_intelligence/data/client_logos/",  # 优雅降级：缺失回退 monogram
+        "customer_intelligence/data/demo.json",      # demo 模式可选
+        "reports/market_lfp.json",                   # 首页监控卡 allSettled 条件源，源目录本就不存在
+    )
     checked = 0
     missing = []
+
+    def _resolve(ref, js_dir):
+        """按 包根相对 + js 所在目录相对 两处解析，任一存在即视为已入包。"""
+        cands = [os.path.normpath(os.path.join(DST, ref))]
+        if js_dir:
+            cands.append(os.path.normpath(os.path.join(js_dir, ref)))
+        for c in cands:
+            if os.path.isfile(c):
+                return os.path.getsize(c) > 0, c
+        return False, cands[0]
+
     for root, _dirs, files in os.walk(DST):
         for fn in files:
-            if not fn.lower().endswith(".html"):
+            low = fn.lower()
+            if not (low.endswith(".html") or low.endswith(".js")):
                 continue
             full = os.path.join(root, fn)
             try:
                 with open(full, "r", encoding="utf-8", errors="replace") as f:
-                    html = f.read()
+                    text = f.read()
             except Exception:
                 continue
-            rel_html = os.path.relpath(full, DST).replace("\\", "/")
-            for m in _fetch_re.finditer(html):
+            rel = os.path.relpath(full, DST).replace("\\", "/")
+            js_dir = os.path.dirname(full) if low.endswith(".js") else None
+            for m in _fetch_re.finditer(text):
                 ref = m.group(1).strip().replace("\\", "/")
                 if not ref or ref.startswith(("http://", "https://", "/", "data:", "//")):
                     continue
+                if any(ex in ref for ex in _excludes):
+                    continue
                 checked += 1
-                fpath = os.path.join(DST, ref)
-                if not os.path.isfile(fpath):
-                    missing.append(f"{rel_html} → {ref}")
-                elif os.path.getsize(fpath) == 0:
-                    missing.append(f"{rel_html} → {ref} (0 字节)")
+                ok, _c = _resolve(ref, js_dir)
+                if not ok:
+                    missing.append(f"{rel} → {ref}")
     for item in missing:
         problems.append(f"fetch 数据未入包：{item}")
-    log(f"   全包 fetch JSON 闸门扫描 {checked} 个引用，发现 {len(missing)} 个缺失")
+    log(f"   全包 fetch JSON 闸门（.html+.js）扫描 {checked} 个引用，发现 {len(missing)} 个缺失")
     return problems
 
 # ---------- HTML 结构闸门 ----------

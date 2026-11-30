@@ -313,6 +313,39 @@ def copy_referenced_resources():
                 shutil.copy2(_s, os.path.join(_ci_dst, _f))
                 _ci_copied += 1
         log(f"✅ 直通客户数据补齐（customer_intelligence/data/ 数据 JSON）：{_ci_copied} 个文件（logo 走优雅降级）")
+    # 【2026-11-30 根治风险 A】JS 内 fetch 的散落数据文件显式登记打包。
+    # 由 validate_publish.py 的「全包 fetch JSON 闸门(.html+.js)」对偶触发：该闸门扫描到以下部署页的 JS
+    # 运行时 fetch 这些 JSON，但此前既不命中静态 src/href、也非整目录，故从未进包（与 customer 数据同型）。
+    # 源目录均存在且体积极小（几 KB），补齐后闸门在健康包上全绿；今后新增 JS-fetch 数据由闸门 fail-closed
+    # 兜底提示补登记，不再静默漏。
+    for _rel in (
+        "customer_integrated_test/projects.json",   # customer_integrated_map.js（客户项目动态地图 非 official 模式）
+        "customer_map_demo/demo_projects.json",     # customer_map_demo / customer_map_live_demo（效果测试/交互演示）
+        "customer_real_preview/cases.json",         # customer_real_preview/app.js（公开情报测试）
+    ):
+        _s = os.path.join(BASE, _rel)
+        if os.path.isfile(_s):
+            _d = os.path.join(DST, _rel)
+            os.makedirs(os.path.dirname(_d), exist_ok=True)
+            shutil.copy2(_s, _d)
+            log(f"✅ JS-fetch 数据补齐：{_rel}")
+    # 上述演示页配套本地资源（随 JS fetch 引用，同属静态扫描盲区）：
+    #   - customer_map_live_demo/flags/  国旗 svg+png 双格式，页面 svg→png 兜底切换（36K）
+    #   - customer_map_demo/world.geojson echarts 世界地图底图（820K），缺失时演示地图"页面加载失败"
+    _demo_assets = (
+        os.path.join(BASE, "customer_map_live_demo", "flags"),
+        os.path.join(BASE, "customer_map_demo", "world.geojson"),
+    )
+    for _src in _demo_assets:
+        if os.path.isdir(_src):
+            _rd = os.path.relpath(_src, BASE).replace("\\", "/")
+            shutil.copytree(_src, os.path.join(DST, _rd), dirs_exist_ok=True)
+            log(f"✅ JS-fetch 配套目录补齐：{_rd}/")
+        elif os.path.isfile(_src):
+            _rd = os.path.relpath(_src, BASE).replace("\\", "/")
+            os.makedirs(os.path.dirname(os.path.join(DST, _rd)), exist_ok=True)
+            shutil.copy2(_src, os.path.join(DST, _rd))
+            log(f"✅ JS-fetch 配套文件补齐：{_rd}")
     log(f"✅ 引用资源补齐：{copied} 个文件已复制，{miss} 个引用未找到（多为数据/动态路径，可忽略）")
 
 def check_size_budget(dist_dir):
