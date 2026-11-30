@@ -228,6 +228,16 @@ def copy_referenced_resources():
     for _f in FILES:
         if _f.endswith(".html"):
             html_sources.add(os.path.join(BASE, _f))
+    # 【2026-11-13 修复】自动纳入根页（customer_hub.html、strategy_dashboard_expand_{felt,lpsd,sdmd}.html
+    #  等）不在 FILES 白名单，但其引用的本地资源（customer_intelligence/style.css、weekly_summary_*.js
+    #  等子目录/脚本）此前从未被收集 → 线上 404、真渲染失败（11-12 起遗留，11-13 扩至 9 页）。
+    #  现按 is_excluded_html() 同一口径把「自动纳入根页」也加入引用扫描源，保证"纳入即打包资源"。
+    for _f in sorted(os.listdir(BASE)):
+        if not _f.endswith(".html"):
+            continue
+        if is_excluded_html(_f):
+            continue
+        html_sources.add(os.path.join(BASE, _f))
     html_sources = sorted(html_sources)
     refs = set()
     for hf in html_sources:
@@ -284,6 +294,25 @@ def copy_referenced_resources():
         # 目录型引用(images/assets/data/images)若已存在会 FileExistsError；
         # 合并复制可安全覆盖，等同原先清空再复制的语义。
         shutil.copytree(src, dst, dirs_exist_ok=True)
+    # 【2026-11-30 修复】直通客户页运行时 fetch 的动态数据（customer_intelligence/data/）。
+    # customer_hub.html 加载 overview_redesign/app.js，其在 JS 内 fetch('customer_intelligence/data/public.json')
+    # + pmo_tasks.json。这些路径是「运行时 fetch」的动态引用，不命中上方静态 src/href 扫描，也非
+    # images/assets/data/images 三个整目录 ⇒ 此前整个 data/ 从未进包，线上该页 "数据加载失败：HTTP 404"。
+    # 决策（2026-11-30）：仅打包数据 JSON（public.json + pmo_tasks.json，约 1MB）。
+    # ⚠️ 刻意【不】打包 client_logos/（svg+fitted png 共 ~6MB，加入后整包 20.84MB 超 18.5MB 安全线/20MB 硬顶）
+    #   ——logo 为装饰性元素，companyLogo() 内嵌 onerror 优雅降级为字母 monogram，缺失不崩页；
+    #   其 404 已在 validate_publish.py 中豁免为可降级资源（见 GATING 盲区修复注释）。
+    _ci = os.path.join(BASE, "customer_intelligence", "data")
+    if os.path.isdir(_ci):
+        _ci_dst = os.path.join(DST, "customer_intelligence", "data")
+        _ci_copied = 0
+        for _f in ("public.json", "pmo_tasks.json"):
+            _s = os.path.join(_ci, _f)
+            if os.path.isfile(_s):
+                os.makedirs(_ci_dst, exist_ok=True)
+                shutil.copy2(_s, os.path.join(_ci_dst, _f))
+                _ci_copied += 1
+        log(f"✅ 直通客户数据补齐（customer_intelligence/data/ 数据 JSON）：{_ci_copied} 个文件（logo 走优雅降级）")
     log(f"✅ 引用资源补齐：{copied} 个文件已复制，{miss} 个引用未找到（多为数据/动态路径，可忽略）")
 
 def check_size_budget(dist_dir):

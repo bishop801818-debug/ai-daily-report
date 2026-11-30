@@ -384,6 +384,17 @@ def check_page(browser, path):
         return host not in ("localhost", "127.0.0.1", "0.0.0.0", "::1", "")
     def on_resp(r):
         u, st = r.url, r.status
+        # 【2026-11-30 修复】直通客户页关键数据 404 判为关键失败。该页数据在 overview_redesign/app.js 内
+        # fetch('customer_intelligence/data/public.json'/pmo_tasks.json)，属运行时动态路径；且 .json 404 按
+        # 下述扩展名白名单本不计 critical ⇒ 此前整个 data/ 漏包仍 114/114 放行、线上"数据加载失败"。现针对性补判：
+        if st >= 400 and u.endswith(".json") and "/customer_intelligence/data/" in u and not _is_external(u):
+            bad_res.append(f"{st} {u}")
+            return
+        # 【2026-11-30】直通客户 logo 属「优雅降级资源」：companyLogo() 内嵌 onerror 将缺失 logo 回退为
+        # 字母 monogram（self-remove 该 <img>），不崩页；且打包决策因 20MB 硬顶刻意不打包 client_logos/
+        # （见 auto_miaoda_daily_test.py 同注释）。故其图片 4xx 不计 critical，也不计入 local_img_404 阻断。
+        if st >= 400 and "/customer_intelligence/data/client_logos/" in u and not _is_external(u):
+            return
         # 2026-09-21 改造：原"critical_resource_failures"只收 .js/.css/.html 4xx，
         # 把图片类（.webp/.png/.jpg/.svg）4xx 也算站内失败，否则"今日热点资讯图区"漏图不会被卡（线上灰底/全空）。
         if st >= 400 and (
@@ -412,6 +423,12 @@ def check_page(browser, path):
                 local_img_404.append(f"{st} {u}")
     def on_reqfail(r):
         u = r.url
+        # 【2026-11-30 修复】与 on_resp 对称：直通客户数据 JSON 请求失败（非 404 状态如 net::ERR_*）亦判关键失败。
+        if u.endswith(".json") and "/customer_intelligence/data/" in u and not _is_external(u):
+            bad_res.append(f"REQFAIL {u} {getattr(r.failure,'__str__',lambda:'')()}")
+        # 【2026-11-30】直通客户 logo 为优雅降级资源（见 on_resp 注释），请求失败同样豁免。
+        elif "/customer_intelligence/data/client_logos/" in u and not _is_external(u):
+            return
         if (
             u.endswith(".js") or u.endswith(".css") or u.endswith(".html")
             or u.endswith(".webp") or u.endswith(".png") or u.endswith(".jpg")
