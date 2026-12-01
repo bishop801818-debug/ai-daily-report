@@ -298,6 +298,26 @@ function sourceNetwork(){
   app.innerHTML='<div class="view-heading"><div><h2>信源覆盖</h2><p>将事件发现与事实核验拆开：官方披露和监管文件定事实，行业统计解释需求，专业媒体与间接信号只负责找线索。</p></div><span>'+known.length+' 条当前来源记录 · '+total+' 个监测入口</span></div><div class="source-disclaimer"><b>覆盖口径</b><span>下方是建议纳入的公开信源目录，不代表全部已经接入或自动更新。页面现有 '+known.length+' 条来源记录；目前前端数据为静态 JSON，未配置自动采集、许可审核或来源可用性监控。</span></div><div class="source-tools"><div class="source-filters">'+groupButtons+'</div><input id="source-search" type="search" placeholder="搜索信源、用途或接入方式" value="'+esc(state.sourceQuery||'')+'"></div>'+rows+'<div class="source-footnote">重要项目进度至少回查企业披露与属地政府文件；需求判断至少核对客户披露与行业统计；供应关系需优先找交易双方证据。媒体、招聘、会议演讲和未授权商业数据库只作为线索，不直接写成已确认事实。</div>';
   var search=document.getElementById('source-search');if(search)search.addEventListener('input',function(){state.sourceQuery=this.value;var p=this.selectionStart;sourceNetwork();var next=document.getElementById('source-search');next.focus();next.setSelectionRange(p,p)});
 }
+function matRef(e){
+  var txt=((e.title||'')+' '+(e.factualSummary||'')).replace(/\s+/g,' ');
+  if(/锂辉石|锂精矿|云母|精矿|原矿|碳酸锂|氢氧化锂|锂盐/.test(txt))return'';
+  if(!/磷酸铁锂|铁锂|LFP|三元|高镍|正极|电解液|电芯|储能|电池|pack|产能|订单|供货|协议|装机/.test(txt))return'';
+  var re=/\b(\d+(?:\.\d+)?)\s*(GWh|GW|MWh|万吨|万t)\b/g,m,gwh=0,mwh=0,gw=0,wt=0,seen={};
+  while((m=re.exec(txt))){var n=parseFloat(m[1]),u=m[2],key=n+'|'+u;if(seen[key])continue;seen[key]=1;if(u==='GWh')gwh+=n;else if(u==='GW')gw+=n;else if(u==='MWh')mwh+=n;else if(u==='万吨'||u==='万t')wt+=n}
+  var elec=gwh+mwh/1000;
+  if(elec===0&&gw===0&&wt===0)return'';
+  var lfp=/磷酸铁锂|铁锂|L F P|LFP/i.test(txt),ncm=/三元|高镍|NCM/i.test(txt),na=/钠电|钠离|钠离子/i.test(txt),ely=/电解液/i.test(txt);
+  var rows=[];
+  if(elec>0){
+    if(lfp||(!ncm&&!na)){rows.push(['磷酸铁锂正极',(0.22*elec).toFixed(1)+' ~ '+(0.24*elec).toFixed(1)+' 万吨','按铁锂电芯估算，客户/项目用量'])}
+    else if(ncm){rows.push(['三元正极',(0.15*elec).toFixed(1)+' ~ '+(0.18*elec).toFixed(1)+' 万吨','按三元电芯估算，客户/项目用量'])}
+    if(na){rows.push(['钠电','铁锂正极不适用','钠电正极不含铁锂'])}
+    rows.push(['电解液',(0.08*elec).toFixed(1)+' ~ '+(0.10*elec).toFixed(1)+' 万吨','电芯配套估算'])}
+  if(gw>0){rows.push(['功率口径 '+gw.toFixed(1)+' GW','需能量(GWh)数据折算','GW为功率，不直接换吨'])}
+  if(wt>0&&/正极|磷酸铁锂|铁锂|LFP|三元|电解液|前驱体/.test(txt)){rows.push(['材料端(直读)',wt.toFixed(1)+' 万吨','事件自带材料规模'])}
+  if(!rows.length)return'';
+  return '<section class="event-sec event-mat"><div class="event-section-head"><h3>② 材料需求量级参考</h3><small>规则估算 · 需人工核验口径</small></div>'+rows.map(function(r){return '<div class="mat-row"><b>'+esc(r[0])+'</b><span class="mat-v">'+esc(r[1])+'</span><small>'+esc(r[2])+'</small></div>'}).join('')+'</section>';
+}
 function detail(){
   var c=state.data.companies.find(function(x){return x.id===state.customer});if(!c){state.view='home';render();return}
   var ev=eventList().filter(function(e){return(e.companyIds||[]).includes(c.id)}),projects=projectList().filter(function(p){return p.companyId===c.id});
@@ -348,7 +368,7 @@ function eventDetail(){var e=state.data.events.find(function(x){return x.id===st
     var relBlocks='<div class="event-rel-block"><small>客户画像</small><p>'+esc(co.industry||'行业待核')+(co.products&&co.products.length?' · '+esc(co.products.join('、')):'')+'</p>'+(divs.length?'<p class="rel-bu">归属：'+esc(divs.join(' / '))+'</p>':'')+'</div><div class="event-rel-block"><small>该客户近期动态 · '+re.length+' 条</small>'+relEventsHtml+'</div>'+(rp.length?'<div class="event-rel-block"><small>关联项目 · '+rp.length+'</small>'+relProjHtml+'</div>':'');
     rel='<section class="event-sec event-rel"><div class="event-section-head"><h3>客户关联信息 · '+esc(co.name)+'</h3></div><div class="event-rel-grid">'+relBlocks+'</div></section>';
   }
-  var body='<div class="event-detail"><div class="event-identity"><div class="event-identity-top"><div class="event-customer-list">'+cnames.map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+'</div>'+tag(labels[e.category]||'其他动向','event-category')+'</div>'+(axes?'<div class="event-axes">'+axes+'</div>':'')+(meta.length?'<div class="event-dates">'+meta.join('')+'</div>':'')+'</div>'+analysis+facts+((history||watch)?'<div class="event-reading">'+history+watch+'</div>':'')+rel+sourceBlock+'</div>';
+  var body='<div class="event-detail"><div class="event-identity"><div class="event-identity-top"><div class="event-customer-list">'+cnames.map(function(n){return '<span>'+esc(n)+'</span>'}).join('')+'</div>'+tag(labels[e.category]||'其他动向','event-category')+'</div>'+(axes?'<div class="event-axes">'+axes+'</div>':'')+(meta.length?'<div class="event-dates">'+meta.join('')+'</div>':'')+'</div>'+analysis+facts+matRef(e)+((history||watch)?'<div class="event-reading">'+history+watch+'</div>':'')+rel+sourceBlock+'</div>';
   app.innerHTML=panel(e.title,body,'<button class="secondary" data-event-close>← 返回</button>')
   var close=app.querySelector('[data-event-close]');if(close)close.addEventListener('click',function(){state.view=state.sourceReturn||'ledger';state.sourceReturn='';render()})}
 function demandView(){
