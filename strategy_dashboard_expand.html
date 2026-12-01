@@ -6,7 +6,8 @@
 <title>事业部竞品综合页 · 扩展测试</title>
 <script src="bu_gate.js"></script>
 <script src="_fin_whitelist.js"></script>
-<script src="weekly_summary_czly.js"></script>
+<script src="weekly_summary_czly.js?v=20261201"></script>
+<link rel="stylesheet" href="assets/felt_weekly.css?v=20261111-unified">
 <script>
 /* tab 04「财务对标」专属门禁（2026-09-17 13:05 + 13:57 集团领导白名单）：
  * 1. 其他 6 个 tab（动态/技术/项目/档案/雷达/价格）——全员可见，不拦截。
@@ -380,7 +381,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
   <button class="module-tab" data-view="profiles"><span class="nav-code">05</span><span class="nav-copy"><b>竞品档案</b><small>单一竞品完整画像</small></span></button>
   <button class="module-tab" data-view="radar"><span class="nav-code">06</span><span class="nav-copy"><b>新锐雷达</b><small>扫描发现与待确认</small></span></button>
   <button class="module-tab" data-view="prices"><span class="nav-code">07</span><span class="nav-copy"><b>成本与价格</b><small>LFP · 磷酸铁 · 日度趋势</small></span></button>
-  <button class="module-tab" data-view="weekly"><span class="nav-code">08</span><span class="nav-copy"><b>周度总结</b><small>每周一页 · 领导速读</small></span></button>
+  <button class="module-tab" data-view="weekly"><span class="nav-code">08</span><span class="nav-copy"><b>周度总结</b><small>周六至周五12:00</small></span></button>
   <span class="tab-spacer"></span>
   <button class="module-tab rail-setting" data-view="sources"><span class="nav-code">09</span><span class="nav-copy"><b>监控设置</b><small>来源、频率与核验</small></span></button>
   <span class="scope-note">财务底稿 <b>原页保留</b></span>
@@ -535,57 +536,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
   <footer class="footer">数据源：Mysteel · 动力型/储能型日度成交中间价；磷酸铁无水型日度中间价</footer>
 </main></section>
 
-<section class="view" id="view-weekly"><main class="content weekly-main">
-  <header class="view-head"><div><div class="view-kicker">WEEKLY BRIEF · 领导速读</div><h1>竞品周度总结</h1></div><div class="view-desc" id="weeklyPeriodLabel">每周一页 · 回答三个问题：发现了什么 / 对我们有何影响 / 建议关注或行动什么</div></header>
-
-  <div class="weekly-notice" id="weeklyNotice" hidden></div>
-
-  <!-- 模块一：本周专题 -->
-  <section class="panel weekly-block-card">
-    <div class="wb-head"><span class="wb-num">01</span><div><b>本周专题</b><small>聚焦一个问题</small></div></div>
-    <h2 id="weeklyTopicTitle">—</h2>
-    <p class="wb-question" id="weeklyTopicQuestion">—</p>
-    <p class="wb-desc" id="weeklyTopicDesc">—</p>
-  </section>
-
-  <!-- 模块二：一句话结论 -->
-  <section class="panel weekly-block-card weekly-concl">
-    <div class="wb-head"><span class="wb-num">02</span><div><b>一句话结论</b><small>结论 · 影响方向 · 判断把握度</small></div></div>
-    <div class="weekly-concl-row">
-      <div class="weekly-concl-main" id="weeklyOneLiner">—</div>
-      <div class="weekly-concl-side">
-        <div><label>影响方向</label><b id="weeklyDirection">—</b></div>
-        <div><label>把握度</label><b class="wb-confidence" id="weeklyConfidence">—</b></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 模块三：关键证据 -->
-  <section class="panel weekly-block-card">
-    <div class="wb-head"><span class="wb-num">03</span><div><b>关键证据</b><small>3–5 条事实 · 标注来源、日期、口径 · 区分事实与推断</small></div></div>
-    <ul class="weekly-evidence" id="weeklyEvidence"></ul>
-  </section>
-
-  <!-- 模块四：对龙蟠的影响 -->
-  <section class="panel weekly-block-card">
-    <div class="wb-head"><span class="wb-num">04</span><div><b>对龙蟠的影响</b><small>涉及的产品、区域、客户或业务目标</small></div></div>
-    <ul class="weekly-impact" id="weeklyImpact"></ul>
-  </section>
-
-  <!-- 模块五：建议与跟踪 -->
-  <section class="panel weekly-block-card">
-    <div class="wb-head"><span class="wb-num">05</span><div><b>建议与跟踪</b><small>建议动作 · 责任部门 · 下周验证的问题</small></div></div>
-    <div class="weekly-actions" id="weeklyActions"></div>
-  </section>
-
-  <!-- 中台专题档案（领导点开追溯） -->
-  <details class="panel weekly-archive" id="weeklyArchive">
-    <summary><span class="wb-num">档</span><div><b>中台专题档案</b><small>保安完整内容：专题摘要、竞品/客户背景、证据来源、分析过程、未确认事项、行动记录与历次更新</small></div><i class="wb-caret">▾</i></summary>
-    <div class="weekly-archive-body" id="weeklyArchiveBody"></div>
-  </details>
-
-  <footer class="footer">数据源：competitor_feed_czly.json（本周事件）+ 人工/脚本周更 · 结论均基于已核验事实，标注来源与日期</footer>
-</main></section>
+<section class="view" id="view-weekly"><main class="felt-w-page" id="czlyWeeklyContent"></main></section>
 
 <section class="view" id="view-sources"><main class="content">
   <header class="view-head"><div><div class="view-kicker">MONITOR CONFIGURATION</div><h1>监控设置与更新频率</h1></div><div class="view-desc">用于定义未来自动扫描的数据范围、来源和核验流程</div></header>
@@ -1242,99 +1193,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
   })();
 })();
 </script>
-<script>
-/* ===== 周度总结（view-weekly）渲染 ===== */
-(function(){
-  function esc(s){var m={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'};return String(s==null?'':s).replace(/[&<>"']/g,function(c){return m[c]})}
-  function el(id){return document.getElementById(id)}
-  function setText(id,txt){var e=el(id);if(e)e.textContent=esc(txt)}
-  function setHtml(id,html){var e=el(id);if(e)e.innerHTML=html}
-
-  function renderWeekly(){
-    var W=window.WEEKLY_SUMMARY_CZLY;
-    if(!W || !W.brief){return}
-    var b=W.brief;
-    // 周窗口
-    if(el('weeklyPeriodLabel') && W.period) setText('weeklyPeriodLabel','每周一页 · 回答三个问题：发现了什么 / 对我们有何影响 / 建议关注或行动什么 · '+W.period.label);
-    // 01 本周专题
-    if(b.topic){
-      setText('weeklyTopicTitle',b.topic.title);
-      setText('weeklyTopicQuestion',b.topic.question||'');
-      var q=el('weeklyTopicQuestion'); if(q&&!b.topic.question)q.style.display='none';
-      setText('weeklyTopicDesc',b.topic.desc||'');
-    }
-    // 02 一句话结论
-    if(b.one_liner){
-      setText('weeklyOneLiner',b.one_liner.text||'');
-      setText('weeklyDirection',b.one_liner.direction||'—');
-      setText('weeklyConfidence',b.one_liner.confidence||'—');
-    }
-    // 03 关键证据
-    if(b.evidence&&el('weeklyEvidence')){
-      setHtml('weeklyEvidence',b.evidence.map(function(e){
-        return '<li><span class="weekly-ev-flag '+(e.type&&e.type.indexOf('推断')>=0?'infer':'')+'">'+(e.type||'事实')+'</span>'
-          +'<div><div class="weekly-ev-fact">'+esc(e.fact)+'</div>'
-          +'<div class="weekly-ev-meta">来源：'+esc(e.source||'—')+' · '+esc(e.date||'')+(e.caveat?' · '+esc(e.caveat):'')+'</div></div></li>';
-      }).join(''));
-    }
-    // 04 对龙蟠影响
-    if(b.impact&&el('weeklyImpact')){
-      setHtml('weeklyImpact',b.impact.map(function(i){return '<li>'+esc(i)+'</li>'}).join(''));
-    }
-    // 05 建议与跟踪
-    if(b.actions&&el('weeklyActions')){
-      setHtml('weeklyActions',b.actions.map(function(a){
-        return '<div class="weekly-action"><b>'+esc(a.action)+'</b>'
-          +'<div class="weekly-action-tags">'
-          +(a.owner?'<span>责任：'+esc(a.owner)+'</span>':'')
-          +(a.verify?'<span class="verify">下周验证：'+esc(a.verify)+'</span>':'')
-          +'</div></div>';
-      }).join(''));
-    }
-    // 中台专题档案
-    renderArchive(W.archive);
-  }
-
-  function renderArchive(a){
-    if(!a||!el('weeklyArchiveBody'))return;
-    var html='';
-    if(a.topic_summary) html+='<div class="archive-sec"><h4>专题摘要</h4><p>'+esc(a.topic_summary)+'</p></div>';
-    // 背景
-    if(a.background){
-      var bg=Object.keys(a.background||{}).map(function(k){return '<li><b>'+esc(k)+'：</b>'+esc(a.background[k])+'</li>'}).join('');
-      if(bg) html+='<div class="archive-sec"><h4>竞品 / 客户 / 自身背景</h4><ul>'+bg+'</ul></div>';
-    }
-    // 证据来源
-    if(a.evidence_sources&&a.evidence_sources.length){
-      html+='<div class="archive-sec"><h4>证据来源</h4><ul>'+a.evidence_sources.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
-    }
-    // 分析过程
-    if(a.analysis_process&&a.analysis_process.length){
-      html+='<div class="archive-sec"><h4>分析过程</h4><ul>'+a.analysis_process.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
-    }
-    // 未确认事项
-    if(a.unresolved&&a.unresolved.length){
-      html+='<div class="archive-sec"><h4>未确认事项</h4><ul>'+a.unresolved.map(function(s){return '<li>'+esc(s)+'</li>'}).join('')+'</ul></div>';
-    }
-    // 行动记录
-    if(a.actions_log&&a.actions_log.length){
-      html+='<div class="archive-sec"><h4>行动记录</h4><ul>'+a.actions_log.map(function(s){return '<li>'+esc(s.date||'')+' · '+esc(s.owner||'')+' · '+esc(s.action||'')+' <em style="color:#8b9992;font-style:normal">['+esc(s.status||'')+']</em></li>'}).join('')+'</ul></div>';
-    }
-    // 历次更新
-    if(a.history&&a.history.length){
-      html+='<div class="archive-sec"><h4>历次更新</h4><ul>'+a.history.map(function(s){return '<li>'+esc(s.period||'')+' · '+esc(s.summary||'')+'</li>'}).join('')+'</ul></div>';
-    }
-    if(!html) html='<div class="archive-sec"><p>档案内容待录入。</p></div>';
-    setHtml('weeklyArchiveBody',html);
-  }
-
-  if(document.readyState!=='loading'){
-    renderWeekly();
-  } else {
-    document.addEventListener('DOMContentLoaded',renderWeekly);
-  }
-})();
-</script>
+<script src="weekly_render_czly.js?v=20261111-unified"></script>
 <script>
 (function(){
   // 加载竞品动态数据（按 fetch 顺序插入，失败时用本地兜底）
@@ -1356,3 +1215,4 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
 </script>
 </body>
 </html>
+

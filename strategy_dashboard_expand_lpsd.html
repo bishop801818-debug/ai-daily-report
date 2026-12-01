@@ -262,6 +262,7 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
 .stream-fold a{color:#5a6660;text-decoration:none}
 .stream-fold a:hover{color:#0c5b3c;text-decoration:underline}
 </style>
+<link rel="stylesheet" href="assets/lpsd_weekly.css">
 </head>
 <body>
 <header class="topbar">
@@ -279,7 +280,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
   <button class="module-tab" data-view="radar"><span class="nav-code">06</span><span class="nav-copy"><b>新锐雷达</b><small>扫描发现与待确认</small></span></button>
   <button class="module-tab" data-view="prices"><span class="nav-code">07</span><span class="nav-copy"><b>成本与价格</b><small>碳酸锂 · 氢氧化锂 · 日度趋势</small></span></button>
   <span class="tab-spacer"></span>
-  <button class="module-tab rail-setting" data-view="sources"><span class="nav-code">08</span><span class="nav-copy"><b>监控设置</b><small>来源、频率与核验</small></span></button>
+  <button class="module-tab" data-view="weekly"><span class="nav-code">08</span><span class="nav-copy"><b>周度总结</b><small>周六至周五12:00</small></span></button>
+  <button class="module-tab rail-setting" data-view="sources"><span class="nav-code">09</span><span class="nav-copy"><b>监控设置</b><small>来源、频率与核验</small></span></button>
   <span class="scope-note">财务底稿 <b>原页保留</b></span>
 </nav>
 
@@ -425,6 +427,8 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
   </div>
   <footer class="footer">数据源：广期所 · 碳酸锂期货主力合约日度收盘价；氢氧化锂日度报价（尚未接入，显示 —）</footer>
 </main></section>
+
+<section class="view" id="view-weekly"><main class="lpsd-w-page" id="lpsdWeeklyContent"></main></section>
 
 <section class="view" id="view-sources"><main class="content">
   <header class="view-head"><div><div class="view-kicker">MONITOR CONFIGURATION</div><h1>监控设置与更新频率</h1></div><div class="view-desc">用于定义未来自动扫描的数据范围、来源和核验流程</div></header>
@@ -1093,5 +1097,6 @@ button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid rgba
     .catch(function(){fire()});
 })();
 </script>
+<script src="weekly_summary_lpsd.js?v=20261201"></script>
 </body>
 </html>
