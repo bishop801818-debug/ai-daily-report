@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国汽车市场 · 2026年10月分析报告</title>
+<style>
+:root {
+  --primary: #1e3c72;
+  --primary-light: #2a5298;
+  --primary-dark: #15294d;
+  --text-color: #1a1a1a;
+  --text-secondary: #555;
+  --text-light: #888;
+  --border-color: #e0e0e0;
+  --bg-light: #f0f3f8;
+  --bg-white: #fff;
+  --green: #2e7d32;
+  --orange: #ef6c00;
+  --red: #c62828;
+  --blue-light: rgba(30,60,114,0.06);
+  --gold: #d4a017;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; color: var(--text-color); background: var(--bg-light); line-height: 1.8; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+
+.topbar { position: sticky; top: 0; z-index: 100; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.topbar-left { display: flex; align-items: center; gap: 8px; }
+.topbar-back-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.topbar-back-btn:hover { background: rgba(255,255,255,0.25); }
+.topbar-center { font-size: 18px; font-weight: 700; letter-spacing: 1px; }
+.topbar-right { font-size: 12px; opacity: 0.85; }
+
+.page-wrapper { display: flex; max-width: 1200px; margin: 0 auto; padding: 24px 16px; gap: 20px; }
+.toc-sidebar { flex: 0 0 200px; position: sticky; top: 80px; height: fit-content; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.toc-sidebar h3 { font-size: 13px; color: var(--primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); font-weight: 700; }
+.toc-list { list-style: none; }
+.toc-list li { margin-bottom: 4px; }
+.toc-list a { display: block; padding: 6px 8px; border-radius: 6px; font-size: 12px; color: var(--text-secondary); transition: all 0.2s; }
+.toc-list a:hover { background: var(--blue-light); color: var(--primary); }
+.toc-list a.active { background: var(--blue-light); color: var(--primary); font-weight: 600; }
+.toc-part { font-weight: 700; color: var(--text-color); }
+.toc-sub { padding-left: 16px; font-size: 11px; }
+.main-content { flex: 1; min-width: 0; }
+
+.report-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; padding: 40px 32px 32px; margin-bottom: 20px; }
+.report-header .report-subtitle { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+.report-header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+.report-header .report-meta { font-size: 13px; opacity: 0.75; display: flex; gap: 16px; flex-wrap: wrap; }
+.report-header .report-meta span { display: flex; align-items: center; gap: 4px; }
+
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+.kpi-card { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 3px solid var(--primary); }
+.kpi-label { font-size: 12px; color: var(--text-light); margin-bottom: 6px; font-weight: 500; }
+.kpi-value { font-size: 22px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.kpi-change { font-size: 12px; margin-top: 4px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+.kpi-change.up { background: rgba(46,127,50,0.1); color: var(--green); }
+.kpi-change.down { background: rgba(198,40,40,0.1); color: var(--red); }
+.kpi-change.neutral { background: rgba(100,100,100,0.08); color: var(--text-light); }
+
+.part-section { background: #fff; border-radius: 12px; margin-bottom: 20px; padding: 24px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.part-title { display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--border-color); }
+.part-title .part-num { width: 32px; height: 32px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0; }
+
+.insight-block { margin-bottom: 16px; line-height: 1.9; font-size: 14px; }
+.insight-block p { margin-bottom: 10px; text-align: justify; }
+.highlight { background: linear-gradient(transparent 60%, rgba(30,60,114,0.15) 60%); font-weight: 600; }
+.strong { font-weight: 700; color: var(--text-color); }
+
+.data-table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.data-table thead th { background: var(--bg-light); border-bottom: 2px solid var(--border-color); padding: 8px 12px; text-align: right; font-weight: 600; color: var(--text-secondary); }
+.data-table thead th:first-child { text-align: left; }
+.data-table tbody td { padding: 8px 12px; border-bottom: 1px solid var(--border-color); text-align: right; }
+.data-table tbody td:first-child { text-align: left; font-weight: 500; }
+.data-table tbody tr.row-highlight { background: var(--blue-light); }
+.data-table tbody tr.row-highlight td { color: var(--primary); font-weight: 600; }
+.data-table tbody tr:hover { background: var(--bg-light); }
+
+.chart-card { background: #fff; border-radius: 10px; padding: 20px; margin: 16px 0; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
+.chart-card h4 { font-size: 14px; color: var(--text-secondary); margin-bottom: 12px; font-weight: 600; }
+
+.callout { border-radius: 8px; padding: 14px 16px; margin: 14px 0; font-size: 13px; line-height: 1.8; }
+.callout-info { background: rgba(30,60,114,0.06); border-left: 4px solid var(--primary); }
+.callout-warn { background: rgba(239,108,0,0.08); border-left: 4px solid var(--orange); }
+.callout-danger { background: rgba(198,40,40,0.07); border-left: 4px solid var(--red); }
+.callout-success { background: rgba(46,127,50,0.08); border-left: 4px solid var(--green); }
+.callout-title { font-weight: 700; margin-bottom: 6px; font-size: 14px; }
+
+.sub-title { font-size: 15px; font-weight: 700; color: var(--text-color); margin: 20px 0 10px; display: flex; align-items: center; gap: 8px; }
+.sub-title::before { content: ''; width: 4px; height: 16px; background: var(--primary); border-radius: 2px; }
+
+.conclusion-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 12px; padding: 24px; margin-bottom: 20px; }
+.conclusion-banner h3 { font-size: 16px; margin-bottom: 10px; opacity: 0.9; }
+.conclusion-banner p { font-size: 15px; line-height: 1.8; }
+
+.rec-card { border-radius: 10px; padding: 16px 20px; margin: 12px 0; border: 1px solid; }
+.rec-opportunity { background: rgba(46,127,50,0.07); border-color: rgba(46,127,50,0.3); }
+.rec-risk { background: rgba(198,40,40,0.07); border-color: rgba(198,40,40,0.3); }
+.rec-action { background: rgba(30,60,114,0.07); border-color: rgba(30,60,114,0.3); }
+.rec-title { font-size: 14px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
+.rec-opportunity .rec-title { color: var(--green); }
+.rec-risk .rec-title { color: var(--red); }
+.rec-action .rec-title { color: var(--primary); }
+.rec-item { font-size: 13px; color: var(--text-secondary); padding: 5px 0; display: flex; gap: 8px; line-height: 1.7; }
+.rec-item::before { content: attr(data-num); font-weight: 700; color: var(--text-light); flex-shrink: 0; }
+
+.data-source { font-size: 11px; color: var(--text-light); margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--border-color); }
+.report-footer { text-align: center; color: var(--text-light); font-size: 12px; padding: 24px 0; margin-top: 20px; border-top: 1px solid var(--border-color); }
+
+.news-tag { display: inline-block; padding: 1px 6px; border-radius: 4px; font-size: 10px; font-weight: 700; margin-right: 4px; }
+.news-tag.p0 { background: rgba(198,40,40,0.15); color: var(--red); }
+.news-tag.p1 { background: rgba(239,108,0,0.12); color: var(--orange); }
+.news-tag.p2 { background: rgba(30,60,114,0.1); color: var(--primary); }
+.news-brief { font-size: 12px; color: var(--text-secondary); margin: 4px 0 0 0; padding-left: 0; }
+.news-brief li { margin: 3px 0; list-style: none; padding-left: 12px; position: relative; }
+.news-brief li::before { content: '•'; position: absolute; left: 0; color: var(--primary); }
+
+@media print { .topbar, .toc-sidebar { display: none; } .page-wrapper { padding: 0; } .main-content { max-width: 100%; } }
+@media (max-width: 1100px) { .toc-sidebar { display: none; } .kpi-row { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .kpi-row { grid-template-columns: 1fr; } }
+</style>
+<script src="./chart.min.js"></script>
+    <script src="bu_gate.js"></script>
+    <script>
+    (function(){
+      var ALLOWED_BU = ['czly','lpsd','sdmd','felt','sjl','dhx','lhy','kls','bych'];
+      window.addEventListener('load', function() {
+        var deptId = (function(){
+          var m = location.search.match(/[?&]__dept=([^&]+)/);
+          if(m) return decodeURIComponent(m[1]);
+          m = location.search.match(/[?&]departmentId=([^&]+)/);
+          if(m) return decodeURIComponent(m[1]);
+          m = location.hash.match(/[#&]dept=([^&]+)/);
+          if(m) return decodeURIComponent(m[1]);
+          return '';
+        })();
+        if (!deptId) return;
+        var ids = (deptId||'').split(',').map(function(s){return s.trim();}).filter(Boolean);
+        var hasAccess = ALLOWED_BU.some(function(bu) {
+          return isAllowed && isAllowed(bu, ids);
+        });
+        if (!hasAccess) {
+          document.body.innerHTML = '<div style="display:flex;align-items:center;justify-content:center;height:100vh;font-family:sans-serif;background:#f5f6fa"><div style="text-align:center;padding:48px;background:#fff;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,.08)"><div style="font-size:64px;margin-bottom:12px">⛔</div><div style="font-size:22px;font-weight:700;color:#c0392b">无权限访问</div><div style="margin-top:8px;color:#888;font-size:14px">您所在的部门无权查看该内容，请联系管理员。</div></div></div>';
+        }
+      });
+    })();
+    </script>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-left">
+    <a href="javascript:history.back()" class="topbar-back-btn">← 返回</a>
+  </div>
+  <div class="topbar-center">中国汽车市场 · 月度分析报告</div>
+  <div class="topbar-right">战略中心信息情报部</div>
+</div>
+
+<div class="page-wrapper">
+<aside class="toc-sidebar">
+  <h3>目 录</h3>
+  <ul class="toc-list">
+    <li><a href="#p1" class="toc-part">一、全球汽车市场</a></li>
+    <li><a href="#p1-1" class="toc-sub">　整体表现</a></li>
+    <li><a href="#p1-2" class="toc-sub">　分区域与国家</a></li>
+    <li><a href="#p2" class="toc-part">二、全球新能源市场</a></li>
+    <li><a href="#p3" class="toc-part">三、中国汽车市场</a></li>
+    <li><a href="#p3-1" class="toc-sub">　整体市场</a></li>
+    <li><a href="#p3-2" class="toc-sub">　乘用车TOP10</a></li>
+    <li><a href="#p3-3" class="toc-sub">　商用车市场</a></li>
+    <li><a href="#p4" class="toc-part">四、新能源乘用车</a></li>
+    <li><a href="#p4-1" class="toc-sub">　零售与渗透率</a></li>
+    <li><a href="#p4-2" class="toc-sub">　技术路线</a></li>
+    <li><a href="#p4-3" class="toc-sub">　级别与品牌</a></li>
+    <li><a href="#p5" class="toc-part">五、新能源商用车</a></li>
+    <li><a href="#p6" class="toc-part">六、出口分析</a></li>
+    <li><a href="#p7" class="toc-part">七、总结与建议</a></li>
+  </ul>
+</aside>
+
+<main class="main-content">
+
+<!-- ========== REPORT HEADER ========== -->
+<header class="report-header">
+  <div class="report-subtitle">战略中心信息情报部 · 汽车行业</div>
+  <h1>中国汽车市场 · 2026年10月分析报告</h1>
+  <div class="report-meta">
+    <span>📅 数据月份：2026年10月</span>
+    <span>📊 报告日期：2026年12月01日</span>
+    <span>⚙️ 数据来源：汽车行业数据库（12-01更新）· 乘联会/中汽协 · 行业新闻</span>
+  </div>
+</header>
+
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-label">全球汽车10月销量</div>
+    <div class="kpi-value">819.8万辆</div>
+    <div class="kpi-change down">▼ -7.92% YoY | 环比-0.6%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">全球NEV 10月销量</div>
+    <div class="kpi-value">258.9万辆</div>
+    <div class="kpi-change up">▲ +22.14% YoY | 渗透率31.6%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">中国NEV乘用车零售渗透率</div>
+    <div class="kpi-value">67.5%</div>
+    <div class="kpi-change up">▲ 再创历史新高</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">中国乘用车出口</div>
+    <div class="kpi-value">92.7万辆</div>
+    <div class="kpi-change up">▲ +62.32% YoY | 高位续增</div>
+  </div>
+</div>
+
+<!-- ========== PART 1: 全球汽车市场 ========== -->
+<section class="part-section" id="p1">
+  <div class="part-title"><span class="part-num">1</span>全球汽车市场分析</div>
+
+  <div class="sub-title" id="p1-1">一、全球整体表现</div>
+  <div class="insight-block">
+    <p>2026年10月，全球汽车销量<strong>819.8万辆</strong>，同比下滑7.92%，环比微降0.6%（9月824.4万辆）。1-10月全球累计销量约<strong>8,037.6万辆</strong>，累计同比微降0.70%。<span class="highlight">全球总量环比基本走平、同比降幅扩大至-7.92%</span>，主因中国（同比-9.22%）持续承压、欧洲同比-14.24%大幅走弱，俄罗斯（-20.09%）、墨西哥（-16.67%）显著收缩；北美同比转正（+4.33%）、其他地区守住相对韧性，区域分化延续且加剧。</p>
+    <p>从区域看：<strong>亚洲457.0万辆（占全球55.7%）</strong>但同比下滑9.57%，仍是全球体量与拖累主力；北美167.8万辆同比+4.33%、环比+1.05%稳中有升；欧洲135.4万辆同比-14.24%、环比-8.5%由9月修复后再度回落；其他地区59.6万辆同比-2.23%增速转弱。印度以+10.91%同比增速继续领跑主要市场，墨西哥-16.67%、俄罗斯-20.09%、韩国+7.87%（转正）分化明显，中国（-9.22%）、欧洲（-14.24%）等主力市场承压，美国（+4.33%）、英国（+6.05%）、德国（+2.63%）同比修复。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图1：全球分区域月度汽车销量趋势（2025.01-2026.10，万辆）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_global_region"></canvas></div>
+  </div>
+
+  <div class="sub-title" id="p1-2">二、分区域与国家表现（2026年10月）</div>
+  <table class="data-table">
+    <thead>
+      <tr><th>区域</th><th>10月销量（万辆）</th><th>同比</th><th>环比</th><th>YTD（万辆）</th><th>累计同比</th><th>全球份额</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>亚洲</td><td>457.0</td><td>-9.57%</td><td>+1.97%</td><td>4,209.6</td><td>-2.66%</td><td>55.7%</td></tr>
+      <tr><td>北美</td><td>167.8</td><td>+4.33%</td><td>+1.08%</td><td>1,681.6</td><td>-1.88%</td><td>20.5%</td></tr>
+      <tr><td>欧洲</td><td>135.4</td><td>-14.24%</td><td>-8.52%</td><td>1,538.0</td><td>+2.25%</td><td>16.5%</td></tr>
+      <tr><td>其他</td><td>59.6</td><td>-2.23%</td><td>-4.34%</td><td>608.4</td><td>+10.24%</td><td>7.3%</td></tr>
+      <tr class="row-highlight"><td>全球合计</td><td>819.8</td><td>-7.92%</td><td>-0.56%</td><td>8,037.6</td><td>-0.70%</td><td>100%</td></tr>
+    </tbody>
+  </table>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>国家</th><th>10月销量（万辆）</th><th>同比</th><th>YTD（万辆）</th><th>累计同比</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>中国</td><td>301.6</td><td>-9.22%</td><td>2,628.4</td><td>-4.93%</td></tr>
+      <tr><td>美国</td><td>137.2</td><td>+4.33%</td><td>1,367.6</td><td>-1.59%</td></tr>
+      <tr><td>印度</td><td>63.8</td><td>+10.91%</td><td>553.1</td><td>+21.01%</td></tr>
+      <tr><td>日本</td><td>38.2</td><td>-3.40%</td><td>392.7</td><td>+1.72%</td></tr>
+      <tr><td>英国</td><td>18.0</td><td>+6.05%</td><td>218.3</td><td>+9.31%</td></tr>
+      <tr><td>德国</td><td>28.4</td><td>+2.63%</td><td>271.9</td><td>+4.15%</td></tr>
+      <tr><td>法国</td><td>18.2</td><td>+3.08%</td><td>170.4</td><td>+2.33%</td></tr>
+      <tr><td>加拿大</td><td>16.5</td><td>-6.46%</td><td>163.6</td><td>-0.86%</td></tr>
+      <tr><td>意大利</td><td>14.8</td><td>+3.04%</td><td>154.9</td><td>+6.67%</td></tr>
+      <tr><td>墨西哥</td><td>14.1</td><td>-16.67%</td><td>150.5</td><td>-5.09%</td></tr>
+      <tr><td>韩国</td><td>13.7</td><td>+7.87%</td><td>136.9</td><td>-1.46%</td></tr>
+      <tr><td>俄罗斯</td><td>14.6</td><td>-20.09%</td><td>120.2</td><td>+1.12%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">📌 区域分化特征</div>
+    <p><strong>美国/英国/德国同比转正、中国同比降幅扩大、印度以+10.91%继续领跑</strong>：10月北美同比+4.33%转稳，美国（+4.33%）、英国（+6.05%）、德国（+2.63%）等成熟市场同比修复；中国（-9.22%）、韩国（+7.87%转正）、墨西哥（-16.67%）、俄罗斯（-20.09%）分化明显。欧洲9月大幅修复后10月再度回落（环比-8.5%、同比-14.24%）。<span class="highlight">新兴市场（印度+10.91%）领跑 vs 中国/墨西哥/俄罗斯承压的"结构性分化"延续</span>，结构性亮点仍由新能源汽车贡献。</p>
+  </div>
+</section>
+
+<!-- ========== PART 2: 全球新能源汽车市场 ========== -->
+<section class="part-section" id="p2">
+  <div class="part-title"><span class="part-num">2</span>全球新能源汽车市场分析</div>
+
+  <div class="insight-block">
+    <p>2026年10月，全球新能源汽车销量约<strong>258.9万辆</strong>，同比增长22.14%，环比微增0.8%（9月258.9万辆）。渗透率达<strong>31.6%</strong>，同比提升约2.5个百分点，环比+0.4pct，突破9月的31.2%再创新高。1-10月全球NEV累计销量<strong>2,107.6万辆</strong>。<span class="highlight">全球NEV渗透率再创新高，电动化趋势继续深化</span>，10月同比+22.14%主因中国（同比+11.5%）与欧洲（同比+14.5%）双驱动，渗透率稳居31%上方。</p>
+    <p>中国以181.7万辆（渗透率61.9%）占全球NEV销量的70.1%，占比环比提升，主导地位进一步强化。欧洲NEV销量41.2万辆（渗透率30.4%），同比+14.5%延续修复。北美12.1万辆（渗透率仅7.2%）同比+13.5%由9月-37.5%深度回落中转正。印度3.7万辆同比+80%、日本2.0万辆同比+126%、韩国3.1万辆同比+50.7%，<span class="strong">新兴市场电动化继续加速渗透</span>，其他地区（+73.1%）高速扩张。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图2：全球NEV月度销量及渗透率（2025.01-2026.10）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_global_nev"></canvas></div>
+  </div>
+
+  <div class="kpi-row" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 12px;">
+    <div class="kpi-card">
+      <div class="kpi-label">全球NEV 10月销量</div>
+      <div class="kpi-value">258.9万辆</div>
+      <div class="kpi-change up">▲ +22.14% YoY | +0.8% MoM</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-label">全球NEV渗透率</div>
+      <div class="kpi-value">31.6%</div>
+      <div class="kpi-change up">▲ 再创历史新高</div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>地区</th><th>10月NEV（万辆）</th><th>同比</th><th>渗透率</th><th>全球NEV份额</th></tr>
+    </thead>
+    <tbody>
+      <tr class="row-highlight"><td>中国</td><td>181.7</td><td>+11.5%</td><td>61.9%</td><td>70.1%</td></tr>
+      <tr><td>欧洲</td><td>41.2</td><td>+14.5%</td><td>30.4%</td><td>15.9%</td></tr>
+      <tr><td>北美</td><td>12.1</td><td>+13.5%</td><td>7.2%</td><td>4.7%</td></tr>
+      <tr><td>其他</td><td>15.1</td><td>+73.1%</td><td>15.2%</td><td>5.8%</td></tr>
+      <tr><td>印度</td><td>3.7</td><td>+80.0%</td><td>5.8%</td><td>1.4%</td></tr>
+      <tr><td>韩国</td><td>3.1</td><td>+50.7%</td><td>22.8%</td><td>1.2%</td></tr>
+      <tr><td>日本</td><td>2.0</td><td>+126.0%</td><td>5.4%</td><td>0.8%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">🔋 10月行业重要政策与产品动态</div>
+    <p><strong>① 新能源汽车出口退税率下调落地</strong>：财政部、税务总局明确2027年4月起新能源汽车出口增值税退税率由13%下调至9%，电池产品出口退税率2027年1月1日起取消；锂电池消费税恢复征收并逐步取消出口退税。这是继9月三元前驱体及正极材料出口退税取消后，对出海产业链的又一轮结构性政策调整，短期扰动出口节奏、长期倒逼产业升级。</p>
+    <p style="margin-top:6px"><strong>② 欧盟拟削减中国混动汽车进口量</strong>：10月欧盟传出拟将中国混合动力汽车进口量削减一半的讨论，叠加欧盟《电池法规》碳足迹新规2028年2月实施、REACH及ATEX指令对电池材料出口提出更高合规要求，中国动力电池出海合规成本持续上升，欧洲市场不确定性加大。</p>
+    <p style="margin-top:6px"><strong>③ 全固态电池产业化提速</strong>：比亚迪明确明年推出首款搭载固态电池的量产车型；清陶动力80亿元/10GWh固态电池项目一期投产；巨湾技研全国首个GWh级全固态电池产线投产下线；天赐、振华新材、昆仑新材等材料企业固态电解质中试线密集建成爬坡，固态电池产业化进入关键窗口期。</p>
+    <p style="margin-top:6px"><strong>④ 智能驾驶进入"规模应用期"与电池税政协同</strong>：城市NOA渗透率突破15%、华为乾崑智驾规模应用110万用户；工信部等四部门组织30余家车企座谈加强汽车产品创新设计管理；多项智能出行国际标准发布、中国主导充电适配器标准落地，上海拟推动自动驾驶在出租车应用。</p>
+  </div>
+</section>
+
+<!-- ========== PART 3: 中国汽车市场 ========== -->
+<section class="part-section" id="p3">
+  <div class="part-title"><span class="part-num">3</span>中国汽车市场分析</div>
+
+  <div class="sub-title" id="p3-1">一、整体市场表现</div>
+  <div class="insight-block">
+    <p>2026年10月，中国汽车市场销量<strong>301.6万辆</strong>，环比+2.0%，同比下滑9.2%（9月295.6万辆）。1-10月累计销量<strong>2,628.4万辆</strong>，累计同比下降4.93%。<span class="highlight">10月市场呈"环比回升、同比降幅扩大"特征</span>，环比+2.0%显示"银十"旺季需求韧性、供给端继续放量；但同比降幅扩大至-9.2%，主要受2025年同期高基数（332万辆）与燃油车需求持续疲软拖累。</p>
+    <p>从结构看：<strong>乘用车266.2万辆</strong>（环比+2.9%，同比-10.1%）为市场主力；<strong>商用车35.4万辆</strong>（环比-3.9%，同比-1.8%）<span class="strong">由9月同比转正后再度转弱</span>，基建与物流需求波动。出口92.7万辆（同比+62.32%，环比+0.9%）维持历史高位，<span class="highlight">出海持续作为消化国内产能的关键渠道</span>，1-10月累计出口809.1万辆。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图3：中国汽车月度销量及同比增速（2025-2026对比）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_cn_auto"></canvas></div>
+  </div>
+
+  <div class="sub-title" id="p3-2">二、乘用车TOP10车企（2026年10月）</div>
+  <div class="insight-block">
+    <p>10月<strong>比亚迪以46.80万辆稳居榜首</strong>（份额17.6%），同比增长9.67%，龙头优势进一步巩固。<strong>零跑汽车以10.30万辆（+46.57%）延续高速增长</strong>，上汽乘用车（12.39万，+32.68%）表现亮眼。<span class="highlight">自主品牌集中度持续走高</span>：TOP10中自主占据8席（比亚迪/奇瑞/吉利/五菱/上汽乘用车/长城/长安/零跑），合资仅一汽大众、上汽大众；吉利（-3.63%）、上汽通用五菱（-12.69%）、长城（-16.79%）、长安（-20.29%）同比下滑，一汽大众（-41.51%）和上汽大众（-32.07%）合资阵营大幅走弱。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图4：乘用车TOP10车企10月销量及同比增速</h4>
+    <div style="position:relative;height:320px;"><canvas id="chart_oem_top10"></canvas></div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>排名</th><th>企业</th><th>10月销量（万辆）</th><th>同比</th><th>份额</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>比亚迪汽车</td><td>46.80</td><td>+9.67%</td><td>17.6%</td></tr>
+      <tr><td>2</td><td>奇瑞汽车</td><td>28.25</td><td>+7.21%</td><td>10.6%</td></tr>
+      <tr><td>3</td><td>吉利汽车</td><td>27.61</td><td>-3.63%</td><td>10.4%</td></tr>
+      <tr><td>4</td><td>上汽通用五菱</td><td>12.81</td><td>-12.69%</td><td>4.8%</td></tr>
+      <tr><td>5</td><td>上汽乘用车</td><td>12.39</td><td>+32.68%</td><td>4.7%</td></tr>
+      <tr><td>6</td><td>长城汽车</td><td>10.73</td><td>-16.79%</td><td>4.0%</td></tr>
+      <tr><td>7</td><td>长安汽车</td><td>10.50</td><td>-20.29%</td><td>3.9%</td></tr>
+      <tr><td>8</td><td>零跑汽车</td><td>10.30</td><td>+46.57%</td><td>3.9%</td></tr>
+      <tr><td>9</td><td>一汽大众</td><td>7.53</td><td>-41.51%</td><td>2.8%</td></tr>
+      <tr><td>10</td><td>上汽大众</td><td>6.94</td><td>-32.07%</td><td>2.6%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="sub-title" id="p3-3">三、商用车市场</div>
+  <div class="insight-block">
+    <p>10月商用车销量<strong>35.4万辆</strong>，同比<strong>-1.8%</strong>，环比-3.9%。1-10月累计366.5万辆，累计同比+5.62%。<span class="highlight">商用车10月由9月同比转正转弱</span>，环比-3.9%显示"金九银十"后需求阶段性回落，但新能源商用车（渗透率52.2%）加速渗透支撑结构性韧性。结构性看，上汽商用车（+74.07%）、江淮汽车（+30.13%）、江铃（+15.84%）领涨；北汽福田以5.65万辆（份额15.9%）稳居榜首但同比持平（-0.04%），中国重汽（3.60万辆，份额10.1%、同比-6.49%）走弱。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图5：商用车TOP5车企10月销量对比</h4>
+    <div style="position:relative;height:280px;"><canvas id="chart_cv_top5"></canvas></div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>排名</th><th>整车厂</th><th>10月（万辆）</th><th>同比</th><th>份额</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>北汽福田</td><td>5.65</td><td>-0.04%</td><td>15.9%</td></tr>
+      <tr><td>2</td><td>中国重汽</td><td>3.60</td><td>-6.49%</td><td>10.1%</td></tr>
+      <tr><td>3</td><td>长安汽车</td><td>3.27</td><td>-1.81%</td><td>9.2%</td></tr>
+      <tr><td>4</td><td>上汽商用车</td><td>2.85</td><td>+74.07%</td><td>8.0%</td></tr>
+      <tr><td>5</td><td>东风商用车</td><td>2.36</td><td>-23.67%</td><td>6.7%</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ========== PART 4: 中国新能源乘用车 ========== -->
+<section class="part-section" id="p4">
+  <div class="part-title"><span class="part-num">4</span>中国新能源乘用车市场分析</div>
+
+  <div class="sub-title" id="p4-1">一、零售总量与渗透率</div>
+  <div class="insight-block">
+    <p>2026年10月，新能源乘用车零售销量<strong>110.9万辆</strong>，环比增长2.3%，同比下降13.7%（去年同期高基数）。渗透率达<strong>67.5%</strong>，较9月67.0%再升0.5个百分点，<span class="highlight">续创历史新高，连续多月稳守65%上方</span>。1-10月累计零售约886.9万辆，累计同比-12.9%。<span class="strong">渗透率持续抬升+销量同比下降"剪刀差"</span>显示燃油车加速出清、电驱动主导格局进一步巩固；"银十"旺季环比回升，多款新车型与以旧换新政策持续放量。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图6：NEV乘用车月度零售及渗透率（2025.01-2026.10）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_nev_retail"></canvas></div>
+  </div>
+
+  <div class="sub-title" id="p4-2">二、技术路线分析</div>
+  <div class="insight-block">
+    <p>10月BEV（纯电）零售<strong>77.0万辆</strong>（同比-5.3%），占NEV总量<strong>69.4%</strong>。PHEV（插电）22.6万辆（同比-37.0%），EREV（增程）11.4万辆（同比+0.9%）。<span class="highlight">BEV份额稳定在69%以上</span>，10月比亚迪动力电池西咸基地全面投产（签约到下线仅10个月）、固态电池量产提速，超充与能量密度提升持续强化纯电产品竞争力；<span class="strong">PHEV/EREV走势分化</span>（PHEV-37.0% vs EREV+0.9%），EREV全固态/增程车型放量带动增程份额回升，PHEV同比继续下滑主要受去年同期高基数影响。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图7：NEV分技术类型月度零售趋势（万辆）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_nev_type"></canvas></div>
+  </div>
+
+  <div class="sub-title" id="p4-3">三、级别分布与品牌格局</div>
+  <div class="insight-block">
+    <p>10月NEV乘用车<strong>A级车占比33.6%、B级26.5%</strong>，A+B合计60.1%。A0级20.8%环比回升，C级12.0%受益于高端车型放量，A00级仅7.2%。品牌方面，<strong>比亚迪25.03万辆（份额22.4%）遥遥领先</strong>，吉利13.17万辆（份额11.8%）位居第二，零跑（8.36万辆，份额7.5%、同比+31.1%）延续高增，上汽通用五菱（6.77万辆，环比+23.5%）、小米（5.01万辆，环比+25.3%）环比放量显著。10月新能源市场呈现"自主头部稳固、新势力分化、合资品牌几乎缺席"格局——TOP10中全部为自主品牌（含新势力），合资品牌已完全退出新能源零售前十。</p>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="chart-card" style="flex:1;min-width:280px;">
+      <h4>📊 图8：NEV乘用车分级别占比（10月）</h4>
+      <div style="position:relative;height:280px;"><canvas id="chart_nev_level"></canvas></div>
+    </div>
+    <div class="chart-card" style="flex:1;min-width:280px;">
+      <h4>📊 图9：NEV TOP10品牌市场份额（10月零售）</h4>
+      <div style="position:relative;height:280px;"><canvas id="chart_nev_brand"></canvas></div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>排名</th><th>品牌</th><th>10月零售（万辆）</th><th>同比</th><th>环比</th><th>份额</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td>比亚迪汽车</td><td>25.03</td><td>-15.4%</td><td>+1.4%</td><td>22.4%</td></tr>
+      <tr><td>2</td><td>吉利汽车</td><td>13.17</td><td>-19.8%</td><td>+10.0%</td><td>11.8%</td></tr>
+      <tr><td>3</td><td>零跑汽车</td><td>8.36</td><td>+31.1%</td><td>+6.9%</td><td>7.5%</td></tr>
+      <tr><td>4</td><td>长安汽车</td><td>6.89</td><td>-17.4%</td><td>+11.7%</td><td>6.2%</td></tr>
+      <tr><td>5</td><td>上汽通用五菱</td><td>6.77</td><td>-33.8%</td><td>+23.5%</td><td>6.1%</td></tr>
+      <tr><td>6</td><td>小米汽车</td><td>5.01</td><td>+3.0%</td><td>+25.3%</td><td>4.5%</td></tr>
+      <tr><td>7</td><td>奇瑞汽车</td><td>4.47</td><td>-22.5%</td><td>-4.5%</td><td>4.0%</td></tr>
+      <tr><td>8</td><td>上汽乘用车</td><td>3.89</td><td>+40.8%</td><td>-3.5%</td><td>3.5%</td></tr>
+      <tr><td>9</td><td>长城汽车</td><td>3.75</td><td>-8.6%</td><td>+16.9%</td><td>3.4%</td></tr>
+      <tr><td>10</td><td>小鹏汽车</td><td>3.69</td><td>-0.3%</td><td>+20.6%</td><td>3.3%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-info">
+    <div class="callout-title">📌 10月行业重要动态</div>
+    <p><span class="news-tag p0">P0</span><strong>新能源汽车出口退税率下调至9%：</strong>财政部、税务总局明确2027年4月起新能源汽车出口增值税退税率由13%下调至9%，电池产品出口退税2027年1月1日起取消，锂电池消费税恢复征收。中汽协数据显示前三季度新能源汽车产销稳增、出口大幅放量（前三季度电动汽车出口增72.3%），政策调整短期扰动出海节奏、中长期倒逼产业升级与本地化布局。</p>
+    <p style="margin-top:6px"><span class="news-tag p0">P0</span><strong>全固态电池产业化提速：</strong>比亚迪高级副总裁明确明年推出首款搭载固态电池的量产车型；清陶动力80亿元/10GWh固态电池项目一期投产；巨湾技研全国首个GWh级全固态电池产线投产下线；欧盟《电池法规》碳足迹新规2028年2月实施、REACH法规对电解液提出更高合规要求。</p>
+    <p style="margin-top:6px"><span class="news-tag p1">P1</span><strong>欧盟拟削减中国混动汽车进口量与智能化规模化：</strong>欧盟传出拟将中国混合动力汽车进口量削减一半的讨论；智能驾驶进入"规模应用期"，城市NOA渗透率破15%、华为乾崑智驾规模应用110万用户；工信部等四部门组织30余家车企座谈，多项智能出行国际标准发布、中国主导充电适配器标准落地、上海拟推动自动驾驶在出租车应用。</p>
+  </div>
+</section>
+
+<!-- ========== PART 5: 中国新能源商用车 ========== -->
+<section class="part-section" id="p5">
+  <div class="part-title"><span class="part-num">5</span>中国新能源商用车市场分析</div>
+
+  <div class="insight-block">
+    <p>2026年10月，新能源商用车零售销量<strong>12.10万辆</strong>，环比-7.42%，同比大增51.6%，渗透率达<strong>52.2%</strong>，较9月49.7%再升2.5个百分点，<span class="highlight">商用车NEV渗透率续创历史新高，首次突破五成"半壁江山"</span>。1-10月累计销量约97.65万辆。<span class="strong">商用车NEV渗透率52.2%</span>一举突破50%大关，环比+2.5pct、同比大幅提升，换电模式加速推广（北汽与宁德时代达成换电战略合作、宁德时代"电电增程"重卡方案发布、骐骥换电生态共建）与城市物流电动化政策加码继续推升渗透。</p>
+  </div>
+
+  <div class="callout callout-success">
+    <div class="callout-title">📌 商用车电动化加速：10月渗透率52.2%突破"半壁江山"</div>
+    <p>商用车NEV渗透率从2025年同期的约30%快速攀升至52.2%并突破五成大关，主因：①城市物流电动化政策加码与车网互动（V2G）商用车量产方案落地（福田风景i全球首款V2G商用车广州首发）；②换电模式在中重卡领域加速推广（北汽与宁德时代换电战略合作、宁德时代"电电增程"重卡方案、骐骥换电生态共建）；③经济性优势凸显（用电成本约为燃油的1/3）。10月乘用车NEV渗透率67.5%与商用车52.2%的差距进一步缩小。</p>
+  </div>
+
+  <div class="callout callout-info">
+    <div class="callout-title">📌 10月行业重要动态</div>
+    <p><span class="news-tag p1">P1</span><strong>换电与重卡电动化持续落地：</strong>北汽集团与宁德时代达成换电战略合作，宁德时代发布"电电增程"重卡动力电池方案（天行II发布即量产）、深度重算重卡换电经济账，骐骥换电生态共建推进；比亚迪动力电池西咸基地全面投产（签约到下线仅10个月）；福田风景i全球首款V2G商用车及配套充电桩广州首发，车网互动政策持续落地、商用车量产方案发布。</p>
+    <p style="margin-top:6px"><span class="news-tag p1">P1</span><strong>固态电池与"十五五"规划持续催化：</strong>《新型电池产业发展"十五五"规划》明确2030年全固态电池初步规模化应用；清陶动力80亿元/10GWh固态动力电池项目一期投产，亿纬锂能发布全固态电池与钠电方案，宁德时代麒麟电池、天恒储能系统等系列产品发布，为商用车动力电池中长期技术路线锚定方向。</p>
+  </div>
+</section>
+
+<!-- ========== PART 6: 出口分析 ========== -->
+<section class="part-section" id="p6">
+  <div class="part-title"><span class="part-num">6</span>中国新能源汽车出口分析</div>
+
+  <div class="insight-block">
+    <p>2026年10月，中国乘用车出口<strong>92.7万辆</strong>，同比<strong>+62.32%</strong>，环比+0.9%，<span class="highlight">连续10月维持80万辆以上历史高位</span>。1-10月累计出口809.1万辆。新能源乘用车出口<strong>59.12万辆</strong>，同比约+136.8%、环比+2.8%，NEV占乘用车出口比例达<strong>63.7%</strong>（乘用车NEV出口分类型单月总计59.12万辆）。</p>
+    <p>出口车企格局：<strong>比亚迪以16.52万辆（同比+106.2%）绝对领先</strong>，占NEV出口27.9%；<strong>奇瑞集团8.38万辆（+105.4%）、吉利集团7.77万辆（+246.4%）紧随其后</strong>，特斯拉5.90万辆（+66.3%）、长安（+264.8%）、零跑（+221.9%）、上汽（+207.1%）增速亮眼。BEV出口TOP目的地为<strong>比利时3.71万辆（+56%）、泰国2.83万（+97%）、澳大利亚2.58万（+159%）、巴西2.09万（+81%）、英国1.90万（+69%）</strong>；PHEV出口TOP目的地为<strong>英国1.94万辆（+90%）、巴西1.92万（+83%）、比利时1.80万（+392%）、俄罗斯1.26万、意大利0.98万（+318%）</strong>。10月欧洲/东南亚/大洋洲三大新兴市场继续领跑，新能源出口维持强劲增长。</p>
+  </div>
+
+  <div class="chart-card">
+    <h4>📊 图10：中国乘用车及NEV月度出口趋势（万辆）</h4>
+    <div style="position:relative;height:300px;"><canvas id="chart_export"></canvas></div>
+  </div>
+
+  <div style="display:flex;gap:16px;flex-wrap:wrap;">
+    <div class="chart-card" style="flex:1;min-width:280px;">
+      <h4>📊 图11：NEV出口分类型（10月，BEV vs PHEV）</h4>
+      <div style="position:relative;height:280px;"><canvas id="chart_export_type"></canvas></div>
+    </div>
+    <div class="chart-card" style="flex:1;min-width:280px;">
+      <h4>📊 图12：NEV出口TOP5车企（10月，万辆）</h4>
+      <div style="position:relative;height:280px;"><canvas id="chart_export_oem"></canvas></div>
+    </div>
+  </div>
+
+  <table class="data-table">
+    <thead>
+      <tr><th>车企</th><th>10月出口（万辆）</th><th>同比</th><th>占NEV出口</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>比亚迪汽车</td><td>16.52</td><td>+106.2%</td><td>27.9%</td></tr>
+      <tr><td>奇瑞集团</td><td>8.38</td><td>+105.4%</td><td>14.2%</td></tr>
+      <tr><td>吉利集团</td><td>7.77</td><td>+246.4%</td><td>13.2%</td></tr>
+      <tr><td>特斯拉</td><td>5.90</td><td>+66.3%</td><td>10.0%</td></tr>
+      <tr><td>上汽集团</td><td>4.60</td><td>+207.1%</td><td>7.8%</td></tr>
+      <tr><td>长安汽车</td><td>4.20</td><td>+264.8%</td><td>7.1%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="callout callout-warn">
+    <div class="callout-title">⚠️ 出口风险与机遇</div>
+    <p><strong>风险方面：</strong>欧盟拟将中国混合动力汽车进口量削减一半的讨论发酵，欧盟《电池法规》碳足迹新规2028年2月实施、REACH及ATEX指令对电池材料出口提出更高合规要求，出海合规成本持续上升；10月财政部明确新能源车出口退税率2027年4月起由13%下调至9%、电池产品出口退税2027年1月1日起取消，锂电池消费税恢复征收并逐步取消出口退税，短期扰动出口节奏与利润水平。</p>
+    <p style="margin-top:6px"><strong>机遇方面：</strong>10月PHEV出口增速（+162.1%）同比继续大幅跑赢（BEV+123.5%），<span class="highlight">PHEV与BEV双双维持120%以上同比增速</span>，插混车型在新兴市场（意大利+318%、比利时+392%、西班牙+201%）成为出口新引擎；比亚迪、奇瑞、吉利加速海外建厂（泰国、印尼、巴西、匈牙利）以本地化生产规避贸易壁垒，欧盟拟削减进口的讨论或将倒逼更多产能"出海建厂"而非"整车出海"，出海供应链与后市场需求持续扩容。</p>
+  </div>
+</section>
+
+<!-- ========== PART 7: 总结与建议 ========== -->
+<section class="part-section" id="p7">
+  <div class="part-title"><span class="part-num">7</span>总结与建议</div>
+
+  <div class="conclusion-banner">
+    <h3>核心结论</h3>
+    <p><strong>2026年10月全球及中国汽车市场核心特征为"全球总量环比走平但同比降幅扩大、NEV渗透率三线齐创新高、中国出口维持高位、出口退税与固态电池政策密集落地"。</strong>全球10月销量819.8万辆（-7.92%，环比-0.6%），中国/欧洲同比承压但美国/英国/德国修复，印度+10.91%继续领跑；全球NEV销量258.9万辆（+22.14%），渗透率31.6%再创历史新高；中国新能源乘用车零售渗透率67.5%续创新高，商用车NEV渗透率52.2%突破"半壁江山"，乘用车出口+62.32%持续高位（NEV占乘用车出口63.7%）。行业正经历"燃油车加速出清、新能源主导增量、出海成为第二增长曲线、出口退税与固态电池等政策调整密集落地"的多重变局，且10月出口退税率下调、欧盟拟削减中国混动汽车进口、全固态电池产业化提速等重大事件集中落地。</p>
+  </div>
+
+  <div class="rec-card rec-opportunity">
+    <div class="rec-title">💡 机会</div>
+    <div class="rec-item" data-num="①">全球NEV渗透率31.6%（再创新高）、中国乘用车零售渗透率67.5%、商用车52.2%首破五成——三大渗透率同步上行。宁德时代雷麒麟电池发布、全固态电池产业化提速（清陶80亿/10GWh投产、巨湾GWh级产线、比亚迪明年固态车型），带动冷却液、热管理液及固态电解质中间体需求量价齐升；海外新兴出口市场（巴西、泰国、澳大利亚、意大利）高增，配套出海供应链存在布局机遇。</div>
+    <div class="rec-item" data-num="②">出口市场结构性爆发（乘用车+62.32%，NEV出口+136.8%），PHEV与BEV双双维持120%以上同比增速，PHEV（+162.1%）跑赢BEV（+123.5%），意大利（+318%）、比利时（+392%）、西班牙（+201%）PHEV成为出口新引擎。比亚迪（+106.2%）、吉利（+246.4%）、长安（+264.8%）出口增速惊人，随车出海的汽车化学品供应链存在布局机遇；欧盟拟削减整车进口或倒逼更多"出海建厂"，本地化供应链机遇凸显。</div>
+    <div class="rec-item" data-num="③">商用车NEV渗透率52.2%首次突破"半壁江山"（同比大幅提升），北汽与宁德时代换电战略合作、宁德时代"电电增程"重卡方案发布、福田首款V2G商用车首发、车网互动政策落地，新能源商用车热管理、制动液、冷却液高端化需求显著增长。</div>
+    <div class="rec-item" data-num="④">《新型电池产业"十五五"规划》明确2030年全固态初步规模化应用，比亚迪、清陶、巨湾等头部企业固态电池密集投产；工信部等四部门组织车企座谈、智能化规模应用期（城市NOA渗透率破15%）持续利好头部电池材料与整机配套，智能出行国际标准发布为中国主导充电适配器标准奠定基础。</div>
+  </div>
+
+  <div class="rec-card rec-risk">
+    <div class="rec-title">⚠️ 风险</div>
+    <div class="rec-item" data-num="①">全球汽车总量同比降幅扩大至-7.92%（9月-6.14%趋势延续），中国同比-9.22%且累计-4.93%，欧洲-14.24%、俄罗斯-20.09%、墨西哥-16.67%；全球"K型分化"持续，"银十"环比仅微增0.6%，四季度能否延续存在不确定性。</div>
+    <div class="rec-item" data-num="②">中国新能源乘用车零售量同比-13.7%（去年同期高基数+燃油出清），PHEV连续多月同比下滑（10月PHEV-37.0%），渗透率上行但绝对值承压；若高基数延续，四季度/明年一季度销量同比压力仍存。</div>
+    <div class="rec-item" data-num="③">新能源车出口退税率2027年4月起由13%下调至9%、电池产品出口退税2027年1月起取消、锂电池消费税恢复征收，叠加欧盟拟将中国混动汽车进口量削减一半、欧盟《电池法规》碳足迹新规2028年2月实施，出海合规与税负成本上升，可能扰动出口节奏与动力电池海外需求预期。</div>
+    <div class="rec-item" data-num="④">合资品牌承压加剧（一汽大众-41.5%、上汽大众-32.1%、长安-20.3%）、乘用车集中度持续抬升，技术路线受固态电池/快充等技术迭代影响存在不确定性；出口退税与消费税调整或致上游锂电材料短期需求预期转弱，原材料价格与终端需求节奏可能出现错配。</div>
+  </div>
+
+  <div class="rec-card rec-action">
+    <div class="rec-title">🎯 战略建议</div>
+    <div class="rec-item" data-num="①"><strong>把握NEV渗透率三突破窗口（乘用车67.5%+商用车52.2%+全球31.6%）：</strong>电动车热管理价值量约为燃油车1.5-2倍，BEV占比稳定69%进一步扩大冷却液/热管理化学品需求；建议加快新能源专属低电导产品（MC-500系列）开发与头部车企认证，承接高端替代窗口期。</div>
+    <div class="rec-item" data-num="②"><strong>紧盯出口退税调整与头部客户出海战略：</strong>10月PHEV出口+162.1%继续跑赢BEV（+123.5%），比亚迪（+106.2%）、吉利（+246.4%）、长安（+264.8%）增速惊人；出口退税率下调将推动更多产能"出海建厂"，建议评估在巴西、泰国、意大利、西班牙等核心市场设立技术服务网络的可行性，把握随车出海与本地化供应链机遇，同时关注欧盟贸易政策风险。</div>
+    <div class="rec-item" data-num="③"><strong>关注商用车电动化加速与换电/固态双主线：</strong>商用车NEV渗透率52.2%首破五成且仍在提升，北汽-宁德换电合作、"电电增程"方案、福田V2G开启车网互动新场景；建议加快高规格热管理产品量产认证，抢占新能源商用车、重卡换电与车网互动后市场先机，前瞻布局固态电池电解质/隔膜配套。</div>
+    <div class="rec-item" data-num="④"><strong>对接固态电池产业化与智能化"规模应用期"：</strong>"十五五"规划明确2030年全固态初步规模化应用，比亚迪/清陶/巨湾等头部固态产线密集落地、城市NOA渗透率破15%开启智能化放量，建议前瞻布局固态电池配套材料与新型润滑/冷却需求，评估L3智驾准入、自动驾驶出租车（上海试点）带来的新应用场景，并完善出口合规体系以应对退税调整与欧盟碳足迹新规。</div>
+  </div>
+</section>
+
+<footer class="report-footer">
+  <p>数据来源：汽车行业数据库（automotive_embedded_data.js，更新至2026年12月01日，含2026年10月完整数据）· 乘联会/中汽协月度数据 · 行业新闻模块（10月生效政策与事件综合）</p>
+  <p>战略中心信息情报部 · 每月发布 · © 2026</p>
+</footer>
+
+</main>
+</div><!-- page-wrapper -->
+
+<!-- ========== CHARTS (12个) ========== -->
+
+<script>
+// Chart 1: 全球分区域月度销量 (2025.01-2026.10)
+new Chart(document.getElementById('chart_global_region').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
+    datasets: [
+      { label: '亚洲', data: [347.35,320.01,438.22,367.72,374.64,404.11,376.60,388.28,447.28,478.20,478.65,462.11,386.42,312.87,442.39,391.76,401.05,424.66,409.44,404.49,448.17,456.99], backgroundColor: 'rgba(30,60,114,0.8)', borderWidth: 0, borderRadius: 2 },
+      { label: '北美', data: [138.91,149.74,195.08,180.27,182.30,159.14,170.08,178.47,158.21,159.39,159.37,180.38,137.20,145.84,174.52,171.49,182.54,171.15,171.89,171.77,165.95,167.76], backgroundColor: 'rgba(42,82,152,0.6)', borderWidth: 0, borderRadius: 2 },
+      { label: '欧洲', data: [115.72,112.31,162.84,127.86,128.49,144.94,108.59,100.90,150.41,141.00,135.64,150.23,102.65,114.07,179.27,136.24,121.23,160.97,124.89,101.25,147.99,135.38], backgroundColor: 'rgba(65,105,180,0.4)', borderWidth: 0, borderRadius: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.raw + ' 万辆' } } },
+    scales: {
+      x: { stacked: true, ticks: { font: { size: 9 } }, grid: { display: false } },
+      y: { stacked: true, title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Chart 2: 全球NEV销量及渗透率
+new Chart(document.getElementById('chart_global_nev').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
+    datasets: [
+      { label: 'NEV销量（万辆）', data: [134.0,129.0,179.0,166.0,180.0,188.0,177.0,188.0,224.0,212.0,224.0,222.0,144.0,127.0,202.0,183.2,201.95,230.57,214.53,216.52,256.83,258.93], backgroundColor: 'rgba(46,127,50,0.7)', borderColor: '#2e7d32', borderWidth: 1.5, borderRadius: 4, yAxisID: 'y' },
+      { label: '渗透率（右轴%）', data: [19.0,19.0,20.0,22.0,23.0,23.0,23.0,25.0,27.0,26.0,27.0,26.0,19.8,19.1,22.3,24.2,26.6,28.1,28.0,29.3,31.2,31.6], type: 'line', borderColor: '#ef6c00', backgroundColor: 'rgba(239,108,0,0.1)', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#ef6c00', tension: 0.4, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? ctx.raw + ' 万辆' : ctx.raw + '%' } } },
+    scales: {
+      y: { position: 'left', title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y1: { position: 'right', title: { display: true, text: '渗透率%', font: { size: 11 } }, min: 10, max: 35, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+// Chart 3: 中国汽车月度销量及同比
+new Chart(document.getElementById('chart_cn_auto').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
+    datasets: [
+      { label: '2025年月销量', data: [242,213,292,259,269,290,259,286,323,332,343,327,null,null,null,null,null,null,null,null,null,null], backgroundColor: 'rgba(30,60,114,0.25)', borderColor: 'rgba(30,60,114,0.4)', borderWidth: 1.5, borderRadius: 3, yAxisID: 'y' },
+      { label: '2026年月销量', data: [null,null,null,null,null,null,null,null,null,null,null,null,235,181,290,253,262.9,281,258.4,271.2,295.6,301.6], backgroundColor: 'rgba(30,60,114,0.8)', borderColor: '#1e3c72', borderWidth: 1.5, borderRadius: 3, yAxisID: 'y' },
+      { label: '同比增速（右轴%）', data: [null,null,null,null,null,null,null,null,null,null,null,null,-3.2,-15.2,-0.5,-2.5,-2.1,-3.2,-0.3,-5.1,-8.4,-9.2], type: 'line', borderColor: '#c62828', borderWidth: 2, pointRadius: 3, pointBackgroundColor: '#c62828', tension: 0.4, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => { if (ctx.raw === null) return '无数据'; return ctx.datasetIndex === 2 ? ctx.raw + '%' : ctx.raw + ' 万辆'; } } } },
+    scales: {
+      y: { position: 'left', title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y1: { position: 'right', title: { display: true, text: '同比%', font: { size: 11 } }, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+// Chart 4: 乘用车TOP10车企10月
+new Chart(document.getElementById('chart_oem_top10').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['比亚迪','奇瑞','吉利','五菱','上汽乘用车','长城','长安','零跑','一汽大众','上汽大众'],
+    datasets: [
+      { label: '10月销量（万辆）', data: [46.80,28.25,27.61,12.81,12.39,10.73,10.50,10.30,7.53,6.94], backgroundColor: 'rgba(30,60,114,0.8)', borderColor: '#1e3c72', borderWidth: 1, borderRadius: 4 },
+      { label: '同比增速（右轴%）', data: [9.67,7.21,-3.63,-12.69,32.68,-16.79,-20.29,46.57,-41.51,-32.07], type: 'line', borderColor: '#ef6c00', borderWidth: 2, pointRadius: 4, pointBackgroundColor: '#ef6c00', tension: 0.3, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? ctx.raw + ' 万辆' : ctx.raw + '%' } } },
+    scales: {
+      x: { title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y1: { position: 'right', ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+// Chart 5: 商用车TOP5
+new Chart(document.getElementById('chart_cv_top5').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['北汽福田','中国重汽','长安汽车','上汽商用车','东风商用车'],
+    datasets: [
+      { label: '10月销量（万辆）', data: [5.65,3.60,3.27,2.85,2.36], backgroundColor: ['rgba(30,60,114,0.9)','rgba(42,82,152,0.8)','rgba(65,105,180,0.7)','rgba(100,140,200,0.6)','rgba(135,170,220,0.5)'], borderWidth: 1, borderRadius: 4 },
+      { label: '同比增速', data: [-0.04,-6.49,-1.81,74.07,-23.67], type: 'line', borderColor: '#ef6c00', borderWidth: 2, pointRadius: 5, pointBackgroundColor: '#ef6c00', tension: 0.3, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? ctx.raw + ' 万辆' : ctx.raw + '%' } } },
+    scales: {
+      y: { title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y1: { position: 'right', title: { display: true, text: '同比%', font: { size: 11 } }, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+// Chart 6: NEV乘用车零售及渗透率
+new Chart(document.getElementById('chart_nev_retail').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
+    datasets: [
+      { label: 'NEV零售（万辆）', data: [74.0,69.0,99.1,91.1,102.1,111.1,98.7,111.5,129.9,128.1,132.1,133.7,59.6,46.4,85.2,84.8,95.0,100.7,95.1,100.5,108.4,110.9], backgroundColor: 'rgba(46,127,50,0.7)', borderColor: '#2e7d32', borderWidth: 1.5, borderRadius: 4, yAxisID: 'y' },
+      { label: '渗透率（右轴%）', data: [44.3,48.0,51.1,51.5,52.9,53.3,54.0,55.2,57.9,57.0,59.4,59.1,38.6,44.9,51.5,61.4,62.9,62.8,65.1,65.2,67.0,67.5], type: 'line', borderColor: '#ef6c00', backgroundColor: 'rgba(239,108,0,0.1)', borderWidth: 2.5, pointRadius: 4, pointBackgroundColor: '#ef6c00', tension: 0.4, fill: false, yAxisID: 'y1' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.datasetIndex === 0 ? ctx.raw + ' 万辆' : ctx.raw + '%' } } },
+    scales: {
+      y: { position: 'left', title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y1: { position: 'right', title: { display: true, text: '渗透率%', font: { size: 11 } }, min: 25, max: 70, ticks: { font: { size: 10 }, callback: v => v + '%' }, grid: { display: false } }
+    }
+  }
+});
+
+// Chart 7: NEV分技术类型
+new Chart(document.getElementById('chart_nev_type').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
+    datasets: [
+      { label: 'BEV纯电', data: [43.0,42.7,64.6,55.9,61.3,66.0,60.7,69.0,83.2,81.2,82.7,78.2,34.8,27.8,56.8,57.9,63.7,68.5,64.7,69.8,76.5,77.0], backgroundColor: 'rgba(30,60,114,0.8)', borderWidth: 0, borderRadius: 2 },
+      { label: 'PHEV插电', data: [25.0,19.9,26.8,26.0,29.8,33.1,27.8,32.0,36.0,36.0,37.8,41.0,17.2,13.4,20.4,19.2,22.8,24.1,21.9,22.6,23.2,22.6], backgroundColor: 'rgba(65,105,180,0.6)', borderWidth: 0, borderRadius: 2 },
+      { label: 'EREV增程', data: [6.4,6.0,7.7,8.6,11.6,12.0,10.2,10.5,10.6,11.2,11.6,14.5,7.6,5.2,7.6,7.9,8.5,8.2,8.5,8.1,8.8,11.4], backgroundColor: 'rgba(135,170,220,0.5)', borderWidth: 0, borderRadius: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.raw + ' 万辆' } } },
+    scales: {
+      x: { stacked: true, ticks: { font: { size: 9 } }, grid: { display: false } },
+      y: { stacked: true, title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Chart 8: NEV分级别占比 (donut, 10月)
+new Chart(document.getElementById('chart_nev_level').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['A级 33.6%','B级 26.5%','A0级 20.8%','C级 12.0%','A00级 7.2%'],
+    datasets: [{
+      data: [33.6, 26.5, 20.8, 12.0, 7.2],
+      backgroundColor: ['rgba(30,60,114,0.9)','rgba(42,82,152,0.75)','rgba(65,105,180,0.6)','rgba(100,140,200,0.45)','rgba(135,170,220,0.3)'],
+      borderColor: '#fff', borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 10 }, padding: 12 } }, tooltip: { callbacks: { label: ctx => ctx.label } } }
+  }
+});
+
+// Chart 9: NEV TOP10品牌市场份额
+new Chart(document.getElementById('chart_nev_brand').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['比亚迪','吉利','零跑','长安','五菱','小米','奇瑞','上汽乘用车','长城','小鹏'],
+    datasets: [{
+      label: '10月零售（万辆）',
+      data: [25.03,13.17,8.36,6.89,6.77,5.01,4.47,3.89,3.75,3.69],
+      backgroundColor: ['rgba(30,60,114,0.9)','rgba(35,70,130,0.8)','rgba(40,80,145,0.7)','rgba(50,90,155,0.65)','rgba(60,100,165,0.6)','rgba(70,110,175,0.55)','rgba(80,120,185,0.5)','rgba(90,130,195,0.45)','rgba(100,140,200,0.4)','rgba(110,150,210,0.35)'],
+      borderWidth: 0, borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + ' 万辆' } } },
+    scales: {
+      x: { title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y: { ticks: { font: { size: 10 } } }
+    }
+  }
+});
+
+// Chart 10: 出口趋势
+new Chart(document.getElementById('chart_export').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['25-01','25-02','25-03','25-04','25-05','25-06','25-07','25-08','25-09','25-10','25-11','25-12','26-01','26-02','26-03','26-04','26-05','26-06','26-07','26-08','26-09','26-10'],
+    datasets: [
+      { label: '乘用车出口', data: [39.5,37.1,41.0,43.1,46.8,50.2,49.9,53.3,56.0,57.1,62.4,64.1,58.9,58.6,74.8,79.6,80.9,90.5,92.2,89.0,91.9,92.7], backgroundColor: 'rgba(30,60,114,0.7)', borderColor: '#1e3c72', borderWidth: 1.5, borderRadius: 4, yAxisID: 'y' },
+      { label: '新能源出口', data: [15.0,13.1,15.8,20.0,21.2,20.5,22.5,22.4,22.2,25.6,30.0,30.0,30.2,28.2,37.1,43.0,44.6,52.3,55.3,52.6,57.1,60.6], backgroundColor: 'rgba(46,127,50,0.7)', borderColor: '#2e7d32', borderWidth: 1.5, borderRadius: 4, yAxisID: 'y' }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'top', labels: { font: { size: 11 }, boxWidth: 12 } }, tooltip: { callbacks: { label: ctx => ctx.raw + ' 万辆' } } },
+    scales: { y: { title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } } }
+  }
+});
+
+// Chart 11: NEV出口分类型 (BEV vs PHEV)
+new Chart(document.getElementById('chart_export_type').getContext('2d'), {
+  type: 'doughnut',
+  data: {
+    labels: ['BEV 61.6%','PHEV 38.4%'],
+    datasets: [{
+      data: [36.44, 22.68],
+      backgroundColor: ['rgba(30,60,114,0.85)','rgba(46,127,50,0.85)'],
+      borderColor: '#fff', borderWidth: 2
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { position: 'bottom', labels: { font: { size: 11 }, padding: 12 } }, tooltip: { callbacks: { label: ctx => ctx.label + '（' + ctx.raw + ' 万辆）' } } }
+  }
+});
+
+// Chart 12: NEV出口TOP5车企
+new Chart(document.getElementById('chart_export_oem').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['比亚迪','奇瑞集团','吉利集团','特斯拉','上汽集团'],
+    datasets: [{
+      label: '10月出口（万辆）',
+      data: [16.52, 8.38, 7.77, 5.90, 4.60],
+      backgroundColor: ['rgba(30,60,114,0.9)','rgba(46,127,50,0.85)','rgba(65,105,180,0.8)','rgba(239,108,0,0.75)','rgba(100,140,200,0.7)'],
+      borderWidth: 0, borderRadius: 4
+    }]
+  },
+  options: {
+    indexAxis: 'y',
+    responsive: true, maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { callbacks: { label: ctx => ctx.raw + ' 万辆' } } },
+    scales: {
+      x: { title: { display: true, text: '万辆', font: { size: 11 } }, ticks: { font: { size: 10 } } },
+      y: { ticks: { font: { size: 10 } } }
+    }
+  }
+});
+</script>
+
+
+    <script src="./assets/ai_fab_inject.js"></script>
+</body>
+</html>
