@@ -122,6 +122,8 @@ if old_cnt:
 #       并检查早报标题的关键实体片段是否出现在正文。
 #       仅对可达 URL 判定；不可达 URL 记 WARN（可能是网络抖动），不硬失败。
 print("\n[7] URL 语义一致性（抓取页面标题/正文比对）：")
+import gzip
+import io
 import ssl as _ssl
 import urllib.request as _ureq
 
@@ -146,9 +148,19 @@ def _fetch_text(url, timeout=20, retries=3):
     for attempt in range(retries):
         try:
             req = _ureq.Request(url, headers={'User-Agent': _UA,
-                                              'Accept': 'text/html,application/xhtml+xml,*/*',
-                                              'Accept-Language': 'zh-CN,zh;q=0.9'})
-            raw = _ureq.urlopen(req, timeout=timeout, context=_ctx).read()
+                                             'Accept': 'text/html,application/xhtml+xml,*/*',
+                                             'Accept-Encoding': 'identity',
+                                             'Accept-Language': 'zh-CN,zh;q=0.9'})
+            _resp = _ureq.urlopen(req, timeout=timeout, context=_ctx)
+            raw = _resp.read()
+            # 【2026-12-02 修复】部分站点（news.smm.cn 等）无视 Accept-Encoding 仍回 gzip，
+            # urllib 不自动解压 ⇒ raw 是压缩流 ⇒ decode 成乱码 ⇒ recall=0 被误判「语义错配」。
+            # 实测：加 identity 后同一 URL 返回 2374 字节正常中文正文。
+            if _resp.headers.get('Content-Encoding', '').lower() == 'gzip':
+                try:
+                    raw = gzip.decompress(raw)
+                except Exception:
+                    raw = gzip.GzipFile(fileobj=io.BytesIO(raw)).read()
             if not raw or len(raw) < 512:
                 raise ValueError('空响应(%d bytes)：反爬限流，非真实空页面' % len(raw))
             for enc in ('utf-8', 'gbk', 'gb18030'):
