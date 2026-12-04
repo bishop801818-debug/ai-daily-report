@@ -346,8 +346,10 @@ function pct(v, fieldName) {
     let s = String(v);
     // 去掉 " 00:00:00" 和 "T00:00:00" 时间后缀（日期字段）
     s = s.replace(/ ?00:00:00$/, '').replace(/T00:00:00$/, '');
-    // 含环比/同比的字段：乘100后追加%，保留两位小数
-    if ((fieldName && (fieldName.includes('同比') || fieldName.includes('环比'))) && !s.includes('%')) {
+    // 含环比/同比/利用率/占比/渗透率 等百分比字段：乘100后追加%，保留两位小数
+    // （数据层真值恒为小数比率，展示层才 *100 加 %）
+    const pctKeys = ['同比','环比','利用率','占比','渗透率','增长率','增幅','份额'];
+    if (fieldName && pctKeys.some(k => fieldName.includes(k)) && !s.includes('%')) {
         const n = parseFloat(v);
         if (!isNaN(n)) s = (n * 100).toFixed(2) + '%';
     }
@@ -456,7 +458,7 @@ function renderIndustryTable(cfg, data) {
         <div class="metric-card"><div class="metric-label">月度产量（${pct(latest['月份'])}）</div>
             <div class="metric-value">${fmtNum(latest['月度产量'])}<span class="metric-unit">吨</span></div></div>
         <div class="metric-card"><div class="metric-label">产能利用率（${pct(latest['月份'])}）</div>
-            <div class="metric-value">${pct(latest['产能利用率'])}</div></div>
+            <div class="metric-value">${pct(latest['产能利用率'], '产能利用率')}</div></div>
         <div class="metric-card"><div class="metric-label">月度产能（${pct(latest['月份'])}）</div>
             <div class="metric-value">${fmtNum(latest['月度产能'])}<span class="metric-unit">吨</span></div></div>
     `;
