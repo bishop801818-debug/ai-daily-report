@@ -711,6 +711,20 @@ def main():
             else:
                 log("✅ assets/ 无未引用图片，无需清理")
 
+        # 【2026-12-04 瘦身】显式剔除包内【已证实无任何页面引用的死资源】。
+        #   dragon_anim.gif / dragon_4combined_hover_static.png：旧版首页"龙"动画资源，
+        #   现首页用 assets/hero-banner.webp。全包扫描确认仅被 embedded/inline_07.js（非部署
+        #   变体，不被任何打包页加载）引用 —— 正因这个死 js，上面的 4.15 孤儿清理会误判龙动画为
+        #   "被引用"而保留。此处显式删除，累计省 1.3MB（tar.gz 17.61→16.26MB）。若日后恢复龙动画删本块。
+        for _dead in ("dragon_anim.gif", "dragon_4combined_hover_static.png"):
+            _dfp = os.path.join(DST, "assets", _dead)
+            if os.path.isfile(_dfp):
+                try:
+                    os.remove(_dfp)
+                    log(f"🧹 已剔除死资源: assets/{_dead}")
+                except OSError as _e:
+                    log(f"⚠️  死资源删除失败({_e})，交由后续校验兜底")
+
     # 4.2 复制 data/ 目录（市场行情监控数据源）
     if os.path.exists(BASE + "/data"):
         if os.path.exists(DST + "/data"): safe_rmtree(DST + "/data")
