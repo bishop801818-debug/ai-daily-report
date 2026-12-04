@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中国三元前驱体市场 · 2026年10月分析报告</title>
+<style>
+:root {
+  --primary: #1e3c72;
+  --primary-light: #2a5298;
+  --primary-dark: #15294d;
+  --text-color: #1a1a1a;
+  --text-secondary: #555;
+  --text-light: #888;
+  --border-color: #e0e0e0;
+  --bg-light: #f0f3f8;
+  --bg-white: #fff;
+  --green: #2e7d32;
+  --orange: #ef6c00;
+  --red: #c62828;
+  --blue-light: rgba(30,60,114,0.06);
+  --gold: #d4a017;
+  --sjld: #7986cb;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif; color: var(--text-color); background: var(--bg-light); line-height: 1.8; font-size: 14px; }
+a { color: inherit; text-decoration: none; }
+
+/* ===== Topbar ===== */
+.topbar { position: sticky; top: 0; z-index: 100; background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; padding: 0 24px; height: 56px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.18); }
+.topbar-left { display: flex; align-items: center; gap: 8px; }
+.topbar-back-btn { background: rgba(255,255,255,0.15); color: #fff; border: 1px solid rgba(255,255,255,0.3); padding: 5px 14px; border-radius: 20px; font-size: 12px; cursor: pointer; transition: all 0.2s; }
+.topbar-back-btn:hover { background: rgba(255,255,255,0.25); }
+.topbar-title { font-size: 15px; font-weight: 600; }
+.topbar-date { font-size: 12px; color: rgba(255,255,255,0.7); }
+
+/* ===== Page Layout ===== */
+.page-wrapper { display: flex; max-width: 1280px; margin: 0 auto; padding: 24px 16px; gap: 20px; }
+
+/* ===== TOC Sidebar ===== */
+.toc-sidebar { flex: 0 0 210px; position: sticky; top: 80px; height: fit-content; background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-top: 3px solid var(--primary); }
+.toc-sidebar h3 { font-size: 13px; color: var(--primary); margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid var(--primary); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.toc-list { list-style: none; }
+.toc-list li { margin-bottom: 3px; }
+.toc-list a { display: block; padding: 6px 10px; border-radius: 6px; font-size: 12px; color: var(--text-secondary); transition: all 0.2s; }
+.toc-list a:hover { background: var(--blue-light); color: var(--primary); }
+.toc-list a.active { background: var(--blue-light); color: var(--primary); font-weight: 600; }
+.toc-part { font-weight: 700; color: var(--text-color); }
+.toc-sub { padding-left: 18px; font-size: 11px; color: var(--text-light); }
+.toc-divider { height: 1px; background: var(--border-color); margin: 8px 0; }
+.toc-sjld { background: rgba(121,134,203,0.08) !important; border-left: 2px solid var(--sjld); }
+.toc-sjld:hover { background: rgba(121,134,203,0.14) !important; color: var(--sjld) !important; }
+.toc-sjld.active { background: rgba(121,134,203,0.14) !important; color: var(--sjld) !important; font-weight: 700; }
+
+/* ===== Main Content ===== */
+.main-content { flex: 1; min-width: 0; }
+.container { max-width: 100%; padding: 0; }
+
+/* Header */
+.report-header { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; padding: 40px 32px 32px; margin-bottom: 20px; }
+.report-header .subtitle { font-size: 14px; opacity: 0.8; margin-bottom: 8px; }
+.report-header h1 { font-size: 26px; font-weight: 700; margin-bottom: 8px; }
+.report-header .meta-row { display: flex; gap: 20px; flex-wrap: wrap; font-size: 13px; opacity: 0.75; }
+.report-header .meta-row span { display: flex; align-items: center; gap: 4px; }
+
+/* KPI Row */
+.kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+.kpi-card { background: #fff; border-radius: 14px; padding: 18px 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border-top: 3px solid var(--primary); }
+.kpi-card .kpi-label { font-size: 12px; color: var(--text-light); margin-bottom: 6px; font-weight: 500; }
+.kpi-card .kpi-value { font-size: 24px; font-weight: 800; color: var(--primary); line-height: 1.2; }
+.kpi-card .kpi-change { font-size: 12px; margin-top: 4px; font-weight: 600; padding: 2px 8px; border-radius: 10px; display: inline-block; }
+.kpi-card .kpi-change.up { background: rgba(46,125,50,0.1); color: var(--green); }
+.kpi-card .kpi-change.down { background: rgba(198,40,40,0.1); color: var(--red); }
+
+/* Part Section */
+.part-section { background: #fff; border-radius: 14px; padding: 28px 32px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+.part-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 2px solid var(--primary); }
+.part-num { background: var(--primary); color: #fff; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 700; flex-shrink: 0; }
+.part-title { font-size: 18px; font-weight: 700; color: var(--primary-dark); }
+.part-subtitle { font-size: 13px; color: var(--text-light); margin-left: auto; }
+
+.section-title { font-size: 16px; font-weight: 700; color: var(--primary-dark); margin: 20px 0 12px; padding-left: 12px; border-left: 3px solid var(--primary); }
+.section-title-sm { font-size: 14px; font-weight: 700; color: var(--primary-dark); margin: 16px 0 10px; }
+
+/* Data Table */
+.data-table { width: 100%; border-collapse: collapse; font-size: 13px; margin: 12px 0; }
+.data-table th { background: var(--primary); color: #fff; padding: 10px 12px; text-align: center; font-weight: 600; font-size: 12px; }
+.data-table td { padding: 8px 12px; text-align: center; border-bottom: 1px solid var(--border-color); }
+.data-table tbody tr:hover { background: var(--blue-light); }
+.data-table .row-highlight { background: #fafbfc; font-weight: 600; }
+.data-table .text-left { text-align: left; }
+
+/* Insight Block */
+.insight-block { background: var(--blue-light); border-radius: 10px; padding: 16px 20px; margin: 16px 0; font-size: 13px; line-height: 1.8; }
+.insight-block .insight-title { font-weight: 700; color: var(--primary); margin-bottom: 6px; font-size: 14px; }
+
+/* Chart Card */
+.chart-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin: 20px 0; }
+.chart-card { background: #fff; border-radius: 12px; padding: 20px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); border: 1px solid var(--border-color); }
+.chart-card.full { grid-column: 1 / -1; }
+.chart-card h4 { font-size: 14px; font-weight: 700; color: var(--primary-dark); margin-bottom: 12px; }
+.chart-card canvas { width: 100% !important; max-height: 320px; }
+
+/* Callout */
+.callout { padding: 14px 18px; border-radius: 10px; margin: 14px 0; font-size: 13px; }
+.callout.warn { background: #fff8e1; border-left: 4px solid #ff9800; }
+.callout.info { background: #e3f2fd; border-left: 4px solid #2196f3; }
+.callout.risk { background: #ffebee; border-left: 4px solid #f44336; }
+.callout.good { background: #e8f5e9; border-left: 4px solid #4caf50; }
+
+/* News Tag */
+.news-tag { display: inline-block; background: var(--blue-light); color: var(--primary); padding: 3px 10px; border-radius: 12px; font-size: 12px; margin: 2px 4px;  white-space: nowrap; }
+
+/* ===== PART 5: 三金锂电专题 ===== */
+.sjld-header { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; padding-bottom: 16px; border-bottom: 2px solid var(--sjld); }
+.sjld-logo { width: 52px; height: 52px; background: linear-gradient(135deg, #1a4c35, var(--sjld)); border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; flex-shrink: 0; }
+.sjld-title-wrap { flex: 1; }
+.sjld-title-wrap h3 { font-size: 18px; font-weight: 700; color: var(--primary-dark); }
+.sjld-title-wrap p { font-size: 13px; color: var(--text-light); margin-top: 2px; }
+.sjld-score-badge { text-align: center; background: linear-gradient(135deg, #1a4c35, var(--sjld)); color: #fff; border-radius: 14px; padding: 16px 20px; min-width: 100px; }
+.sjld-score-badge .score-num { font-size: 36px; font-weight: 900; line-height: 1; }
+.sjld-score-badge .score-unit { font-size: 16px; font-weight: 400; opacity: 0.8; }
+.sjld-score-badge .score-label { font-size: 12px; opacity: 0.8; margin-top: 4px; letter-spacing: 1px; }
+
+/* SJLD KPI row */
+.sjld-kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 20px; }
+.sjld-kpi { background: #fff; border-radius: 12px; padding: 16px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 3px solid var(--sjld); }
+.sjld-kpi .kpi-label { font-size: 11px; color: var(--text-light); margin-bottom: 4px; font-weight: 500; }
+.sjld-kpi .kpi-value { font-size: 22px; font-weight: 800; color: var(--sjld); }
+.sjld-kpi .kpi-sub { font-size: 11px; color: var(--text-light); margin-top: 2px; }
+.sjld-kpi .kpi-status { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 600; margin-top: 4px; }
+.sjld-kpi .kpi-status.good { background: rgba(46,125,50,0.1); color: var(--green); }
+.sjld-kpi .kpi-status.warn { background: rgba(239,108,0,0.1); color: var(--orange); }
+.sjld-kpi .kpi-status.risk { background: rgba(198,40,40,0.1); color: var(--red); }
+
+/* SJLD radar dims */
+.sjld-dims-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 20px; }
+.sjld-dim { background: #f4f7fb; border-radius: 10px; padding: 12px 14px; display: flex; align-items: center; gap: 12px; border: 1px solid #e8eef4; transition: all 0.2s; }
+.sjld-dim:hover { background: #eef4fc; border-color: var(--sjld); transform: translateY(-1px); }
+.sjld-dim-icon { font-size: 20px; }
+.sjld-dim-info { flex: 1; }
+.sjld-dim-info .dim-name { font-size: 12px; color: var(--text-light); }
+.sjld-dim-info .dim-score { font-size: 22px; font-weight: 800; color: var(--sjld); line-height: 1; }
+.sjld-dim-info .dim-bar { height: 4px; background: #e0e0e0; border-radius: 2px; margin-top: 4px; }
+.sjld-dim-info .dim-bar-fill { height: 100%; background: var(--sjld); border-radius: 2px; }
+
+/* SJLD detail tables */
+.sjld-section { margin-top: 20px; }
+.sjld-section-title { font-size: 14px; font-weight: 700; color: var(--sjld); margin-bottom: 10px; padding-left: 10px; border-left: 3px solid var(--sjld); }
+.sjld-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sjld-table th { background: rgba(121,134,203,0.1); color: var(--sjld); padding: 8px 12px; text-align: center; font-weight: 600; border-bottom: 2px solid rgba(121,134,203,0.2); }
+.sjld-table td { padding: 7px 12px; text-align: center; border-bottom: 1px solid #f0f0f0; color: var(--text-secondary); }
+.sjld-table td:first-child { text-align: left; font-weight: 500; }
+.sjld-table tr:hover td { background: rgba(121,134,203,0.05); }
+.sjld-table .row-good td { color: var(--green); font-weight: 600; }
+.sjld-table .row-warn td { color: var(--orange); }
+.sjld-table .row-risk td { color: var(--red); }
+.sjld-badge { display: inline-block; padding: 1px 7px; border-radius: 8px; font-size: 11px; font-weight: 600; }
+.sjld-badge.good { background: rgba(46,125,50,0.1); color: var(--green); }
+.sjld-badge.warn { background: rgba(239,108,0,0.1); color: var(--orange); }
+.sjld-badge.risk { background: rgba(198,40,40,0.1); color: var(--red); }
+
+/* Conclusion Banner */
+.conclusion-banner { background: linear-gradient(135deg, var(--primary-dark), var(--primary)); color: #fff; border-radius: 16px; padding: 32px 36px; margin-top: 24px; }
+.conclusion-banner h3 { font-size: 18px; margin-bottom: 16px; }
+.conclusion-banner .summary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.conclusion-banner .summary-item { background: rgba(255,255,255,0.08); border-radius: 10px; padding: 16px; }
+.conclusion-banner .summary-item h5 { font-size: 14px; margin-bottom: 8px; }
+.conclusion-banner .summary-item p { font-size: 13px; color: rgba(255,255,255,0.8); line-height: 1.7; }
+
+/* Report Footer */
+.report-footer { text-align: center; color: var(--text-light); font-size: 12px; padding: 24px 0 10px; margin-top: 20px; border-top: 1px solid var(--border-color); }
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) { .toc-sidebar { display: none; } }
+@media (max-width: 768px) {
+  .kpi-row { grid-template-columns: repeat(2, 1fr); }
+  .chart-row { grid-template-columns: 1fr; }
+  .conclusion-banner .summary-grid { grid-template-columns: 1fr; }
+  .sjld-dims-grid { grid-template-columns: repeat(2, 1fr); }
+  .sjld-kpi-row { grid-template-columns: repeat(2, 1fr); }
+}
+@media print { .topbar, .toc-sidebar { display: none; } .page-wrapper { padding: 0; } }
+</style>
+<div class="topbar">
+  <div class="topbar-left">
+    <button class="topbar-back-btn" onclick="history.back()">← 返回</button>
+    <span class="topbar-title">中国三元前驱体市场 · 2026年10月分析报告</span>
+  </div>
+  <span class="topbar-date">战略洞察 · 2026年11月</span>
+</div>
+<div class="page-wrapper">
+<aside class="toc-sidebar">
+  <h3>目 录</h3>
+  <ul class="toc-list">
+    <li><a href="#p1" class="toc-part">一、市场动态</a></li>
+    <li><a href="#p1-1" class="toc-sub">三元材料 & 前驱体</a></li>
+    <li><a href="#p1-2" class="toc-sub">关键原料</a></li>
+    <li><a href="#p2" class="toc-part">二、三元材料市场</a></li>
+    <li><a href="#p2-1" class="toc-sub">产量概览</a></li>
+    <li><a href="#p2-2" class="toc-sub">分型号 & 价格</a></li>
+    <li><a href="#p2-3" class="toc-sub">分企业 TOP10</a></li>
+    <li><a href="#p3" class="toc-part">三、三元前驱体市场</a></li>
+    <li><a href="#p3-1" class="toc-sub">产量概览</a></li>
+    <li><a href="#p3-2" class="toc-sub">分型号 & 价格</a></li>
+    <li><a href="#p3-3" class="toc-sub">分企业 TOP10</a></li>
+    <li><a href="#p3-4" class="toc-sub">出口分析</a></li>
+    <li><a href="#p4" class="toc-part">四、关键原料价格</a></li>
+    <li><a href="#p4-1" class="toc-sub">硫酸镍 & 硫酸钴</a></li>
+    <li><a href="#p4-2" class="toc-sub">碳酸锂联动</a></li>
+    <li class="toc-divider"></li>
+    <li><a href="#p5" class="toc-part toc-sjld">五、三金锂电专题</a></li>
+    <li><a href="#p5-1" class="toc-sub">综合评分 & 维度</a></li>
+    <li class="toc-divider"></li>
+    <li><a href="#p6" class="toc-part">六、总结及展望</a></li>
+  </ul>
+</aside>
+<main class="main-content">
+<div class="container">
+
+<div class="report-header">
+  <div class="subtitle">战略中心信息情报部 · 三元材料 & 前驱体行业</div>
+  <h1>中国三元前驱体市场 · 2026年10月分析报告</h1>
+  <div class="meta-row">
+    <span>📅 数据月份：2026年10月</span>
+    <span>📊 报告日期：2026年11月</span>
+    <span>⚙️ 数据来源：三元材料产业链数据库 · 鑫椤数据 · SMM · 海关总署 · 三金锂电10月月报</span>
+  </div>
+</div>
+
+<div class="kpi-row">
+  <div class="kpi-card">
+    <div class="kpi-label">三元材料10月产量</div>
+    <div class="kpi-value">75,100<span style="font-size:13px;"> 吨</span></div>
+    <div class="kpi-change down">▼ 环比 -6.2%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">三元前驱体10月产量</div>
+    <div class="kpi-value">89,300<span style="font-size:13px;"> 吨</span></div>
+    <div class="kpi-change down">▼ 环比 -6.1%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">NCM 5系均价</div>
+    <div class="kpi-value">16.09<span style="font-size:13px;"> 万/吨</span></div>
+    <div class="kpi-change down">▼ 环比 -6.3%</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-label">电池级硫酸钴均价</div>
+    <div class="kpi-value">6.95<span style="font-size:13px;"> 万/吨</span></div>
+    <div class="kpi-change down">▼ 环比 -5.3%</div>
+  </div>
+</div>
+
+<div class="part-section" id="p1">
+  <div class="part-header" id="p1-1">
+    <div class="part-num">1</div>
+    <div class="part-title">市场动态</div>
+    <div class="part-subtitle">2026年10月 行业重要事件梳理</div>
+  </div>
+
+  <div class="section-title">1.1 三元材料 & 前驱体 — 市场动态</div>
+  <div class="insight-block">
+    <div class="insight-title">10月核心事件</div>
+    <p>10月三元材料与前驱体行业呈现"<b>量价齐降、出口独秀、上游原料崩塌</b>"的格局，核心变化在于：<b>(1)</b> 10月三元材料产量<b>75,100吨</b>（环比<b style="color:var(--red);">-6.2%</b>），三元前驱体产量<b>89,300吨</b>（环比<b style="color:var(--red);">-6.1%</b>），节后需求疲软致正极与前驱体双双回落，产能利用率分别降至56.58%、47.39%；<b>(2)</b> 上游原料端大幅下行——电池级碳酸锂现货自9月均价13.98万/吨暴跌至<b>跌破10万元/吨</b>（月末约9.3-9.8万/吨，环比-30%），硫酸钴降至<b>6.95万元/吨</b>（环比-5.3%），成本端全面塌陷；<b>(3)</b> 出口仍是唯一亮点，NCM出口<b>16,677吨</b>、前驱体出口<b>13,074吨</b>，前驱体出口同比+86.5%续创历史新高；<b>(4)</b> 政策面密集出台——七部门《新型电池产业发展"十五五"规划》明确开发高镍三元，广期所氢氧化锂期货及期权征求意见，新能源车出口退税率2027年4月起下调至9%；<b>(5)</b> 三金锂电10月仍处投产初期爬坡期，六维综合评分 <b>55.7分</b>（环比9月57.4分小幅回落），Ni93量产交付放量至10吨。</p>
+  </div>
+
+  <p style="margin:12px 0;font-size:13px;"><b>本月重点事件：</b></p>
+  <table class="data-table">
+    <thead><tr><th style="width:90px;">时间</th><th>事件</th><th style="width:110px;">影响</th></tr></thead>
+    <tbody><tr><td>10-09</td><td class="text-left">七部门印发《新型电池产业发展"十五五"规划》，明确开发高镍三元等正极材料</td><td><span class="news-tag">政策</span></td></tr>
+<tr><td>10-09</td><td class="text-left">广期所氢氧化锂期货及期权合约公开征求意见，锂盐价格发现效率提升</td><td><span class="news-tag">金融/期货</span></td></tr>
+<tr><td>10-13</td><td class="text-left">新能源车出口退税红利退坡：2027年4月起退税率下调至9%</td><td><span class="news-tag">政策/出口</span></td></tr>
+<tr><td>10-14</td><td class="text-left">容百科技21亿加码韩国三元材料产能</td><td><span class="news-tag">企业/国际化</span></td></tr>
+<tr><td>10-14</td><td class="text-left">天赐材料终止三元项目转向磷酸铁锂</td><td><span class="news-tag">企业/技术路线</span></td></tr>
+<tr><td>10-17</td><td class="text-left">欧盟拟削减中国混动汽车进口量→10-20中欧就混动贸易达成谅解</td><td><span class="news-tag">海外/出口</span></td></tr>
+<tr><td>10-18</td><td class="text-left">宝马第六代动力电池在沈阳正式量产（项目投资100亿元）</td><td><span class="news-tag">终端/需求</span></td></tr>
+<tr><td>10-23</td><td class="text-left">北汽集团与宁德时代达成换电战略合作</td><td><span class="news-tag">终端/需求</span></td></tr>
+<tr><td>10-28</td><td class="text-left">厦钨新能拟7.23亿加码雅安产能，法国4万吨三元材料项目奠基</td><td><span class="news-tag">企业/国际化</span></td></tr>
+<tr><td>10-28</td><td class="text-left">盟固利9系超高镍三元小批量量产，补锂材料产业化提速</td><td><span class="news-tag">技术/产品</span></td></tr>
+<tr><td>10-29</td><td class="text-left">电池级碳酸锂现货跌破10万/吨报9.3万元，环比上周-5%</td><td><span class="news-tag">原料</span></td></tr>
+<tr><td>10-31</td><td class="text-left">三金锂电财务：10月净利-552万，盈利爬坡仍待产量放量</td><td><span class="news-tag">企业/月度</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title" id="p1-2">1.2 关键原料 — 市场动态</div>
+  <div class="callout warn"><b>锂（碳酸锂）：</b>电池级碳酸锂现货自9月均价13.98万元/吨<b>单月崩塌逾三成</b>，10月末已<b>跌破10万元/吨</b>（10-29报9.3万元/吨，工业级9.1万元/吨，环比上周-5%）。驱动因素：①盐湖+锂辉石供给持续放量（蓝科锂业2万吨青海项目开工），供过于求格局延续；②终端需求疲软、三元/铁锂排产双双回落，采购观望；③高盛警示2027-28年锂电供给过剩。氢氧化锂与碳酸锂价差收窄至-0.83万元/吨，反映高镍三元需求偏弱。<b>锂价系统性下移利好电池成本，但持续压低三元/前驱体价格预期，成本支撑减弱。</b></div>
+  <div class="callout warn"><b>钴：</b>硫酸钴10月均价跌至<b>6.95万元/吨</b>（环比<b style="color:var(--red);">-5.3%</b>，9月7.34万/吨），自5月高点（9.55万/吨）以来累计跌幅约27%，钴价延续加速回落态势。驱动因素：①下游正极厂持续去库存；②非洲钴矿出口配额趋稳、全球库存持续修复；③镍钴锂整体"弱预期主导情绪"（东方证券周报语）。<b>钴价已深入部分矿山边际成本区间，进一步深跌空间收窄，但短期难言企稳。</b></div>
+  <div class="callout info"><b>镍：</b>电池级硫酸镍均价3.08万元/吨（环比-1.6%，9月3.13万/吨），延续窄幅下行。印尼镍矿配额削减三成但全球镍市转向过剩（万联万象），LME镍库存28万吨高位，镍价低位弱震荡。硫酸锰均价0.74万元/吨（环比-1.3%）。成本端整体下行，为前驱体/正极环节让利但亦削弱价格锚。</div>
+</div>
+
+<div class="part-section" id="p2">
+  <div class="part-header" id="p2-1">
+    <div class="part-num">2</div>
+    <div class="part-title">三元材料市场</div>
+    <div class="part-subtitle">产量 · 分企业 · 分型号 · 价格分析</div>
+  </div>
+
+  <div class="section-title">2.1 三元材料 — 产量</div>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+  10月，我国三元材料总产量为<b>75,100吨</b>，产量环比<b style="color:var(--red);">-6.2%</b>（9月80,040吨），同比<b style="color:var(--green);">+1.4%</b>（去年同期74,070吨）。产能利用率56.58%，较9月（60.30%）<b>回落3.72个百分点</b>，连续三个月下滑，节后需求疲软+原料价格崩塌带动行业主动去库存，开工率承压下行。
+</p>
+  <div class="insight-block">
+    <div class="insight-title">产量解读</div>
+    <p>10月产量环比继续下滑并进一步扩大降幅（-6.2%，9月-5.0%），三元材料行业处于"金九银十"不及预期+成本端塌陷的去库存周期。上游碳酸锂、钴等原料价格大幅下行，下游电池厂观望压价，正极厂以销定产、主动收缩开工。<b>结构性亮点：</b>9系（超高镍）产量17,700吨（份额23.6%）仍是最大增量来源，同比大增184%（去年同期6,230吨）；中镍单晶6系622产量31,400吨（份额41.8%），仍是基本盘但受需求拖累环比-5.1%。</p>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card full">
+      <h4>三元材料月度产量 & 产能利用率（2025-01 ~ 2026-10）</h4>
+      <canvas id="chart_ncm_output"></canvas>
+    </div>
+  </div>
+
+  <div class="section-title" id="p2-2">2.2 三元材料 — 分型号产量 & 价格</div>
+  <table class="data-table">
+    <thead><tr><th>型号</th><th>10月产量(吨)</th><th>占比</th><th>9月产量(吨)</th><th>环比变化</th><th>同比变化</th></tr></thead>
+    <tbody>
+<tr><td>111</td><td>150</td><td>0.2%</td><td>150</td><td>+0.0%</td><td>-42.3%</td></tr>
+<tr><td>523</td><td>5,650</td><td>7.5%</td><td>7,350</td><td>-23.1%</td><td>-49.2%</td></tr>
+<tr class="row-highlight"><td>622</td><td>31,400</td><td>41.8%</td><td>33,100</td><td>-5.1%</td><td>-5.0%</td></tr>
+<tr><td>811</td><td>18,500</td><td>24.6%</td><td>19,540</td><td>-5.3%</td><td>-16.7%</td></tr>
+<tr><td>NCA</td><td>1,700</td><td>2.3%</td><td>2,400</td><td>-29.2%</td><td>+41.7%</td></tr>
+<tr><td>9系</td><td>17,700</td><td>23.6%</td><td>17,500</td><td>+1.1%</td><td>+184.1%</td></tr>
+<tr class="row-highlight"><td><b>合计</b></td><td><b>75,100</b></td><td><b>100%</b></td><td><b>80,040</b></td><td><b>-6.2%</b></td><td>+1.4%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-block">
+    <div class="insight-title">分型号结构变化</div>
+    <p>6系（中镍/单晶622）以<b>41.8%</b>份额仍居第一（31,400吨）；9系（超高镍）份额升至<b>23.6%</b>，绝对量17,700吨逆势环比+1.1%、同比大增184.1%（去年同期仅6,230吨），为唯一环比增长的高镍型号；8系份额24.6%；5系份额回落至7.5%。整体结构延续"<b>高电压单晶622 + 超高镍9系</b>"双主线，9系高镍化加速成为对冲量价压力的核心结构路径。</p>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h4>三元材料分型号占比（2026年10月）</h4>
+      <canvas id="chart_ncm_model"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>NCM材料价格走势（2026.01 ~ 2026.10）</h4>
+      <canvas id="chart_ncm_price"></canvas>
+    </div>
+  </div>
+
+  <div class="section-title" id="p2-3">2.3 三元材料 — 分企业产量 TOP10</div>
+  <table class="data-table">
+    <thead><tr><th>#</th><th>企业</th><th>10月产量(吨)</th><th>环比</th><th>同比</th><th>产能利用率</th></tr></thead>
+    <tbody>
+<tr><td>1</td><td class='text-left'>天津巴莫</td><td>14,500</td><td>-3.3%</td><td>+31.8%</td><td>58.00%</td></tr>
+<tr><td>2</td><td class='text-left'>南通瑞翔</td><td>10,500</td><td>+0.0%</td><td>-38.2%</td><td>63.00%</td></tr>
+<tr><td>3</td><td class='text-left'>容百科技</td><td>9,500</td><td>-9.5%</td><td>+37.7%</td><td>38.00%</td></tr>
+<tr><td>4</td><td class='text-left'>广东邦普</td><td>8,000</td><td>-2.4%</td><td>+14.3%</td><td>104.34%</td></tr>
+<tr><td>5</td><td class='text-left'>当升科技</td><td>7,200</td><td>-4.0%</td><td>+30.9%</td><td>86.40%</td></tr>
+<tr><td>6</td><td class='text-left'>厦钨新能源</td><td>7,000</td><td>-2.8%</td><td>+14.8%</td><td>120.01%</td></tr>
+<tr><td>7</td><td class='text-left'>长远锂科</td><td>7,000</td><td>-10.3%</td><td>-17.6%</td><td>70.00%</td></tr>
+<tr><td>8</td><td class='text-left'>宜宾锂宝</td><td>2,000</td><td>-16.7%</td><td>+66.7%</td><td>48.00%</td></tr>
+<tr><td>9</td><td class='text-left'>贝特瑞</td><td>1,400</td><td>+7.7%</td><td>-41.7%</td><td>21.00%</td></tr>
+<tr><td>10</td><td class='text-left'>陕西红马</td><td>1,200</td><td>+0.0%</td><td>-25.0%</td><td>71.99%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-block">
+    <div class="insight-title">竞争格局解读</div>
+    <p>10月TOP10企业数据来自三元数据库。<b>天津巴莫</b>以14,500吨连续第二个月居首（同比+31.8%），超越9月榜首南通瑞翔；头部门槛整体回落，龙头企业同步收缩。厦钨新能源产能利用率120.01%持续超满产（一体化+高镍放量），广东邦普104.34%亦超100%。值得关注的是，<b>9系/单晶渗透率持续提升</b>，盟固利9系超高镍三元已小批量量产，超高镍在头部企业排产中占比上升，成为行业量价承压背景下的结构亮点。</p>
+  </div>
+
+  <div class="section-title">2.4 三元材料 — 价格分析</div>
+  <p style="font-size:13px;color:var(--text-secondary);">
+  10月三元材料价格加速下移：5系动力均价<b>16.09万元/吨</b>（环比-6.3%），单晶622均价16.50万元/吨（环比-7.7%），811动力均价17.72万元/吨（环比-9.4%）。上游锂、钴、镍原料全面下行（碳酸锂-30%、硫酸钴-5.3%），正极材料"以价换量"，价格中枢加速下移。
+  </p>
+  <div class="callout info">
+    <b>价格走势分析：</b>10月三元材料价格跌幅较9月扩大（5系-6.3% vs 9月-4.9%）。核心原因：①碳酸锂电池级现货单月暴跌逾三成（13.98→9.3万/吨），成本端大幅让利，正极厂下调报价；②终端新能源车增速放缓、节后需求疲软，电池厂压价意愿强；③高盛警示2027-28年锂电供给过剩，市场悲观情绪主导。<b>短期价格仍承压，但成本端塌陷已基本到位+高端产品（9系/单晶）结构性抗跌，价格下行动能有望收窄。</b>
+  </div>
+</div>
+
+<div class="part-section" id="p3">
+  <div class="part-header" id="p3-1">
+    <div class="part-num">3</div>
+    <div class="part-title">三元前驱体市场</div>
+    <div class="part-subtitle">产量 · 分企业 · 分型号 · 出口 · 价格分析</div>
+  </div>
+
+  <div class="section-title">3.1 三元前驱体 — 产量</div>
+  <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">
+  10月，我国三元前驱体总产量为<b>89,300吨</b>，产量环比<b style="color:var(--red);">-6.1%</b>（9月95,100吨），同比<b style="color:var(--green);">+2.6%</b>（去年同期87,050吨）。产能利用率47.39%，较9月（50.47%）<b>回落3.08个百分点</b>，前驱体环节由9月的环比回升再度转跌，与正极一起进入收缩区间。
+</p>
+
+  <div class="chart-row">
+    <div class="chart-card full">
+      <h4>三元前驱体月度产量 & 产能利用率（2025-01 ~ 2026-10）</h4>
+      <canvas id="chart_ncmpre_output"></canvas>
+    </div>
+  </div>
+
+  <div class="section-title" id="p3-2">3.2 三元前驱体 — 分型号产量 & 价格</div>
+  <table class="data-table">
+    <thead><tr><th>型号</th><th>10月产量(吨)</th><th>占比</th><th>9月产量(吨)</th><th>环比变化</th><th>同比变化</th></tr></thead>
+    <tbody>
+<tr><td>前驱体333</td><td>150</td><td>0.2%</td><td>100</td><td>+50.0%</td><td>-40.0%</td></tr>
+<tr><td>前驱体523</td><td>9,050</td><td>10.1%</td><td>9,900</td><td>-8.6%</td><td>-24.8%</td></tr>
+<tr class="row-highlight"><td>前驱体622</td><td>38,700</td><td>43.3%</td><td>39,400</td><td>-1.8%</td><td>+6.6%</td></tr>
+<tr><td>前驱体811</td><td>22,100</td><td>24.7%</td><td>24,200</td><td>-8.7%</td><td>-8.0%</td></tr>
+<tr><td>NCApre</td><td>6,300</td><td>7.1%</td><td>7,300</td><td>-13.7%</td><td>+21.4%</td></tr>
+<tr><td>前驱体9系</td><td>13,000</td><td>14.6%</td><td>14,200</td><td>-8.5%</td><td>+40.5%</td></tr>
+<tr class="row-highlight"><td><b>合计</b></td><td><b>89,300</b></td><td><b>100%</b></td><td><b>95,100</b></td><td><b>-6.1%</b></td><td>+2.6%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="chart-row">
+    <div class="chart-card">
+      <h4>三元前驱体分型号占比（2026年10月）</h4>
+      <canvas id="chart_ncmpre_model"></canvas>
+    </div>
+    <div class="chart-card">
+      <h4>NCM前驱体价格走势（2026.01 ~ 2026.10）</h4>
+      <canvas id="chart_ncmpre_price"></canvas>
+    </div>
+  </div>
+
+  <div class="section-title" id="p3-3">3.3 三元前驱体 — 分企业产量 TOP10</div>
+  <table class="data-table">
+    <thead><tr><th>#</th><th>企业</th><th>10月产量(吨)</th><th>环比</th><th>同比</th><th>产能利用率</th></tr></thead>
+    <tbody>
+<tr><td>1</td><td class='text-left'>湖南邦普</td><td>22,000</td><td>+10.0%</td><td>+10.0%</td><td>94.29%</td></tr>
+<tr><td>2</td><td class='text-left'>中伟科技</td><td>21,500</td><td>-6.5%</td><td>-6.5%</td><td>62.17%</td></tr>
+<tr><td>3</td><td class='text-left'>华友钴业</td><td>15,000</td><td>-6.3%</td><td>+30.4%</td><td>40.00%</td></tr>
+<tr><td>4</td><td class='text-left'>格林美</td><td>7,200</td><td>-5.3%</td><td>-10.0%</td><td>34.56%</td></tr>
+<tr><td>5</td><td class='text-left'>兰州金通</td><td>6,500</td><td>-24.4%</td><td>-38.1%</td><td>62.91%</td></tr>
+<tr><td>6</td><td class='text-left'>容百科技</td><td>2,500</td><td>-34.2%</td><td>+127.3%</td><td>50.00%</td></tr>
+<tr><td>7</td><td class='text-left'>中冶瑞木</td><td>2,200</td><td>-26.7%</td><td>-33.3%</td><td>44.00%</td></tr>
+<tr><td>8</td><td class='text-left'>河南科隆</td><td>2,000</td><td>+0.0%</td><td>+25.0%</td><td>52.18%</td></tr>
+<tr><td>9</td><td class='text-left'>宜宾光原</td><td>1,200</td><td>-25.0%</td><td>+1100.0%</td><td>144.06%</td></tr>
+<tr><td>10</td><td class='text-left'>广东佳纳</td><td>1,200</td><td>+0.0%</td><td>+9.1%</td><td>10.91%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="insight-block">
+    <div class="insight-title">竞争格局解读</div>
+    <p>10月TOP10企业中，<b>湖南邦普</b>以22,000吨跃居行业第一（环比+10.0%、产能利用率94.29%），<b>中伟科技</b>21,500吨退居第二，<b>华友钴业</b>15,000吨稳居第三（同比+30.4%）。行业整体10月收缩，除邦普外多数企业环比回落；宜宾光原产能利用率144.06%超满产（同比+1100%低基数）。前驱体头部一体化企业（邦普/中伟/华友）依托出口高景气维持较高开工，集中度持续提升。</p>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card full">
+      <h4>三元前驱体 TOP5 企业月度产量对比（2026.01 ~ 2026.10）</h4>
+      <canvas id="chart_ncmpre_top5"></canvas>
+    </div>
+  </div>
+
+  <div class="section-title" id="p3-4">3.4 三元前驱体 — 出口</div>
+  <table class="data-table">
+    <thead><tr><th>月份</th><th>出口量(吨)</th><th>环比</th><th>同比</th><th>出口均价(元/吨)</th><th>均价(万元/吨)</th></tr></thead>
+    <tbody>
+<tr><td>2026-06</td><td>5,497</td><td>+68.8%</td><td>—</td><td>103,160</td><td>10.32</td></tr>
+<tr><td>2026-07</td><td>7,669</td><td>+39.5%</td><td>—</td><td>106,823</td><td>10.68</td></tr>
+<tr><td>2026-08</td><td>10,137</td><td>+32.2%</td><td>—</td><td>106,422</td><td>10.64</td></tr>
+<tr><td>2026-09</td><td>12,198</td><td>+20.3%</td><td>—</td><td>100,906</td><td>10.09</td></tr>
+<tr class="row-highlight"><td>2026-10</td><td>13,074</td><td>+7.2%</td><td>+86.5%</td><td>101,696</td><td>10.17</td></tr>
+    </tbody>
+  </table>
+
+  <p style="font-size:13px;color:var(--text-secondary);margin-top:10px;">
+  10月前驱体出口量13,074吨（环比+7.2%、同比+86.5%），较6月低点（5,497吨）累计增长138%，连续五个月创新高，成为前驱体环节最突出亮点。出口高景气主因：<b>(1)</b> 海外新能源汽车备货持续，韩国/欧洲客户（波兰、匈牙利等欧洲电池厂）集中提货；<b>(2)</b> 容百21亿加码韩国产能、厦钨法国4万吨项目奠基，头部企业加速海外客户开拓与产能布局；<b>(3)</b> 中欧混动贸易在10-20达成谅解，出口预期阶段性缓和。<b>风险点：</b>新能源车出口退税率2027年4月起由13%下调至9%，中长期对出口盈利形成压制。
+</p>
+
+  <div class="section-title">3.5 三元前驱体 — 价格分析</div>
+  <p style="font-size:13px;color:var(--text-secondary);">
+  10月三元前驱体价格延续弱势：5系均价<b>9.03万元/吨</b>（环比-5.1%），6系均价<b>8.79万元/吨</b>（环比-6.1%），8系均价<b>9.80万元/吨</b>（环比-4.4%）。前驱体价格跌幅与正极材料相当，均受成本端（锂钴镍）大幅下行拖累。
+  </p>
+  <div class="callout warn">
+    <b>前驱体-正极价格剪刀差收窄：</b>10月NCM 5系正极均价16.09万/吨 vs 前驱体5系均价9.03万/吨，差值为7.06万/吨（9月为7.66万/吨）。正极跌幅深于前驱体（-6.3% vs -5.1%），剪刀差收窄约0.6万/吨，<b>正极环节加工利润进一步承压</b>；前驱体环节受益于出口放量维持相对韧性，头部一体化企业（邦普/中伟/华友）盈利弹性优于纯正极企业。
+  </div>
+</div>
+
+<div class="part-section" id="p4">
+  <div class="part-header" id="p4-1">
+    <div class="part-num">4</div>
+    <div class="part-title">关键原料价格分析</div>
+    <div class="part-subtitle">硫酸镍 · 硫酸钴 · 碳酸锂</div>
+  </div>
+
+  <div class="section-title">4.1 硫酸镍 — 价格分析</div>
+  <p style="font-size:13px;color:var(--text-secondary);">
+  10月，电池级硫酸镍现货均价<b>3.08万元/吨</b>，环比-1.6%（9月3.13万元/吨），延续窄幅震荡下行。月内价格区间约3.00-3.13万元/吨。
+  </p>
+  <div class="insight-block">
+    <div class="insight-title">供需分析</div>
+    <p><b>供给端：</b>印尼虽传出镍矿配额削减三成与HPAL项目减产磋商消息，但全球镍市整体转向过剩（万联万象），LME镍库存28万吨高位，压制镍价。<b>需求端：</b>三元前驱体10月排产回落（产量环比-6.1%），镍需求偏弱；沪镍主力低位运行。<b>后市展望：</b>短期硫酸镍以3.0-3.1万/吨区间弱势震荡为主，印尼政策（配额削减/HPAL减产）落地情况与前驱体排产是主要跟踪变量。</p>
+  </div>
+
+  <div class="section-title">4.2 硫酸钴 — 价格分析</div>
+  <p style="font-size:13px;color:var(--text-secondary);">
+  10月，硫酸钴（≥20.5%）现货均价<b>6.95万元/吨</b>，环比下降<b style="color:var(--red);">-5.3%</b>（9月7.34万元/吨）。自5月高点（9.55万/吨）以来累计跌幅约27%，延续加速回落态势。
+  </p>
+  <div class="insight-block">
+    <div class="insight-title">供需分析</div>
+    <p><b>供给端：</b>非洲钴矿出口配额趋稳、刚果(金)出口恢复，全球钴库存持续修复，供给紧张格局较上半年大幅缓解。<b>需求端：</b>10月正极材料厂去库存延续、排产回落（三元材料产量环比-6.2%），钴采购以刚需为主，弱预期主导情绪（东方证券周报）。<b>后市展望：</b>钴系产品"弱预期主导、短期压力仍存"。<b>但经历27%累计下跌后，钴价已接近部分矿山边际成本，进一步深跌空间收窄</b>，关注11月下游是否出现阶段性补库。</p>
+  </div>
+
+  <div class="chart-row">
+    <div class="chart-card full">
+      <h4>关键原料价格走势：硫酸镍 & 硫酸钴（2026.01 ~ 2026.10）</h4>
+      <canvas id="chart_raw_material"></canvas>
+    </div>
+  </div>
+
+  <div class="section-title" id="p4-2">4.3 碳酸锂 — 价格联动</div>
+  <p style="font-size:13px;color:var(--text-secondary);">
+  10月碳酸锂<b>大幅下挫、击穿10万元/吨关口</b>。电池级碳酸锂现货自9月均价13.98万元/吨单月崩塌逾三成，10月末报<b>9.3-9.8万元/吨</b>（10-29电池级9.3万/吨、工业级9.1万/吨，环比上周-5%）。供给端盐湖+锂辉石持续放量（蓝科锂业2万吨青海项目开工），供过于求格局延续；需求端三元与铁锂排产双双回落，采购观望。（碳酸锂现货实时价详见数据库碳酸锂专题）
+  </p>
+  <div class="callout warn">
+    <b>碳酸锂对三元成本的启示：</b>10月碳酸锂击穿10万关口，对三元材料成本端形成"<b>成本塌陷+价格预期下移</b>"的双重影响。一方面锂价大降直接降低三元/前驱体成本锚，正极厂报价下移；另一方面高盛警示2027-28年锂电供给过剩，市场悲观情绪主导。<b>10月9系/单晶三元逆势维持高份额</b>（9系份额23.6%、同比+184%）印证：高端三元对锂价的敏感度已显著降低，结构升级成为对冲原料波动的核心路径，氢氧化锂期货上市亦将为高镍三元提供套保与价格发现工具。
+  </div>
+</div>
+
+<div class="part-section" id="p5" style="border-top: 3px solid var(--sjld);">
+  <div class="sjld-header">
+    <div class="sjld-logo">📊</div>
+    <div class="sjld-title-wrap">
+      <h3>五、三金锂电专题诊断</h3>
+      <p>基于雷达看板 · 三金锂电2026年10月经营数据（来源：10月总结11月计划）</p>
+    </div>
+    <div class="sjld-score-badge">
+      <div class="score-num">55.7<span class="score-unit">分</span></div>
+      <div class="score-label">10月综合评分</div>
+    </div>
+  </div>
+
+  <div class="callout warn" style="margin-bottom:20px;">
+    <b>10月关键里程碑：</b>三金锂电持续处于<b>投产初期爬坡期</b>——10月营收313万元（预算4,221万）、净利润-552万元（预算-400万），产能利用率仅5%，处"爬坡减亏"关键期；六维综合评分 <b>55.7分</b>（环比9月57.4分小幅回落），其中 <b>D5 风险合规 91分</b>表现优异（隐患整改率98.4%、零事故零违规），D2 基建（竣工验收90%）稳步推进，D4 客户/技术（Ni93量产交付放量至10吨、蜂巢认证进入阶段1）随爬坡推进改善，D1 核心KPI受爬坡期产量约束偏低。
+  </div>
+
+  <div class="section-title" id="p5-1">5.1 综合评分 & 维度雷达</div>
+  <div class="sjld-kpi-row">
+    <div class="sjld-kpi">
+        <div class="kpi-label">D1 核心KPI</div>
+        <div class="kpi-value">12<span style="font-size:13px;">分</span></div>
+        <div class="kpi-sub">权重15% · 营收313万/预算4221万，产能利用率5%，爬坡期达成率低</div>
+        <span class="kpi-status risk">爬坡期</span>
+      </div><div class="sjld-kpi">
+        <div class="kpi-label">D2 基建进度</div>
+        <div class="kpi-value">55<span style="font-size:13px;">分</span></div>
+        <div class="kpi-sub">权重18% · 竣工验收90%，机电总包60%，老产线技改选型3项</div>
+        <span class="kpi-status warn">推进中</span>
+      </div><div class="sjld-kpi">
+        <div class="kpi-label">D3 运营准备</div>
+        <div class="kpi-value">48<span style="font-size:13px;">分</span></div>
+        <div class="kpi-sub">权重15% · 产能利用率5%，金属直收率55.91%，质量合格率100%</div>
+        <span class="kpi-status warn">爬坡中</span>
+      </div><div class="sjld-kpi">
+        <div class="kpi-label">D4 客户开发与技术</div>
+        <div class="kpi-value">52<span style="font-size:13px;">分</span></div>
+        <div class="kpi-sub">权重17% · Ni93量产交付10吨，蜂巢认证进入阶段1</div>
+        <span class="kpi-status warn">放量中</span>
+      </div><div class="sjld-kpi">
+        <div class="kpi-label">D5 竣工验收与合规</div>
+        <div class="kpi-value">91<span style="font-size:13px;">分</span></div>
+        <div class="kpi-sub">权重25% · 隐患整改率98.4%，零事故零违规零处罚</div>
+        <span class="kpi-status good">优秀</span>
+      </div><div class="sjld-kpi">
+        <div class="kpi-label">D6 组织活力</div>
+        <div class="kpi-value">52<span style="font-size:13px;">分</span></div>
+        <div class="kpi-sub">权重10% · 核心人才留存100%，培训完成率100%，人均产值2.5万/人</div>
+        <span class="kpi-status warn">稳健</span>
+      </div>
+  </div>
+
+  <div class="sjld-dims-grid">
+    <div class="sjld-dim">
+        <div class="sjld-dim-icon">🎯</div>
+        <div class="sjld-dim-info">
+          <div class="dim-name">D1 核心KPI</div>
+          <div class="dim-score">12<span style="font-size:12px;color:#aaa;"> / 100</span> <span style="font-size:11px;color:#888;">(9月 26)</span></div>
+          <div class="dim-bar"><div class="dim-bar-fill" style="width:12%;background:#34495e"></div></div>
+        </div>
+      </div><div class="sjld-dim">
+        <div class="sjld-dim-icon">📊</div>
+        <div class="sjld-dim-info">
+          <div class="dim-name">D2 基建进度</div>
+          <div class="dim-score">55<span style="font-size:12px;color:#aaa;"> / 100</span> <span style="font-size:11px;color:#888;">(9月 52)</span></div>
+          <div class="dim-bar"><div class="dim-bar-fill" style="width:55%;background:var(--green)"></div></div>
+        </div>
+      </div><div class="sjld-dim">
+        <div class="sjld-dim-icon">⚙️</div>
+        <div class="sjld-dim-info">
+          <div class="dim-name">D3 运营准备</div>
+          <div class="dim-score">48<span style="font-size:12px;color:#aaa;"> / 100</span> <span style="font-size:11px;color:#888;">(9月 55)</span></div>
+          <div class="dim-bar"><div class="dim-bar-fill" style="width:48%;background:#34495e"></div></div>
+        </div>
+      </div><div class="sjld-dim">
+        <div class="sjld-dim-icon">🔬</div>
+        <div class="sjld-dim-info">
+          <div class="dim-name">D4 客户开发与技术</div>
+          <div class="dim-score">52<span style="font-size:12px;color:#aaa;"> / 100</span> <span style="font-size:11px;color:#888;">(9月 45)</span></div>
+          <div class="dim-bar"><div class="dim-bar-fill" style="width:52%;background:var(--green)"></div></div>
+        </div>
+      </div><div class="sjld-dim">
+        <div class="sjld-dim-icon">🛡️</div>
+        <div class="sjld-dim-info">
+          <div class="dim-name">D5 竣工验收与合规</div>
+          <div class="dim-score">91<span style="font-size:12px;color:#aaa;"> / 100</span> <span style="font-size:11px;color:#888;">(9月 91)</span></div>
+          <div class="dim-bar"><div class="dim-bar-fill" style="width:91%;background:var(--green)"></div></div>
+        </div>
+      </div><div class="sjld-dim">
+        <div class="sjld-dim-icon">🏢</div>
+        <div class="sjld-dim-info">
+          <div class="dim-name">D6 组织活力</div>
+          <div class="dim-score">52<span style="font-size:12px;color:#aaa;"> / 100</span> <span style="font-size:11px;color:#888;">(9月 55)</span></div>
+          <div class="dim-bar"><div class="dim-bar-fill" style="width:52%;background:#34495e"></div></div>
+        </div>
+      </div>
+  </div>
+
+  <div class="insight-block" style="background: rgba(121,134,203,0.08); border-left-color: var(--sjld);">
+    <div class="insight-title" style="color: var(--sjld);">📋 三金锂电 · 10月雷达解读</div>
+    <p><b>关键里程碑：</b>10月三金锂电持续处于<b>投产初期爬坡期</b>——营收<b>313万元</b>（预算4,221万、达成率7%），净利润<b>-552万元</b>（预算-400万、毛利率-84%），产能利用率<b>5%</b>，吨加工费55,197元/吨（预算8,000），资产负债率94%（预算73%）；Ni93量产交付放量至<b>10吨</b>（9月2.26吨），蜂巢认证进入阶段1。<br>
+    <b>六维表现：</b>综合评分 <b>55.7分</b>。D5 风险合规 <b>91分</b>（连续高分，零安全事故/零环保违规/隐患整改率98.4%）最能体现公司治理成熟度；D2 基建（竣工验收90%、机电总包60%、老产线技改选型3项）稳步推进；D4 客户/技术（Ni93量产交付放量、蜂巢认证阶段1）随爬坡改善；D1 核心KPI（12分，营收/净利/产能达成率偏低）受爬坡期约束。<br>
+    <b>主要风险：</b>①10月净利-552万元、毛利率-84%，爬坡期亏损扩大，资产负债率94%高位，财务杠杆压力显著；②产能利用率仅5%，产量爬坡不及预期将延后盈亏平衡；③碳酸锂击穿10万/吨致行业价跌，前驱体/正极价格中枢下移，需关注对产品售价与毛利的影响。<br>
+    <b>重点跟踪：</b>①前驱体/高镍（Ni93/Ni95/Ni90）产量爬坡与发货放量；②蜂巢等客户认证阶段推进与订单落地；③吨加工费能否随产量提升摊薄；④资产负债率能否通过融资/营收改善回落。</p>
+  </div>
+</div>
+
+<div class="conclusion-banner" id="p6">
+  <h3>六 总结及展望</h3>
+  <div class="summary-grid">
+    <div class="summary-item">
+      <h5>三元材料：量价齐降，9系高镍唯一亮点</h5>
+      <p>10月产量75,100吨（环比-6.2%，同比+1.4%），连续三个月下滑，节后需求疲软+成本塌陷双重压力。9系份额23.6%（同比+184%）、逆势环比+1.1%，单晶622份额41.8%，高镍化趋势加速。NCM 5系均价16.09万/吨（环比-6.3%）。</p>
+    </div>
+    <div class="summary-item">
+      <h5>三元前驱体：量降价跌，出口成最强主线</h5>
+      <p>10月产量89,300吨（环比-6.1%），产能利用率47.39%回落；出口13,074吨续创历史新高（环比+7.2%、同比+86.5%），连续五个月创新高。湖南邦普22,000吨跃居第一，中伟/华友紧随。前驱体价格承压（5系9.03万/吨，环比-5.1%）。</p>
+    </div>
+    <div class="summary-item">
+      <h5>关键原料：锂破10万，钴镍持续走弱</h5>
+      <p>电池级碳酸锂单月崩塌逾三成、击穿10万/吨（月末9.3-9.8万/吨）；硫酸钴6.95万元/吨（环比-5.3%）、累计跌27%；硫酸镍3.08万元/吨弱势震荡；硫酸锰0.74万/吨。成本端全面塌陷，为下游让利亦削弱价格锚。</p>
+    </div>
+    <div class="summary-item">
+      <h5>战略展望：出口驱动+高端化+三金爬坡</h5>
+      <p>11月展望：前驱体凭借出口高景气有望延续相对韧性，三元材料受"金九银十"落空+原料下行影响或延续低位；硫酸钴低位盘整、硫酸镍弱势；碳酸锂10万以下区间震荡（关注高盛警示的2027-28供给过剩）。政策面《新型电池产业"十五五"规划》+氢氧化锂期货利好高镍三元产业化，<b>出口放量+9系/单晶高端化</b>成为对冲价格下行与产能过剩的核心路径；需关注2027年出口退税率下调至9%的中期影响。三金锂电进入产量爬坡关键期，关注Ni93放量、蜂巢认证与资产负债率。</p>
+    </div>
+  </div>
+</div>
+
+<div class="chart-row" style="margin-top:24px;">
+  <div class="chart-card full">
+    <h4>三元材料月度出口量趋势（2025.01 ~ 2026.10）</h4>
+    <canvas id="chart_ncm_export"></canvas>
+  </div>
+</div>
+
+<div class="chart-row">
+  <div class="chart-card">
+    <h4>三元前驱体出口量趋势（2025.01 ~ 2026.10）</h4>
+    <canvas id="chart_ncmpre_export"></canvas>
+  </div>
+  <div class="chart-card">
+    <h4>NCM材料 TOP5 企业10月产量对比</h4>
+    <canvas id="chart_ncm_top5"></canvas>
+  </div>
+</div>
+
+<div class="report-footer">
+  数据来源：三元材料产业链数据库（更新至 2026-10）· 鑫椤数据 · SMM · 海关总署 · 三金锂电10月月报 · 龙蟠科技战略中心 · 2026年11月<br>
+  三金锂电数据来源：雷达看板 BU_SCORE_DETAIL['sjld']（10月 dims 已同步）
+</div>
+
+</div><!-- /container -->
+</main>
+</div><!-- /page-wrapper -->
+
+<script src="chart.min.js"></script>
+<script>
+// ===== TOC active link tracking =====
+(function() {
+  const links = document.querySelectorAll('.toc-list a');
+  const sections = document.querySelectorAll('.part-section[id]');
+  function updateActive() {
+    let cur = '';
+    sections.forEach(function(sec) {
+      if (sec.getBoundingClientRect().top <= 100) cur = sec.id;
+    });
+    links.forEach(function(a) {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  }
+  window.addEventListener('scroll', updateActive, { passive: true });
+  updateActive();
+})();
+</script>
+
+<script>
+var months = ["2025-01", "2025-02", "2025-03", "2025-04", "2025-05", "2025-06", "2025-07", "2025-08", "2025-09", "2025-10", "2025-11", "2025-12", "2026-01", "2026-02", "2026-03", "2026-04", "2026-05", "2026-06", "2026-07", "2026-08", "2026-09", "2026-10"];
+var mlabels = ["25/01", "25/02", "25/03", "25/04", "25/05", "25/06", "25/07", "25/08", "25/09", "25/10", "25/11", "25/12", "26/01", "26/02", "26/03", "26/04", "26/05", "26/06", "26/07", "26/08", "26/09", "26/10"];
+var pm = ['26/01','26/02','26/03','26/04','26/05','26/06','26/07','26/08','26/09','26/10'];
+
+var c = {
+  primary: '#1e3c72', blue: '#2a5298', green: '#2e7d32', orange: '#ef6c00',
+  red: '#c62828', gold: '#d4a017', teal: '#00897b', purple: '#6a1b9a',
+  pink: '#ad1457', cyan: '#00838f', grey: '#78909c',
+  blue2: '#1565c0', green2: '#558b2f', orange2: '#e65100'
+};
+
+function fmt(v, unit) {
+  if (typeof v === 'number') {
+    if (v >= 10000) return (v/10000).toFixed(1) + '万' + unit;
+    if (v >= 1000) return (v/1000).toFixed(1) + 'k' + unit;
+    return v.toFixed(2) + unit;
+  }
+  return v + unit;
+}
+function tooltipTpl(unit) {
+  return {
+    callbacks: {
+      label: function(ctx) {
+        var isH = ctx.chart && ctx.chart.options && ctx.chart.options.indexAxis === 'y';
+        var v = isH ? ctx.parsed.x : (ctx.parsed.y !== null ? ctx.parsed.y : ctx.parsed);
+        return ' ' + (ctx.dataset.label || '') + ': ' + fmt(v, unit);
+      },
+      title: function(ctxArr) { return ctxArr[0].label; }
+    }
+  };
+}
+function baseOpts(unit) {
+  return {
+    responsive: true, maintainAspectRatio: false,
+    plugins: {
+      legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 12, font: { size: 11 } } },
+      tooltip: Object.assign({
+        backgroundColor: 'rgba(21,41,77,0.95)', titleColor: '#fff', bodyColor: 'rgba(255,255,255,0.85)',
+        borderColor: 'rgba(255,255,255,0.2)', borderWidth: 1, padding: 10, cornerRadius: 8, displayColors: true, boxPadding: 4
+      }, tooltipTpl(unit))
+    }
+  };
+}
+
+// 1. NCM Output + Utilization
+(function() {
+  var ctx = document.getElementById('chart_ncm_output');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: mlabels,
+      datasets: [
+        { label: 'NCM产量(吨)', data: [45040,42710,54940,57020,56740,64320,64600,73030,74280,74070,75740,76340,75530,61880,80800,76600,85820,88400,86250,84250,80040,75100], backgroundColor: c.primary, borderRadius: 6, order: 1, yAxisID: 'y' },
+        { label: '产能利用率(%)', data: [33.92,32.16,41.37,42.94,42.73,47.84,48.04,54.31,55.24,55.09,56.33,56.78,57.27,46.63,60.89,57.72,64.67,66.61,64.99,63.47,60.30,56.58], type: 'line', borderColor: c.orange, backgroundColor: 'transparent', borderWidth: 2.5, pointRadius: 6, pointHoverRadius: 9, pointBackgroundColor: c.orange, tension: 0.3, order: 0, yAxisID: 'y1' }
+      ]
+    },
+    options: Object.assign(baseOpts('吨'), {
+      scales: {
+        y: { type: 'linear', position: 'left', title: { display: true, text: '产量(吨)', font: { size: 11 } }, ticks: { callback: function(v){ return (v/1000).toFixed(0)+'k'; } } },
+        y1: { type: 'linear', position: 'right', title: { display: true, text: '产能利用率(%)', font: { size: 11 } }, min: 20, max: 75, grid: { drawOnChartArea: false } }
+      }
+    })
+  });
+})();
+
+// 2. NCMpre Output + Utilization
+(function() {
+  var ctx = document.getElementById('chart_ncmpre_output');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: mlabels,
+      datasets: [
+        { label: 'NCMpre产量(吨)', data: [58250,55670,73750,71950,67950,77100,75250,83200,87150,87050,84950,87200,90100,72550,92700,85700,92350,97300,94050,92300,95100,89300], backgroundColor: c.blue, borderRadius: 6, order: 1, yAxisID: 'y' },
+        { label: '产能利用率(%)', data: [36.27,31.35,41.53,40.52,38.26,43.01,41.21,45.57,47.73,47.68,46.53,47.76,48.9,39.38,48.77,45.48,49.01,51.64,49.92,48.99,50.47,47.39], type: 'line', borderColor: c.orange, backgroundColor: 'transparent', borderWidth: 2.5, pointRadius: 6, pointHoverRadius: 9, pointBackgroundColor: c.orange, tension: 0.3, order: 0, yAxisID: 'y1' }
+      ]
+    },
+    options: Object.assign(baseOpts('吨'), {
+      scales: {
+        y: { type: 'linear', position: 'left', title: { display: true, text: '产量(吨)', font: { size: 11 } }, ticks: { callback: function(v){ return (v/1000).toFixed(0)+'k'; } } },
+        y1: { type: 'linear', position: 'right', title: { display: true, text: '产能利用率(%)', font: { size: 11 } }, min: 20, max: 60, grid: { drawOnChartArea: false } }
+      }
+    })
+  });
+})();
+
+// 3. NCM Model Share (Doughnut)
+(function() {
+  var ctx = document.getElementById('chart_ncm_model');
+  if (!ctx) return;
+  var rows = [["NCM111", 150.0], ["NCM523", 5650.0], ["NCM622", 31400.0], ["NCM811", 18500.0], ["NCA", 1700.0], ["NCM9\u7cfb", 17700.0]];
+  var labels = rows.map(function(r){ return r[0] + ' (' + ((r[1]/75100)*100).toFixed(1) + '%)'; });
+  var data = rows.map(function(r){ return r[1]; });
+  var colors = rows.map(function(r){
+    var k = r[0];
+    if (k === '111') return c.grey;
+    if (k === '523') return c.grey;
+    if (k === '622') return c.primary;
+    if (k === '811') return c.blue;
+    if (k === 'NCA' || k === 'NCApre') return c.orange;
+    if (k.indexOf('9系') >= 0) return c.purple;
+    return c.green;
+  });
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] },
+    options: Object.assign(baseOpts(''), {
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 10, font: { size: 11 } } },
+        tooltip: {
+          backgroundColor: 'rgba(21,41,77,0.95)', titleColor: '#fff', bodyColor: 'rgba(255,255,255,0.85)',
+          borderColor: 'rgba(255,255,255,0.2)', borderWidth: 1, padding: 10, cornerRadius: 8, displayColors: true,
+          callbacks: {
+            label: function(ctx) {
+              var total = ctx.dataset.data.reduce(function(a,b){ return a+b; }, 0);
+              var pct = ((ctx.raw / total) * 100).toFixed(1);
+              return ' ' + ctx.label + ': ' + fmt(ctx.raw, '吨') + ' (' + pct + '%)';
+            }
+          }
+        }
+      }
+    })
+  });
+})();
+
+// 4. NCMpre Model Share (Doughnut)
+(function() {
+  var ctx = document.getElementById('chart_ncmpre_model');
+  if (!ctx) return;
+  var rows = [["NCMpre333", 150.0], ["NCMpre523", 9050.0], ["NCMpre622", 38700.0], ["NCMpre811", 22100.0], ["NCApre", 6300.0], ["NCMpre9\u7cfb", 13000.0]];
+  var labels = rows.map(function(r){ return r[0].replace('前驱体','') + ' (' + ((r[1]/89300)*100).toFixed(1) + '%)'; });
+  var data = rows.map(function(r){ return r[1]; });
+  var colors = rows.map(function(r){
+    var k = r[0];
+    if (k.indexOf('333') >= 0) return c.green;
+    if (k.indexOf('523') >= 0) return c.grey;
+    if (k.indexOf('622') >= 0) return c.primary;
+    if (k.indexOf('811') >= 0) return c.blue;
+    if (k.indexOf('NCA') >= 0) return c.orange;
+    if (k.indexOf('9系') >= 0) return c.purple;
+    return c.green;
+  });
+  new Chart(ctx, {
+    type: 'doughnut',
+    data: { labels: labels, datasets: [{ data: data, backgroundColor: colors, borderWidth: 2, borderColor: '#fff' }] },
+    options: Object.assign(baseOpts(''), {
+      plugins: {
+        legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8, padding: 10, font: { size: 11 } } },
+        tooltip: {
+          backgroundColor: 'rgba(21,41,77,0.95)', titleColor: '#fff', bodyColor: 'rgba(255,255,255,0.85)',
+          borderColor: 'rgba(255,255,255,0.2)', borderWidth: 1, padding: 10, cornerRadius: 8, displayColors: true,
+          callbacks: {
+            label: function(ctx) {
+              var total = ctx.dataset.data.reduce(function(a,b){ return a+b; }, 0);
+              var pct = ((ctx.raw / total) * 100).toFixed(1);
+              return ' ' + ctx.label + ': ' + fmt(ctx.raw, '吨') + ' (' + pct + '%)';
+            }
+          }
+        }
+      }
+    })
+  });
+})();
+
+// 5. NCM Spot Prices
+(function() {
+  var ctx = document.getElementById('chart_ncm_price');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: pm,
+      datasets: [
+        { label: '5系动力均价', data: [17.94,18.70,18.50,18.87,19.62,19.26,18.68,18.07,17.18,16.09], borderColor: c.primary, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, spanGaps: true },
+        { label: '6系单晶均价', data: [18.24,18.90,18.66,18.92,19.80,19.53,18.97,18.69,17.88,16.50], borderColor: c.orange, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, spanGaps: true },
+        { label: '8系动力均价', data: [19.37,20.44,20.21,20.43,21.15,20.71,20.45,20.24,19.56,17.72], borderColor: c.red, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, spanGaps: true }
+      ]
+    },
+    options: Object.assign(baseOpts('万/吨'), {
+      scales: { y: { title: { display: true, text: '万元/吨', font: { size: 11 } }, min: 16 } }
+    })
+  });
+})();
+
+// 6. NCMpre Spot Prices
+(function() {
+  var ctx = document.getElementById('chart_ncmpre_price');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: pm,
+      datasets: [
+        { label: '5系均价', data: [10.83,11.05,11.02,10.95,11.02,11.05,11.06,10.22,9.52,9.03], borderColor: c.primary, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, spanGaps: true },
+        { label: '6系均价', data: [10.88,11.10,11.04,10.90,10.97,11.00,11.01,10.14,9.36,8.79], borderColor: c.orange, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, spanGaps: true },
+        { label: '8系均价', data: [11.43,11.65,11.65,11.65,11.80,11.85,11.86,11.18,10.25,9.80], borderColor: c.red, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, spanGaps: true }
+      ]
+    },
+    options: Object.assign(baseOpts('万/吨'), {
+      scales: { y: { title: { display: true, text: '万元/吨', font: { size: 11 } }, min: 8.5 } }
+    })
+  });
+})();
+
+// 7. Raw Material Prices
+(function() {
+  var ctx = document.getElementById('chart_raw_material');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'line',
+    data: {
+      labels: pm,
+      datasets: [
+        { label: '硫酸镍(万/吨)', data: [2.88,3.20,3.20,3.20,3.31,3.35,3.34,3.16,3.13,3.08], borderColor: c.primary, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, yAxisID: 'y', spanGaps: true },
+        { label: '硫酸钴(万/吨)', data: [9.40,9.55,9.55,9.55,9.55,9.55,9.49,8.02,7.34,6.95], borderColor: c.orange, backgroundColor: 'transparent', borderWidth: 2.5, tension: 0.3, pointRadius: 6, pointHoverRadius: 9, yAxisID: 'y1', spanGaps: true }
+      ]
+    },
+    options: Object.assign(baseOpts(''), {
+      scales: {
+        y: { type: 'linear', position: 'left', title: { display: true, text: '硫酸镍(万元/吨)', font: { size: 11 } }, min: 2.5, max: 10 },
+        y1: { type: 'linear', position: 'right', title: { display: true, text: '硫酸钴(万元/吨)', font: { size: 11 } }, min: 2.5, max: 10, grid: { drawOnChartArea: false } }
+      }
+    })
+  });
+})();
+
+// 8. NCM Export
+(function() {
+  var ctx = document.getElementById('chart_ncm_export');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: mlabels,
+      datasets: [{ label: 'NCM出口量(吨)', data: [6091,6045,8138,9058,8775,10636,10582,13352,10934,11509,12504,11392,12297,10555,20901,9823,13986.9,13873.4,14861.6,15927.5,15541.7,16677.4], backgroundColor: c.blue, borderRadius: 6 }]
+    },
+    options: Object.assign(baseOpts('吨'), {
+      scales: { y: { title: { display: true, text: '吨', font: { size: 11 } }, ticks: { callback: function(v){ return (v/1000).toFixed(0)+'k'; } } } }
+    })
+  });
+})();
+
+// 9. NCMpre Export
+(function() {
+  var ctx = document.getElementById('chart_ncmpre_export');
+  if (!ctx) return;
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: mlabels,
+      datasets: [{ label: 'NCMpre出口量(吨)', data: [6495.78,5529.74,4848.58,4931.31,6186.3,5870.47,6369.06,6549.33,6686.54,7011.7,7276.04,4446.14,6014.68,5842.85,12871,2661.99,3256.12,5496.61,7668.61,10137.1,12198.3,13073.6], backgroundColor: c.primary, borderRadius: 6 }]
+    },
+    options: Object.assign(baseOpts('吨'), {
+      scales: { y: { title: { display: true, text: '吨', font: { size: 11 } }, ticks: { callback: function(v){ return (v/1000).toFixed(0)+'k'; } } } }
+    })
+  });
+})();
+
+// 10. NCM Top5
+(function() {
+  var ctx = document.getElementById('chart_ncm_top5');
+  if (!ctx) return;
+  var rows = [["\u5929\u6d25\u5df4\u83ab", 14500], ["\u5357\u901a\u745e\u7fd4", 10500], ["\u5bb9\u767e\u79d1\u6280", 9500], ["\u5e7f\u4e1c\u90a6\u666e", 8000], ["\u5f53\u5347\u79d1\u6280", 7200]];
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: rows.map(function(r){ return r[0]; }),
+      datasets: [{ label: '10月产量(吨)', data: rows.map(function(r){ return r[1]; }), backgroundColor: [c.primary,c.blue,c.orange,c.purple,c.teal], borderRadius: 6 }]
+    },
+    options: Object.assign(baseOpts('吨'), {
+      indexAxis: 'y',
+      scales: { x: { ticks: { callback: function(v){ return (v/1000).toFixed(0)+'k'; } } } }
+    })
+  });
+})();
+
+// 11. NCMpre Top5 (Line)
+(function() {
+  var ctx = document.getElementById('chart_ncmpre_top5');
+  if (!ctx) return;
+  var colors = [c.primary, c.orange, c.green, c.purple, c.cyan];
+  var comps = ["\u6e56\u5357\u90a6\u666e", "\u4e2d\u4f1f\u79d1\u6280", "\u534e\u53cb\u94b4\u4e1a", "\u5170\u5dde\u91d1\u901a", "\u683c\u6797\u7f8e"];
+  var seriesData = [[20000.0, 15000.0, 18500.0, 21000.0, 20000.0, 19500.0, 19200.0, 19000.0, 20000.0, 22000.0], [25500.0, 20000.0, 26000.0, 19500.0, 21000.0, 22000.0, 21400.0, 21500.0, 23000.0, 21500.0], [12500.0, 12000.0, 14000.0, 13000.0, 14100.0, 16500.0, 15000.0, 15500.0, 16000.0, 15000.0], [9000.0, 7500.0, 8800.0, 9250.0, 10750.0, 9800.0, 9500.0, 9200.0, 8600.0, 6500.0], [7800.0, 6300.0, 8500.0, 7200.0, 7500.0, 7600.0, 7800.0, 7500.0, 7600.0, 7200.0]];
+  var datasets = comps.map(function(name, i){
+    return {
+      label: name,
+      data: seriesData[i],
+      borderColor: colors[i],
+      backgroundColor: 'transparent',
+      borderWidth: 2,
+      tension: 0.3,
+      pointRadius: 6,
+      pointHoverRadius: 9,
+      spanGaps: true
+    };
+  });
+  new Chart(ctx, {
+    type: 'line',
+    data: { labels: mlabels.slice(12), datasets: datasets },
+    options: Object.assign(baseOpts('吨'), {
+      scales: { y: { title: { display: true, text: '产量(吨)', font: { size: 11 } }, ticks: { callback: function(v){ return (v/1000).toFixed(0)+'k'; } } } }
+    })
+  });
+})();
+</script>
+</body>
+</html>
