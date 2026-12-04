@@ -302,11 +302,16 @@ def copy_referenced_resources():
     # ⚠️ 刻意【不】打包 client_logos/（svg+fitted png 共 ~6MB，加入后整包 20.84MB 超 18.5MB 安全线/20MB 硬顶）
     #   ——logo 为装饰性元素，companyLogo() 内嵌 onerror 优雅降级为字母 monogram，缺失不崩页；
     #   其 404 已在 validate_publish.py 中豁免为可降级资源（见 GATING 盲区修复注释）。
+    # 【2026-12-04 修复】补 customer_briefings.json：customer_hub.html 的「客户简报/demand」视图加载
+    #   customer_intelligence/soonbp_v11/briefing_static.js，其 JS 内 fetch('customer_intelligence/data/customer_briefings.json')
+    #   （{cache:'no-store'}）⇒ 该 6.6MB(压缩~1.35MB) 数据为「JS 内动态 fetch」，非静态 src/href、非整目录打包，
+    #   此前从未进包 ⇒ validate_publish.py「全包 fetch JSON 闸门(.html+.js)」fail-closed 拦截发布（12-04 卡死）。
+    #   补齐后整包 ~16.8MB，仍 < 18.5MB 安全线/20MB 硬顶（2026-12-04 实测）。今后此类 js-fetch 数据仍由该闸门兜底。
     _ci = os.path.join(BASE, "customer_intelligence", "data")
     if os.path.isdir(_ci):
         _ci_dst = os.path.join(DST, "customer_intelligence", "data")
         _ci_copied = 0
-        for _f in ("public.json", "pmo_tasks.json"):
+        for _f in ("public.json", "pmo_tasks.json", "customer_briefings.json"):
             _s = os.path.join(_ci, _f)
             if os.path.isfile(_s):
                 os.makedirs(_ci_dst, exist_ok=True)
