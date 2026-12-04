@@ -601,8 +601,11 @@ function renderSpotPriceTable(cfg, data) {
         return;
     }
 
-    // Melted headers: 日期 + 型号 + 最低价 + 最高价 + 均价
-    const meltedHeaders = [dateCol, '型号', '最低价', '最高价', '均价'];
+    // 关键原料现货价（raw-price）数据源自 2026-08-31 起最低/最高价已停止维护（仅均价更新），故隐藏这两列
+    // 其它现货价表（NCM/NCMpre/四氧化三钴）低高价仍有值，保留完整列
+    const hideLowHigh = (cfg.id === 'raw-price');
+    // Melted headers: 日期 + 型号 + [最低价 + 最高价 +] 均价
+    const meltedHeaders = [dateCol, '型号'].concat(hideLowHigh ? ['均价'] : ['最低价', '最高价', '均价']);
     renderTableHeader(cfg.id, meltedHeaders);
 
     const sorted = [...data].sort((a,b) => String(b[dateCol]||'').localeCompare(a[dateCol]||''));
@@ -614,10 +617,15 @@ function renderSpotPriceTable(cfg, data) {
             const high = cols['最高价格'] ? d[cols['最高价格']] : null;
             const avg = cols['均价'] ? d[cols['均价']] : null;
             if (low == null && high == null && avg == null) return;
-            html += `<tr><td>${fmtDate(d[dateCol])}</td><td>${model}</td>
-                <td>${low != null ? num(low).toFixed(2) : '-'}</td>
-                <td>${high != null ? num(high).toFixed(2) : '-'}</td>
-                <td>${avg != null ? num(avg).toFixed(2) : '-'}</td></tr>`;
+            if (hideLowHigh) {
+                html += `<tr><td>${fmtDate(d[dateCol])}</td><td>${model}</td>
+                    <td>${avg != null ? num(avg).toFixed(2) : '-'}</td></tr>`;
+            } else {
+                html += `<tr><td>${fmtDate(d[dateCol])}</td><td>${model}</td>
+                    <td>${low != null ? num(low).toFixed(2) : '-'}</td>
+                    <td>${high != null ? num(high).toFixed(2) : '-'}</td>
+                    <td>${avg != null ? num(avg).toFixed(2) : '-'}</td></tr>`;
+            }
         });
     });
     document.getElementById(cfg.id + '-body').innerHTML = html || '<tr><td class="loading">暂无数据</td></tr>';
