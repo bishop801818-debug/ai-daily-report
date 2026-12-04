@@ -1,0 +1,57 @@
+{
+ "bu": "lpsd",
+ "date": "2026-12-04",
+ "window": {"from": "2026-11-27", "to": "2026-12-04", "cutoff": "12:00", "label": "2026-11-27（周五）12:00 至 2026-12-04（周五）12:00"},
+ "sources": [
+  {"name": "MASTER.md", "path": "tools/_weekly_ctx_20261204/MASTER.md", "status": "ok", "coverage": "窗口/时间规则/五步作业/领导结构/数据源优先级", "last_update": "2026-12-04", "window_candidates": 0, "note": "通用规则已遵守；feed生成于12-04覆盖至12-03"},
+  {"name": "feed_lpsd.json", "path": "tools/_weekly_ctx_20261204/feed_lpsd.json", "status": "ok", "coverage": "window_events 31条候选", "last_update": "2026-12-04 09:01", "window_candidates": 31, "note": "含价格反转、天华新能采矿权、赣锋储能、欧盟配额、各技术/项目与公告条目，需去重核真"},
+  {"name": "daily_lpsd.txt", "path": "tools/_weekly_ctx_20261204/daily_lpsd.txt", "status": "ok", "coverage": "11-27~12-04日报(11-28/29周末无文件)", "last_update": "2026-12-04", "window_candidates": 8, "note": "12-04日报含88520反弹/现货9万/矿端扰动tips，用于补feed尾部与口径对照"},
+  {"name": "weekly_summary_lpsd_20261127.js", "path": "weekly_summary_lpsd_20261127.js", "status": "ok", "coverage": "render()与report结构逐字参考", "last_update": "2026-11-27", "window_candidates": 0, "note": "render()逐字保留，只替换report的period/title/overview/conclusion/evidence/impacts/actions"},
+  {"name": "weekly_summary_lpsd.js(当前基础)", "path": "weekly_summary_lpsd.js", "status": "ok", "coverage": "与上期20261127版本render()一致", "last_update": "2026-11-27", "window_candidates": 0, "note": "确认IIFE自渲染风格与容器id/CSS前缀/辅助函数"},
+  {"name": "hot_news_data.json", "path": "hot_news_data.json", "status": "ok", "coverage": "12-04热点5条；lpsd相关为碳酸锂期货涨至88520单日+2.55%", "last_update": "2026-12-04 12:01", "window_candidates": 1, "note": "48520事件有真实金投url，用于价格反转证据"},
+  {"name": "macro_data.js", "path": "macro_data.js", "status": "partial", "coverage": "宏观行业要闻(12-04生成21条)，非lpsd专项", "last_update": "2026-12-04 10:31", "window_candidates": 0, "note": "无lpsd直接新增，未采信其数字"},
+  {"name": "latest_data.js", "path": "latest_data.js", "status": "partial", "coverage": "window全局嵌入，无法require直接解析", "last_update": "2026-12-04", "window_candidates": 0, "note": "行情口径以feed/daily内嵌五矿/金投/上海中期为准"},
+  {"name": "carbonate_all_data.json", "path": "carbonate_all_data.json", "status": "partial", "coverage": "碳酸锂产业链历史数据库", "last_update": "2026-11-23", "window_candidates": 0, "note": "历史背景校验，未发现本周新增"},
+  {"name": "strategy_dashboard_expand_lpsd.html", "path": "strategy_dashboard_expand_lpsd.html", "status": "partial", "coverage": "经营业绩列标注'待接入'，未见具体经营json数字", "last_update": "2026-11", "window_candidates": 0, "note": "内部经营数据本期无新增，标'口径待核'，承接上期10月产量/利用率/亏损背景"}
+ ],
+ "candidates": [
+  {"company": "全行业/行情", "event": "碳酸锂行情反转：期货自8.42万回升至12-03收88520(+2.55%)、现货电池级重回9万/吨", "relation": "核心价格变量", "category": "价格行情/反转", "happened": "11-27主收84220→12-02收85880→12-03收88520", "disclosed": "11-30/12-01/12-02/12-03/12-04各日报", "recorded": "2026-11-30~12-04", "stage": "已发生并持续，反弹待增仓/升贴水确认", "cutoff_status": "截止前口径存在分歧(12-03现货金投9万vs五矿86350)", "source": "五矿/金投/上海中期/hot_news", "url": "https://futures.cngold.org/c/2026-12-04/c10922401.html", "decision": "纳入(本周最重大)", "reason": "窗口内最重大事件，直接定价变量，标注口径分歧"},
+  {"company": "天华新能", "event": "宜春盛源取得江西奉新金子峰—宜丰左家里矿区锂矿采矿权", "relation": "直接竞品(资源加码)", "category": "上游资源/采矿权", "happened": "2026-12-02", "disclosed": "2026-12-02", "recorded": "2026-12-02/04", "stage": "产权已取得", "cutoff_status": "公告已出，储量品位待核", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-12-02/1225703243.PDF", "decision": "纳入", "reason": "直接竞品本周资源端资本动作"},
+  {"company": "赣锋锂业/赣锋锂电", "event": "赣锋锂电二期PACK储能项目签约落户南昌(总投资40.7亿/10GWh)，储能自电芯扩展至整套系统", "relation": "直接竞品(peers)", "category": "产能扩张/储能", "happened": "11-29签约/11-18首批6.26MWh下线", "disclosed": "2026-11-30~12-01", "recorded": "2026-11-30~12-03", "stage": "二期已签约，一期已投产", "cutoff_status": "feed多条同源转载合并1事件", "source": "储能产业网/集邦新能源", "url": "", "decision": "纳入", "reason": "直接竞品向储能系统集成纵向延伸的扩产信号"},
+  {"company": "全行业/矿端", "event": "锂辉石CIF回升(1095美元/吨,+35)、海外到港+江西复产推动锂盐产量增长、矿端扰动传闻(Pioneer Dome/智利)", "relation": "供给端/矿端", "category": "供给与成本", "happened": "2026-12-02~03", "disclosed": "2026-12-03", "recorded": "2026-12-03", "stage": "CIF已回升；矿端扰动为传闻", "cutoff_status": "Pioneer Dome/智利停产为日报机构转述，非一手公告待核", "source": "上海中期/五矿期货", "url": "", "decision": "纳入，矿端扰动标待核", "reason": "供给与成本端关键变量；传闻不作为确定供给收缩"},
+  {"company": "全行业/需求", "event": "欧盟混动配额12-01生效、12月锂电总排产266GWh环比-17.6%、比亚迪11月销量累计同比-1.44%", "relation": "需求端/政策", "category": "需求政策与产销", "happened": "12-01生效/12-02产销快报", "disclosed": "2026-12-01~02", "recorded": "2026-12-01~04", "stage": "配额已生效，影响待实证", "cutoff_status": "配额为机构研判口径，非成交实证", "source": "新湖期货/格林大华期货/全球企业动态", "url": "", "decision": "纳入", "reason": "需求端关键变量，累计同比转负为周期内首次"},
+  {"company": "全行业/储能项目", "event": "华能金坛盐穴压缩空气储能二期接网竣工、大开储能调频项目设备安装就位", "relation": "下游储能需求背景", "category": "项目/储能", "happened": "2026-11-30", "disclosed": "2026-12-01/03", "recorded": "2026-12-01/03", "stage": "竣工/转入调试", "cutoff_status": "可核验", "source": "中国电力报/索比光伏网", "url": "", "decision": "纳入(次要背景)", "reason": "储能需求景气间接信号，非锂盐直接定价"},
+  {"company": "龙蟠集团(lpsd母体)", "event": "闲置募集资金现金管理进展(12-03)、出售三级控股子公司部分股权进展(11-28)", "relation": "集团治理(非lpsd直接)", "category": "公告/治理", "happened": "2026-11-28~12-03", "disclosed": "2026-11-28/12-03", "recorded": "2026-11-28/12-03", "stage": "已披露", "cutoff_status": "属公司治理，非BU业务", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-12-03/1225703191.PDF", "decision": "作为背景/排除新增", "reason": "集团治理事项，非lpsd锂盐业务直接变化"},
+  {"company": "全行业/技术(旧闻/泛化)", "event": "蜂巢龙鳞甲混合固液电池/恩力动力固态电池/赢合固态设备/比亚迪第1900万辆(11-09)/华为·宁德换电", "relation": "技术/整车/换电(非锂盐直接)", "category": "技术/泛化(排除)", "happened": "2026-11-09~11-30", "disclosed": "2026-11-29~12-02", "recorded": "2026-11-29~12-03", "stage": "多为此前已发生/技术远期", "cutoff_status": "周内转载旧闻/非锂盐直接相关", "source": "国盛/国信/中国通讯社/网易等", "url": "", "decision": "排除新增，作为背景提及", "reason": "非本周新增或非锂盐直接定价变量"},
+  {"company": "全行业/行情(旧闻)", "event": "碳酸锂'逼近8万/较年内高点回落约六成'(21经济网12-01)", "relation": "静态价格描述", "category": "行情(被反弹修正的旧闻)", "happened": "2026-12-01前", "disclosed": "2026-12-01", "recorded": "2026-12-02", "stage": "已被12-03反弹修正", "cutoff_status": "时点性描述，非结论", "source": "21经济网", "url": "", "decision": "作为背景，不作为新增结论", "reason": "与最新反弹并存，作为反转背景提及"}
+ ],
+ "dedup": {
+  "note": "行情反转按'期货/现货/CIF'口径归并为一组证据并标注口径分歧；赣锋储能(储能产业网/集邦/多日报转载)去重为1事件；蜂巢龙鳞甲/恩力固态/赢合设备各自feed多条同源转载去重为1技术泛化事件；比亚迪第1900万辆为11-09旧闻不计新增；21经济网'逼近8万'为时点描述不重复计。",
+  "groups": [
+   {"key": "碳酸锂行情反转", "items": ["五矿(11-30,12-02,12-03)", "金投(12-01,12-03)", "上海中期(12-03,12-04)", "hot_news#3(12-04金投url)", "21经济网(12-01逼近8万背景)"]},
+   {"key": "赣锋储能扩产", "items": ["储能产业网(11-30)", "集邦新能源(12-01)", "feed多日报转载"]},
+   {"key": "蜂巢龙鳞甲电池", "items": ["国盛证券(11-30)", "国信证券(11-30,12-02)"]},
+   {"key": "恩力动力固态电池", "items": ["国信证券(11-30~12-03多条)"]},
+   {"key": "赢合固态设备", "items": ["国信证券(11-30,12-03)"]}
+  ]
+ },
+ "internal_data": {
+  "status": "待核",
+  "note": "strategy_dashboard_expand_lpsd.html中'经营业绩'列标注'待接入'，未见具体经营json数字；本期lpsd无新增内部经营数据，承接上期10月产量1,564吨/利用率47.05%/净利-4,824万背景，原始月报与本财报诞生数据待核",
+  "source_page": "strategy_dashboard_expand_lpsd.html"
+ },
+ "unresolved": [
+  "12-03现货电池级口径分歧(金投9.00万 vs 五矿86350元/吨，差异约3650元)，精确成交价待交易所/核心报价确认",
+  "反转持续性未确认：12-02主力持仓-11078手、暂缺增仓配合，贸易升贴水降50至850元/吨，现货承接待实证",
+  "矿端扰动传闻(澳洲Pioneer Dome停产、智利扰动)仅来自日报机构转述，非一手公告，本轮无法核实",
+  "欧盟混动配额对国内锂盐实际需求的具体传导量未实证(机构研判口径)",
+  "龙蟠时代11月最新产量/利用率/盈亏数据未获，内部经营口径待核"
+ ],
+ "sources_alerts": [
+  "行情反转且口径分歧：12-03现货电池级金投报9.00万/五矿报86350，跨度约3650元/吨，需统一报价基准后再作定价判断",
+  "feed事件很多url为空(五矿/上海中期/储能产业网等)，原文URL待核",
+  "30612反弹为减仓/消息驱动，连续两日(12-02/12-03)反弹但持仓回落，现货升贴水走弱，可持续性存疑",
+  "矿端扰动(Pioneer Dome停产/智利)为12-04日报tips机构转述，未获一手确认，不作为确定供给收缩",
+  "内部经营数据沿用上期(10月)背景且源页标注'待接入'，本期无法确认新增经营数字"
+ ]
+}
