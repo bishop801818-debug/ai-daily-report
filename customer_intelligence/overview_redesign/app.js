@@ -287,36 +287,63 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
     var k=win.lastIndexOf('，');if(k>6)return win.slice(0,k+1)+'。';
     return t.slice(0,max);
   }
-  // 标题润色：把报章式冒号/加号转成流畅连接词（不截断、不产生省略号，保持完整）
-  function tidyTitle(t){return String(t||'').replace(/[：:]\s*/,'，').replace(/\s*[＋+]\s*/g,'、').replace(/\s+/g,' ').trim()}
+  // 取研判成句正文：到首个句号/分号为一段完整通顺句（保证句子完整、逻辑通顺、无省略号）
+  function takeClause(h){
+    var t=cleanHyp(h);if(!t)return'';
+    var i=t.search(/[。；]/);
+    var c=i>0?t.slice(0,i+1):t;
+    return c.replace(/[；;]\s*$/,'。').replace(/[，,]\s*$/,'。');
+  }
+  // 把通顺句的"句首动作短语"设为链接（不在正文里塞原始标题），其余部分原样保留
+  function proseLink(r,cl){
+    var i=cl.search(/[，,]/);
+    var head=i>0?cl.slice(0,i):cl;
+    var tail=i>0?cl.slice(i):'';
+    // 若整句太短无逗号则整句作链接
+    return link(r,head)+tail;
+  }
+  // 标题仅作无研判时的兜底引用·链接正文；外部正文不采用原始标题
+  function tidyTitle(t){return String(t||'').replace(/[：:]\s*/,'，').replace(/\s*[＋+]\s*/g,'、').replace(/\s+→\s*/g,'→').replace(/\s+/g,' ').trim()}
   // 客户动作聚合：同一客户事件归组（多客户共挂事件会同时计入各客户）
   var coMap={};
   events.forEach(function(e){cocos(e).forEach(function(n){if(!n)return;(coMap[n]=coMap[n]||[]).push(e)})});
   var coArr=Object.keys(coMap).map(function(k){return{name:k,evs:coMap[k]}}).sort(function(a,b){return b.evs.length-a.evs.length});
   // 取各家"代表性事件"：优先附有影响分析、其次披露最新
   function repEv(evs){var pool=evs.filter(function(e){return firstSection(e.impactHypothesis)});if(!pool.length)pool=evs;return pool.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))})[0]||evs[0]}
-  // 组装（总览性质：连成一段完整、连贯、可归纳的叙述；事件标题内嵌为句内链接支持钻取；不做条数统计）
+  // 组装（总览性质：一段完整、连贯、可读、可归纳的叙述；链接挂在通顺句内的动作短语上，供下钻；不做条数统计）
   var span=fmtRange(rangeLabel)||(events.length?'近 '+days+' 天':'');
   var segs=[];
   var lead='观察期 '+span+'：';
-  // 1) 客户动作：前 2 家各成一句完整话（"X于M月D日【标题】——【一段研判】"），标题与研判相连不断句
-  var focus=coArr.slice(0,2).filter(function(x){return x.evs.length>=1});
-  if(focus.length){
-    var stmts=focus.map(function(f){var r=repEv(f.evs);var cl=shortClause(r.impactHypothesis,34);var s='<b>'+esc(f.name)+'</b>于'+mdate(r)+link(r,tidyTitle(r.title))+(cl?'——'+cl:'。');if(s.slice(-1)!=='。'&&s.slice(-1)!=='；')s+='。';return s});
-    segs.push(lead+stmts.join('　'));
+  // 3) 先定"整体看"重点客户（最活跃），其代表事件作深度研判——避免在 Part1 重复
+  var head=repEv(coArr.length?coArr[0].evs:events);
+  var headName=head&&cocos(head)[0]||'';
+  var headFrag=head&&firstSection(head.impactHypothesis)||'';
+  // 1) 客户动作：其余重点客户各成一句通顺话 = "M月D日，<研判正文>"，链接挂在句首动作短语上
+  var focus=coArr.slice(0,4).filter(function(x){return x.evs.length>=1&&x.name!==headName}).slice(0,2);
+  var have=[],miss=[];
+  focus.forEach(function(f){var r=repEv(f.evs);var c=takeClause(r.impactHypothesis);if(c)have.push({r:r,c:c});else miss.push({r:r})});
+  if(have.length){
+    var sts=have.map(function(o){var s=mdate(o.r)+'，'+proseLink(o.r,o.c);if(s.slice(-1)!=='。'&&s.slice(-1)!=='；')s+='。';return s});
+    segs.push(lead+sts.join('　'));
+  } else if(miss.length){
+    var fl=miss.map(function(o){var cn=(o.r.companyIds||[]).map(function(id){var c=state.data.companies.find(function(x){return x.id===id});return c?c.name:''}).filter(Boolean)[0]||'';return mdate(o.r)+'，'+cn+'披露了「'+tidyTitle(o.r.title)+'」'}).join('；');
+    segs.push(lead+fl+'。');
   }
-  // 2) 联动：把参与方写进主语，呈现产业链主体间的横向联动（完整句收尾）
+  // 2) 联动：写清参与主体与共同动向（标题作「」引用·链接），呈现横向联动
   var linked=events.filter(function(e){return(e.companyIds||[]).length>=2});
   if(linked.length){
-    var lp=linked.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))}).slice(0,2).map(function(e){return mdate(e)+link(e,tidyTitle(e.title))+'涉及'+cocos(e).slice(0,3).join('、')});
-    segs.push('同期，'+lp.join('，')+'，呈现产业链主体间的横向联动。');
+    var lp=linked.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))}).slice(0,2).map(function(e){
+      var cs=cocos(e).slice(0,3).join('、');
+      return mdate(e)+'，'+cs+'共同参与'+link(e,'「'+tidyTitle(e.title)+'」')+'所涉事项';
+    });
+    segs.push('此外，'+lp.join('；')+'，呈现产业链主体间的横向联动。');
   }
-  // 3) 要点收尾：最活跃客户代表事件的影响分析作归纳（取完整句，不硬截、无省略号）
-  var head=repEv(coArr.length?coArr[0].evs:events);
-  if(head&&firstSection(head.impactHypothesis)){
-    segs.push('整体看，本周期最值得关注的是'+cocos(head).slice(0,2).join('、')+'（'+mdate(head)+'）——'+clause(head.impactHypothesis,110));
+  // 3) 要点收尾：重点客户的影响分析作归纳（用通顺研判句，链接挂句首短语）
+  if(head&&headFrag){
+    var hc=takeClause(head.impactHypothesis);
+    segs.push('整体看，最值得关注的是'+cocos(head).slice(0,2).join('、')+'（'+mdate(head)+'）——'+proseLink(head,hc));
   } else if(head){
-    segs.push('整体看，'+cocos(head).slice(0,2).join('、')+'（'+mdate(head)+'）'+tidyTitle(head.title)+'。');
+    segs.push('整体看，'+cocos(head).slice(0,2).join('、')+'（'+mdate(head)+'）披露了「'+tidyTitle(head.title)+'」的动态。');
   }
   var joined=segs.join(' ').replace(/[；;]+\s*$/,'。');
   return joined;
