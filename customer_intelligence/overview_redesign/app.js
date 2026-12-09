@@ -270,20 +270,27 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
   var coArr=Object.keys(coMap).map(function(k){return{name:k,evs:coMap[k]}}).sort(function(a,b){return b.evs.length-a.evs.length});
   // 取各家"代表性事件"：优先有影响分析、其次披露最新
   function repEv(evs){var pool=evs.filter(function(e){return(e.impactHypothesis||'').trim()});if(!pool.length)pool=evs;return pool.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))})[0]||evs[0]}
-  // 组装（总览性质：只呈现观察期内客户动作、联动与判断，不做条数/家数统计）
-  var segs=[];
+  // 组装（总览性质：连成一段可读、可归纳的叙述，事件标题作为句内链接支持下钻，不做条数统计）
   var span=fmtRange(rangeLabel)||(events.length?'近 '+days+' 天':'');
-  // 0) 观察期（仅范围，不含计数）
-  segs.push('观察期 '+span);
-  // 1) 客户动作：动作最密集前 3 家，各引一条代表事件（去掉条数统计）
+  var segs=[];
+  // 开场：观察期
+  var lead='观察期 '+span+'：';
+  // 1) 客户动作：前 3 家并列成句（"谁于M月D日做什么"），事件标题作链接正文
   var focus=coArr.slice(0,3).filter(function(x){return x.evs.length>=1});
-  if(focus.length){var parts=focus.map(function(f){var r=repEv(f.evs);return '<b>'+esc(f.name)+'</b> '+mdate(r)+' '+link(r,clipname(r.title,20))});segs.push('本期动作集中：'+parts.join('；'))}
-  // 2) 联动：观察期内多客户共挂事件（同一条事件挂多家企业）
+  var acted='';
+  if(focus.length){
+    acted=focus.map(function(f){var r=repEv(f.evs);return '<b>'+esc(f.name)+'</b>于'+mdate(r)+' '+link(r,clipname(r.title,24))}).join('，');
+    segs.push(lead+acted+'，构成本期最主要的客户动向');
+  }
+  // 2) 联动：参与方融入句中，呈现横向联动
   var linked=events.filter(function(e){return(e.companyIds||[]).length>=2});
-  if(linked.length){var lp=[];linked.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))}).slice(0,2).forEach(function(e){lp.push(mdate(e)+' '+link(e,clipname(e.title,16))+'（'+cocos(e).slice(0,3).join('、')+'）')});segs.push('联动线索：'+lp.join('；'))}
-  // 3) 判断：取动作最密集客户的代表事件分析字段作要点
+  if(linked.length){
+    var lp=[];linked.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))}).slice(0,2).forEach(function(e){lp.push(mdate(e)+link(e,clipname(e.title,24))+'涉及'+cocos(e).slice(0,3).join('、'))});
+    segs.push('同期，'+lp.join('，')+'，呈现产业链主体间的横向联动');
+  }
+  // 3) 要点收尾：最活跃客户代表事件的影响分析作归纳（取完整语句，硬截会在中途断开）
   var head=repEv(coArr.length?coArr[0].evs:events),hyp=(head&&head.impactHypothesis||'').trim();
-  if(hyp&&hyp.length>12){segs.push('要点：'+cocos(head).slice(0,2).join('、')+' '+mdate(head)+'｜'+hyp.slice(0,44))}
+  if(hyp&&hyp.length>12){var stop=hyp.search(/[。；;]/);var cut=(stop>8&&stop<=64?stop+1:Math.min(64,hyp.length));segs.push('整体看，'+cocos(head).slice(0,2).join('、')+'（'+mdate(head)+'）：'+hyp.slice(0,cut))}
   return segs.join('；')+'。';
 }
 function isPlanDate(e){var d=asLocal(published(e));if(!d)return false;var t=new Date();t.setHours(23,59,59,999);return d>t}// 超出今日即视为计划/预计日期事项（与窗口上界口径一致）
