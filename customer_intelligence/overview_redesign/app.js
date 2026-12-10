@@ -302,8 +302,16 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
     // 若整句太短无逗号则整句作链接
     return link(r,head)+tail;
   }
-  // 标题仅作无研判时的兜底引用·链接正文；外部正文不采用原始标题
-  function tidyTitle(t){return String(t||'').replace(/[：:]\s*/,'，').replace(/\s*[＋+]\s*/g,'、').replace(/\s+→\s*/g,'→').replace(/\s+/g,' ').trim()}
+  // 标题仅作无研判时的兜底引用·链接正文；外部正文不采用原始标题。做杂质清洗：去股票代码/丨水印/_后缀【N页】等，保证兜底引用也通顺
+  function tidyTitle(t){
+    var s=String(t||'').trim();
+    s=s.replace(/\(\s*\d{6}\.(?:SH|SZ|BJ)\s*\)/g,'');          // (300073.SZ)
+    s=s.replace(/\s*丨.+$/,'');                                 // 丨光锥FAMILY
+    s=s.replace(/[_.].+$/,'');                                  // _公司新闻 / _基金提醒_雷达
+    s=s.replace(/^【[^】]*】\s*/,'');                            // 【31页】
+    s=s.replace(/[：:]\s*/,'，').replace(/\s*[＋+]\s*/g,'、').replace(/\s+→\s*/g,'→');
+    return s.replace(/\s+/g,' ').trim();
+  }
   // 客户动作聚合：同一客户事件归组（多客户共挂事件会同时计入各客户）
   var coMap={};
   events.forEach(function(e){cocos(e).forEach(function(n){if(!n)return;(coMap[n]=coMap[n]||[]).push(e)})});
