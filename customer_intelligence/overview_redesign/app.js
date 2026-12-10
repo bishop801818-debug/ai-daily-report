@@ -294,13 +294,17 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
     var c=i>0?t.slice(0,i+1):t;
     return c.replace(/[；;]\s*$/,'。').replace(/[，,]\s*$/,'。');
   }
-  // 把通顺句的"句首动作短语"设为链接（不在正文里塞原始标题），其余部分原样保留
+  // 把通顺句的"句首动作短语"设为链接（不在正文里塞原始标题），其余部分原样保留。
+  // 句末句号/分号从链接正文里拆出、统一在句末补一个，避免"。。"重叠（句号落在按钮内再补一个）。
   function proseLink(r,cl){
-    var i=cl.search(/[，,]/);
-    var head=i>0?cl.slice(0,i):cl;
-    var tail=i>0?cl.slice(i):'';
-    // 若整句太短无逗号则整句作链接
-    return link(r,head)+tail;
+    var hadTerm=/[。；;]\s*$/.test(cl);
+    var body=String(cl||'').replace(/[。；;]\s*$/,'');
+    var i=body.search(/[，,]/);
+    var head=i>0?body.slice(0,i):body;
+    var tail=i>0?body.slice(i):'';
+    var out=link(r,head)+tail;
+    if(hadTerm&&!/[。；;]\s*$/.test(out))out+='。';
+    return out;
   }
   // 标题仅作无研判时的兜底引用·链接正文；外部正文不采用原始标题。做杂质清洗：去股票代码/丨水印/_后缀【N页】等，保证兜底引用也通顺
   function tidyTitle(t){
@@ -312,22 +316,48 @@ function buildOverviewBrief(events,days,scopeLabel,rangeLabel){
     s=s.replace(/[：:]\s*/,'，').replace(/\s*[＋+]\s*/g,'、').replace(/\s+→\s*/g,'→');
     return s.replace(/\s+/g,' ').trim();
   }
-  // 客户动作聚合：同一客户事件归组（多客户共挂事件会同时计入各客户）
+  // —— 相关性优先级评分（替代"按客户事件条数+最新披露"）——
+  // 判定"与龙蟠有无关系"分两层：①客户硬关系=buNatures里对龙蟠各BU的关系强度；
+  // ②事件落点=研判(impactHypothesis)是否点名龙蟠系内部实体（自家/相关BU）。
+  var OPAL=['常州锂源','龙蟠时代','法恩莱特','山东美多','三金锂电','可兰素','润滑油','迪克化学','铂源催化'];
+  var NATURE_W={'真实客户':3,'协同/上游':2,'观察客户':1,'集团规划提及':0};
+  var CAT_MAG={'supply_chain':1,'technology':0.8,'risk':0.9,'investment':0.5,'finance':0.4,'operation':0.3};
+  function isSelfComp(c){return OPAL.indexOf(c.name)>-1||/龙蟠科技|龙蟠控股|Lopal/i.test([c.name].concat(c.aliases||[]).join(' '))||(state.data.divisions||[]).some(function(d){return d.name===c.name})}
+  var opalPat=new RegExp(OPAL.join('|'));
+  // 事件相关度分：0.5×客户硬关系 + 0.5×事件量级 + (与龙蟠有关：自家参与/研判落点) + 证据加成
+  function evScore(e){
+    var cs=(e.companyIds||[]).map(function(id){return state.data.companies.find(function(x){return x.id===id})}).filter(Boolean);
+    var R=0;cs.forEach(function(c){(c.buNatures||[]).forEach(function(b){var w=NATURE_W[b.nature];if(w!==undefined&&w>R)R=w})});
+    var Rnorm=R/3;
+    var ctx=(e.title||'')+' '+(e.factualSummary||'')+' '+cleanHyp(e.impactHypothesis);
+    var catw=CAT_MAG[e.category]!==undefined?CAT_MAG[e.category]:0.3;
+    var hasScale=/万吨|\b\d+\s*GWh|亿(?:元|人民币|美元|欧元)?|\b\d+\s*GW|\d+\s*MWh|长协|订单|供货|协议|签约|中标|合资|入股|投产|出货|扩产|新增/i.test(ctx);
+    var MAG=Math.min(1,(catw+(hasScale?0.5:0))/1.5);
+    var self=cs.length?cs.some(function(c){return isSelfComp(c)}):false;
+    var landed=opalPat.test(cleanHyp(e.impactHypothesis));
+    var LAND=(self?0.55:0)+(landed?0.45:0);
+    var evid=(e.evidenceStatus==='verified'||e.evidenceStatus==='confirmed')?0.1:0;
+    return{score:0.5*Rnorm+0.5*MAG+LAND+evid,R:Rnorm,MAG:MAG,LAND:LAND,self:self,landed:landed};
+  }
+  // 取一家客户"代表性事件"：在附有研判的事件里选相关度分最高的一条（而非最新），无研判才退回并仍按分
+  function repEv(evs){var pool=evs.filter(function(e){return firstSection(e.impactHypothesis)});if(!pool.length)pool=evs;var b=null,bsc=-1;pool.forEach(function(e){var s=evScore(e).score;if(s>bsc){b=e;bsc=s}});return b||evs[0]}
+  // 客户动作聚合：同一客户事件归组，客户按"最佳事件相关度"排序（而非按条数）
   var coMap={};
   events.forEach(function(e){cocos(e).forEach(function(n){if(!n)return;(coMap[n]=coMap[n]||[]).push(e)})});
-  var coArr=Object.keys(coMap).map(function(k){return{name:k,evs:coMap[k]}}).sort(function(a,b){return b.evs.length-a.evs.length});
-  // 取各家"代表性事件"：优先附有影响分析、其次披露最新
-  function repEv(evs){var pool=evs.filter(function(e){return firstSection(e.impactHypothesis)});if(!pool.length)pool=evs;return pool.slice().sort(function(a,b){return String(b.publishedAt||b.eventDate||'').localeCompare(String(a.publishedAt||a.eventDate||''))})[0]||evs[0]}
+  var coArr=Object.keys(coMap).map(function(k){var rep=repEv(coMap[k]);return{name:k,evs:coMap[k],best:rep?evScore(rep).score:-1}}).sort(function(a,b){return b.best-a.best});
   // 组装（总览性质：一段完整、连贯、可读、可归纳的叙述；链接挂在通顺句内的动作短语上，供下钻；不做条数统计）
   var span=fmtRange(rangeLabel)||(events.length?'近 '+days+' 天':'');
   var segs=[];
   var lead='观察期 '+span+'：';
-  // 3) 先定"整体看"重点客户（最活跃），其代表事件作深度研判——避免在 Part1 重复
-  var head=repEv(coArr.length?coArr[0].evs:events);
+  // 3) 先定"整体看"重点：全局相关度分最高、且有研判的一条（自家订单/落点BU优先，华天燃机这类客户相关但事不相关的自然沉底）
+  var headCand=events.filter(function(e){return firstSection(e.impactHypothesis)});
+  var head=null,hsc=-1;
+  headCand.forEach(function(e){var s=evScore(e).score;if(s>hsc){hsc=s;head=e}});
+  if(!head)head=repEv(events);
   var headName=head&&cocos(head)[0]||'';
   var headFrag=head&&firstSection(head.impactHypothesis)||'';
-  // 1) 客户动作：其余重点客户各成一句通顺话 = "M月D日，<研判正文>"，链接挂在句首动作短语上
-  var focus=coArr.slice(0,4).filter(function(x){return x.evs.length>=1&&x.name!==headName}).slice(0,2);
+  // 1) 客户动作：其余重点客户（按最佳事件相关度排序）各成一句通顺话 = "M月D日，<研判正文>"，链接挂在句首动作短语上
+  var focus=coArr.filter(function(x){return x.evs.length>=1&&x.name!==headName}).slice(0,2);
   var have=[],miss=[];
   focus.forEach(function(f){var r=repEv(f.evs);var c=takeClause(r.impactHypothesis);if(c)have.push({r:r,c:c});else miss.push({r:r})});
   if(have.length){
