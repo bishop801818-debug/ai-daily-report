@@ -304,20 +304,44 @@ def copy_referenced_resources():
     #   其 404 已在 validate_publish.py 中豁免为可降级资源（见 GATING 盲区修复注释）。
     # 【2026-12-04 修复】补 customer_briefings.json：customer_hub.html 的「客户简报/demand」视图加载
     #   customer_intelligence/soonbp_v11/briefing_static.js，其 JS 内 fetch('customer_intelligence/data/customer_briefings.json')
-    #   （{cache:'no-store'}）⇒ 该 6.6MB(压缩~1.35MB) 数据为「JS 内动态 fetch」，非静态 src/href、非整目录打包，
+    #   （{cache:'no-store'}）⇒ 该数据为「JS 内动态 fetch」，非静态 src/href、非整目录打包，
     #   此前从未进包 ⇒ validate_publish.py「全包 fetch JSON 闸门(.html+.js)」fail-closed 拦截发布（12-04 卡死）。
-    #   补齐后整包 ~16.8MB，仍 < 18.5MB 安全线/20MB 硬顶（2026-12-04 实测）。今后此类 js-fetch 数据仍由该闸门兜底。
+    # 【2026-12-10 根治】由「逐文件白名单」改为「顶层所有非备份/非临时/非审查 .json 自动打包」：
+    #   briefing_static.js 除 customer_briefings.json 外还 fetch 'customer_intelligence/data/<editorialFile>'
+    #   （catl/byd/lg 周度样本，按日期命名，如 byd_weekly_editorial_20261207.json）与
+    #   customer_weekly_editorial_rewrites.json —— 逐文件白名单漏登记即 fail-closed 卡发布（12-04/12-10 两次）。
+    #   客户情报数据文件命名随日期滚动，白名单永远追不上 ⇒ 改为按名字模式排除「备份/审查/中间态」，其余顶层
+    #   .json 全进包（约 +1MB，整包 ~17.8MB 仍 < 18.5MB 安全线/20MB 硬顶）。
+    #   ⚠️ 仅扫顶层 *.json，不递归 client_logos/（31MB，logo 装饰性走 onerror 降级，刻意不打包）。
+    #   ⚠️ 排除正则之外的任何新数据文件将被闸门 fail-closed 兜底提示，不会静默漏。
     _ci = os.path.join(BASE, "customer_intelligence", "data")
     if os.path.isdir(_ci):
         _ci_dst = os.path.join(DST, "customer_intelligence", "data")
+        # 备份/审查/临时/派生中间态文件一律不打包（含 16MB/11MB 大 review 副本），避免包体超限。
+        # ⚠️ 不用 \b 边界：文件名以下划线分隔（单词字符），\b 在 _ 处失效；用裸子串匹配更稳。
+        _ci_backup_re = re.compile(
+            r"(_backup_|before_review|before_source_review|_dry|_audit|_search|_raw|"
+            r"_candidates|_added|repair_status|batch_status|automated_flags|manual_review|"
+            r"source_corrections|source_review|map_coordinate_research|project_research|"
+            r"project_coverage|recycling_extracted|_merge_|_research_|\._|^_)"
+        )
         _ci_copied = 0
-        for _f in ("public.json", "pmo_tasks.json", "customer_briefings.json"):
+        _ci_skipped = []
+        for _f in sorted(os.listdir(_ci)):
+            if not _f.endswith(".json"):
+                continue
+            if _ci_backup_re.search(_f):
+                _ci_skipped.append(_f)
+                continue
             _s = os.path.join(_ci, _f)
-            if os.path.isfile(_s):
-                os.makedirs(_ci_dst, exist_ok=True)
-                shutil.copy2(_s, os.path.join(_ci_dst, _f))
-                _ci_copied += 1
-        log(f"✅ 直通客户数据补齐（customer_intelligence/data/ 数据 JSON）：{_ci_copied} 个文件（logo 走优雅降级）")
+            if not os.path.isfile(_s):
+                continue
+            os.makedirs(_ci_dst, exist_ok=True)
+            shutil.copy2(_s, os.path.join(_ci_dst, _f))
+            _ci_copied += 1
+        log(f"✅ 直通客户数据补齐（customer_intelligence/data/ 数据 JSON）：{_ci_copied} 个文件，跳过备份/审查 {len(_ci_skipped)} 个（logo 走优雅降级）")
+        if _ci_skipped:
+            log(f"     跳过非部署文件：{', '.join(sorted(_ci_skipped))}")
     # 【2026-11-30 根治风险 A】JS 内 fetch 的散落数据文件显式登记打包。
     # 由 validate_publish.py 的「全包 fetch JSON 闸门(.html+.js)」对偶触发：该闸门扫描到以下部署页的 JS
     # 运行时 fetch 这些 JSON，但此前既不命中静态 src/href、也非整目录，故从未进包（与 customer 数据同型）。
