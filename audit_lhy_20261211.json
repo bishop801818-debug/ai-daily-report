@@ -1,0 +1,89 @@
+{
+  "meta": {
+    "bu": "lhy",
+    "bu_cn": "润滑油事业部",
+    "window_from": "2026-12-04 12:00",
+    "window_to": "2026-12-11 12:00",
+    "cutoff_time": "12:00",
+    "period_no": 5,
+    "generated_at": "2026-12-11",
+    "summary_file": "weekly_summary_lhy_20261211.js",
+    "base_file_untouched": "weekly_summary_lhy.js",
+    "carrier_page_timestamps_untouched": true
+  },
+  "data_sources": [
+    {"source": "competitor_feed_lhy.json events[] (窗口>=12-04)", "used": true, "coverage": "feed生成于12-08、覆盖至12-08", "note": "缺12-09~12-11尾段，已用daily补", "success": true},
+    {"source": "reports/2026-12-{07,08,09,10,11}-lubricant.json 每日早报", "used": true, "coverage": "含12-09/10/11完整尾段", "note": "12-05/12-06为周末无日报", "success": true},
+    {"source": "macro_data/latest_data.js (WTI/布伦特)", "used": false, "note": "本期用日报行情快照，未单独核macro", "success": true},
+    {"source": "strategy_dashboard_expand_lhy.html 内部经营json", "used": "no-data", "note": "经营业绩/产品技术等显示'待接入'；财务对标经 iframe(strategy_dashboard#lhy&_fin=1)需部门身份访问受限(403)，经营口径数据未读取，标'口径待核'，未引用其数字", "success": true, "gap": true},
+    {"source": "hot_news_data.json (12-11 12:00)", "used": false, "note": "尾段经daily补足，未单独调用hot_news", "failure": false}
+  ],
+  "candidates_all": [
+    {"title": "壳牌III类基础油三线并进与废油再炼扩产", "actual_date": "2026-12-04", "first_disclosed": "2026-12-07", "collected": "2026-12-07", "status": "included", "src": "润滑油情报网"},
+    {"title": "废润滑油市场持稳5200-5300元/吨", "actual_date": "2026-12-04至12-09", "first_disclosed": "2026-12-07", "collected": "2026-12-07/12-09", "status": "included(行情)", "src": "我的钢铁网"},
+    {"title": "广东华锦达新材料公开转让，发展专用润滑油脂", "actual_date": "2026-12-04", "first_disclosed": "2026-12-07", "collected": "2026-12-07", "status": "excluded(低优先/泛行业)", "src": "广东华锦达公开转让说明书"},
+    {"title": "中国双碳战略及能效标准淘汰高污染传统润滑产品", "actual_date": "2026-12-05", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "status": "merged into 政策evidence", "src": "全球环保研究网"},
+    {"title": "美国对华润滑油添加剂125%关税催化国产替代，复合剂价值高地", "actual_date": "2026-12-06", "first_disclosed": "2026-12-07/12-08", "collected": "2026-12-07/12-08", "status": "included重点", "src": "国联民生"},
+    {"title": "润滑油添加剂国产单剂突破/外资本土化深化", "actual_date": "2026-12-06", "first_disclosed": "2026-12-07", "collected": "2026-12-07", "status": "dedup合并至国产替代", "src": "国联民生"},
+    {"title": "康泰与润英联签署指定地区独家分销，添加剂出海", "actual_date": "2026-12-06", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "status": "dedup合并至国产替代", "src": "国联民生"},
+    {"title": "康泰部分SP/SN/CI-4/CF-4获API认证", "actual_date": "2026-12-06", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "status": "dedup合并至国产替代", "src": "国联民生"},
+    {"title": "瑞丰新材SQ/SP/SN+D1柴油机油完成台架验证", "actual_date": "2026-12-06", "first_disclosed": "2026-12-09", "collected": "2026-12-09", "status": "dedup合并至国产替代", "src": "国联民生"},
+    {"title": "国际油价大幅回落，布伦特跌破90美元(89.89)", "actual_date": "2026-12-07", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "status": "included重点", "src": "中国基金报"},
+    {"title": "WTI/布伦特12-08~12-11震荡回稳", "actual_date": "2026-12-08~12-11", "first_disclosed": "2026-12-09/12-10/12-11", "collected": "各日日报", "status": "included(并入油价evid)", "src": "中国基金报/生意社/FXBus/AkShare"},
+    {"title": "基础油由弱转强全国均价10407元/吨(+1.77%)", "actual_date": "2026-12-07(数据日)", "first_disclosed": "2026-12-08/12-09", "collected": "2026-12-09", "status": "included重点", "src": "润滑油情报网"},
+    {"title": "石墨烯润滑油(中润超油)获工信部首批次新材料保险补偿", "actual_date": "2026-12-08", "first_disclosed": "2026-12-09", "collected": "2026-12-09", "status": "included(并入政策evid)", "src": "北京市人民政府"},
+    {"title": "中央政治局会议部署绿色低碳转型利好节能型润滑油", "actual_date": "2026-12-07(会议)", "first_disclosed": "2026-12-09", "collected": "2026-12-09", "status": "included(并入政策evid)", "src": "证券日报"},
+    {"title": "埃克森美孚印度首座润滑油工厂投产15.9万千升", "actual_date": "2026-12-07(宣布)", "first_disclosed": "2026-12-10", "collected": "2026-12-10/12-11", "status": "included重点", "src": "国立化工"},
+    {"title": "GEP报告：废油再生法规趋严、再生基础油规模化替代加速", "actual_date": "2026-12-09(报告)", "first_disclosed": "2026-12-10", "collected": "2026-12-10", "status": "included(并入政策evid)", "src": "全球环保研究网"},
+    {"title": "昆仑/长城2026变压器油出厂价上调50-100元/吨", "actual_date": "2026-12-10", "first_disclosed": "2026-12-11", "collected": "2026-12-11", "status": "included重点", "src": "宇博产业研究院"},
+    {"title": "中石化长城酯类变压器油工业化试验；中石油克拉玛依植物基绝缘油试点", "actual_date": "2026-12-10", "first_disclosed": "2026-12-11", "collected": "2026-12-11", "status": "included(合并至竞品调价/技术evid)", "src": "宇博产业研究院"},
+    {"title": "上海德之星深耕中端市场，无锡基地升级+31省市网络", "actual_date": "2026-12-10", "first_disclosed": "2026-12-11", "collected": "2026-12-11", "status": "excluded(中端渠道/非直接头部，低优先，已列入overview一笔)", "src": "中国基层社会治理网"},
+    {"title": "昆仑能源机构持股变动：汇丰增持415.40万股", "actual_date": "2026-12-09", "first_disclosed": "2026-12-10", "collected": "2026-12-10", "status": "excluded(昆仑能源为港股燃气公司，非润滑油业务，关联度低)", "src": "智通财经网"},
+    {"title": "废润滑油再生/环保法规趋严、区块链溯源、AI监测等GEP技术趋势", "actual_date": "2026-12-09", "first_disclosed": "2026-12-10", "collected": "2026-12-10", "status": "merged into 政策evid(概述)", "src": "全球环保研究网"},
+    {"title": "《机动车出厂合格证》强制国标发布(2027-07实施)", "actual_date": "2026-12-09", "first_disclosed": "2026-12-09", "collected": "2026-12-09", "status": "excluded(泛行业/与BU关联弱)", "src": "证券时报"},
+    {"title": "昆仑6万公里国六柴油机油获一汽解放技术准入", "actual_date": "2026-12-03", "first_disclosed": "2026-12-03(上期)", "collected": "上期", "status": "excluded(旧闻回述/上期已覆盖)", "src": "唐普资讯"},
+    {"title": "辽河石化50万吨/年溶剂脱沥青装置中交", "actual_date": "2026-11底中交/12-03披", "first_disclosed": "2026-12-03(上期)", "collected": "上期", "status": "excluded(旧闻回述/上期已覆盖)", "src": "化工在线"},
+    {"title": "统一石化销量+25%居全球第23(Kline 2025)", "actual_date": "2026-12-01", "first_disclosed": "2026-12-01(上期)", "collected": "上期", "status": "excluded(旧闻回述/上期已覆盖)", "src": "统一股份"},
+    {"title": "博汇Ⅲ类基础油供产销全链条打通", "actual_date": "2026-12-02", "first_disclosed": "2026-12-02(上期)", "collected": "上期", "status": "excluded(旧闻回述/上期已覆盖)", "src": "深交所互动易"},
+    {"title": "中石油经研院电动替代/石油需求达峰2035", "actual_date": "2026-12-04", "first_disclosed": "2026-12-04(上期)", "collected": "上期", "status": "excluded(旧闻回述/上期已覆盖)", "src": "中银国际期货"}
+  ],
+  "time_frames": {
+    "actual_events": "壳牌12-04、油价12-07、基础油数据12-07、政治局12-07、美孚印度12-07宣布、石墨烯12-08、GEP报告12-09、变压器油调价12-10",
+    "first_disclosed": "12-07~12-11各日报首次披露",
+    "cutoff_availability": "12-11 12:00前均可确认；12-11当日行情(中国基金报12-11)在截止前可用",
+    "weekend_note": "12-05/12-06为周末无日报，feed含12-06事件(添加剂/康泰等)实际披露于12-07/12-08工作日报"
+  },
+  "dedup_relations": [
+    {"group": "美国添加剂关税国产替代", "items": ["125%关税复合剂价值高地", "国产单剂/外资本土化", "康泰API认证+润英联出海", "瑞丰新材D1柴油机油"], "deduped_to": "evidence#3"},
+    {"group": "壳牌基础油/废油", "items": ["壳牌III类三线并进", "韩国大山2027", "卡塔尔Pearl GTL", "Baytown废油再炼+35%"], "deduped_to": "evidence#4"},
+    {"group": "绿色/循环政策", "items": ["双碳能效淘汰", "石墨烯保险补偿", "政治局绿色转型", "GEP废油再生EPR/碳交易"], "deduped_to": "evidence#6"},
+    {"group": "昆仑/长城特种油", "items": ["变压器油上调50-100元", "长城酯类试验", "克拉玛依植物基试点"], "deduped_to": "evidence#5"}
+  ],
+  "inclusion_exclusion": {
+    "included": ["油价跌破90后回稳", "基础油转强10407", "添加剂国产替代(关税125%)", "壳牌III类产能", "美孚印度工厂", "昆仑/长城变压器油调价与替代型技术", "石墨烯保险/政治局/废油再生政策"],
+    "excluded": ["昆仑6万公里国六准入/辽河石化中交/统一+25%/博汇Ⅲ类/中石油经研院(旧闻上期已覆盖)", "上海德之星(中端渠道低优先)", "昆仑能源机构持股(非润滑油业务)", "机动车出厂合格证国标(泛行业)"],
+    "pending_verify": ["国产替代对龙蟠添加剂采购成本的实际传导", "龙蟠订单/份额挤占数据", "新能源液冷/液冷油液竞品动态(本周无新增)", "我部特种油/绝缘油竞品与份额", "辽河/博汇/壳牌2027装置投产及量价影响", "我部内部经营数字(口径待核)"]
+  },
+  "key_original_links": [
+    {"name": "统一石化官网(上期源链接,本期不新增)", "url": "https://www.tongyioil.com/html/202612/a26578.htm", "note": "上期残留记录，本期未用"},
+    {"name": "宇博产业研究院-变压器油", "url": "待核", "note": "12-11日报"},
+    {"name": "北京市人民政府-石墨烯保险", "url": "待核", "note": "12-09日报"},
+    {"name": "润滑情报网-壳牌/基础油", "url": "待核", "note": "12-07/12-09日报"},
+    {"name": "国立化工-美孚印度工厂", "url": "待核", "note": "12-10日报"},
+    {"name": "中国基金报-油价结算", "url": "待核", "note": "12-08~12-11日报"},
+    {"name": "国联民生-添加剂国产替代", "url": "待核", "note": "12-07/12-08/12-09日报"}
+  ],
+  "internal_data_verification": {
+    "expand_page": "strategy_dashboard_expand_lhy.html",
+    "operating_data_status": "经营业绩/产品技术/客户订单等显示'待接入'",
+    "finance_access": "财务对标经 iframe strategy_dashboard.html#lhy&_fin=1 需部门身份(__dept)，无身份落到403，未读到经营口径数字",
+    "caliber": "口径待核——本期未引用任何内部经营数字，仅引用公开竞品/行情/政策"
+  },
+  "unverifiable_issues": [
+    "各条来源URL多为空或有'URL待核'，原始链接未能逐一回源核验",
+    "宇博产业研究院'变压器油上调50-100元/吨''酯类/植物基替代'为二手转述，原件待核",
+    "GEP Research 废油再生/环保法规数据(15亿美元等)为报告转述，原始报告未获取",
+    "埃克森美孚印度工厂产能/投资额为厂商口径，未独立核验",
+    "龙蟠内部经营数字(口径待核)与前文所述客户侧/份额数据缺失，相关影响推断为中低把握度"
+  ]
+}

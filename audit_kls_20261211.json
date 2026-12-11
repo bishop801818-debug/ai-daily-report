@@ -1,0 +1,71 @@
+{
+  "bu": "kls",
+  "bu_name": "可兰素",
+  "industry": "车用尿素/环保",
+  "issue": "20261211",
+  "window": {"from": "2026-12-04 12:00", "to": "2026-12-11 12:00", "cutoff_time": "12:00"},
+  "period_text": "2026-12-04（周五）12:00 至 2026-12-11（周五）12:00",
+  "generated_at": "2026-12-11",
+  "source_inventory": [
+    {"name": "MASTER.md", "path": "tools/_weekly_ctx_20261211/MASTER.md", "ok": true, "note": "六步作业流程与数据源/告警说明"},
+    {"name": "feed_kls_window.js", "path": "tools/_weekly_ctx_20261211/feed_kls_window.js", "ok": true, "note": "kls feed 生成于12-08、覆盖至12-08，缺12-09~12-11尾段，用daily补"},
+    {"name": "daily_kls_window.txt", "path": "tools/_weekly_ctx_20261211/daily_kls_window.txt", "ok": true, "note": "含12-04/07/08/09/10/11每日早报；12-05/12-06为周末无日报"},
+    {"name": "weekly_summary_kls_20261204.js", "path": "weekly_summary_kls_20261204.js", "ok": true, "note": "上期参考，IIFE自渲染模板，render()/容器id逐字保留，只改report数据与period/title"},
+    {"name": "strategy_dashboard_expand_kls.html", "path": "strategy_dashboard_expand_kls.html", "ok": true, "partial": true, "note": "内部经营json为财务对标数据，权限拦截（需更高权限），读取受限，标口径待核"},
+    {"name": "hot_news_data.json", "path": "hot_news_data.json", "ok": true, "generated_at": "2026-12-11T12:00:39", "note": "12-11 12:00热闻，kls相关仅国家能源局/绿色氢氨醇1条，已并入daily 12-11使用"},
+    {"name": "基础文件 weekly_summary_kls.js", "path": "weekly_summary_kls.js", "status": "未动", "note": "铁律：不修改基础文件与任何expand承载页版本戳，滚动脚本统一处理"}
+  ],
+  "data_source_alerts": [
+    "kls feed 生成于12-08、覆盖至12-07/12-08，缺12-09~12-11尾段；尾段用daily_kls_window.txt(12-09/10/11)与hot_news_data.json(12-11 12:00)补，并标时效",
+    "周末12-05/12-06无日报；feed中有周末日期事件为跨周末收录，实际发生时间多在工作日，已按披露时间界定",
+    "expand页财务对标数据权限拦截，内部经营口径无法取得原始底稿",
+    "期货/现货行情多为T-1，已标注时效"
+  ],
+  "timeline": [
+    {"event": "华鲁恒升上调中颗粒尿素出厂价10元/吨至1755元/吨", "actual": "2026-12-10", "first_disclosed": "2026-12-10(生意社,T-1)", "collected": "2026-12-11", "source": "生意社/日报12-11", "included": true, "old_news": false},
+    {"event": "尿素期货UR2701收1731元/吨(+0.35%)，山东现货1770元/吨、升水48", "actual": "2026-12-10", "first_disclosed": "2026-12-10", "collected": "2026-12-11", "source": "新华财经/最新财经/日报12-11", "included": true},
+    {"event": "尿素企业厂内库存172.3万吨(+3.4)，日产20.5万吨附近、12月产量620万吨+，气头限产兑现与新疆新增对冲", "actual": "2026-12-09/12-10", "first_disclosed": "2026-12-10", "collected": "2026-12-10/12-11", "source": "大越/期货日报/海证/日报12-10/12-11", "included": true},
+    {"event": "中汽协1-11月汽车出口首破千万辆1030.3万辆(+62.4%)、新能源占比过半", "actual": "2026-12-10", "first_disclosed": "2026-12-11", "collected": "2026-12-11", "source": "中汽协/每日经济新闻/日报12-11", "included": true},
+    {"event": "国家能源局谋划新能源一揽子政策、拓展绿色氢氨醇等非电应用（高楠）", "actual": "2026-12-10", "first_disclosed": "2026-12-11", "collected": "2026-12-11", "source": "每日经济新闻/财联社/hot_news&日报12-11", "included": true},
+    {"event": "印度150万吨印标截标由12-08推迟至12-10开标（东70/西80万吨、2027-01-31船期）", "actual": "2026-12-08/12-09", "first_disclosed": "2026-12-09/12-10", "collected": "2026-12-09/12-10", "source": "大越期货/日报12-09/12-10", "included": true, "note": "落地量价截止前可用性待核"},
+    {"event": "江苏（苏州市政府公示）禁止新建扩建尿素等新增产能项目", "actual": "2026-12-06/12-07", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "source": "苏州市人民政府/日报12-08", "included": true},
+    {"event": "中央政治局12-07会议明确绿色低碳转型（宏观背景）", "actual": "2026-12-07", "first_disclosed": "2026-12-09", "collected": "2026-12-09", "source": "证券日报/日报12-09", "included": true},
+    {"event": "东光化工110万吨煤基尿素+车用尿素溶液", "actual": "2026-12-08", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "source": "智通财经/日报12-08", "included": true},
+    {"event": "华鲁恒升2025化肥板块73.06亿/毛利率32.30%；云天化2025尿素49.90亿/毛利率12.39%", "actual": "2026-12-08", "first_disclosed": "2026-12-08", "collected": "2026-12-08", "source": "报告网/日报12-08", "included": true},
+    {"event": "1-10月尿素出口491.7万吨+22.5%、9月单月245万吨创新高", "actual": "2026-12-04(窗口首日披露)", "first_disclosed": "2026-12-04", "collected": "2026-12-04", "source": "西南期货/日报12-04", "included": true},
+    {"event": "国七排放标准进入发布前最后窗口期（2026-04技术审查、2028年前后试点）", "actual": "2026-04(历史)", "first_disclosed": "旧", "collected": "2026-12-08(回述)", "source": "华泰期货/日报12-08", "included": true, "old_news": true, "note": "背景回述，非本周新增事实"},
+    {"event": "尿素SCR NOx转化率90%以上（科普）", "actual": "历史", "first_disclosed": "旧", "collected": "2026-12-08", "source": "华泰期货", "included": true, "old_news": true, "note": "背景科普，未单列"},
+    {"event": "车用尿素流通端抽检（长葛22批次/重庆碳市场/认监委/开江）", "actual": "历史(上期)", "first_disclosed": "旧", "collected": "—", "source": "上期", "included": false, "old_news": true, "note": "上期历史事件，本期无新增抽检"}
+  ],
+  "dedup": [
+    "印度印标150万吨在feed/日报多日重复出现且两口径（12-08截标 vs 12-10开标），按时间推进合并为一条『推迟至12-10开标，落地量价待核』，排除12-08截标旧口径",
+    "『东光化工』在feed(110万吨+车用尿素溶液)与daily 12-08重复，合并一条",
+    "『国七排放标准』与『SCR技术NOx转化率』为同一来源背景材料，归并为背景回述，不重复铺陈",
+    "『尿素日产/库存』在多家期货（大越/期货日报/海证/前海）重复，按最晚/一致口径汇总，标注机构口径差异",
+    "『华鲁恒升上调10元』在topnews与enterprise重复，合并为一条"
+  ],
+  "inclusion_exclusion_reasons": {
+    "IN": ["原料供需/价格(日产/库存/现货/期货)底部抬升", "印标150万吨推迟12-10开标+四批配额出口", "政策监管(江苏禁产能/政治局绿色低碳/国七背景)", "需求出口端(汽车出口破千万辆/国家能源局氢氨醇)", "同业业绩东光/华鲁恒升/云天化", "我方经营基线(口径待核)"],
+    "EX": ["尿素SCR技术90%科普—背景非窗口新增", "长葛/重庆/认监委/开江—上期历史无新增", "华鲁恒升三季报业绩说明会公告—常规公司治理、对可兰素无直接竞争影响", "工信部光伏产能调控—与车用尿素/尿素关联弱，未纳入正文"],
+    "PENDING": ["印标成交采购量/价格(截止12-11 12:00未披露)", "国七正式发布时点/试点区域", "江苏禁产能执行细则", "可兰素内部经营口径(权限受限)"]
+  },
+  "internal_data": {
+    "可兰素10月营收/毛利率": "10月营业收入3827万元/预算5583万元；毛利率19.7%/预算27.6%/前期24.3%（沿用上期摘录，本期无更新）",
+    "核验状态": "口径待核；未取得原始报告与指标计算明细",
+    "expand页读取": "strategy_dashboard_expand_kls.html 财务对标数据需更高权限、权限拦截，无法读取原始底稿",
+    "建议": "以正式财务页(_fin=1)口径复核"
+  },
+  "unverifiable": [
+    "印度印标12-10开标的实际采购量/成交价—截止前未披露",
+    "可兰素10月营收/毛利原始底稿与毛利率变动原因—权限受限",
+    "汽车出口破千万辆对车用尿素海外配套需求的带动—方向性推断、无量化数据",
+    "国七正式发布时点与试点区域—行业预计2028年前后，非官方确认",
+    "江苏禁产能政策执行细则及对区域供给的实际影响",
+    "尿素企业库存口径差异（大越168.9→172.3 vs 更早187.86）机构/时点口径不同，未强行拼串"
+  ],
+  "key_original_links": [
+    {"event": "国家能源局拓展绿色氢氨醇等非电应用", "source": "财联社", "url": "https://www.cls.cn/detail/2558335"},
+    {"event": "华鲁恒升三季度业绩说明会公告", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-12-08/1225711425.PDF"},
+    {"event": "华鲁恒升会议纪要", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-12-08/1225711448.PDF"}
+  ]
+}

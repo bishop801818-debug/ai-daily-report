@@ -1,0 +1,55 @@
+{
+ "bu": "lpsd",
+ "date": "2026-12-11",
+ "window": {"from": "2026-12-04", "to": "2026-12-11", "cutoff": "12:00", "label": "2026-12-04（周五）12:00 至 2026-12-11（周五）12:00"},
+ "sources": [
+  {"name": "MASTER.md", "path": "tools/_weekly_ctx_20261211/MASTER.md", "status": "ok", "coverage": "窗口/铁律/领导结构/数据源映射/数据源覆盖告警", "last_update": "2026-12-11", "window_candidates": 0, "note": "通用规则已遵守；feed_lpsd生成于12-10覆盖至12-10，缺12-11早段"},
+  {"name": "feed_lpsd_window.js", "path": "tools/_weekly_ctx_20261211/feed_lpsd_window.js", "status": "ok", "coverage": "窗口>=2026-12-04竞品feed事件36条", "last_update": "2026-12-10", "window_candidates": 36, "note": "含价格回落、湖南皕成环评、容百/国科投产、天华/赣锋/雅化等转载与公告，需去重核真归类"},
+  {"name": "daily_lpsd_window.txt", "path": "tools/_weekly_ctx_20261211/daily_lpsd_window.txt", "status": "ok", "coverage": "12-04~12-11日报(12-05/06周末无文件)", "last_update": "2026-12-11", "window_candidates": 8, "note": "12-08/09/10/11日报补feed尾段缺口，含82920跌破8.5万/83100最新价/湖南皕成/新能源一揽子政策等"},
+  {"name": "weekly_summary_lpsd_20261204.js", "path": "weekly_summary_lpsd_20261204.js", "status": "ok", "coverage": "render()与report结构逐字参考", "last_update": "2026-12-04", "window_candidates": 0, "note": "render()/元素函数/容器lpsdWeeklyContent逐字保留，只替换report数据与period/title文案"},
+  {"name": "strategy_dashboard_expand_lpsd.html", "path": "strategy_dashboard_expand_lpsd.html", "status": "partial", "coverage": "经营业绩列'待接入'，未见具体经营json数字；页面加载competitor_feed_lpsd.json/price_feed_lpsd.json", "last_update": "2026-11", "window_candidates": 0, "note": "内部经营数据本期无新增，标'口径待核'，承接上期10月产量/利用率下滑/月度亏损背景"},
+  {"name": "price_feed_lpsd.json", "path": "price_feed_lpsd.json", "status": "ok", "coverage": "碳酸锂行情日线(广期所AkShare)，latest_close 12-10收83100、avg_30 86988.7、mom-12.65%、近30日81520-93180", "last_update": "2026-12-11 12:01", "window_candidates": 1, "note": "用于核验本周价格回落序列(12-04 85340→12-08 82920→12-09 83920→12-10 83100)，可用半年一份"},
+  {"name": "hot_news_data.json", "path": "hot_news_data.json", "status": "partial", "coverage": "12-11 12:00热点；上方已有新能源一揽子政策等，需结合feed/日报核真", "last_update": "2026-12-11", "window_candidates": 1, "note": "新能源一揽子政策已在dailylpsd 12-11日报policy条目核真(每日经济新闻来源)"},
+  {"name": "macro_data.js / latest_data.js / carbonate_all_data.json", "path": "macro_data.js / latest_data.js / carbonate_all_data.json", "status": "partial", "coverage": "宏观/文库历史背景，非lpsd专项", "last_update": "2026-11", "window_candidates": 0, "note": "无lpsd直接新增，未采信其数字；行情以feed/daily内嵌与price_feed为准"}
+ ],
+ "candidates": [
+  {"company": "全行业/行情", "event": "碳酸锂反弹夭折：期货自12-03高点88520回落至12-10收83100、12-08跌破8.5万(连续83060,-640)", "relation": "核心价格变量", "category": "价格行情/回落", "happened": "12-04收85340→12-07收83260→12-08收82920→12-09收83920→12-10收83100", "disclosed": "2026-12-08/09/10/11日报+price_feed", "recorded": "2026-12-08~12-11", "stage": "已回落并震荡，中枢下移至8.3万附近", "cutoff_status": "截止前最新12-10收83100（广期所）已确认；现货电池级8.6万持稳", "source": "AkShare-广期所/长江有色金属网/国贸期货/金投", "url": "https://jiage.cngold.org/c/2026-12-09/c10921433.html", "decision": "纳入(本周最重大)", "reason": "窗口内最重大事件，直接定价变量，确认上期'反弹待确认'判断已证伪"},
+  {"company": "全行业/供给", "event": "国内周产量回升至29,127吨(+49)、仓单大增2,202手至9,183手、12月电池排产环比-11.2%", "relation": "供给/需求基本面", "category": "供给与排产", "happened": "2026-12-08", "disclosed": "2026-12-08", "recorded": "2026-12-08", "stage": "已发生，仓单仍累积", "cutoff_status": "机构测算口径，非一手", "source": "国贸期货", "url": "", "decision": "纳入", "reason": "供强需弱+仓单增加为本周压制反弹的核心"},
+  {"company": "湖南皕成科技", "event": "年产1万吨电池级碳酸锂项目环评获批（衡山，锂云母，拟投资3亿元）", "relation": "供给/项目(低成本新增)", "category": "项目/供给", "happened": "2026-12-08", "disclosed": "2026-12-09", "recorded": "2026-12-09/11", "stage": "环评已批，投产待核", "cutoff_status": "可核验(环评公示)", "source": "搜狐", "url": "", "decision": "纳入", "reason": "本周新增低成本锂云母供给，中长期对售价冲击"},
+  {"company": "全行业/需求政策", "event": "国家能源局12-10宣布谋划新能源一揽子政策（绿氢氨醇/绿电消纳/稳定投资预期）", "relation": "需求/政策(利多背景)", "category": "政策", "happened": "2026-12-10", "disclosed": "2026-12-11", "recorded": "2026-12-11", "stage": "政策预告，细则待出", "cutoff_status": "会议表态，非正式文件", "source": "每日经济新闻/hot_news", "url": "", "decision": "纳入(本节仅作背景提及)", "reason": "本周新增政策利多背景，对锂盐直接传导待实证，不作需求确定增量"},
+  {"company": "容百科技/国科能源", "event": "容百毕节磷酸铁锂一期投产(34万吨,规划104万吨)、国科兰州30GWh储能一期投产(588Ah/100Ah)", "relation": "下游投产/需求", "category": "项目/下游投产", "happened": "容百12-07/国科12-06", "disclosed": "2026-12-07~10多日报", "recorded": "2026-12-07~11", "stage": "已投产，满产待爬坡", "cutoff_status": "feed多源转载/去重为2事件", "source": "东证期货/上海金属网/中国储能网/兰州新区", "url": "", "decision": "纳入", "reason": "下游正极/储能投产为锂盐需求中长期支撑，供给侧亦扩张"},
+  {"company": "全行业/需求压制", "event": "电池出口退税下调（华联12-08）、欧盟混动配额12-01生效延续", "relation": "需求端/政策压制", "category": "需求政策", "happened": "出口退税12-07披露/配额12-01生效", "disclosed": "2026-12-07/08", "recorded": "2026-12-07/08", "stage": "已生效/延续", "cutoff_status": "上期已入欧盟配额，本期续提", "source": "华联期货/新湖期货", "url": "", "decision": "作为背景/延续", "reason": "需求端压制延续，非本周新增发生事项，作背景"},
+  {"company": "天华新能/赣锋/雅化/中矿", "event": "天华新能江西锂矿采矿权(12-02)、赣锋南昌储能扩产、雅化津巴布韦项目、中矿章程/套保制度", "relation": "直接竞品(peers)", "category": "竞品资源/扩产(旧闻回述)", "happened": "2026-12-02~12-07", "disclosed": "2026-12-04~12-10", "recorded": "2026-12-04~12-10", "stage": "多为此前已发生/上期已纳", "cutoff_status": "天华采矿权上期涉;东海隧道已纳", "source": "海证期货/上海金属网/cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-12-05/1225709447.PDF", "decision": "作为背景/旧闻回述，不重复计为新增", "reason": "本周为新闻转载/旧闻回述，非本周新增"},
+  {"company": "龙蟠集团(lpsd母体)", "event": "对外担保进展(12-10)、2026年三季报业绩说明会召开(12-10)", "relation": "集团治理(非lpsd直接)", "category": "公告/治理", "happened": "2026-12-10", "disclosed": "2026-12-10", "recorded": "2026-12-10", "stage": "已披露", "cutoff_status": "属治理，非BU业务", "source": "cninfo", "url": "http://static.cninfo.com.cn/finalpage/2026-12-10/1225716661.PDF", "decision": "作为背景/排除新增", "reason": "集团治理事项，非lpsd锂盐业务直接变化"}
+ ],
+ "dedup": {
+  "note": "价格回落按'期货/现货/连续口径'归并为一组证据并标注基差(期货83100 vs 现货8.6万约2900元)；天华新能采矿权(12-02)上期已纳、本期feed转述去重不重复计；雅化津巴布韦/赣锋储能/中矿公告为转载旧闻不作新增；容百毕节(东证/上海金属网)与国科兰州(兰州新区/中国储能网/多日报)各去重为1事件；湖南皕成环评(12-08/09/11多条日报)归并为1事件；新能源一揽子政策(hot_news+daily)归并为1政策背景。",
+  "groups": [
+   {"key": "碳酸锂价格回落", "items": ["广期所/price_feed(12-04~12-10日线)", "长江有色(12-08连续83060)", "国贸(12-08)", "金投现货(12-07/12-09)"]},
+   {"key": "湖南皕成碳酸锂环评", "items": ["搜狐(12-09日报17)", "12-09日报", "12-11日报topnews"]},
+   {"key": "容百毕节磷酸铁锂投产", "items": ["东证期货(12-07)", "上海金属网(12-10)", "多日报转载"]},
+   {"key": "国科兰州30GWh投产", "items": ["兰州新区门户(12-06)", "中国储能网(12-08/09/10)", "多日报转载"]},
+   {"key": "天华新能采矿权", "items": ["上海金属网(12-07/10)", "feed转载", "(上期cninfo 12-02已纳)"]}
+  ]
+ },
+ "internal_data": {
+  "status": "待核",
+  "note": "strategy_dashboard_expand_lpsd.html中'经营业绩'列标注'待接入'，未见具体经营json数字；本期lpsd无新增内部经营数据，承接上期10月产量1,564吨/利用率47.05%/净利-4,824万背景，原始月报与本财报诞生数据待核",
+  "source_page": "strategy_dashboard_expand_lpsd.html"
+ },
+ "unresolved": [
+  "12-08期货跌破8.5万(82920/连续83060)与12-09反弹83920、12-10回落83100并存，现货电池级8.6万对期货存在约2900元基差，精确成交/结算价待交易所与在单确认",
+  "震荡中枢下移与'反弹夭折'的持续确认：12-10收83100后是否继续下探近30日低81520待12-11后续交易日验证",
+  "湖南皕成1万吨碳酸锂项目投产/达产时间未披露，低成本产能对价格的实际冲击量待核",
+  "国家能源局'新能源一揽子政策'为12-10会议表态，细则未出，对锂盐直接需求传导未实证",
+  "欧盟混动配额与出口退税下调对锂盐海外订单的实际传导量未实证(机构研判口径)",
+  "龙蟠时代11月最新产量/利用率/盈亏数据未获，内部经营口径待核"
+ ],
+ "sources_alerts": [
+  "feed_lpsd生成于12-10覆盖至12-10，缺12-11早段；已用daily 12-11日报+hot_news(12-11 12:00)补新能源一揽子政策等并标时效",
+  "多处feed事件url为空(国贸/上海中期/搜狐/东证等)，原文URL待核，证据以机构来源文字为准",
+  "行情口径:截止前最新为price_feed(广期所)12-10收83100，现货金投8.6万，二者基差约2900元需统一基准",
+  "内价risked：'反弹夭折重回8.3万震荡'为对期货收盘序列的客观描述，但'是否继续下探81520'待后续交易日验证",
+  "内部经营数据沿用上期(10月)背景且源页标注'待接入'，本期无法确认新增经营数字"
+ ]
+}

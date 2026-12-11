@@ -1,0 +1,65 @@
+{
+  "bu": "sjl",
+  "name": "三金锂电事业部",
+  "date": "2026-12-11",
+  "window": { "from": "2026-12-04 12:00", "to": "2026-12-11 12:00", "cutoff": "12:00" },
+  "sources": [
+    { "name": "_weekly_ctx_20261211/feed_sjl_window.js", "path": "_weekly_ctx_20261211/feed_sjl_window.js", "status": "ok", "coverage": "窗口>=2026-12-04 feed事件，生成于12-10、覆盖至12-10(缺12-11早晨)", "last_update": "2026-12-10", "window_candidates": 41, "note": "feed_<bu>窗口覆盖至12-10，缺12-11早晨；尾部以daily 12-11 + hot_news 12-11补。多事件为旧闻转载/程序性公告需去重；多event url为空→原文URL待核；当升磷系/固态素材为3天前(12-04~07)转载" },
+    { "name": "_weekly_ctx_20261211/daily_sjl_window.txt", "path": "_weekly_ctx_20261211/daily_sjl_window.txt", "status": "ok", "coverage": "窗口内每日早报12-04~12-11(含12-09/10/11补尾段)", "last_update": "2026-12-11", "window_candidates": "约130", "note": "12-04前驱体8.1万跳涨/钴价主线；12-07锂盐周涨3.38%/当升磷系固态；12-08容百襄阳钠电开工/国科兰州投产；12-09中伟高镍化+固态前驱体/碳酸锂8.6万；12-10容百多线/博涛问询(高端供不应求/8系高镍产能利用率高)；12-11固态国标启动会/鄂州超高镍NCM镍≥90%/三元比容量≥180mAh国标" },
+    { "name": "hot_news_data.json", "path": "hot_news_data.json", "status": "ok", "coverage": "2026-12-11 12:00", "last_update": "2026-12-11", "window_candidates": 1, "note": "归属sjl的hot_news：固态锂电池和电池组安全技术规范国标启动会在京召开(12-10召开/12-11 12:00收录, 财联社 https://www.cls.cn/detail/2558871, 宁德/比亚迪/国轩/中创/欣旺达/海辰/远景参会)，已纳入本期并作政策/标准卡来源" },
+    { "name": "ternary_all_data.json", "path": "ternary_all_data.json", "status": "ok", "coverage": "update_time 2026-12-04 13:41", "last_update": "2026-12-04", "window_candidates": 0, "note": "三元前驱体产业链数据库(19张表：NCM/NCMpre分型号分企业产量/进出口、现货价、四氧化三钴、关键原料现货价)。数据更新于12-04 13:41(紧贴窗口起点)，本期窗口内未新增经营/行情表更新；未提供本期新增候选事件，行情以feed/daily现货口径为准" },
+    { "name": "strategy_dashboard_expand_sjl.html", "path": "strategy_dashboard_expand_sjl.html", "status": "partial", "coverage": "-", "last_update": "-", "window_candidates": 0, "note": "sjl档案 industry=三元正极(镍钴锰酸锂/高镍/单晶/超高镍)，peers=容百/当升/振华/长远；经营动态/业绩/应对模块为'待接入/待配置'占位；内部经营摘录(三金10月Ni93交付、Ni95订单、蜂巢认证、产能利用率5%)无本期更新，沿用待核" },
+    { "name": "strategy_dashboard.html", "path": "strategy_dashboard.html", "status": "ok", "coverage": "SJL_STRATEGY_DATA=null(占位)", "last_update": "-", "window_candidates": 0, "note": "SJL_STRATEGY_DATA显式置null为占位，无三金财务对标真实数据，内部口径无法核实，标'待核'" }
+  ],
+  "candidates": [
+    { "company": "行业/价格成本", "event": "锂盐低位企稳(碳酸锂现货电池级12-09报8.6万/吨持平、期货83920)、钴价高位(四氧化三钴周+15.55%至27.5万、硫酸钴成交重心7.9-8万)、三元前驱体小幅上涨(NCM523前驱体8.70万/吨、NCM811前驱体9.56万/吨)", "relation": "三元前驱体成本/价格", "category": "重大事件·价格成本", "happened": "2026-12-06~12-09", "disclosed": "西部证券12-06/鑫椤12-06/华西12-06/金投12-09", "recorded": "daily 12-07/12-09/12-11 + feed", "stage": "本周重大事件", "cutoff_status": "已纳入", "source": "feed + daily 12-07/12-09/12-11", "url": "", "decision": "纳入", "reason": "sjl直接相关：钴高位+锂企稳+前驱体温和上行，多源交叉(西部证券/鑫椤/华西/金投/AkShare-广期所)；注意区分周报口径(碳酸锂8.72万T-1)与现货口径(8.6万本周)" },
+    { "company": "容百科技", "event": "襄阳(一期)20万吨钠电正极一体化项目12-05开工(全球单体最大钠电正极基地)；12-10央广网：多线布局高镍/磷酸铁锂/钠电、国内首家高镍NCM811量产", "relation": "三元正极直接竞品", "category": "竞品产能/平台化", "happened": "2026-12-05(开工)", "disclosed": "12-08(起点钠电)/12-10(央广网)", "recorded": "feed 12-08/12-10 + daily 12-08/12-10/12-11", "stage": "本周重大事件", "cutoff_status": "已纳入", "source": "feed_sjl P1 + daily 12-08/12-10", "url": "", "decision": "纳入(合并)", "reason": "直接竞品重大产能/平台化事件；容百襄阳开工与容百多线布局(央广网12-10)不同事件，分别作为产能与经营观点合并；钠电对三元分流与客户绑定影响待核" },
+    { "company": "当升科技", "event": "拟3亿元投氧化物电解质产线(借半固态反哺全固态)；与云天化合作布局15万吨磷酸铁锂及20万吨磷酸铁前驱体产能(磷系一体化)；上半年磷酸(锰)铁锂及钠电正极收入28.19亿元同比+116.6%", "relation": "三元正极直接竞品", "category": "竞品产能/平台化", "happened": "素材约3天前(2026-12-04前)", "disclosed": "12-04~12-07(时代财经转载)", "recorded": "feed 12-04/12-07 + daily 12-07", "stage": "本周披露(素材3天前)", "cutoff_status": "已纳入(时效提示)", "source": "feed_sjl P0/P1 + daily 12-07", "url": "", "decision": "纳入(合并)", "reason": "直接竞品磷系一体化+固态电解质重大布局，feed多入口转载合并为单一事项；素材为3天前(时效提示)，固态电解质对三金固态卡位冲击待核" },
+    { "company": "中伟新材", "event": "12-08智通财经：高镍化持续、固态电池产业化加速(前驱体多采用高镍及超高镍材料)、中镍高电压增长、全球化转向技术授权与属地化生产，三元前驱体需求持续增长", "relation": "三元前驱体头部竞品", "category": "竞品经营/技术趋势", "happened": "2026-12-08", "disclosed": "12-08(智通财经)", "recorded": "feed 12-08/12-09/12-11 + daily 12-09", "stage": "本周披露", "cutoff_status": "已纳入", "source": "feed_sjl P1 + daily 12-09", "url": "", "decision": "纳入(合并)", "reason": "头部对高镍+固态前驱体方向的一致确认，feed多入口重复合并为单一事项；观点性披露，与三金高镍定位重叠度提升" },
+    { "company": "博涛智能", "event": "问询回复(12-09/11)：正极材料总量过剩但高端紧张、四代高压实磷酸铁锂2025年一度供不应求、传统一代二代淘汰；三元8系及以上高镍产能利用率较高、行业出清加速；高镍三元在固态/半固态获新增长点并渗透高端工具/超跑/具身智能", "relation": "行业结构性/高镍", "category": "行业与技术趋势", "happened": "2026-12-09", "disclosed": "12-09/12-10/12-11", "recorded": "feed 12-09~12-11 + daily 12-10/12-11", "stage": "本周披露(背景)", "cutoff_status": "已纳入(背景/趋势)", "source": "feed_sjl P1 + daily 12-10/12-11", "url": "", "decision": "纳入(趋势)", "reason": "点出'总量过剩高端紧张+8系高镍产能利用率较高'结构性判断，与三金高镍/单晶高端卡位相关；问询回复为行业中性口径，需以头部定期披露复核" },
+    { "company": "行业/政策标准", "event": "12-10固态锂电池和电池组安全技术规范国标启动会在京召开(宁德/比亚迪/国轩/中创/欣旺达/海辰/远景参会)；鄂州'赛马制'超高镍NCM研发(镍≥90%、0.2C≥215-230mAh/g、首效>88.5%、3年)；《锂离子电池行业规范条件(2024年本)》三元比容量≥180mAh/g/磷酸铁锂≥155mAh/g", "relation": "固态/高镍方向政策标准", "category": "政策与标准", "happened": "国标启动会12-10召开", "disclosed": "12-10/12-11(财联社/第一财经); 鄂州12-08; 比容量12-10", "recorded": "feed 12-08/12-10/12-11 + daily 12-11 + hot_news 12-11", "stage": "本周披露", "cutoff_status": "已纳入", "source": "hot_news 12-11(url放财联社) + daily 12-11 + feed", "url": "https://www.cls.cn/detail/2558871", "decision": "纳入(政策/标准)", "reason": "固态国标启动会为hot_news归属sjl、12-11 12:00收录；对固态产业化与高镍前驱体为方向性利多(标准制定阶段非近期订单证据)；鄂州超高镍/三元比容量国标为高镍方向与产品门槛背景" },
+    { "company": "厦门钨业", "event": "12-08披露部分募投项目调整实施地点/内部投资结构并延期、2026年Q3利润分配、股权激励草案修订稿(多份)、召开2026年第五次临时股东会通知", "relation": "三元正极同业", "category": "程序性/资金面", "happened": "2026-12-08", "disclosed": "cninfo 12-08", "recorded": "feed 12-08(含cluster)", "stage": "本周程序性", "cutoff_status": "排除(程序性)", "source": "feed_sjl 公告类 P0/P1/P2", "url": "http://static.cninfo.com.cn/finalpage/2026-12-08/1225712966.PDF", "decision": "排除(程序性)", "reason": "募投调整/利润分配/股权激励/股东会通知均为治理与程序性公告，无经营实质信息，不作证据卡单列" },
+    { "company": "芳源股份", "event": "12-04'芳源转债'预计触发转股价格向下修正条件；12-09召开2026年第六次临时股东会并形成决议", "relation": "三元前驱体竞品", "category": "程序性/资金面", "happened": "2026-12-04/12-09", "disclosed": "cninfo 12-04/12-09", "recorded": "feed 12-04/12-09 + daily 12-04/12-11", "stage": "本周程序性", "cutoff_status": "排除(程序性)", "source": "feed_sjl P2", "url": "http://static.cninfo.com.cn/finalpage/2026-12-04/1225705756.PDF", "decision": "排除(程序性)", "reason": "转债下修条件触发与股东会决议为程序性/资金面披露，无经营信息，不单列证据卡" },
+    { "company": "帕瓦股份", "event": "12-03董事会决议、聘任会计师事务所、召开2026年第二次临时股东会通知", "relation": "三元前驱体竞品", "category": "程序性/治理", "happened": "2026-12-03", "disclosed": "cninfo", "recorded": "feed 12-04 + daily 12-04/12-07", "stage": "本周程序性", "cutoff_status": "排除(程序性)", "source": "feed_sjl P2 + daily", "url": "", "decision": "排除(程序性)", "reason": "董事会/会计所/股东会通知为治理与程序性公告，无经营信息，不作证据卡单列" },
+    { "company": "五矿资本", "event": "12-04临时股东会决议公告；12-09子公司拟与专业机构合作设立投资基金暨关联交易公告", "relation": "同业资金/治理", "category": "治理/资金管理", "happened": "2026-12-04/12-09", "disclosed": "cninfo", "recorded": "feed 12-04/12-09", "stage": "本周程序性", "cutoff_status": "排除(程序性)", "source": "feed_sjl P2", "url": "http://static.cninfo.com.cn/finalpage/2026-12-09/1225715341.PDF", "decision": "排除(程序性)", "reason": "股东会决议/合作设投资基金为程序性/资金管理公告，无经营信息不作单列" },
+    { "company": "华友钴业", "event": "12-10发布对外担保进展公告", "relation": "三元前驱体头部竞品", "category": "程序性/资金面", "happened": "2026-12-10", "disclosed": "cninfo 12-10", "recorded": "feed 12-10 + daily 12-11", "stage": "本周程序性", "cutoff_status": "排除(程序性)", "source": "feed_sjl P2", "url": "http://static.cninfo.com.cn/finalpage/2026-12-10/1225715938.PDF", "decision": "排除(程序性)", "reason": "对外担保进展为程序性披露，无经营信息不作单列" },
+    { "company": "赣锋锂电/国科能源/骆驼/兆瑞", "event": "赣锋二期PACK储能、国科兰州30GWh投产+588Ah、骆驼钠电进欧洲预研、兆瑞352Ah钠电下线等", "relation": "下游储能/钠电(弱关联或跨BU)", "category": "下游/钠电(背景)", "happened": "2026-12-05~12-08", "disclosed": "12-07~12-10", "recorded": "feed + daily 12-07~12-11", "stage": "本周跨BU/背景", "cutoff_status": "排除(弱关联/背景)", "source": "feed_sjl P0/P1/P2", "url": "", "decision": "排除(弱关联/背景)", "reason": "储能集成/PACK、钠电扩产与三元前驱体弱关联或属钠电/储能赛道，不入sjl证据卡核心；国科兰州储能主体亦跨BU，作背景不单列" },
+    { "company": "当升/辰致/维谛", "event": "辰致半固态镁合金电驱壳体试制成功；维谛5MW SST固态变压器；工信部新技术准入办法/智驾险/合格证新规等跨BU政策", "relation": "跨BU技术/政策(背景)", "category": "背景", "happened": "2026-12-04~12-10", "disclosed": "12-04~12-10", "recorded": "feed + daily 12-04~12-11", "stage": "本周跨BU/背景", "cutoff_status": "排除(背景)", "source": "feed_sjl + daily", "url": "", "decision": "排除(背景)", "reason": "镁合金壳体/SST/智驾险/合格证新规等为跨BU或非三元前驱体直接证据，作背景不单列；工信部'新技术新工艺新材料准入管理办法'、合格证电池型号新规对正极装车应用为间接约束，未作核心卡" }
+  ],
+  "dedup": {
+    "note": "同一原始信息被多日报/多入口转载只算1个事件；跨日报重复以最早date为准，多入口重复合并；feed窗口41条候选多为重复转载与程序性公告。",
+    "groups": [
+      { "key": "锂盐低位企稳+钴高位+前驱体温和上行", "items": ["daily 12-07锂盐周涨3.38%/NCM523 8.70万/811 9.56万(鑫椤)", "daily 12-09/12-11碳酸锂8.6万持平/期货83920", "feed 12-06/12-09市场行情多入口"] },
+      { "key": "容百襄阳20万吨钠电开工", "items": ["feed 12-08开工(起点钠电)", "daily 12-08/12-10/12-11项目"] },
+      { "key": "容百多线布局(央广网)", "items": ["feed 12-10央广网", "daily 12-10/12-11"] },
+      { "key": "当升3亿氧化物电解质+15万吨磷酸铁锂/20万吨磷酸铁前驱体", "items": ["feed 12-04 topnews/enterprise/tech/project 多入口", "daily 12-07"] },
+      { "key": "中伟高镍化+固态前驱体高镍超高镍", "items": ["feed 12-08 topnews/tech/enterprise 多入口", "daily 12-09/12-11"] },
+      { "key": "博涛问询(总量过剩高端紧张+8系高镍产能利用率高+高镍固态增长点+半固态放量)", "items": ["feed 12-09/12-10/12-11 多入口", "daily 12-10/12-11"] },
+      { "key": "固态锂电池国标启动会", "items": ["hot_news 12-11(财联社)", "daily 12-11(第一财经)"] },
+      { "key": "鄂州超高镍NCM镍≥90%研发项目", "items": ["feed 12-08 policy", "daily 12-11 时效3天前"] },
+      { "key": "三元比容量≥180mAh/g国标", "items": ["feed 12-10 policy(博罗县政府)", "daily 12-11"] },
+      { "key": "厦门钨业12-08批量公告(募投/利润分配/股权激励/股东会)", "items": ["feed 12-08 公告类多份(cluster)", "daily 12-11"] }
+    ]
+  },
+  "internal_data": {
+    "status": "待核",
+    "source_page": "strategy_dashboard_expand_sjl.html / strategy_dashboard.html",
+    "note": "strategy_dashboard_expand_sjl.html中经营动态/经营业绩/经营应对模块均为'待接入/待配置'占位；strategy_dashboard.html中SJL_STRATEGY_DATA显式置null为占位，无三金财务对标真实数据。三金10月经营摘录(Ni93交付、Ni95订单、蜂巢认证、产能利用率5%)无本期更新，承接上期标'待核'，未伪造补齐。"
+  },
+  "unresolved": [
+    "钴价(四氧化三钴27.5万、硫酸钴成交7.9-8万)高位区间在12:00前的持续性及前驱体价格上行能否延续待核。",
+    "碳酸锂现货8.6万/吨与西部证券周报8.72万(T-1周)口径、期货83920元存在统计/时间差异，跨源一致核验与主口径待核。",
+    "容百襄阳20万吨钠电项目投产爬坡及对三金客户资源与三元需求的竞争影响待内部核验。",
+    "当升15万吨磷酸铁锂/20万吨磷酸铁前驱体(云天化合作)与3亿氧化物电解质产线(素材3天前)的实际进度及对三金磷铁资源/固态卡位的影响待核。",
+    "固态锂电池国标启动会(12-10)后续标准制定与高镍/固态前驱体需求释放节奏待跟踪。",
+    "三金内部10月经营摘录口径(Ni93/Ni95/蜂巢认证/产能利用率5%)无本期更新，持续待核。",
+    "三元材料比容量≥180mAh/g《锂离子电池行业规范条件(2024年本)》门槛下三金产品达标情况待核。"
+  ],
+  "sources_alerts": [
+    "feed_sjl窗口覆盖至12-10、缺12-11早晨，尾部(固态国标启动会等)以daily 12-11 + hot_news_data.json(12-11 12:00)补充，并标时效。",
+    "周末12-05/12-06无日报；当升磷系/固态素材为3天前、容百开工/国科投产等为12-05~08事件经12-07~11日报及feed跨周末收录，需看披露时间。",
+    "三元产业链数据库ternary_all_data.json更新于12-04 13:41(紧贴窗口起点)，本期窗口内无新增行情/经营表更新，行情以feed/daily现货口径为准。",
+    "多事件url为空→原文URL待核；固态国标启动会(财联社 https://www.cls.cn/detail/2558871)与第一财经双源，均标注来源与日期。",
+    "当升磷系/固态/上半年收入为半年报+3天前素材历史口径，本周转载披露，不作即时订单证据。"
+  ]
+}
