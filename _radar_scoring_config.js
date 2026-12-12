@@ -4222,6 +4222,105 @@ window.BU_SCORE_DETAIL = {
           {"name": "培训完成率(%)", "prev": 100, "curr": 100, "unit": "%"}
         ]
       }
+    },
+    "2026-11": {
+      "dims": {
+        "d1": 52,
+        "d2": 58,
+        "d3": 74,
+        "d4": 80,
+        "d5": 82,
+        "d6": 68
+      },
+      "kpis": {
+        "d1": [85, 82.6, 57.9, 68],
+        "d2": [88, 77, 44, 114],
+        "d3": [53.9, 74.6, 88, 79],
+        "d4": [104, 122, 100, 100],
+        "d5": [100, 100, 70.5, 87.6],
+        "d6": [92, 76, 63, 109]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "11月核心KPI达标率",
+        "period": "2026年11月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 13678, "target": 13678, "actual": 11631, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 21.7, "target": 21.7, "actual": 17.95, "unit": "%"},
+          {"name": "净利润(万元)", "budget": 1334, "target": 1334, "actual": 772, "unit": "万元"},
+          {"name": "净利润率(%)", "budget": 9.8, "target": 9.8, "actual": 6.6, "unit": "%"},
+          {"name": "ROE(%)", "budget": 2.0, "target": 2.0, "actual": 1.1, "unit": "%"},
+          {"name": "产量(吨)", "budget": 23626, "target": 23626, "actual": 12738, "unit": "吨"},
+          {"name": "销量(吨)", "budget": 26442, "target": 26442, "actual": 19738, "unit": "吨"},
+          {"name": "经营性现金流(万元)", "budget": 1676, "target": 1676, "actual": -1194, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "11月核心KPI",
+        "format": "mom",
+        "items": [
+          {"name": "营业收入(万元)", "prev": 11859, "curr": 11631, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": 692, "curr": 772, "unit": "万元"},
+          {"name": "毛利率(%)", "prev": 20.8, "curr": 17.95, "unit": "%"},
+          {"name": "资产负债率(%)", "prev": 50, "curr": 48.5, "unit": "%"},
+          {"name": "经营性现金流(万元)", "prev": 749, "curr": -1194, "unit": "万元"},
+          {"name": "产量(吨)", "prev": 8799, "curr": 12738, "unit": "吨"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "11月经营效益",
+        "items": [
+          {"name": "营业收入(万元)", "value": 11631, "unit": "万元"},
+          {"name": "毛利率(%)", "value": 17.95, "unit": "%"},
+          {"name": "净利润率(%)", "value": 6.6, "unit": "%"},
+          {"name": "边际贡献率(%)", "value": 15, "unit": "%"},
+          {"name": "冷却液收入(万元)", "value": 5016, "unit": "万元"},
+          {"name": "汽油机油收入(万元)", "value": 2097, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "11月运营效率",
+        "items": [
+          {"name": "产量(吨)", "value": 12738, "unit": "吨"},
+          {"name": "销量(吨)", "value": 19738, "unit": "吨"},
+          {"name": "产能利用率(%)", "value": 53.9, "unit": "%"},
+          {"name": "存货周转天数(天)", "value": 57, "unit": "天"},
+          {"name": "应收账款周转天数(天)", "value": 54, "unit": "天"},
+          {"name": "单吨生产成本(元/吨)", "value": 4266.28, "unit": "元/吨"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "11月技术创新力",
+        "items": [
+          {"name": "五代低导冷却液三方实验(项)", "value": 1, "unit": "项"},
+          {"name": "新能源车产品开发(项)", "value": 3, "unit": "项"},
+          {"name": "基础油新牌号试用(项)", "value": 1, "unit": "项"},
+          {"name": "研发费用(万元)", "value": 145, "unit": "万元"},
+          {"name": "研发费用率(%)", "value": 1.25, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "11月风险合规",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保处罚(项)", "value": 0, "unit": "项"},
+          {"name": "应收超期未回(万元)", "value": 2595, "unit": "万元"},
+          {"name": "其中诉讼金额(万元)", "value": 1475, "unit": "万元"},
+          {"name": "存货超6个月(万元)", "value": 2204, "unit": "万元"},
+          {"name": "不良品金额(万元)", "value": 369.81, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "11月组织活力",
+        "items": [
+          {"name": "平均员工人数(人)", "value": 396, "unit": "人"},
+          {"name": "人均销售收入(万元)", "value": 29.4, "unit": "万元"},
+          {"name": "人均毛利额(万元)", "value": 5.3, "unit": "万元"},
+          {"name": "人均净利润(万元)", "value": 1.9, "unit": "万元"},
+          {"name": "人均产值(万元)", "value": 18.4, "unit": "万元"},
+          {"name": "人工成本占销售比(%)", "value": 4.6, "unit": "%"}
+        ]
+      }
     }
   },
 
@@ -4482,6 +4581,106 @@ window.BU_SCORE_DETAIL = {
             "curr": 100,
             "unit": "%"
           }
+        ]
+      }
+    },
+    "2026-11": {
+      "dims": {
+        "d1": 20,
+        "d2": 22,
+        "d3": 52,
+        "d4": 72,
+        "d5": 88,
+        "d6": 58
+      },
+      "kpis": {
+        "d1": [32, -82, 15, 3],
+        "d2": [32, -259, 27, 25],
+        "d3": [48, 120, 67, 85.5],
+        "d4": [100, 108, 341, 100],
+        "d5": [100, 100, 100, 100],
+        "d6": [60.5, 11.9, -158, 143.6]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "11月核心KPI达成率",
+        "period": "2026年11月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 1122, "target": 1122, "actual": 356, "unit": "万元"},
+          {"name": "净利润(万元)", "budget": 60, "target": 60, "actual": -49, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 45, "target": 45, "actual": 7, "unit": "%"},
+          {"name": "净利润率(%)", "budget": 5, "target": 5, "actual": -14, "unit": "%"},
+          {"name": "ROE(%)", "budget": 3, "target": 3, "actual": -4, "unit": "%"},
+          {"name": "产量(吨)", "budget": 1877, "target": 1877, "actual": 907, "unit": "吨"},
+          {"name": "销量(吨)", "budget": 1877, "target": 1877, "actual": 946, "unit": "吨"},
+          {"name": "经营性现金流(万元)", "budget": 116, "target": 116, "actual": 3, "unit": "万元"},
+          {"name": "资产负债率(%)", "budget": 87.7, "target": 87.7, "actual": 87.7, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "11月核心KPI",
+        "format": "mom",
+        "items": [
+          {"name": "营业收入(万元)", "prev": 171, "curr": 356, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": -269, "curr": -49, "unit": "万元"},
+          {"name": "毛利率(%)", "prev": -10, "curr": 7, "unit": "%"},
+          {"name": "资产负债率(%)", "prev": 87.71, "curr": 87.7, "unit": "%"},
+          {"name": "经营性现金流(万元)", "prev": -413, "curr": 3, "unit": "万元"},
+          {"name": "产能利用率(%)", "prev": 3, "curr": 48, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "11月经营效益",
+        "items": [
+          {"name": "营业收入(万元)", "value": 356, "unit": "万元"},
+          {"name": "毛利率(%)", "value": 7, "unit": "%"},
+          {"name": "净利润率(%)", "value": -14, "unit": "%"},
+          {"name": "边际贡献率(%)", "value": 3.8, "unit": "%"},
+          {"name": "玻璃水收入(万元)", "value": 170, "unit": "万元"},
+          {"name": "消杀日化收入(万元)", "value": 71, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "11月运营效率",
+        "items": [
+          {"name": "产量(吨)", "value": 907, "unit": "吨"},
+          {"name": "销量(吨)", "value": 946, "unit": "吨"},
+          {"name": "产能利用率(%)", "value": 48, "unit": "%"},
+          {"name": "单吨生产成本(元/吨)", "value": 4782, "unit": "元/吨"},
+          {"name": "存货周转天数(天)", "value": 72, "unit": "天"},
+          {"name": "采购降本率(%)", "value": 0.35, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "11月技术创新",
+        "items": [
+          {"name": "新品上市/送检(款)", "value": 3, "unit": "款"},
+          {"name": "达人直播场次(场)", "value": 5, "unit": "场"},
+          {"name": "自有品牌新品首播(场)", "value": 3, "unit": "场"},
+          {"name": "研发费用(万元)", "value": 9, "unit": "万元"},
+          {"name": "研发费用率(%)", "value": 3, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "11月风险合规",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保处罚(项)", "value": 0, "unit": "项"},
+          {"name": "隐患排查(条)", "value": 673, "unit": "条"},
+          {"name": "隐患整改率(%)", "value": 100, "unit": "%"},
+          {"name": "环保三废合规率(%)", "value": 100, "unit": "%"},
+          {"name": "信用期外应收(万元)", "value": 535, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "11月组织活力",
+        "items": [
+          {"name": "平均员工人数(人)", "value": 50, "unit": "人"},
+          {"name": "人均销售收入(万元)", "value": 7.11, "unit": "万元"},
+          {"name": "人均毛利额(万元)", "value": 0.48, "unit": "万元"},
+          {"name": "人均净利润(万元)", "value": -0.98, "unit": "万元"},
+          {"name": "人均产值(万元)", "value": 8.02, "unit": "万元"},
+          {"name": "人工成本占销售比(%)", "value": 9.87, "unit": "%"}
         ]
       }
     }
