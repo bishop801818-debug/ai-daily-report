@@ -6176,6 +6176,102 @@ window.BU_SCORE_DETAIL = {
           {"name": "AI应用项目(%)", "value": 80, "unit": "%"}
         ]
       }
+    },
+    "2026-11": {
+      "dims": {
+        "d1": 63,
+        "d2": 70,
+        "d3": 82,
+        "d4": 90,
+        "d5": 95,
+        "d6": 92
+      },
+      "kpis": {
+        "d1": [107, 56, 62, 53],
+        "d2": [70, 70, 70, 70],
+        "d3": [82, 82, 82, 82],
+        "d4": [90, 90, 90, 90],
+        "d5": [95, 95, 95, 95],
+        "d6": [92, 92, 92, 92]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "11月核心KPI达成率",
+        "period": "2026年11月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 4721, "target": 4721, "actual": 5043, "unit": "万元"},
+          {"name": "净利润(万元)", "budget": 535, "target": 535, "actual": 301, "unit": "万元"},
+          {"name": "经营现金流(万元)", "budget": 771, "target": 771, "actual": -482, "unit": "万元"},
+          {"name": "净利润率(%)", "budget": 11.3, "target": 11.3, "actual": 6.0, "unit": "%"},
+          {"name": "1-11月累计营收(万元)", "budget": 0, "target": 0, "actual": 41786, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d1": {
+        "title": "11月核心KPI环比",
+        "format": "mom",
+        "items": [
+          {"name": "营业收入(万元)", "prev": 4016, "curr": 5043, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": 334, "curr": 301, "unit": "万元"},
+          {"name": "经营现金流(万元)", "prev": 260, "curr": -482, "unit": "万元"},
+          {"name": "净利润率(%)", "prev": 8.1, "curr": 6.0, "unit": "%"},
+          {"name": "1-11月累计营收(万元)", "prev": 40184, "curr": 41786, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "11月经营效益",
+        "format": "snapshot",
+        "items": [
+          {"name": "毛利率(%)", "value": 19.2, "unit": "%"},
+          {"name": "净利润率(%)", "value": 6.0, "unit": "%"},
+          {"name": "营收同比(%)", "value": 29, "unit": "%"},
+          {"name": "资产负债率(%)", "value": 24.1, "unit": "%"},
+          {"name": "ROE(%)", "value": 0.63, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "11月运营效率",
+        "format": "snapshot",
+        "items": [
+          {"name": "存货周转天数(天)", "value": 27, "unit": "天"},
+          {"name": "预付天数(天)", "value": 2, "unit": "天"},
+          {"name": "预收天数(天)", "value": 2, "unit": "天"},
+          {"name": "应收账款周转天数(天)", "value": 81, "unit": "天"},
+          {"name": "应付账款周转天数(天)", "value": 52, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "11月技术创新与产品导入",
+        "format": "snapshot",
+        "items": [
+          {"name": "华为去离子冷却液产业化(%)", "value": 90, "unit": "%"},
+          {"name": "寒武纪数据中心冷却液(%)", "value": 85, "unit": "%"},
+          {"name": "阻燃型低电导率冷却液(%)", "value": 90, "unit": "%"},
+          {"name": "浸没式冷却液(%)", "value": 100, "unit": "%"},
+          {"name": "MC500低电导率导入(%)", "value": 90, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "11月风险合规",
+        "format": "snapshot",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保违规(项)", "value": 0, "unit": "项"},
+          {"name": "诉讼案件(件)", "value": 0, "unit": "件"},
+          {"name": "信用期内应收占比(%)", "value": 96.9, "unit": "%"},
+          {"name": "三废排放合规率(%)", "value": 100, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "11月组织活力",
+        "format": "snapshot",
+        "items": [
+          {"name": "印尼建厂推进(%)", "value": 90, "unit": "%"},
+          {"name": "印尼公司注册(%)", "value": 95, "unit": "%"},
+          {"name": "江苏精品申报(%)", "value": 100, "unit": "%"},
+          {"name": "液冷销售团队(%)", "value": 98, "unit": "%"},
+          {"name": "AI应用项目(%)", "value": 95, "unit": "%"}
+        ]
+      }
     }
   },
   "lpsd": {
