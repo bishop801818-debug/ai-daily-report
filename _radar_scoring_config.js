@@ -6476,6 +6476,93 @@ window.BU_SCORE_DETAIL = {
           {"name": "培训完成率(%)", "prev": 100, "curr": 100, "unit": "%"}
         ]
       }
+    },
+    "2026-11": {
+      "dims": {
+        "d1": 19,
+        "d2": 45,
+        "d3": 62,
+        "d4": 70,
+        "d5": 92,
+        "d6": 68
+      },
+      "kpis": {
+        "d1": [33, 5, 57, 60],
+        "d2": [45, 40, 35, 50],
+        "d3": [88, 80, 90, 70],
+        "d4": [70, 80, 100, 60],
+        "d5": [100, 100, 60, 55],
+        "d6": [70, 55, 70, 35]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "11月核心KPI达成率",
+        "period": "2026年11月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 55732, "target": 55732, "actual": 18214, "unit": "万元"},
+          {"name": "净利润(万元)", "budget": 3758, "target": 3758, "actual": 200, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 9.7, "target": 9.7, "actual": 5.5, "unit": "%"},
+          {"name": "产能利用率(%)", "budget": 100, "target": 100, "actual": 88.1, "unit": "%"},
+          {"name": "碳酸锂产量(吨)", "budget": 2850, "target": 2850, "actual": 2512, "unit": "吨"},
+          {"name": "经营性现金流(万元)", "budget": 3836, "target": 3836, "actual": 1646, "unit": "万元"},
+          {"name": "资产负债率(%)", "budget": 61.7, "target": 61.7, "actual": 63.4, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "11月经营效益",
+        "format": "mom",
+        "items": [
+          {"name": "营业收入(万元)", "prev": 16072, "curr": 18214, "unit": "万元"},
+          {"name": "净利润(万元)", "prev": -4824, "curr": 200, "unit": "万元"},
+          {"name": "碳酸锂产量(吨)", "prev": 1564, "curr": 2512, "unit": "吨"},
+          {"name": "经营性现金流(万元)", "prev": 2613, "curr": 1646, "unit": "万元"},
+          {"name": "资产负债率(%)", "prev": 64.81, "curr": 63.4, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "11月运营效率",
+        "format": "mom",
+        "items": [
+          {"name": "产能利用率(%)", "prev": 47.05, "curr": 88.1, "unit": "%"},
+          {"name": "收率(%)", "prev": 80.02, "curr": 79.52, "unit": "%"},
+          {"name": "转化率(%)", "prev": 88.15, "curr": 90.18, "unit": "%"},
+          {"name": "单吨完全成本(元/吨)", "value": 84486, "unit": "元/吨"},
+          {"name": "单吨加工成本(元/吨)", "value": 35393, "unit": "元/吨"},
+          {"name": "产销率(%)", "prev": 110.4, "curr": 94.9, "unit": "%"},
+          {"name": "存货周转天数(天)", "prev": 13.27, "curr": 12, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "11月技术创新与项目推进",
+        "format": "snapshot",
+        "items": [
+          {"name": "重点推进项目(项)", "value": 4, "unit": "项"},
+          {"name": "能源降本项目(项)", "value": 8, "unit": "项"},
+          {"name": "27年储备项目(项)", "value": 8, "unit": "项"},
+          {"name": "收率提升专项(项)", "value": 3, "unit": "项"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "11月风险合规",
+        "format": "mom",
+        "items": [
+          {"name": "安全事故(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "环保违规(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "环保治理推进项目(项)", "value": 3, "unit": "项"},
+          {"name": "信用期外应收占比(%)", "value": 52, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "11月组织活力与人效",
+        "format": "mom",
+        "items": [
+          {"name": "平均员工人数(人)", "value": 795, "unit": "人"},
+          {"name": "人均产值(吨/人)", "prev": 2.71, "curr": 3.2, "unit": "吨/人"},
+          {"name": "人工成本占销售比(%)", "prev": 4.41, "curr": 4.4, "unit": "%"},
+          {"name": "人均销售收入(万元/人)", "value": 22.9, "unit": "万元/人"},
+          {"name": "人均净利润(万元/人)", "value": 0.3, "unit": "万元/人"}
+        ]
+      }
     }
   },
   "kls": {
