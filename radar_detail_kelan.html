@@ -1908,15 +1908,105 @@ const RADAR_HISTORY_KLS = {
                 {name: '人均销售收入(万元)', value: 9.76, unit: '万元'}
             ],
         },},
+            // 2026年11 data (src: 2026年11月经营效益分析报告-可兰素（柏国营，2026年12月12日）)
+    // src pages: P, 7, -, 9, ,,  , P, 1, 9, ,,  , P, 2, 4, ,,  , P, 2, 6, ,,  , P, 4, 6, -, 5, 1, ,,  , P, 5, 6, -, 5, 8
+    // ============================================================
+    '2026-11': {
+        dims: { d1: 45, d2: 58, d3: 75, d4: 84, d5: 92, d6: 62 },
+        kpis: {
+            d1: [57, 45, 27, 85],
+            d2: [60, 52, 63],
+            d3: [88, 100, 100, 100],
+            d4: [100, 100, 95, 100],
+            d5: [100, 100, 100, 100],
+            d6: [81, 30, 88, 100],
+        },
+        _isCurrent: true,
+        _kpiComparison: {
+            title: '11月核心KPI达标率',
+            period: '2026年11月',
+            items: [
+                {name: '营业收入(万元)', budget: 8551, target: 8551, actual: 5927, unit: '万元'},
+                {name: '毛利率(%)', budget: 30.3, target: 30.3, actual: 25.7, unit: '%'},
+                {name: '净利润(万元)', budget: 1347, target: 1347, actual: 361, unit: '万元'},
+                {name: '净利润率(%)', budget: 15.7, target: 15.7, actual: 6.1, unit: '%'},
+                {name: 'ROE(%)', budget: 1.7, target: 1.7, actual: 0.44, unit: '%'},
+                {name: '扣非净利润(万元)', budget: 1343, target: 1343, actual: 338, unit: '万元'},
+                {name: '经营性现金流(万元)', budget: 1540, target: 1540, actual: 1503, unit: '万元'},
+                {name: '销量(单位)', budget: 54449, target: 54449, actual: 34055, unit: '单位'}
+            ],
+        },
+        _dimComparison_d1: {
+            title: '11月核心KPI',
+            format: 'mom',
+            items: [
+                {name: '营业收入(万元)', prev: 3827, curr: 5927, unit: '万元'},
+                {name: '净利润(万元)', prev: 238, curr: 361, unit: '万元'},
+                {name: '毛利率(%)', prev: 19.7, curr: 25.7, unit: '%'},
+                {name: 'ROE(%)', prev: 0.02, curr: 0.44, unit: '%'},
+                {name: '1-11月营收累计(万元)', prev: 46278, curr: 52145, unit: '万元'}
+            ],
+        },
+        _dimComparison_d2: {
+            title: '11月经营效益',
+            items: [
+                {name: '尿素吨主材成本(元/吨)', value: 586.3, unit: '元/吨'},
+                {name: '边际贡献率(%)', value: 35.0, unit: '%'},
+                {name: '营业收入(万元)', value: 5927, unit: '万元'},
+                {name: '销量(单位)', value: 34055, unit: '单位'},
+                {name: '固定成本(万元)', value: 1262, unit: '万元'}
+            ],
+        },
+        _dimComparison_d3: {
+            title: '11月运营效率',
+            items: [
+                {name: '存货天数(天)', value: 24, unit: '天'},
+                {name: '应收款天数(天)', value: 21, unit: '天'},
+                {name: '能耗降本率(%)', value: 12.9, unit: '%'},
+                {name: '吨电费(元/吨)', value: 26.4, unit: '元/吨'},
+                {name: '吨物流运费(元/吨)', value: 84.52, unit: '元/吨'}
+            ],
+        },
+        _dimComparison_d4: {
+            title: '11月质量与技术创新',
+            items: [
+                {name: '能耗降本(万元,1-11月)', value: 57.52, unit: '万元'},
+                {name: '尿素采购跑赢行情(元/吨)', value: 111, unit: '元/吨'},
+                {name: '运营AI应用(项)', value: 2, unit: '项'},
+                {name: '四川代工厂开发(项)', value: 1, unit: '项'},
+                {name: '20L桶降克重验证(项)', value: 1, unit: '项'}
+            ],
+        },
+        _dimComparison_d5: {
+            title: '11月风险合规',
+            items: [
+                {name: '安全事故(起)', value: 0, unit: '起'},
+                {name: '环保处罚(项)', value: 0, unit: '项'},
+                {name: '消防安全维保费同比降(万元)', value: 3.4, unit: '万元'},
+                {name: '应急演练基地(个)', value: 4, unit: '个'},
+                {name: '安全隐患整改', value: 100, unit: '四定闭环'}
+            ],
+        },
+        _dimComparison_d6: {
+            title: '11月组织活力',
+            items: [
+                {name: '本月人数(人)', value: 78, unit: '人'},
+                {name: '人均销售收入(万元)', value: 15.68, unit: '万元'},
+                {name: '人均净利润(万元)', value: 0.9, unit: '万元'},
+                {name: '人均产值(万元)', value: 17.7, unit: '万元'},
+                {name: '人工成本占销售比(%)', value: 7.1, unit: '%'}
+            ],
+        },
+    },
 };
 
 const RADAR_HISTORY_KLS_EXTRA = {};
 
 // 当前选中月份
-var currentMonth = '2026-10';
+var currentMonth = '2026-11';
 
 // 月份列表
-var MONTHS = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10'];
+var MONTHS = ['2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09', '2026-10', '2026-11'];
 
 function getMonthData(month) {
     var hist = RADAR_HISTORY_KLS[month];
