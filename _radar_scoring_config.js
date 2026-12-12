@@ -2804,6 +2804,92 @@ window.BU_SCORE_DETAIL = {
           {"name": "项目按期完成率(%)", "value": 90, "unit": "%"}
         ]
       }
+    },
+    "2026-11": {
+      "dims": {
+        "d1": 40,
+        "d2": 68,
+        "d3": 72,
+        "d4": 85,
+        "d5": 88,
+        "d6": 75
+      },
+      "kpis": {
+        "d1": [74, 55, 19, 20],
+        "d2": [100, 98, 82, 53],
+        "d3": [95, 100, 100, 95],
+        "d4": [95, 80, 85, 90],
+        "d5": [100, 99, 100, 84],
+        "d6": [100, 100, 100, 100]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "11月核心KPI达成率",
+        "period": "2026年11月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 22279, "target": 22279, "actual": 16418, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 5.3, "target": 5.3, "actual": 2.9, "unit": "%"},
+          {"name": "净利润(万元)", "budget": 735, "target": 735, "actual": 138, "unit": "万元"},
+          {"name": "经营性现金流(万元)", "budget": 965, "target": 965, "actual": -2377, "unit": "万元"},
+          {"name": "资产负债率(%)", "budget": 65.1, "target": 65.1, "actual": 64.4, "unit": "%"},
+          {"name": "ROE(%)", "budget": 1.5, "target": 1.5, "actual": 0.3, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "11月经营效益",
+        "format": "snapshot",
+        "items": [
+          {"name": "电解液销量(吨)", "value": 6653, "unit": "吨"},
+          {"name": "均售价(元/吨)", "value": 24678, "unit": "元/吨"},
+          {"name": "营业收入(万元)", "value": 16418, "unit": "万元"},
+          {"name": "毛利率(%)", "value": 2.9, "unit": "%"},
+          {"name": "净利润(万元)", "value": 138, "unit": "万元"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "11月运营效率",
+        "format": "snapshot",
+        "items": [
+          {"name": "产量(吨)", "value": 6843, "unit": "吨"},
+          {"name": "存货周转天数(天)", "value": 12, "unit": "天"},
+          {"name": "应付款天数(天)", "value": 77, "unit": "天"},
+          {"name": "预付天数(天)", "value": 1, "unit": "天"},
+          {"name": "应收账款周转天数(天)", "value": 104, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "11月技术创新与项目推进",
+        "format": "snapshot",
+        "items": [
+          {"name": "宁德E657新牌号导入(%)", "value": 90, "unit": "%"},
+          {"name": "2027年客户长协签约(%)", "value": 80, "unit": "%"},
+          {"name": "6F/VC战略长协(%)", "value": 85, "unit": "%"},
+          {"name": "安庆基地宁德准入(%)", "value": 75, "unit": "%"},
+          {"name": "五年及年度规划(%)", "value": 90, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "11月风险合规",
+        "format": "snapshot",
+        "items": [
+          {"name": "安全事故(起)", "value": 0, "unit": "起"},
+          {"name": "环保违规(项)", "value": 0, "unit": "项"},
+          {"name": "信用期外应收占比(%)", "value": 16.5, "unit": "%"},
+          {"name": "隐患整改率(%)", "value": 98.75, "unit": "%"},
+          {"name": "三废排放合规率(%)", "value": 100, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "11月组织活力与人效",
+        "format": "snapshot",
+        "items": [
+          {"name": "员工人数(人)", "value": 218, "unit": "人"},
+          {"name": "人效(吨/人)", "value": 30.52, "unit": "吨/人"},
+          {"name": "人均产值(万元/人)", "value": 31, "unit": "万元/人"},
+          {"name": "人均销售收入(万元/人)", "value": 75, "unit": "万元/人"},
+          {"name": "人均净利润(万元/人)", "value": 0.6, "unit": "万元/人"}
+        ]
+      }
     }
   },
     "2026-08": {
