@@ -1914,6 +1914,87 @@ window.BU_SCORE_DETAIL = {
           {"name": "核心人才留存率(%)", "prev": 88, "curr": 96.3, "unit": "%"}
         ]
       }
+    },
+    "2026-11": {
+      "dims": {
+        "d1": 20,
+        "d2": 40,
+        "d3": 35,
+        "d4": 75,
+        "d5": 90,
+        "d6": 55
+      },
+      "kpis": {
+        "d1": [10, 0, 30, 70],
+        "d2": [0, 80, 20, 0],
+        "d3": [10, 10, 10, 40],
+        "d4": [80, 85, 90, 70],
+        "d5": [100, 100, 99, 100],
+        "d6": [50, 40, 30, 50]
+      },
+      "_isCurrent": true,
+      "_kpiComparison": {
+        "title": "11月核心KPI达成率",
+        "period": "2026年11月",
+        "items": [
+          {"name": "营业收入(万元)", "budget": 4323, "target": 4323, "actual": 1601, "unit": "万元"},
+          {"name": "毛利率(%)", "budget": 10.6, "target": 10.6, "actual": 7.2, "unit": "%"},
+          {"name": "净利润(万元)", "budget": 289, "target": 289, "actual": -220, "unit": "万元"},
+          {"name": "经营性现金流(万元)", "budget": 1291, "target": 1291, "actual": -2959, "unit": "万元"},
+          {"name": "资产负债率(%)", "budget": 66.0, "target": 66.0, "actual": 82.1, "unit": "%"},
+          {"name": "安全隐患整改率(%)", "budget": 100.0, "target": 100.0, "actual": 99.37, "unit": "%"}
+        ]
+      },
+      "_dimComparison_d2": {
+        "title": "11月产品交付达成",
+        "format": "mom",
+        "items": [
+          {"name": "磷铁液产能达成率(%)", "prev": 71.5, "curr": 9.0, "unit": "%"},
+          {"name": "磷铁液产量(m³)", "prev": 2129, "curr": 2247, "unit": "m³"},
+          {"name": "产销率(%)", "prev": 61, "curr": 122.1, "unit": "%"},
+          {"name": "应收账款周转(天)", "prev": 17, "curr": 7.22, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d3": {
+        "title": "11月生产效率达成",
+        "format": "mom",
+        "items": [
+          {"name": "磷铁液产能利用率(%)", "prev": 92.54, "curr": 9.0, "unit": "%"},
+          {"name": "磷铁液单吨制造成本(元)", "prev": 24031, "curr": 836, "unit": "元"},
+          {"name": "磷铁液燃料动力成本(元/吨)", "prev": 3988, "curr": 172, "unit": "元/吨"},
+          {"name": "存货周转天数(天)", "prev": 150, "curr": 121.58, "unit": "天"}
+        ]
+      },
+      "_dimComparison_d4": {
+        "title": "11月技术创新力",
+        "format": "mom",
+        "items": [
+          {"name": "在研课题(项)", "prev": 7, "curr": 3, "unit": "项"},
+          {"name": "氧气氧化浸出降本(元/吨)", "value": 800, "unit": "元/吨"},
+          {"name": "二期项目组织保障(项)", "value": 1, "unit": "项"},
+          {"name": "高纯硫酸锂除杂验证(项)", "value": 1, "unit": "项"}
+        ]
+      },
+      "_dimComparison_d5": {
+        "title": "11月安全环保合规",
+        "format": "mom",
+        "items": [
+          {"name": "安全事故(起)", "prev": 0, "curr": 0, "unit": "起"},
+          {"name": "环保违规(项)", "prev": 0, "curr": 0, "unit": "项"},
+          {"name": "隐患整改率(%)", "prev": 96.05, "curr": 99.37, "unit": "%"},
+          {"name": "隐患排查(项)", "prev": 2128, "curr": 2363, "unit": "项"}
+        ]
+      },
+      "_dimComparison_d6": {
+        "title": "11月组织活力",
+        "format": "mom",
+        "items": [
+          {"name": "平均员工(人)", "value": 237, "unit": "人"},
+          {"name": "人均销售收入(万/人)", "value": 6.76, "unit": "万/人"},
+          {"name": "人均扣非净利(万/人)", "value": -1.16, "unit": "万/人"},
+          {"name": "人工成本占销售比(%)", "value": 15.97, "unit": "%"}
+        ]
+      }
     }
   },
   "felt": {
