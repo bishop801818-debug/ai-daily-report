@@ -1267,7 +1267,7 @@
                     <div class="chart-section">
                         <div class="chart-title">D4 技术创新力 - 专利+研发项目立项</div>
                         <div style="overflow-x:auto;">
-                            <table class="data-table" id="dim4Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比</th><th>状态</th></tr></thead><tbody></tbody></table>
+                            <table class="data-table" id="dim4Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr></thead><tbody></tbody></table>
                         </div>
                     </div>
                 </div>
@@ -1275,7 +1275,7 @@
                     <div class="chart-section">
                         <div class="chart-title">D5 风险合规 - 质量+安全+环保</div>
                         <div style="overflow-x:auto;">
-                            <table class="data-table" id="dim5Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比</th><th>状态</th></tr></thead><tbody></tbody></table>
+                            <table class="data-table" id="dim5Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr></thead><tbody></tbody></table>
                         </div>
                     </div>
                 </div>
@@ -1283,7 +1283,7 @@
                     <div class="chart-section">
                         <div class="chart-title">D6 组织活力 - AI项目+数字化+人才引进</div>
                         <div style="overflow-x:auto;">
-                            <table class="data-table" id="dim6Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比</th><th>状态</th></tr></thead><tbody></tbody></table>
+                            <table class="data-table" id="dim6Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr></thead><tbody></tbody></table>
                         </div>
                     </div>
                 </div>
@@ -1324,7 +1324,7 @@ const BU_META_CZLY = {
 
 // 单一配置源
 </script>
-<script src="_radar_scoring_config.js?v=20261212_2220"></script>
+<script src="_radar_scoring_config.js?v=20261212_2230"></script>
 <script>
 const BU_ID_CZLY = 'czly';
 const BU_WEIGHTS_CZLY = BU_CONFIG[BU_ID_CZLY].weights;
@@ -1946,8 +1946,31 @@ function renderDimTable(dimId, data, tableId) {
     var key = '_dimComparison_' + dimId;
     var dimData = data[key];
     if (!dimData || !dimData.items) {
+        var _theadEmpty = el.querySelector('thead');
+        if (_theadEmpty) {
+            _theadEmpty.innerHTML = '<tr><th>指标</th><th>预算</th><th>目标</th><th>实际</th><th>达成率</th><th>状态</th></tr>';
+        }
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:14px">该维度暂无对比数据</td></tr>';
         return;
+    }
+
+    // 2026-12-12 修复：mom(prev/curr) 分支只输出 5 列，而表头硬编码 6 列
+    // (指标/预算/目标/实际/达成率/状态) ⇒ 列错位一格（环比值落到"实际"列、
+    // 状态徽章落到"达成率"列、状态列空白）。按数据实际格式动态切换表头。
+    // 仅当全部 item 均为 mom(prev/curr) 时用 5 列表头；混合表/预算表/快照表一律 6 列，
+    // 避免表头与实际渲染的行结构错位。
+    var _allMom = dimData.items.length > 0;
+    for (var _mi = 0; _mi < dimData.items.length; _mi++) {
+        var _it = dimData.items[_mi];
+        if (!('prev' in _it) || !('curr' in _it)) { _allMom = false; break; }
+    }
+    var dimMode = _allMom ? 'mom' : 'budget';
+    var _thead = el.querySelector('thead');
+    if (_thead) {
+        // 表头必须随数据格式显式切换，否则切换月份后会残留上一个月的格式（列错位）。
+        _thead.innerHTML = (dimMode === 'mom')
+            ? '<tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr>'
+            : '<tr><th>指标</th><th>预算</th><th>目标</th><th>实际</th><th>达成率</th><th>状态</th></tr>';
     }
 
     dimData.items.forEach(function(item) {
@@ -1957,15 +1980,17 @@ function renderDimTable(dimId, data, tableId) {
         var hasBudget = ('budget' in item) && ('actual' in item);
 
         if (hasMom) {
-            // 格式A：环比（prev / curr）
+            // 格式A：环比（prev / curr）。混合表中该表为 6 列表头，需补 1 个空 td 对齐列数。
             var mom = calcMom(item.curr, item.prev);
             var status = mom >= 100 ? '↑达标' : '↓ 待改进';
+            var _momExtra = (dimMode === 'mom') ? '' : '<td></td>';
             tbody.innerHTML +=
                 '<tr>' +
                 '<td>' + item.name + '</td>' +
                 '<td>' + fmtNum(item.prev) + '</td>' +
                 '<td class="val-actual">' + fmtNum(item.curr) + '</td>' +
                 '<td style="color:' + rateColor(mom) + ';font-weight:bold">' + fmtRate(mom) + '</td>' +
+                _momExtra +
                 '<td><span class="rate-badge ' + rateClass(mom) + '">' + status + '</span></td>' +
                 '</tr>';
         } else if (hasBudget) {
@@ -3097,19 +3122,27 @@ const BASE_DEFS = [
 
 var baseChartInstance = null;
 
-// 从当前月份 _dimComparison_d2 中提取基地动态数据
+// 从当前月份的维度对比数据中提取基地动态数据
+// 2026-12-12：基地产量属运营效率指标，优先读 _dimComparison_d3；
+//             回退 _dimComparison_d2（5月等历史月份的基地条目在 d2）。
 function getBaseMonthData() {
     var data = getMonthData(currentMonth);
-    if (!data || !data._dimComparison_d2 || !data._dimComparison_d2.items) return null;
+    if (!data) return null;
+    var src = null;
+    if (data._dimComparison_d3 && data._dimComparison_d3.items) src = data._dimComparison_d3.items;
+    else if (data._dimComparison_d2 && data._dimComparison_d2.items) src = data._dimComparison_d2.items;
+    if (!src) return null;
     var result = {};
-    data._dimComparison_d2.items.forEach(function(item) {
+    src.forEach(function(item) {
         // 从名称中提取基地名，如"江苏基地产量(吨)" → "江苏基地"
         var match = item.name.match(/^(江苏|天津|四川|山东|湖北|印尼)基地/);
         if (match) {
             result[match[1] + '基地'] = {
                 // 5月格式用 target，3月/4月用 budget（两者至少有一个有效值）
                 target: item.target !== undefined ? item.target : (item.budget || 0),
-                actual: item.actual || 0,
+                // 兼容 value(快照) 与 curr(环比) 格式的基地产量条目
+                actual: item.actual !== undefined ? item.actual
+                     : (item.curr !== undefined ? item.curr : (item.value !== undefined ? item.value : 0)),
             };
         }
     });
@@ -3231,8 +3264,12 @@ function renderBaseCards() {
     var sectionEl = document.getElementById('baseSectionTitle');
     if (sectionEl) sectionEl.textContent = monthLabel + '生产基地概览';
 
-    var targetLabel = hasTarget ? '排产目标' : '实际产量';
-    var achvLabel = hasTarget ? '目标达成率' : '产量';
+    var totalActual = BASE_DEFS.reduce(function(sum, d) {
+        var md0 = monthData && monthData[d.name] ? monthData[d.name] : null;
+        return sum + (md0 ? (md0.actual || 0) : 0);
+    }, 0);
+    var targetLabel = hasTarget ? '排产目标' : '产能利用率';
+    var achvLabel = hasTarget ? '目标达成率' : '占整体比重';
 
     var html = '';
     BASE_DEFS.forEach(function(d) {
@@ -3240,15 +3277,17 @@ function renderBaseCards() {
         var target = md ? (md.target || 0) : 0;
         var actual = md ? (md.actual || 0) : 0;
         var achv = hasTarget && target > 0 ? (actual / target * 100) : null;
-        var achvText = achv !== null ? achv.toFixed(1) + '%' : (hasTarget ? '--' : actual > 0 ? actual.toLocaleString() + ' 吨' : '--');
+        var achvText = achv !== null ? achv.toFixed(1) + '%'
+            : (hasTarget ? '--'
+              : (actual > 0 && totalActual > 0 ? (actual / totalActual * 100).toFixed(1) + '%' : '--'));
         var achvClass = achv !== null ? (achv >= 100 ? 'good' : achv >= 85 ? 'ok' : 'bad') : (hasTarget ? 'off' : actual > 0 ? 'good' : 'off');
         var achvColor = achv !== null ? (achv >= 100 ? '#16a34a' : achv >= 85 ? '#d97706' : '#dc2626') : '#94a3b8';
 
         html += '<div class="base-card" style="border-left-color:' + achvColor + '">' +
             '<div class="base-card-name">' + d.name + '</div>' +
             '<div class="base-card-row"><span class="base-card-label">理论产能</span><span class="base-card-value">' + d.capacity.toLocaleString() + ' 吨</span></div>' +
-            '<div class="base-card-row"><span class="base-card-label">' + targetLabel + '</span><span class="base-card-value">' + (target > 0 ? target.toLocaleString() + ' 吨' : (hasTarget ? '--' : (actual > 0 ? actual.toLocaleString() + ' 吨' : '0'))) + '</span></div>' +
-            '<div class="base-card-row"><span class="base-card-label">' + (hasTarget ? '实际产量' : '') + '</span><span class="base-card-value">' + (hasTarget ? (actual > 0 ? actual.toLocaleString() + ' 吨' : '0') : '') + '</span></div>' +
+            '<div class="base-card-row"><span class="base-card-label">' + targetLabel + '</span><span class="base-card-value">' + (target > 0 ? target.toLocaleString() + ' 吨' : (hasTarget ? '--' : (d.capacity > 0 ? (actual / d.capacity * 100).toFixed(1) + '%' : '--'))) + '</span></div>' +
+            '<div class="base-card-row"><span class="base-card-label">实际产量</span><span class="base-card-value">' + (actual > 0 ? actual.toLocaleString() + ' 吨' : '0') + '</span></div>' +
             '<div class="base-card-row"><span class="base-card-label">' + achvLabel + '</span><span class="base-card-achv ' + achvClass + '">' + achvText + '</span></div>' +
             '<div class="base-card-row"><span class="base-card-label">主要产品</span><span class="base-card-value" style="font-size:12px">' + d.mainProduct + '</span></div>' +
             '</div>';

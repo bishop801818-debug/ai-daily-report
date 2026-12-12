@@ -1215,7 +1215,7 @@
                     <div class="chart-section">
                         <div class="chart-title">D4 技术创新力 - MoM环比</div>
                         <div style="overflow-x:auto;">
-                            <table class="data-table" id="dim4Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比</th><th>状态</th></tr></thead><tbody></tbody></table>
+                            <table class="data-table" id="dim4Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr></thead><tbody></tbody></table>
                         </div>
                     </div>
                 </div>
@@ -1223,7 +1223,7 @@
                     <div class="chart-section">
                         <div class="chart-title">D5 风险合规 - MoM环比</div>
                         <div style="overflow-x:auto;">
-                            <table class="data-table" id="dim5Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比</th><th>状态</th></tr></thead><tbody></tbody></table>
+                            <table class="data-table" id="dim5Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr></thead><tbody></tbody></table>
                         </div>
                     </div>
                 </div>
@@ -1231,7 +1231,7 @@
                     <div class="chart-section">
                         <div class="chart-title">D6 组织活力 - MoM环比</div>
                         <div style="overflow-x:auto;">
-                            <table class="data-table" id="dim6Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比</th><th>状态</th></tr></thead><tbody></tbody></table>
+                            <table class="data-table" id="dim6Table"><thead><tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr></thead><tbody></tbody></table>
                         </div>
                     </div>
                 </div>
@@ -1261,7 +1261,7 @@ const BU_META_SDMD = {
 
 // 单一配置源
 </script>
-<script src="_radar_scoring_config.js?v=20261212_2220"></script>
+<script src="_radar_scoring_config.js?v=20261212_2230"></script>
 <script>
 const BU_ID_SDMD = 'sdmd';
 const BU_WEIGHTS_SDMD = BU_CONFIG[BU_ID_SDMD].weights;
@@ -1876,8 +1876,31 @@ function renderDimTable(dimId, data, tableId) {
     var key = '_dimComparison_' + dimId;
     var dimData = data[key];
     if (!dimData || !dimData.items) {
+        var _theadEmpty = el.querySelector('thead');
+        if (_theadEmpty) {
+            _theadEmpty.innerHTML = '<tr><th>指标</th><th>预算</th><th>目标</th><th>实际</th><th>达成率</th><th>状态</th></tr>';
+        }
         tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#94a3b8;padding:14px">该维度暂无对比数据</td></tr>';
         return;
+    }
+
+    // 2026-12-12 修复：mom(prev/curr) 分支只输出 5 列，而表头硬编码 6 列
+    // (指标/预算/目标/实际/达成率/状态) ⇒ 列错位一格（环比值落到"实际"列、
+    // 状态徽章落到"达成率"列、状态列空白）。按数据实际格式动态切换表头。
+    // 仅当全部 item 均为 mom(prev/curr) 时用 5 列表头；混合表/预算表/快照表一律 6 列，
+    // 避免表头与实际渲染的行结构错位。
+    var _allMom = dimData.items.length > 0;
+    for (var _mi = 0; _mi < dimData.items.length; _mi++) {
+        var _it = dimData.items[_mi];
+        if (!('prev' in _it) || !('curr' in _it)) { _allMom = false; break; }
+    }
+    var dimMode = _allMom ? 'mom' : 'budget';
+    var _thead = el.querySelector('thead');
+    if (_thead) {
+        // 表头必须随数据格式显式切换，否则切换月份后会残留上一个月的格式（列错位）。
+        _thead.innerHTML = (dimMode === 'mom')
+            ? '<tr><th>指标</th><th>上月</th><th>本月</th><th>环比%</th><th>状态</th></tr>'
+            : '<tr><th>指标</th><th>预算</th><th>目标</th><th>实际</th><th>达成率</th><th>状态</th></tr>';
     }
 
     dimData.items.forEach(function(item) {
@@ -1887,15 +1910,17 @@ function renderDimTable(dimId, data, tableId) {
         var hasBudget = ('budget' in item) && ('actual' in item);
 
         if (hasMom) {
-            // 格式A：环比（prev / curr）
+            // 格式A：环比（prev / curr）。混合表中该表为 6 列表头，需补 1 个空 td 对齐列数。
             var mom = calcMom(item.curr, item.prev);
             var status = mom >= 100 ? '↑达标' : '↓ 待改进';
+            var _momExtra = (dimMode === 'mom') ? '' : '<td></td>';
             tbody.innerHTML +=
                 '<tr>' +
                 '<td>' + item.name + '</td>' +
                 '<td>' + fmtNum(item.prev) + '</td>' +
                 '<td class="val-actual">' + fmtNum(item.curr) + '</td>' +
                 '<td style="color:' + rateColor(mom) + ';font-weight:bold">' + fmtRate(mom) + '</td>' +
+                _momExtra +
                 '<td><span class="rate-badge ' + rateClass(mom) + '">' + status + '</span></td>' +
                 '</tr>';
         } else if (hasBudget) {

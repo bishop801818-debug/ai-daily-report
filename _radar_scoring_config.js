@@ -897,7 +897,13 @@ window.BU_SCORE_DETAIL = {
           {"name": "产销率(%)", "value": 107.4, "unit": "%"},
           {"name": "单吨生产成本(元/吨)", "value": 39078, "unit": "元/吨"},
           {"name": "存货周转天数(天)", "value": 96, "unit": "天"},
-          {"name": "应收款周转天数(天)", "value": 56, "unit": "天"}
+          {"name": "应收款周转天数(天)", "value": 56, "unit": "天"},
+          {"name": "江苏基地产量(吨)", "value": 2791, "unit": "吨"},
+          {"name": "天津基地产量(吨)", "value": 83, "unit": "吨"},
+          {"name": "四川基地产量(吨)", "value": 8434, "unit": "吨"},
+          {"name": "山东基地产量(吨)", "value": 7657, "unit": "吨"},
+          {"name": "湖北基地产量(吨)", "value": 8093, "unit": "吨"},
+          {"name": "印尼基地产量(吨)", "value": 2886, "unit": "吨"}
         ]
       },
       "_dimComparison_d4": {
